@@ -1,0 +1,1884 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:ae933d72-92de-5e54-a5ba-c29cd6ff2262",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-18T23:10:36Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Q-Migrate CBOM Scanner",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "legacy-insurance-core-fixtures",
+      "version": "0.1.0-synthetic"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0001",
+      "name": "ECDSA-P256 @ certs/legacy_ecdsa_p256_signing.pem",
+      "description": "Shor's algorithm breaks the elliptic-curve discrete logarithm on P-256.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256 (secp256r1)",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "certs/legacy_ecdsa_p256_signing.pem",
+            "line": null,
+            "snippet": "certificate CN=legacy-policy-signing.example.internal: ECDSA P-256 public key (sig=ecdsa-with-SHA256)",
+            "detail": {
+              "subject": "CN=legacy-policy-signing.example.internal",
+              "serial_hex": "0x65b70bf8aa327e2a5112bec04461a9866bda0487",
+              "not_after": "2036-12-16T00:00:00+00:00",
+              "signature_algorithm": "ecdsa-with-SHA256",
+              "signature_hash": "sha256",
+              "public_key_algorithm": "ECPublicKey",
+              "curve": "secp256r1"
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R02"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "certs/legacy_ecdsa_p256_signing.pem"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0002",
+      "name": "RSA-2048 @ certs/legacy_rsa2048_sha1_tls.pem",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "certs/legacy_rsa2048_sha1_tls.pem",
+            "line": null,
+            "snippet": "certificate CN=legacy-vpn-gateway.example.internal: RSA-2048 public key (sig=sha1WithRSAEncryption)",
+            "detail": {
+              "subject": "CN=legacy-vpn-gateway.example.internal",
+              "serial_hex": "0x712c714744c4ba8402fdc6771734e2919984ced7",
+              "not_after": "2036-12-15T23:00:27+00:00",
+              "signature_algorithm": "sha1WithRSAEncryption",
+              "signature_hash": "sha1",
+              "public_key_algorithm": "RSAPublicKey",
+              "key_size": 2048
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "certs/legacy_rsa2048_sha1_tls.pem"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0003",
+      "name": "SHA-1 @ certs/legacy_rsa2048_sha1_tls.pem",
+      "description": "Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "certs/legacy_rsa2048_sha1_tls.pem",
+            "line": null,
+            "snippet": "certificate CN=legacy-vpn-gateway.example.internal: SHA-1 signature (sha1WithRSAEncryption)",
+            "detail": {
+              "subject": "CN=legacy-vpn-gateway.example.internal",
+              "serial_hex": "0x712c714744c4ba8402fdc6771734e2919984ced7",
+              "not_after": "2036-12-15T23:00:27+00:00",
+              "signature_algorithm": "sha1WithRSAEncryption",
+              "signature_hash": "sha1",
+              "public_key_algorithm": "RSAPublicKey",
+              "usage": "certificate_signature_hash"
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R04"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "certs/legacy_rsa2048_sha1_tls.pem"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0004",
+      "name": "RSA-2048 @ certs/legacy_rsa2048_tls.pem",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "certs/legacy_rsa2048_tls.pem",
+            "line": null,
+            "snippet": "certificate CN=legacy-insurance-core.example.internal: RSA-2048 public key (sig=sha256WithRSAEncryption)",
+            "detail": {
+              "subject": "CN=legacy-insurance-core.example.internal",
+              "serial_hex": "0x4937712cd6b3078d40631570277b60afd31c795e",
+              "not_after": "2036-12-16T00:00:00+00:00",
+              "signature_algorithm": "sha256WithRSAEncryption",
+              "signature_hash": "sha256",
+              "public_key_algorithm": "RSAPublicKey",
+              "key_size": 2048
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "certs/legacy_rsa2048_tls.pem"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "certificate"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0005",
+      "name": "RSA-2048 @ config/application.yml",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/application.yml:8",
+            "line": 8,
+            "snippet": "key_wrap: RSA-2048-OAEP"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/application.yml"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0006",
+      "name": "ECDSA-P256 @ config/application.yml",
+      "description": "Shor's algorithm breaks the elliptic-curve discrete logarithm on P-256.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256 (secp256r1)",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/application.yml:9",
+            "line": 9,
+            "snippet": "token_signing: ECDSA-P256-SHA256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R02"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/application.yml"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0007",
+      "name": "AES-128-CBC @ config/application.yml",
+      "description": "CBC without AEAD is padding-oracle prone and 128-bit keys give only ~64-bit quantum margin (Grover).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128-bit key / CBC mode",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/application.yml:7",
+            "line": 7,
+            "snippet": "field_encryption: AES-128-CBC"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R03"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "AES-128-CBC"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "symmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/application.yml"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "deprecated"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "AES-256-GCM (AEAD)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0008",
+      "name": "SHA-1 @ config/application.yml",
+      "description": "Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/application.yml:11",
+            "line": 11,
+            "snippet": "password_kdf: PBKDF2-HMAC-SHA1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R04"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/application.yml"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0009",
+      "name": "MD5 @ config/application.yml",
+      "description": "Collision attacks are trivial; unsuitable for integrity or audit fingerprints.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/application.yml:10",
+            "line": 10,
+            "snippet": "audit_checksum: MD5"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R05"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/application.yml"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0010",
+      "name": "RSA-2048 @ config/crypto_policy.json",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:18",
+            "line": 18,
+            "snippet": "\"kem\": \"RSA-2048-OAEP\""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0011",
+      "name": "AES-128-CBC @ config/crypto_policy.json",
+      "description": "CBC without AEAD is padding-oracle prone and 128-bit keys give only ~64-bit quantum margin (Grover).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128-bit key / CBC mode",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:14",
+            "line": 14,
+            "snippet": "\"algorithm\": \"AES-128-CBC\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R03"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "AES-128-CBC"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "symmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "deprecated"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "AES-256-GCM (AEAD)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0012",
+      "name": "SHA-1 @ config/crypto_policy.json",
+      "description": "Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:11",
+            "line": 11,
+            "snippet": "\"signature_algorithm\": \"SHA1withRSA\""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R04"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0013",
+      "name": "MD5 @ config/crypto_policy.json",
+      "description": "Collision attacks are trivial; unsuitable for integrity or audit fingerprints.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:21",
+            "line": 21,
+            "snippet": "\"checksum\": \"MD5\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R05"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0014",
+      "name": "TLS-ECDHE-RSA-AES128-CBC-SHA @ config/crypto_policy.json",
+      "description": "ECDHE/RSA key exchange falls to Shor; AES-128-CBC and SHA-1 are deprecated.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "TLS 1.2 cipher suite",
+          "cryptoFunctions": [
+            "key-agree",
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:6",
+            "line": 6,
+            "snippet": "\"TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R06"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "TLS-ECDHE-RSA-AES128-CBC-SHA"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "tls"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "TLS 1.3 with hybrid X25519MLKEM768 key exchange"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0015",
+      "name": "TLS-RSA-AES128-CBC-SHA256 @ config/crypto_policy.json",
+      "description": "Static RSA key exchange falls to Shor and has no forward secrecy; CBC is deprecated.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "TLS 1.2 cipher suite",
+          "cryptoFunctions": [
+            "keyencipher",
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/crypto_policy.json:7",
+            "line": 7,
+            "snippet": "\"TLS_RSA_WITH_AES_128_CBC_SHA256\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R07"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "TLS-RSA-AES128-CBC-SHA256"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "tls"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "config/crypto_policy.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "config"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "TLS 1.3 with hybrid X25519MLKEM768 key exchange"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0016",
+      "name": "RSA-2048 @ db/direct_field_records.json",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/direct_field_records.json:12",
+            "line": 12,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP direct\","
+          },
+          {
+            "location": "db/direct_field_records.json:27",
+            "line": 27,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP direct\","
+          },
+          {
+            "location": "db/direct_field_records.json:42",
+            "line": 42,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP direct\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/direct_field_records.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_records"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0017",
+      "name": "RSA-2048 @ db/envelope_records.json",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/envelope_records.json:12",
+            "line": 12,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          },
+          {
+            "location": "db/envelope_records.json:29",
+            "line": 29,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          },
+          {
+            "location": "db/envelope_records.json:46",
+            "line": 46,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          },
+          {
+            "location": "db/envelope_records.json:63",
+            "line": 63,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          },
+          {
+            "location": "db/envelope_records.json:80",
+            "line": 80,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          },
+          {
+            "location": "db/envelope_records.json:97",
+            "line": 97,
+            "snippet": "\"legacy_scheme\": \"RSA-2048-OAEP + AES-256-GCM\","
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/envelope_records.json"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_records"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0018",
+      "name": "RSA-2048 @ db/schema.sql",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/schema.sql:19",
+            "line": 19,
+            "snippet": "patient_rrn        VARBINARY(512) COMMENT 'ENC-RSA:RSA-2048-OAEP',"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/schema.sql"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_schema"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0019",
+      "name": "ECDSA-P256 @ db/schema.sql",
+      "description": "Shor's algorithm breaks the elliptic-curve discrete logarithm on P-256.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256 (secp256r1)",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/schema.sql:9",
+            "line": 9,
+            "snippet": "policy_signature   VARBINARY(1024) COMMENT 'SIGN:ECDSA-P256-SHA256',"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R02"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/schema.sql"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_schema"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0020",
+      "name": "AES-128-CBC @ db/schema.sql",
+      "description": "CBC without AEAD is padding-oracle prone and 128-bit keys give only ~64-bit quantum margin (Grover).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128-bit key / CBC mode",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/schema.sql:7",
+            "line": 7,
+            "snippet": "customer_rrn       VARBINARY(256) COMMENT 'ENC:AES-128-CBC',"
+          },
+          {
+            "location": "db/schema.sql:8",
+            "line": 8,
+            "snippet": "bank_account       VARBINARY(256) COMMENT 'ENC:AES-128-CBC',"
+          },
+          {
+            "location": "db/schema.sql:18",
+            "line": 18,
+            "snippet": "medical_note       VARBINARY(4096) COMMENT 'ENC:AES-128-CBC',"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R03"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "AES-128-CBC"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "symmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/schema.sql"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_schema"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "deprecated"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "AES-256-GCM (AEAD)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0021",
+      "name": "SHA-1 @ db/schema.sql",
+      "description": "Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/schema.sql:10",
+            "line": 10,
+            "snippet": "document_digest    CHAR(40) COMMENT 'HASH:SHA-1',"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R04"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/schema.sql"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_schema"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0022",
+      "name": "MD5 @ db/schema.sql",
+      "description": "Collision attacks are trivial; unsuitable for integrity or audit fingerprints.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "128-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "db/schema.sql:20",
+            "line": 20,
+            "snippet": "audit_checksum     CHAR(32) COMMENT 'HASH:MD5',"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R05"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "db/schema.sql"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "db_schema"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0023",
+      "name": "RSA-2048 @ legacy_code/insurance_claim_crypto.py",
+      "description": "Shor's algorithm breaks RSA; ciphertext/wrapped DEKs harvested today are HNDL-exposed.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048-bit",
+          "cryptoFunctions": [
+            "keyencipher",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "legacy_code/insurance_claim_crypto.py:14",
+            "line": 14,
+            "snippet": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R01"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "legacy_code/insurance_claim_crypto.py"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "code"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0024",
+      "name": "AES-128-CBC @ legacy_code/insurance_claim_crypto.py",
+      "description": "CBC without AEAD is padding-oracle prone and 128-bit keys give only ~64-bit quantum margin (Grover).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128-bit key / CBC mode",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "legacy_code/insurance_claim_crypto.py:30",
+            "line": 30,
+            "snippet": "cipher = Cipher(algorithms.AES(key_16), modes.CBC(iv))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R03"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "AES-128-CBC"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "symmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "legacy_code/insurance_claim_crypto.py"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "code"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "deprecated"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "AES-256-GCM (AEAD)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0025",
+      "name": "SHA-1 @ legacy_code/insurance_claim_crypto.py",
+      "description": "Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "160-bit",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "legacy_code/insurance_claim_crypto.py:37",
+            "line": 37,
+            "snippet": "return hashlib.sha1(record_bytes).hexdigest()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R04"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "SHA-1"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "hash"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "legacy_code/insurance_claim_crypto.py"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "code"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "false"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "broken"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qmig-cbom-0026",
+      "name": "ECDSA-P256 @ legacy_code/policy_enrollment_service.py",
+      "description": "Shor's algorithm breaks the elliptic-curve discrete logarithm on P-256.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256 (secp256r1)",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "legacy_code/policy_enrollment_service.py:11",
+            "line": 11,
+            "snippet": "return ec.generate_private_key(ec.SECP256R1())"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qmigrate:ruleId",
+          "value": "QMIG-R02"
+        },
+        {
+          "name": "qmigrate:algorithm",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "qmigrate:category",
+          "value": "asymmetric"
+        },
+        {
+          "name": "qmigrate:file",
+          "value": "legacy_code/policy_enrollment_service.py"
+        },
+        {
+          "name": "qmigrate:sourceType",
+          "value": "code"
+        },
+        {
+          "name": "qmigrate:quantumVulnerable",
+          "value": "true"
+        },
+        {
+          "name": "qmigrate:classicalStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qmigrate:recommendedReplacement",
+          "value": "ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "qmigrate_summary": {
+    "generated_at": "2026-12-18T23:10:36Z",
+    "scanner": {
+      "name": "Q-Migrate CBOM Scanner",
+      "version": "0.1.0"
+    },
+    "files_scanned": [
+      "certs/legacy_ecdsa_p256_signing.pem",
+      "certs/legacy_rsa2048_sha1_tls.pem",
+      "certs/legacy_rsa2048_tls.pem",
+      "config/application.yml",
+      "config/crypto_policy.json",
+      "db/direct_field_records.json",
+      "db/envelope_records.json",
+      "db/schema.sql",
+      "legacy_code/insurance_claim_crypto.py",
+      "legacy_code/policy_enrollment_service.py",
+      "legacy_code/secure_reference_impl.py"
+    ],
+    "files_scanned_count": 11,
+    "components_total": 26,
+    "occurrences_total": 35,
+    "quantum_vulnerable_occurrences": 21,
+    "classically_weak_occurrences": 14,
+    "by_algorithm": {
+      "AES-128-CBC": {
+        "algorithm": "AES-128-CBC",
+        "rule_id": "QMIG-R03",
+        "category": "symmetric",
+        "quantum_vulnerable": false,
+        "classical_status": "deprecated",
+        "components": 4,
+        "occurrences": 6,
+        "recommended_replacement": "AES-256-GCM (AEAD)"
+      },
+      "ECDSA-P256": {
+        "algorithm": "ECDSA-P256",
+        "rule_id": "QMIG-R02",
+        "category": "asymmetric",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 4,
+        "occurrences": 4,
+        "recommended_replacement": "ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition"
+      },
+      "MD5": {
+        "algorithm": "MD5",
+        "rule_id": "QMIG-R05",
+        "category": "hash",
+        "quantum_vulnerable": false,
+        "classical_status": "broken",
+        "components": 3,
+        "occurrences": 3,
+        "recommended_replacement": "SHA-256 or stronger"
+      },
+      "RSA-2048": {
+        "algorithm": "RSA-2048",
+        "rule_id": "QMIG-R01",
+        "category": "asymmetric",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 8,
+        "occurrences": 15,
+        "recommended_replacement": "ML-KEM-768 (key encapsulation) / ML-DSA-65 (signature); hybrid X25519+ML-KEM-768 during transition"
+      },
+      "SHA-1": {
+        "algorithm": "SHA-1",
+        "rule_id": "QMIG-R04",
+        "category": "hash",
+        "quantum_vulnerable": false,
+        "classical_status": "broken",
+        "components": 5,
+        "occurrences": 5,
+        "recommended_replacement": "SHA-256 or stronger (SHA-384 for long-lived signatures)"
+      },
+      "TLS-ECDHE-RSA-AES128-CBC-SHA": {
+        "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+        "rule_id": "QMIG-R06",
+        "category": "tls",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 1,
+        "occurrences": 1,
+        "recommended_replacement": "TLS 1.3 with hybrid X25519MLKEM768 key exchange"
+      },
+      "TLS-RSA-AES128-CBC-SHA256": {
+        "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+        "rule_id": "QMIG-R07",
+        "category": "tls",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 1,
+        "occurrences": 1,
+        "recommended_replacement": "TLS 1.3 with hybrid X25519MLKEM768 key exchange"
+      }
+    },
+    "by_rule": {
+      "QMIG-R01": {
+        "rule_id": "QMIG-R01",
+        "algorithm": "RSA-2048",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 8,
+        "occurrences": 15
+      },
+      "QMIG-R02": {
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 4,
+        "occurrences": 4
+      },
+      "QMIG-R03": {
+        "rule_id": "QMIG-R03",
+        "algorithm": "AES-128-CBC",
+        "quantum_vulnerable": false,
+        "classical_status": "deprecated",
+        "components": 4,
+        "occurrences": 6
+      },
+      "QMIG-R04": {
+        "rule_id": "QMIG-R04",
+        "algorithm": "SHA-1",
+        "quantum_vulnerable": false,
+        "classical_status": "broken",
+        "components": 5,
+        "occurrences": 5
+      },
+      "QMIG-R05": {
+        "rule_id": "QMIG-R05",
+        "algorithm": "MD5",
+        "quantum_vulnerable": false,
+        "classical_status": "broken",
+        "components": 3,
+        "occurrences": 3
+      },
+      "QMIG-R06": {
+        "rule_id": "QMIG-R06",
+        "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 1,
+        "occurrences": 1
+      },
+      "QMIG-R07": {
+        "rule_id": "QMIG-R07",
+        "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+        "quantum_vulnerable": true,
+        "classical_status": "quantum-vulnerable",
+        "components": 1,
+        "occurrences": 1
+      }
+    }
+  }
+}

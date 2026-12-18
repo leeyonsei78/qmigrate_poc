@@ -1,0 +1,24 @@
+{
+  "profile": "legacy-fin-tls-2024",
+  "tls": {
+    "min_version": "TLSv1.2",
+    "cipher_suites": [
+      "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "TLS_RSA_WITH_AES_128_CBC_SHA256",
+      "TLS_AES_256_GCM_SHA384"
+    ],
+    "certificate": "certs/legacy_rsa2048_sha1_tls.pem",
+    "signature_algorithm": "SHA1withRSA"
+  },
+  "backup": {
+    "algorithm": "AES-128-CBC",
+    "key_rotation_days": 365
+  },
+  "key_wrap": {
+    "kem": "RSA-2048-OAEP"
+  },
+  "audit": {
+    "checksum": "MD5",
+    "digest": "SHA-256"
+  }
+}

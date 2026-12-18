@@ -1,0 +1,7 @@
+# Q-Migrate PoC runtime dependencies (pinned) — Linux x86_64 / CPython 3.12
+# Install inside the air-gapped network with:
+#   python3 -m pip install --no-index --find-links offline/wheelhouse -r offline/requirements-lock.txt
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.12
+kyber-py==1.2.0

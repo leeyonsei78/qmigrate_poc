@@ -1,0 +1,7 @@
+# Q-Migrate PoC
+__pycache__/
+*.pyc
+.pytest_cache/
+poc/out/
+# PoC generates these on run; keep only the committed baseline
+!poc/out/.gitkeep

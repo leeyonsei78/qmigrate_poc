@@ -1,0 +1,18 @@
+# Synthetic legacy insurance core configuration (CBOM scanner fixture)
+application:
+  name: insurance-policy-core
+  profile: legacy-2024
+
+crypto:
+  field_encryption: AES-128-CBC
+  key_wrap: RSA-2048-OAEP
+  token_signing: ECDSA-P256-SHA256
+  audit_checksum: MD5
+  password_kdf: PBKDF2-HMAC-SHA1
+  session_encryption: AES-256-GCM
+  policy_digest: SHA-256
+  future_kem: ML-KEM-768
+
+tls:
+  min_version: TLSv1.2
+  certificate_ref: certs/legacy_rsa2048_sha1_tls.pem

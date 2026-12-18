@@ -1,0 +1,53 @@
+{
+  "description": "Hand-authored ground truth for the Q-Migrate CBOM scanner accuracy test. Counts are per file x rule (component) and per matched occurrence.",
+  "total_components": 26,
+  "total_occurrences": 35,
+  "quantum_vulnerable_occurrences": 21,
+  "classically_weak_occurrences": 14,
+  "by_algorithm_occurrences": {
+    "RSA-2048": 15,
+    "ECDSA-P256": 4,
+    "AES-128-CBC": 6,
+    "SHA-1": 5,
+    "MD5": 3,
+    "TLS-ECDHE-RSA-AES128-CBC-SHA": 1,
+    "TLS-RSA-AES128-CBC-SHA256": 1
+  },
+  "components": [
+    {"file": "legacy_code/insurance_claim_crypto.py", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "legacy_code/insurance_claim_crypto.py", "rule_id": "QMIG-R03", "algorithm": "AES-128-CBC", "occurrences": 1},
+    {"file": "legacy_code/insurance_claim_crypto.py", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1},
+    {"file": "legacy_code/policy_enrollment_service.py", "rule_id": "QMIG-R02", "algorithm": "ECDSA-P256", "occurrences": 1},
+    {"file": "config/application.yml", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "config/application.yml", "rule_id": "QMIG-R02", "algorithm": "ECDSA-P256", "occurrences": 1},
+    {"file": "config/application.yml", "rule_id": "QMIG-R03", "algorithm": "AES-128-CBC", "occurrences": 1},
+    {"file": "config/application.yml", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1},
+    {"file": "config/application.yml", "rule_id": "QMIG-R05", "algorithm": "MD5", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R03", "algorithm": "AES-128-CBC", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R05", "algorithm": "MD5", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R06", "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA", "occurrences": 1},
+    {"file": "config/crypto_policy.json", "rule_id": "QMIG-R07", "algorithm": "TLS-RSA-AES128-CBC-SHA256", "occurrences": 1},
+    {"file": "db/schema.sql", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "db/schema.sql", "rule_id": "QMIG-R02", "algorithm": "ECDSA-P256", "occurrences": 1},
+    {"file": "db/schema.sql", "rule_id": "QMIG-R03", "algorithm": "AES-128-CBC", "occurrences": 3},
+    {"file": "db/schema.sql", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1},
+    {"file": "db/schema.sql", "rule_id": "QMIG-R05", "algorithm": "MD5", "occurrences": 1},
+    {"file": "db/envelope_records.json", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 6},
+    {"file": "db/direct_field_records.json", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 3},
+    {"file": "certs/legacy_rsa2048_tls.pem", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "certs/legacy_ecdsa_p256_signing.pem", "rule_id": "QMIG-R02", "algorithm": "ECDSA-P256", "occurrences": 1},
+    {"file": "certs/legacy_rsa2048_sha1_tls.pem", "rule_id": "QMIG-R01", "algorithm": "RSA-2048", "occurrences": 1},
+    {"file": "certs/legacy_rsa2048_sha1_tls.pem", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1}
+  ],
+  "no_finding_files": [
+    "legacy_code/secure_reference_impl.py"
+  ],
+  "safe_tokens_ignored": [
+    "AES-256-GCM",
+    "SHA-256",
+    "TLS_AES_256_GCM_SHA384",
+    "ML-KEM-768"
+  ]
+}

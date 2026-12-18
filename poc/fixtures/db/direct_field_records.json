@@ -1,0 +1,53 @@
+{
+  "dataset": "synthetic-direct-field-records",
+  "synthetic": true,
+  "note": "All values are synthetic test data. No real customer information is included.",
+  "record_count": 3,
+  "records": [
+    {
+      "record_id": "POL-2023-001775",
+      "data_class": "보험계약(고객 식별정보)",
+      "field_name": "customer_rrn",
+      "mode": "B",
+      "legacy_scheme": "RSA-2048-OAEP direct",
+      "field_cipher": "RSA-OAEP-SHA256 (direct field encryption)",
+      "retention_years": 30,
+      "sensitivity": "high",
+      "exposure": "external",
+      "plaintext_bytes": 14,
+      "created_at": "2023-04-11",
+      "legacy_key_ref": "keys/legacy_rsa2048_field_private.pem",
+      "legacy_ciphertext_b64": "Q5qH/ceej4e1bZZdPhWU1+hBCJmlvjwdOl/nwb+PO2sQbNGZShK7rROAzkHTJnEONFtDHKe3AqUGMqHqvMklF6HHPgdmJpejPq7TWkXuJ2ykNV0idL+FQTjQIFxjM1MI2GSVLNMrdbgVGE7PsP4EODMp+Pt/ev/BtB/w4ChJjHjT8C0GuPrUlCprthrJGF8Sib894Tn//9mazv90oLQLlr5GwOQHftOFr6HGwG3ObXLEaUSfiNhJryaTexg0dw41lrwpKPmQggeaGBNnjATS+wBUX3ThhXkZ/p4Z0EwFnnZuIX90Rzk/Te6lhZU31PC7kHCbN7MfKRIR4dXDHokchA=="
+    },
+    {
+      "record_id": "CLM-2024-005512",
+      "data_class": "청구(진료·의료정보)",
+      "field_name": "patient_rrn",
+      "mode": "B",
+      "legacy_scheme": "RSA-2048-OAEP direct",
+      "field_cipher": "RSA-OAEP-SHA256 (direct field encryption)",
+      "retention_years": 10,
+      "sensitivity": "high",
+      "exposure": "internal",
+      "plaintext_bytes": 14,
+      "created_at": "2024-02-05",
+      "legacy_key_ref": "keys/legacy_rsa2048_field_private.pem",
+      "legacy_ciphertext_b64": "IL5wO5d81fFRpvhamA+ioclOZJ258OMh0+Vt0sqUm6af9TRSuWs/mTLKEdNIoaefmAya0eVdVyO2T5U3pik1GyCd65czVCjn0y4zlLXE0NaEn6uicjSlffRYRcogsNcfldYUApvRy0cKl/wc43A+Y8ARln2tDouEsj2foAsR2Fk8TKI7QF7oHuPSdyMxUxAb/DVNsF6XUAKNrV3gmflChgx1YVlwfco+6pD5QbiVHyTxjd1D/N1356UDiGpdWPevRnUC16Txl0C1zEaiMxxN4yy1ahNEKhSmXDu8UwsX9L5SkUvO6Ge6gmRGV0oSJr79yeHZeCgdAQ8JV21p+jTBdg=="
+    },
+    {
+      "record_id": "CLM-2021-002907",
+      "data_class": "청구(계좌·지급정보)",
+      "field_name": "bank_account",
+      "mode": "B",
+      "legacy_scheme": "RSA-2048-OAEP direct",
+      "field_cipher": "RSA-OAEP-SHA256 (direct field encryption)",
+      "retention_years": 10,
+      "sensitivity": "high",
+      "exposure": "internal",
+      "plaintext_bytes": 14,
+      "created_at": "2021-11-16",
+      "legacy_key_ref": "keys/legacy_rsa2048_field_private.pem",
+      "legacy_ciphertext_b64": "bpP8XmGdtEAsQw/74ftba1lbbSaV8Gj8Oz9bqB/CD/EgWhOcOAXXm5JPfTC0HD852XIVjNrWoVwhtZzpFjL7BqcpXVduzzKZNV/BO8FkDW/KdjtC/FHfNgQm9HrJ/KRW7hRSObYlmNcQbRr7ZBbrzvDTLQdFvSaGh6eBQgvhJ/kDDgVhsxg4gxQxJpAtjLLfRrp7xkeQDAS0aOKt/3+wFCbPEyIZRbq8wVXSu6IBRdzrxUjOLMqlxhV3qJvY/WvLgURJepIsJwoBO876tvH31CijNJxCaIBhVNMvghmLLf2SrrMaSMWxpoYUMEMDrHN6zbUXchTB0RMl80Q1nXlZEA=="
+    }
+  ]
+}
