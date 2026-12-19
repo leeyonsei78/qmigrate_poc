@@ -66,6 +66,9 @@ python3 tools/capture_repro.py    # 환경·산출물 해시
 X25519+ML-KEM-768 Hybrid로 전환하고, 전수 복호화 후 SHA-256 일치를
 검증합니다. Java/Spring·C#/.NET CBOM 규칙은 기존 기본 CBOM 호환성을
 유지하면서 `include_extended_languages=True`로 활성화할 수 있습니다.
+`signing_migrator.py`는 네이티브 ML-DSA가 없을 때 승인된 `dilithium-py`
+폴백을 사용해 ECDSA-P256→ML-DSA-65/하이브리드 서명 오버헤드를
+`poc/out/signing_benchmark.json`에 기록합니다.
 
 ## 핵심 실측 (2026-12-19, 이 호스트)
 

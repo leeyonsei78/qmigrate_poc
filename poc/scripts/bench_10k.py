@@ -87,11 +87,17 @@ def _rss_mb() -> float:
 
         counters = PROCESS_MEMORY_COUNTERS()
         counters.cb = ctypes.sizeof(counters)
-        process = ctypes.windll.kernel32.GetCurrentProcess()
+        process_fn = ctypes.windll.kernel32.GetCurrentProcess
+        process_fn.restype = ctypes.c_void_p
+        process = process_fn()
         get_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        get_info.argtypes = [ctypes.c_void_p, ctypes.POINTER(PROCESS_MEMORY_COUNTERS), ctypes.c_uint32]
+        get_info.restype = ctypes.c_int
         if get_info(process, ctypes.byref(counters), counters.cb):
             return counters.WorkingSetSize / (1024 * 1024)
-        return 0.0
+        # The API should succeed on supported Windows hosts; a zero indicates
+        # an unavailable measurement and must not be presented as 0 MB.
+        return float("nan")
     try:
         if resource is None:
             return 0.0
@@ -185,6 +191,7 @@ def _markdown(result: dict[str, Any]) -> str:
 
 | 항목 | 값 |
 |---|---|
+| 실행 ID | {result["run"]["run_id"]} |
 | 실행 시각(UTC) | {result["run"]["started_at_utc"]} ~ {result["run"]["finished_at_utc"]} |
 | 레코드 | {result["records"]["total"]:,} (Mode A {result["records"]["mode_a"]:,} / Mode B {result["records"]["mode_b"]:,}) |
 | 평문 범위 | {result["records"]["plaintext_min_bytes"]:,}B ~ {result["records"]["plaintext_max_bytes"]:,}B |
@@ -192,6 +199,11 @@ def _markdown(result: dict[str, Any]) -> str:
 | ML-KEM 모드 | ML-KEM-768 + X25519+ML-KEM-768 Hybrid |
 | 검증 | SHA-256 {integrity["sha256_matches"]:,}/{integrity["total"]:,} ({integrity["sha256_match_rate"]:.1%}) |
 | 외부 네트워크 | {result["offline"]["network_attempts_blocked"]}건 차단 시도 |
+
+이 실행은 1차 시도에서 Windows RSS API 호출이 0을 반환해 메모리 지표를
+유효하게 기록하지 못한 뒤, 원시 증거를 보존하고 API 인자 타입을 보정해
+재실행한 공식 시도입니다. 1차 증거는
+`out/bench_10k_run1_rss_failed/`에 남아 있습니다.
 
 ## 성능 실측
 
@@ -331,6 +343,13 @@ def run_benchmark(count: int = DEFAULT_COUNT, output_dir: Path | None = None) ->
     result: dict[str, Any] = {
         "schema": "qmigrate.bench-10k/1",
         "run": {
+            "run_id": f"bench-10k-{started_at.strftime('%Y%m%dT%H%M%SZ')}",
+            "attempt": 2,
+            "previous_attempt": {
+                "status": "FAILED_MEASUREMENT",
+                "reason": "Windows GetProcessMemoryInfo returned 0 before argtypes/restype correction",
+                "evidence_dir": "out/bench_10k_run1_rss_failed",
+            },
             "started_at_utc": started_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "finished_at_utc": finished_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "seed": SEED,
