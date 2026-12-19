@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:ae933d72-92de-5e54-a5ba-c29cd6ff2262",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T23:10:36Z",
+    "timestamp": "2026-12-19T00:43:26Z",
     "tools": {
       "components": [
         {
@@ -1727,7 +1727,7 @@
   ],
   "dependencies": [],
   "qmigrate_summary": {
-    "generated_at": "2026-12-18T23:10:36Z",
+    "generated_at": "2026-12-19T00:43:26Z",
     "scanner": {
       "name": "Q-Migrate CBOM Scanner",
       "version": "0.1.0"
