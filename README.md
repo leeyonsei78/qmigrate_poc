@@ -32,7 +32,8 @@ poc/
 │   ├── migrator.py          # ③ Mode A(DEK 재래핑) / Mode B(재암호화)
 │   ├── verifier.py          # ④ SHA-256 검증·변조 탐지·지연 측정·감사 리포트
 │   ├── envelope.py, kem.py  # ML-KEM-768 / Hybrid 봉투, RSA-2048 레거시
-│   ├── key_manager.py       # 폐쇄망 키 관리(봉인 키스토어·버전·로테이션·Crypto-Shredding)
+│   ├── key_manager.py       # 폐쇄망 키 관리 + PKCS#11/SoftHSM2 및 안전한 폴백
+│   ├── signing_migrator.py  # ECDSA-P256 → ML-DSA-65/하이브리드 서명 전환
 │   ├── app_crypto.py        # 응용 앱 DB 암·복호화 SDK (Dual-Read)
 │   ├── offline_guard.py     # 런타임 에어갭 가드
 │   ├── audit_log.py, zeroize.py
@@ -40,7 +41,8 @@ poc/
 ├── tools/offline_audit.py         # 정적 네트워크 감사 + wheelhouse 인벤토리
 ├── offline/                       # wheelhouse(9휠)·lock·설치 스크립트·안내
 ├── fixtures/                      # 합성 자산·정답·생성기
-└── tests/                         # 51개 테스트
+├── scripts/bench_10k.py           # 10,000건 PQC 전환·복호화 성능 실측
+└── tests/                         # 기존 51개 + 확장 테스트
 ```
 
 ### 실행
@@ -48,14 +50,22 @@ poc/
 ```bash
 cd poc
 bash offline/install_offline.sh   # 오프라인 설치(인터넷 불필요)
-python3 -m pytest -q              # 51 passed
+python3 -m pytest -q              # 기존 51개 + 신규 테스트
 python3 run_demo.py               # 전체 파이프라인 실행
 python3 examples/app_db_roundtrip.py
+python3 scripts/bench_10k.py      # 10,000건 실측
+python3 tools/offline_audit.py    # 정적 네트워크 감사
+python3 tools/capture_repro.py    # 환경·산출물 해시
 ```
 
 ### 산출물
 
-`poc/cbom.json` · `poc/out/priority_plan.json` · `poc/out/migrated_records.json` · `poc/out/keystore.json`(+`.audit.jsonl`) · `poc/out/app_db_demo/` · `poc/audit_report.json` · `poc/experiment_results.md` · `poc/audit_manifest.sha256`
+`poc/cbom.json` · `poc/out/priority_plan.json` · `poc/out/migrated_records.json` · `poc/out/keystore.json`(+`.audit.jsonl`) · `poc/out/app_db_demo/` · `poc/audit_report.json` · `poc/experiment_results.md` · `poc/out/bench_10k.json` · `poc/experiment_results_10k.md` · `poc/repro_manifest.json`
+
+`bench_10k.py`는 합성 Mode A 7,000건과 Mode B 3,000건을 ML-KEM-768 및
+X25519+ML-KEM-768 Hybrid로 전환하고, 전수 복호화 후 SHA-256 일치를
+검증합니다. Java/Spring·C#/.NET CBOM 규칙은 기존 기본 CBOM 호환성을
+유지하면서 `include_extended_languages=True`로 활성화할 수 있습니다.
 
 ## 핵심 실측 (2026-12-19, 이 호스트)
 

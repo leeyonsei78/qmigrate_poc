@@ -22,7 +22,49 @@ Q-Migrate PoC는 **외부 인터넷·클라우드 API 호출 없이** 금융사 
    bash offline/install_offline.sh          # 런타임 + pytest
    bash offline/install_offline.sh --runtime # 런타임만
    ```
-   `--no-index --find-links wheelhouse` 로만 설치하므로 pip가 외부에 접속하지 않습니다.
+    `--no-index --find-links wheelhouse` 로만 설치하므로 pip가 외부에 접속하지 않습니다.
+
+### Windows win_amd64 wheelhouse (스테이징 PC)
+
+기존 `wheelhouse/`는 Linux manylinux 휠이므로 Windows에서 재사용하지
+않습니다. 인터넷이 허용된 **별도 스테이징 PC**에서 대상 CPython과 ABI를
+고정해 Windows용 디렉터리를 만든 뒤, 디렉터리 전체와 해시 목록을 반입합니다.
+
+```powershell
+cd C:\work\qmigrate_poc\poc
+py -3.13 -m venv .wheelhouse-build
+.\.wheelhouse-build\Scripts\python.exe -m pip install --upgrade pip
+New-Item -ItemType Directory -Force offline\wheelhouse-win_amd64-cp313 | Out-Null
+.\.wheelhouse-build\Scripts\python.exe -m pip download `
+  --only-binary=:all: `
+  --platform win_amd64 --python-version 313 --implementation cp --abi cp313 `
+  --dest offline\wheelhouse-win_amd64-cp313 `
+  -r offline\requirements-lock.txt -r offline\requirements-dev-lock.txt
+
+# ML-DSA-65 순수 Python 폴백과 SoftHSM2 PKCS#11 바인딩을 사용할 때만 추가
+.\.wheelhouse-build\Scripts\python.exe -m pip download `
+  --only-binary=:all: --platform win_amd64 --python-version 313 `
+  --implementation cp --abi cp313 --dest offline\wheelhouse-win_amd64-cp313 `
+  dilithium-py==1.5.1 python-pkcs11
+Get-ChildItem offline\wheelhouse-win_amd64-cp313 -File |
+  Get-FileHash -Algorithm SHA256 |
+  Format-Table -AutoSize
+```
+
+폐쇄망 Windows 호스트에서는 다음처럼 **반입한 디렉터리만** 지정합니다.
+
+```powershell
+py -3.13 -m pip install --no-index `
+  --find-links .\offline\wheelhouse-win_amd64-cp313 `
+  -r .\offline\requirements-lock.txt `
+  -r .\offline\requirements-dev-lock.txt
+```
+
+`dilithium-py`는 `cryptography`가 ML-DSA를 네이티브 제공하지 않을 때의
+선택적 로컬 폴백입니다. `python-pkcs11`은 SoftHSM2 또는 기관 HSM의
+PKCS#11 DLL이 이미 설치된 경우에만 반입합니다. 둘 다 없으면 서명 기능은
+명확히 `backend unavailable`을 반환하고, 키 관리자는 `PassphraseKeySealer`
+로 명시적 폴백합니다.
 
 ## 2. 런타임 에어갭 강제
 

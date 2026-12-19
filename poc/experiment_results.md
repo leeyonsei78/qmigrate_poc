@@ -1,7 +1,7 @@
 # Q-Migrate PoC 실험 결과 (실측치)
 
-- 생성 시각(UTC): 2026-12-18T23:10:38Z
-- 실행 환경: Python 3.12.16 (CPython), Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41, CPU 4논리코어, cryptography 50.0.2, ML-KEM 백엔드 `cryptography-native`
+- 생성 시각(UTC): 2026-12-19T01:16:46Z
+- 실행 환경: Python 3.13.3 (CPython), Windows-11-10.0.26300-SP0, CPU 12논리코어, cryptography 51.0.1, ML-KEM 백엔드 `cryptography-native`
 - 데이터: `fixtures/`의 **합성** 보험·금융 샘플만 사용(실고객 정보 없음)
 - 배포 전제: **폐쇄망(온프레미스) 오프라인 실행** — 실행 중 소켓 가드가 네트워크 호출을 차단
 - 재현: `cd work/pqc_migration/poc && python3 -m pytest -q && python3 run_demo.py`
@@ -17,7 +17,7 @@
 | 복호화 SHA-256 일치율 (pass1+pass2 전체) | 15/15 (100.0%) |
 | 변조 탐지 테스트 | 12/12 탐지 |
 | 외부 네트워크 호출(차단 건수) | 0 |
-| 키스토어 감사 체인 검증 | 통과 (ok (44 entries, head=9b95dec03181e789...)) |
+| 키스토어 감사 체인 검증 | 통과 (ok (44 entries, head=d74504f59facd1cd...)) |
 
 ## 1단계 — CBOM 스캔 (fixtures/, 결정론적 규칙 기반)
 
@@ -133,26 +133,26 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 
 | 그룹 | 모드 | 스위트 | 레코드×반복 = 연산 수 | 변환 mean / p50 / p95 (ms) | 검증 복호화 mean / p50 / p95 (ms) |
 |---|---|---|---|---|---|
-| mode_a_mlkem768 | A | ML-KEM-768 | 6×100 = 600 | 0.2686 / 0.2571 / 0.3261 | 0.1042 / 0.1020 / 0.1201 |
-| mode_b_mlkem768 | B | ML-KEM-768 | 3×100 = 300 | 0.2674 / 0.2565 / 0.3073 | 0.1019 / 0.1001 / 0.1120 |
-| mode_a_hybrid | A | X25519+ML-KEM-768 | 6×100 = 600 | 0.3167 / 0.3001 / 0.3984 | 0.1497 / 0.1442 / 0.1795 |
+| mode_a_mlkem768 | A | ML-KEM-768 | 6×100 = 600 | 0.7830 / 0.7932 / 1.0114 | 0.3066 / 0.3258 / 0.4228 |
+| mode_b_mlkem768 | B | ML-KEM-768 | 3×100 = 300 | 0.9503 / 0.8575 / 1.4834 | 0.3526 / 0.3406 / 0.6263 |
+| mode_a_hybrid | A | X25519+ML-KEM-768 | 6×100 = 600 | 0.8762 / 0.8407 / 1.1769 | 0.3799 / 0.3276 / 0.5428 |
 
 ### 프리미티브 마이크로벤치마크
 
 | 연산 | n | mean (µs) | p50 (µs) | p95 (µs) |
 |---|---:|---:|---:|---:|
-| rsa2048_oaep_wrap_dek_32B | 200 | 25.07 | 24.27 | 24.96 |
-| rsa2048_oaep_unwrap_dek_32B | 200 | 203.94 | 196.62 | 206.83 |
-| legacy_rsa2048_pem_load_once | 20 | 25940.17 | 25503.64 | 28283.85 |
-| mlkem768_keygen | 100 | 77.34 | 76.90 | 78.28 |
-| mlkem768_encapsulate | 200 | 27.68 | 27.54 | 27.72 |
-| mlkem768_decapsulate | 200 | 82.40 | 81.15 | 87.86 |
-| mlkem768_wrap_dek_full | 200 | 33.12 | 32.89 | 34.05 |
-| mlkem768_unwrap_dek_full | 200 | 98.34 | 85.81 | 147.77 |
-| hybrid_wrap_dek_full | 200 | 84.96 | 75.54 | 117.72 |
-| hybrid_unwrap_dek_full | 200 | 133.11 | 127.86 | 159.55 |
-| aes256gcm_encrypt_2048B | 200 | 0.712 | 0.710 | 0.740 |
-| aes256gcm_decrypt_2048B | 200 | 0.698 | 0.690 | 0.720 |
+| rsa2048_oaep_wrap_dek_32B | 200 | 43.00 | 43.05 | 57.81 |
+| rsa2048_oaep_unwrap_dek_32B | 200 | 602.58 | 553.10 | 772.28 |
+| legacy_rsa2048_pem_load_once | 20 | 34837.97 | 34731.65 | 38919.57 |
+| mlkem768_keygen | 100 | 150.43 | 148.45 | 157.27 |
+| mlkem768_encapsulate | 200 | 49.00 | 48.40 | 51.91 |
+| mlkem768_decapsulate | 200 | 178.84 | 171.20 | 243.34 |
+| mlkem768_wrap_dek_full | 200 | 60.18 | 57.70 | 73.57 |
+| mlkem768_unwrap_dek_full | 200 | 247.61 | 230.95 | 349.36 |
+| hybrid_wrap_dek_full | 200 | 132.88 | 118.25 | 198.37 |
+| hybrid_unwrap_dek_full | 200 | 320.09 | 266.90 | 450.75 |
+| aes256gcm_encrypt_2048B | 200 | 1.14 | 1.10 | 1.90 |
+| aes256gcm_decrypt_2048B | 200 | 1.00 | 1.00 | 1.00 |
 
 > 변환·검증 지연 측정에서는 레거시 RSA-2048 개인키를 실행 시작 시 1회 파싱해 메모리 캐시했다(운영 KMS/HSM 보유 키에 해당). PEM 파싱 비용은 `legacy_rsa2048_pem_load_once`로 별도 보고하며, 호스트에 따라 수십 ms로 변환 지연보다 커질 수 있다.
 
@@ -171,7 +171,7 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 - 행 단위 Crypto-Shredding: 복호화 실패 ✅, 다른 행 정상 ✅
 - 키 버전 단위 Crypto-Shredding: 파기 전 복호화 ✅, 파기 후 실패 ✅
 - 잠금 상태 거부: ✅ / 해제 후 복호화: ✅
-- 감사 로그 해시 체인: 통과 — ok (27 entries, head=eefa697c0a7212c6...)
+- 감사 로그 해시 체인: 통과 — ok (27 entries, head=7a6f73ccb252b966...)
 
 ## 폐쇄망(에어갭) 검증
 
@@ -208,13 +208,13 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 
 | 파일 | SHA-256 |
 |---|---|
-| `cbom.json` | `0fc5538de1dfd15d310ed4b06ea5671b31962d4f4179ac183fa06cb05c92c7b4` |
-| `out/priority_plan.json` | `0249ab7a5b3b5f16b5a6779f229973684ad680fb6a4b1b04da2907ac54d09b49` |
-| `out/migrated_records.json` | `83e45ee648f968fc49856bde557a7ecdd776dc6bb43f609d5228d82112db779e` |
-| `out/latency_samples.json` | `091167c0ed9922ce2f65714691f279eae98efc46c6a4849fb0d626a1f1ddf761` |
-| `out/keystore.json` | `0644e35e519bb2287b0797ed794dc4e610132125ed2296037b14a6207c9f6ca8` |
-| `out/keystore.audit.jsonl` | `65770429f7c3cc7e1c9db52d6686d9672209360bf6c6095d1e967e0abd4317da` |
-| `out/app_db_demo/keystore.json` | `c6eb89d981fbc191cfcf511c967c4398f61fb763af21009fef457cd781d2e2fe` |
-| `out/app_db_demo/audit_log.jsonl` | `852cd2f0b661ef9e688ef2983ca3d5229294fd3db3ed86fb247efa83d7f3bbe5` |
-| `out/app_db_demo/app_db_demo_summary.json` | `f0f9c4a4146d6e8070e732f3f05d7e9eeb13651237ec6d26027850da7d4e1bb5` |
-| `out/app_db_demo/app_db_demo.sqlite` | `f14e8f8767ae5997c53301fc1f4d70127df73abd857cedb013e5e505d7a9cb3a` |
+| `cbom.json` | `777d718c2d3ad9832c979de12159d6b1ebeb8b6d4bb2cd9056d997da38b94c33` |
+| `out/priority_plan.json` | `8416cae589caf44d4dc7f4130ef459ff3191d4a525a27161cc65ea84b458faf3` |
+| `out/migrated_records.json` | `73232400d8a6eaa5e4f7bdb0fa4dec7c9a4b78926e94b3708e4c7e97bb6c5723` |
+| `out/latency_samples.json` | `c84c21b794eccd491f2ce92b8ff1899de5353a1c6851616dde41b58ca519f5d1` |
+| `out/keystore.json` | `1b89d18244ebd085b76c2210debf44c31a04a9f87a46fc6e07d75a879703f298` |
+| `out/keystore.audit.jsonl` | `eefe273f0037fe55f9f830b87e3dea503ae2a11c4ecd56b4044dbedb978a4c9a` |
+| `out/app_db_demo/keystore.json` | `5a2f2a34da1245bbe1c628ac444c26ec7cf020487232fcfcf295cd701ec6fb21` |
+| `out/app_db_demo/audit_log.jsonl` | `b5d63451409464dc228871c731b9a23f256e736348b3f82684959e43dbfc1630` |
+| `out/app_db_demo/app_db_demo_summary.json` | `e75f15c206285aabae76e2e8cb2cfaf571438111a3af83b4bfc52d62409553a4` |
+| `out/app_db_demo/app_db_demo.sqlite` | `f800b339e946124e5a9aef4cb68c1755af0e37ec54b9fdebca933a2b5e029fb9` |

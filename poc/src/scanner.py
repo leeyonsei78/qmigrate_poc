@@ -20,7 +20,7 @@ from typing import Any
 from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 
-SCANNER_VERSION = "0.1.0"
+SCANNER_VERSION = "0.2.0"
 
 INCLUDE_DIRS = ("legacy_code", "config", "db", "certs")
 SKIP_FILES = {"generate_fixtures.py", "ground_truth.json", "README.md"}
@@ -112,7 +112,11 @@ RULES: tuple[Rule, ...] = (
         crypto_functions=("digest",),
         reason="Practical collision attacks exist (SHAttered); must not be used for signatures or integrity.",
         recommended_replacement="SHA-256 or stronger (SHA-384 for long-lived signatures)",
-        code_patterns=(r"hashlib\.sha1\(|hashes\.SHA1\(",),
+        code_patterns=(
+            r"hashlib\.sha1\(",
+            r"hashes\.SHA1\(",
+            r'MessageDigest\.getInstance\s*\(\s*"SHA-1"\s*\)',
+        ),
         token_patterns=(r"SHA-?1\b|SHA1withRSA",),
     ),
     Rule(
@@ -160,6 +164,72 @@ RULES: tuple[Rule, ...] = (
         reason="Static RSA key exchange falls to Shor and has no forward secrecy; CBC is deprecated.",
         recommended_replacement="TLS 1.3 with hybrid X25519MLKEM768 key exchange",
         token_patterns=(r"TLS_RSA_WITH_AES_128_CBC_SHA256\b",),
+    ),
+    Rule(
+        rule_id="QMIG-R08",
+        algorithm="RSA (legacy API)",
+        primitive="pke",
+        parameter_set="provider/API default",
+        category="asymmetric",
+        quantum_vulnerable=True,
+        classical_status="quantum-vulnerable",
+        classical_security_level=112,
+        nist_quantum_security_level=0,
+        crypto_functions=("keyencipher", "decrypt", "sign", "verify"),
+        reason="Legacy Java/.NET RSA APIs expose RSA key transport or direct encryption to Shor's algorithm.",
+        recommended_replacement="ML-KEM-768 / hybrid X25519+ML-KEM-768 for key encapsulation",
+        code_patterns=(
+            r'Cipher\.getInstance\s*\(\s*"RSA/ECB/[^"]+"',
+            r"\bRSACryptoServiceProvider\b",
+        ),
+    ),
+    Rule(
+        rule_id="QMIG-R09",
+        algorithm="EC (legacy API)",
+        primitive="key-agreement",
+        parameter_set="provider/API default",
+        category="asymmetric",
+        quantum_vulnerable=True,
+        classical_status="quantum-vulnerable",
+        classical_security_level=128,
+        nist_quantum_security_level=0,
+        crypto_functions=("key-agree", "sign", "verify"),
+        reason="Generic Java/.NET elliptic-curve key generation is vulnerable to Shor's algorithm.",
+        recommended_replacement="ML-KEM-768; hybrid X25519+ML-KEM-768 during transition",
+        code_patterns=(
+            r'KeyPairGenerator\.getInstance\s*\(\s*"EC"\s*\)',
+            r"\bECDsa\.Create\s*\(",
+        ),
+    ),
+    Rule(
+        rule_id="QMIG-R10",
+        algorithm="ECDSA (legacy API)",
+        primitive="signature",
+        parameter_set="provider/API default",
+        category="asymmetric",
+        quantum_vulnerable=True,
+        classical_status="quantum-vulnerable",
+        classical_security_level=128,
+        nist_quantum_security_level=0,
+        crypto_functions=("sign", "verify"),
+        reason="ECDSA signatures are broken by a sufficiently capable quantum computer.",
+        recommended_replacement="ML-DSA-65; hybrid ECDSA-P256+ML-DSA-65 during transition",
+        code_patterns=(r'Signature\.getInstance\s*\(\s*"SHA256withECDSA"\s*\)',),
+    ),
+    Rule(
+        rule_id="QMIG-R11",
+        algorithm="AESManaged (.NET)",
+        primitive="block-cipher",
+        parameter_set="provider/API default",
+        category="symmetric",
+        quantum_vulnerable=False,
+        classical_status="deprecated",
+        classical_security_level=128,
+        nist_quantum_security_level=1,
+        crypto_functions=("encrypt", "decrypt"),
+        reason="AesManaged is a legacy .NET API and does not by itself guarantee an authenticated modern mode.",
+        recommended_replacement="AES-256-GCM (AEAD) through the platform-approved provider",
+        code_patterns=(r"\bAesManaged\b",),
     ),
 )
 
@@ -267,12 +337,17 @@ def _scan_cert(rel: str, path: Path) -> list[tuple[Rule, Occurrence]]:
     return out
 
 
-def _source_type_for(rel_path: Path) -> str | None:
+def _source_type_for(rel_path: Path, include_extended_languages: bool = False) -> str | None:
     parts = rel_path.parts
     if len(parts) < 2:
         return None
     top = parts[0]
     if top == "legacy_code" and rel_path.suffix == ".py":
+        return "code"
+    # The original PoC deliberately scanned only Python code by default.  The
+    # opt-in flag keeps its 51-test baseline and generated CBOM stable while
+    # allowing the same scanner to audit JVM/.NET source during a staged rollout.
+    if include_extended_languages and top == "legacy_code" and rel_path.suffix.lower() in (".java", ".cs"):
         return "code"
     if top == "config" and rel_path.suffix in (".yml", ".yaml", ".json"):
         return "config"
@@ -285,8 +360,19 @@ def _source_type_for(rel_path: Path) -> str | None:
     return None
 
 
-def scan_fixtures(fixtures_dir: str | Path, application_name: str = "legacy-insurance-core-fixtures") -> dict[str, Any]:
-    """Scan the fixtures directory and return the CBOM document (dict)."""
+def scan_fixtures(
+    fixtures_dir: str | Path,
+    application_name: str = "legacy-insurance-core-fixtures",
+    *,
+    include_extended_languages: bool = False,
+) -> dict[str, Any]:
+    """Scan fixtures and return a deterministic CBOM document.
+
+    ``include_extended_languages`` enables Java/Spring and C#/.NET source
+    scanning.  It is intentionally opt-in for backward compatibility with the
+    original 51-test PoC and its baseline CBOM; production callers can enable
+    it for a full JVM/.NET inventory.
+    """
     root = Path(fixtures_dir)
     if not root.is_dir():
         raise FileNotFoundError(f"fixtures directory not found: {root}")
@@ -302,7 +388,7 @@ def scan_fixtures(fixtures_dir: str | Path, application_name: str = "legacy-insu
             continue
         if path.name in SKIP_FILES:
             continue
-        source_type = _source_type_for(rel_path)
+        source_type = _source_type_for(rel_path, include_extended_languages)
         if source_type is None:
             continue
         rel = rel_path.as_posix()
