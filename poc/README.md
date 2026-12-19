@@ -79,3 +79,11 @@ python3 tools/capture_repro.py
 - DB SDK: Dual-Read 3세대 3/3, 회전·Crypto-Shredding·감사 체인 모두 통과
 
 정확한 최신 수치는 `experiment_results.md`와 `audit_report.json`을 본다.
+
+## 로컬 PC 파일럿 확장 실측
+
+`experiment_results_10k.md` 기준 최신 실행은 Mode A 7,000건과 Mode B
+3,000건을 모두 처리해 SHA-256 **10,000/10,000 (100%)**을 확인했습니다.
+총 98.348894초, 101.68 records/sec, p50/p95/p99
+1.3433/43.5416/53.6192ms, 최대 RSS 109.65MB, 저장공간 증가는
+3,504,235B(2.73%), 외부 네트워크 시도 0건입니다.
