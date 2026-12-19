@@ -19,6 +19,7 @@ TARGET_FILES = [
     "experiment_results.md",
     "experiment_results_10k.md",
     "out/bench_10k.json",
+    "out/signing_benchmark.json",
     "audit_manifest.sha256",
     "out/latency_samples.json",
 ]

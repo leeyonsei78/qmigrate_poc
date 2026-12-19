@@ -315,14 +315,29 @@ def benchmark_signature_overhead(
         "latency_ms": {
             "ecdsa_sign_p50": _nearest_rank(ecdsa_sign_times, 0.50),
             "ecdsa_verify_p50": _nearest_rank(ecdsa_verify_times, 0.50),
+            "ecdsa_verify_p95": _nearest_rank(ecdsa_verify_times, 0.95),
+            "ecdsa_verify_p99": _nearest_rank(ecdsa_verify_times, 0.99),
             "ml_dsa_sign_p50": _nearest_rank(pqc_sign_times, 0.50),
             "ml_dsa_verify_p50": _nearest_rank(pqc_verify_times, 0.50),
+            "ml_dsa_verify_p95": _nearest_rank(pqc_verify_times, 0.95),
+            "ml_dsa_verify_p99": _nearest_rank(pqc_verify_times, 0.99),
             "hybrid_verify_p50": _nearest_rank(hybrid_verify_times, 0.50),
+            "hybrid_verify_p95": _nearest_rank(hybrid_verify_times, 0.95),
+            "hybrid_verify_p99": _nearest_rank(hybrid_verify_times, 0.99),
             "ecdsa_sign_mean": statistics.fmean(ecdsa_sign_times),
             "ecdsa_verify_mean": statistics.fmean(ecdsa_verify_times),
             "ml_dsa_sign_mean": statistics.fmean(pqc_sign_times),
             "ml_dsa_verify_mean": statistics.fmean(pqc_verify_times),
             "hybrid_verify_mean": statistics.fmean(hybrid_verify_times),
+        },
+        "overhead": {
+            "ml_dsa_signature_size_ratio_vs_ecdsa": len(pqc_signature) / len(ecdsa_signature),
+            "hybrid_signature_size_ratio_vs_ecdsa": len(_hybrid_pack(ecdsa_signature, pqc_signature))
+            / len(ecdsa_signature),
+            "ml_dsa_verify_p50_ratio_vs_ecdsa": _nearest_rank(pqc_verify_times, 0.50)
+            / _nearest_rank(ecdsa_verify_times, 0.50),
+            "hybrid_verify_p50_ratio_vs_ecdsa": _nearest_rank(hybrid_verify_times, 0.50)
+            / _nearest_rank(ecdsa_verify_times, 0.50),
         },
     }
 

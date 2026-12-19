@@ -62,6 +62,7 @@ python3 tools/capture_repro.py
 | `audit_report.json` | 4단계 감사 리포트(금감원·KISA 제출용 감사 증적 구조) |
 | `experiment_results.md` | 실측 실험 결과 보고서(마크다운) |
 | `out/bench_10k.json` | 10,000건 배치 실측 JSON(지연 p50/p95/p99, RSS, 저장공간, SHA-256) |
+| `out/signing_benchmark.json` | ECDSA-P256 → ML-DSA-65/하이브리드 서명 크기·검증 지연 실측 |
 | `experiment_results_10k.md` | 10,000건 배치 실험 요약 |
 | `repro_manifest.json` | 실행 커밋·환경·패키지·산출물 해시 매니페스트 |
 | `audit_manifest.sha256` | 산출물 SHA-256 분리 매니페스트 |
