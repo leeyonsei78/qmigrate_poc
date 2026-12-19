@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Migrate | PQC 무중단 전환 데모</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">QM</div>
+    <div>
+      <h1>Q-Migrate 데모 콘솔</h1>
+      <p class="brand-sub">양자내성암호(PQC) 무중단 전환 · Dual-Read 조회 · SHA-256 무결성 검증</p>
+    </div>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="pill-init">미초기화</span>
+    <span class="pill" id="pill-rows">레코드 0건</span>
+    <span class="pill" id="pill-mixed">단일 세대</span>
+    <span class="pill" id="pill-sealer">Keystore —</span>
+    <span class="pill" id="pill-chain">감사 체인 —</span>
+  </div>
+</header>
+
+<main class="container">
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <!-- STEP 1 -->
+  <section class="card step" id="step-1">
+    <div class="step-head">
+      <span class="step-badge">STEP 1</span>
+      <div class="step-title">
+        <h2>초기화 / 레거시 상태</h2>
+        <p>RSA-2048-OAEP로 DEK를 래핑하고 AES-256-GCM으로 본문을 암호화한 금융·보험 레거시 레코드 9건과 봉인 키스토어(Scrypt 마스터 패스프레이즈, ML-KEM-768 활성 키)를 생성합니다.</p>
+      </div>
+    </div>
+    <div class="step-actions">
+      <button class="btn btn-primary" id="btn-reset" type="button">레거시 DB 초기화</button>
+      <span class="action-note">초기화하면 기존 데모 DB·키스토어가 새로 생성됩니다.</span>
+    </div>
+    <div class="summary-grid" id="step1-stats"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step" id="step-2">
+    <div class="step-head">
+      <span class="step-badge">STEP 2</span>
+      <div class="step-title">
+        <h2>CBOM 스캔 &amp; HNDL 우선순위</h2>
+        <p>레거시 코드·설정·DB 스키마·인증서에서 양자 취약 암호자산을 탐지하고, Mosca(HNDL)·민감도·노출도를 반영한 WSPT 우선순위를 산정합니다.</p>
+      </div>
+    </div>
+    <div class="step-actions">
+      <button class="btn btn-primary" id="btn-scan" type="button">CBOM 스캔 실행</button>
+    </div>
+    <div class="summary-grid" id="cbom-stats"></div>
+    <div class="algo-list" id="cbom-algos" hidden></div>
+    <div class="table-wrap" id="priority-wrap" hidden>
+      <table class="data-table" id="priority-table">
+        <thead>
+          <tr>
+            <th>순위</th><th>레코드 ID</th><th>데이터 유형</th><th>Mode</th><th>보존</th>
+            <th>민감도 / 노출</th><th>WSPT 점수</th><th>등급</th><th>HNDL</th><th>DB 상태</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card step" id="step-3">
+    <div class="step-head">
+      <span class="step-badge">STEP 3</span>
+      <div class="step-title">
+        <h2>무중단 PQC 전환 (Mode A / Mode B · ML-KEM-768)</h2>
+        <p>Mode A는 RSA로 래핑된 DEK를 ML-KEM-768로 재래핑하고 본문 암호문은 그대로 유지합니다. Mode B는 레거시 직접 암호 필드를 ML-KEM-768 봉투로 재암호화합니다. 일부만 전환하면 전환 중 혼재 상태를 시연할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="key-strip" id="key-strip"></div>
+    <div class="step-actions">
+      <button class="btn btn-primary" id="btn-migrate-selected" type="button">선택 항목 PQC 전환</button>
+      <button class="btn btn-secondary" id="btn-select-top3" type="button">우선순위 상위 3건 선택</button>
+      <button class="btn btn-danger-soft" id="btn-migrate-all" type="button">전체 레코드 PQC 전환</button>
+    </div>
+    <div id="migration-result" class="result-box" hidden></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card step" id="step-4">
+    <div class="step-head">
+      <span class="step-badge">STEP 4</span>
+      <div class="step-title">
+        <h2>Dual-Read 무중단 조회 &amp; 신규 PQC 저장</h2>
+        <p>레거시 RSA 행과 PQC 전환 행이 같은 테이블에서 끊김 없이 복호화 조회됩니다. 아래 폼에서 신규 고객 레코드를 저장하면 즉시 ML-KEM-768 봉투로 암호화됩니다.</p>
+      </div>
+    </div>
+    <div class="dual-grid">
+      <form id="new-record-form" class="form-card" autocomplete="off">
+        <h3>신규 고객 레코드 저장 (웹 폼)</h3>
+        <div class="form-row">
+          <label for="new-name">고객명</label>
+          <input id="new-name" name="name" type="text" maxlength="80" placeholder="예: 김보험 (합성)" required>
+        </div>
+        <div class="form-row">
+          <label for="new-product">상품명</label>
+          <input id="new-product" name="product" type="text" maxlength="120" placeholder="예: ML-KEM 안심종신보험" required>
+        </div>
+        <div class="form-row">
+          <label for="new-amount">계약금액 (원)</label>
+          <input id="new-amount" name="amount" type="number" min="0" step="1000" placeholder="120000">
+        </div>
+        <div class="form-row">
+          <label for="new-memo">메모</label>
+          <textarea id="new-memo" name="memo" rows="2" maxlength="500" placeholder="합성 고객 메모"></textarea>
+        </div>
+        <button class="btn btn-primary" id="btn-add-record" type="submit">ML-KEM-768로 신규 저장</button>
+        <p class="form-hint">모든 데이터는 시연용 합성 정보입니다. 저장 시 활성 키 버전의 ML-KEM-768 봉투가 생성되고 Dual-Read SDK가 즉시 조회합니다.</p>
+      </form>
+      <div class="info-card">
+        <h3>Dual-Read 현황</h3>
+        <div class="summary-grid summary-compact" id="dual-stats"></div>
+        <div id="new-record-result" class="result-box" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="card step" id="step-5">
+    <div class="step-head">
+      <span class="step-badge">STEP 5</span>
+      <div class="step-title">
+        <h2>SHA-256 무결성 검증 &amp; 변조 탐지</h2>
+        <p>전체 레코드를 Dual-Read로 복호화한 뒤 원문 SHA-256을 저장된 해시와 대조합니다. 1바이트 변조 테스트는 DB 암호문의 1비트를 뒤집어 변조 차단과 감사 로그를 확인합니다.</p>
+      </div>
+    </div>
+    <div class="step-actions">
+      <button class="btn btn-primary" id="btn-verify" type="button">SHA-256 원문 일치 검증</button>
+      <span class="inline-control">
+        <label for="tamper-select">대상 레코드</label>
+        <select id="tamper-select"></select>
+      </span>
+      <button class="btn btn-danger" id="btn-tamper" type="button">1바이트 변조 테스트</button>
+    </div>
+    <div id="verify-result" class="result-box" hidden></div>
+    <div id="tamper-result" class="result-box" hidden></div>
+  </section>
+
+  <!-- DB TABLE -->
+  <section class="card" id="records-panel">
+    <div class="panel-head">
+      <div>
+        <h2>보험·고객 DB 레코드 (실시간 상태)</h2>
+        <p>SQLite 저장 상태와 Dual-Read 복호화 결과입니다. 체크박스로 전환할 레거시 레코드를 선택할 수 있습니다.</p>
+      </div>
+      <button class="btn btn-ghost" id="btn-refresh" type="button">새로고침</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="records-table">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="check-all" aria-label="전체 선택"></th>
+            <th>레코드 ID / 고객</th><th>데이터 유형</th><th>Mode</th><th>세대 · 스위트</th><th>키 버전</th>
+            <th>Dual-Read 원문</th><th>SHA-256</th><th>상태</th>
+          </tr>
+        </thead>
+        <tbody id="records-tbody"></tbody>
+      </table>
+    </div>
+    <p class="empty-hint" id="records-empty">아직 초기화되지 않았습니다. STEP 1에서 레거시 DB를 초기화하세요.</p>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="card" id="audit-panel">
+    <div class="panel-head">
+      <div>
+        <h2>감사 로그 (해시 체인)</h2>
+        <p>키 관리·전환·조회·변조 탐지 이벤트가 SHA-256 해시 체인으로 기록됩니다.</p>
+      </div>
+      <div class="audit-meta">
+        <span class="pill" id="audit-chain-pill">체인 —</span>
+        <button class="btn btn-ghost" id="btn-audit-refresh" type="button">감사 로그 새로고침</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table audit-table" id="audit-table">
+        <thead><tr><th>#</th><th>시각 (UTC)</th><th>이벤트</th><th>상세</th><th>해시</th></tr></thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Q-Migrate PoC · 오프라인(폐쇄망) 데모 · 외부 네트워크 호출 없음 · 합성 데이터만 사용
+  </footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

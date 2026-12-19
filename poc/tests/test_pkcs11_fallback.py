@@ -55,3 +55,12 @@ def test_pkcs11_boundary_accepts_mock_sealer_and_reopens(tmp_path: Path):
 def test_soft_hsm_module_discovery_is_local_only():
     hsm = Pkcs11HsmSealer(module_path=None)
     assert hsm.describe()["sealer"] == "pkcs11-hsm"
+
+
+def test_soft_hsm_module_discovery_honours_env_override(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("SOFTHSM2_LIB", raising=False)
+    monkeypatch.delenv("SOFTHSM2_LIBRARY", raising=False)
+    fake = tmp_path / "libsofthsm2.so"
+    fake.write_bytes(b"not-a-real-library")
+    monkeypatch.setenv("QMIGRATE_PKCS11_MODULE", str(fake))
+    assert Pkcs11HsmSealer.discover_soft_hsm2_module() == str(fake)
