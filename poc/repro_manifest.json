@@ -1,7 +1,7 @@
 {
-  "captured_at_utc": "2026-12-19T01:38:23Z",
-  "git_commit": "fb92acd3542f428bbdbfb80f417279e10a6087b6",
-  "git_branch": "feat/opencode-scale",
+  "captured_at_utc": "2026-12-19T01:57:11Z",
+  "git_commit": "e2fc4a0a598a2f7a682638217f85689e74b78178",
+  "git_branch": "feat/pilot-local-pc",
   "platform": {
     "system": "Windows",
     "release": "11",
@@ -315,13 +315,13 @@
     "zstandard==0.23.0"
   ],
   "output_sha256": {
-    "cbom.json": "777d718c2d3ad9832c979de12159d6b1ebeb8b6d4bb2cd9056d997da38b94c33",
-    "audit_report.json": "4a926ecf71cbb1a658e42d0ca563d5ef4bf071cacfdd3f2edafe740bc7218b53",
-    "experiment_results.md": "795dfda4cba69fd0933331c602ac35447de7f9452a9f18b6322977ffa7275d99",
-    "experiment_results_10k.md": "825fbe17c9ff3742062d13f0b210dca35fe49d27dccb0fe82728b7fb64298ebb",
-    "out/bench_10k.json": "d83bb0c3d1620d413840ab436fba98cfdf281b6500229bce7d76ba3536394868",
-    "out/signing_benchmark.json": "80b5c0d96b831152089789657a0d81a89e554ac219f6727118bbb0332db079a1",
-    "audit_manifest.sha256": "654163b58e8c3ecbd5b4ed90ac506901eade6a04c6d6a4c52d2b9f6d1fefae87",
-    "out/latency_samples.json": "c84c21b794eccd491f2ce92b8ff1899de5353a1c6851616dde41b58ca519f5d1"
+    "cbom.json": "7d0af8c5699699644245df7e68bcda2c9632b749945d2b2d66f57d1aef06f380",
+    "audit_report.json": "02bbbdd09c17a9e77015416ef36862ab60a8c74b39496c8cad497aeb9885903b",
+    "experiment_results.md": "17a7e65dc5793ddf0e55ea388e67f6c2f2ff955bc0b621796af315261f4425e2",
+    "experiment_results_10k.md": "dba4c25cf38059d5ba4e7a720800f7e5457bd60d85f0175e9019b2061c1f8b92",
+    "out/bench_10k.json": "4cd9cd214b136c00cf5182d40e0e39f7af96ca281bac980360cb655a74c3d5af",
+    "out/signing_benchmark.json": "4263494b98bb26fb40aadcae11b5786dac579232679904aa878a18b012abb7f5",
+    "audit_manifest.sha256": "0e5d6f8d90ef863b443316cec4b0f1d064ccc36b1ee686cfb71ac7e7abdbcbad",
+    "out/latency_samples.json": "472c0d000d7f3e03a24129211efef6c1d166cc80281f2ae251ac997a16150124"
   }
 }
