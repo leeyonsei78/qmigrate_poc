@@ -463,6 +463,11 @@ def run_pipeline(
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows installations often inherit cp949/cp1252 consoles.  The PoC
+    # deliberately emits Korean evidence and Unicode arrows, so make CLI
+    # output loss-tolerant without changing file encoding or test capture.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Q-Migrate PoC pipeline (offline / air-gapped)")
     parser.add_argument("--fixtures", default=str(POC_DIR / "fixtures"))
     parser.add_argument("--out", default=str(POC_DIR))

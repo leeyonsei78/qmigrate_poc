@@ -49,5 +49,20 @@
     "SHA-256",
     "TLS_AES_256_GCM_SHA384",
     "ML-KEM-768"
-  ]
+  ],
+  "extended_languages": {
+    "scanner_invocation": "scan_fixtures(fixtures, include_extended_languages=True)",
+    "components": [
+      {"file": "legacy_code/claims_crypto_service.cs", "rule_id": "QMIG-R08", "algorithm": "RSA (legacy API)", "occurrences": 1},
+      {"file": "legacy_code/claims_crypto_service.cs", "rule_id": "QMIG-R09", "algorithm": "EC (legacy API)", "occurrences": 1},
+      {"file": "legacy_code/claims_crypto_service.cs", "rule_id": "QMIG-R11", "algorithm": "AESManaged (.NET)", "occurrences": 1},
+      {"file": "legacy_code/financial_payment_crypto.java", "rule_id": "QMIG-R04", "algorithm": "SHA-1", "occurrences": 1},
+      {"file": "legacy_code/financial_payment_crypto.java", "rule_id": "QMIG-R08", "algorithm": "RSA (legacy API)", "occurrences": 1},
+      {"file": "legacy_code/financial_payment_crypto.java", "rule_id": "QMIG-R09", "algorithm": "EC (legacy API)", "occurrences": 1},
+      {"file": "legacy_code/financial_payment_crypto.java", "rule_id": "QMIG-R10", "algorithm": "ECDSA (legacy API)", "occurrences": 1}
+    ],
+    "no_finding_files": [
+      "legacy_code/secure_jvm_dotnet_reference.java"
+    ]
+  }
 }
