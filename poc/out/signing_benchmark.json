@@ -1,0 +1,45 @@
+{
+  "schema": "qmigrate.signing-benchmark/1",
+  "run_at_utc": "2026-12-19T01:55:32Z",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "backend_probe": {
+    "algorithm": "ML-DSA-65",
+    "backend": "dilithium-py",
+    "available": true
+  },
+  "payload_bytes": 70,
+  "measurement": {
+    "backend": "dilithium-py",
+    "iterations": 32,
+    "signature_bytes": {
+      "ecdsa_p256_der": 70,
+      "ml_dsa_65": 3309,
+      "hybrid_packed": 3381
+    },
+    "latency_ms": {
+      "ecdsa_sign_p50": 0.1178,
+      "ecdsa_verify_p50": 0.0824,
+      "ecdsa_verify_p95": 0.1275,
+      "ecdsa_verify_p99": 0.3276,
+      "ml_dsa_sign_p50": 32.3809,
+      "ml_dsa_verify_p50": 11.1352,
+      "ml_dsa_verify_p95": 14.3623,
+      "ml_dsa_verify_p99": 14.5375,
+      "hybrid_verify_p50": 9.3732,
+      "hybrid_verify_p95": 13.9481,
+      "hybrid_verify_p99": 14.3058,
+      "ecdsa_sign_mean": 0.120771875,
+      "ecdsa_verify_mean": 0.096384375,
+      "ml_dsa_sign_mean": 46.299678125,
+      "ml_dsa_verify_mean": 11.14385625,
+      "hybrid_verify_mean": 10.31820625
+    },
+    "overhead": {
+      "ml_dsa_signature_size_ratio_vs_ecdsa": 47.27142857142857,
+      "hybrid_signature_size_ratio_vs_ecdsa": 48.3,
+      "ml_dsa_verify_p50_ratio_vs_ecdsa": 135.1359223300971,
+      "hybrid_verify_p50_ratio_vs_ecdsa": 113.75242718446603
+    }
+  }
+}

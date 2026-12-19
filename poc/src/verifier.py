@@ -567,16 +567,22 @@ def regulatory_mapping(report: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def default_limitations() -> list[str]:
+    host = (
+        f"{platform.system()} {platform.machine()}, "
+        f"CPython {platform.python_version()}, "
+        f"cryptography {cryptography.__version__}, "
+        f"ML-KEM 백엔드 {kem.backend_info().get('backend', 'unknown')}"
+    )
     return [
         "합성 fixture만 사용했으며 실고객·실계약 데이터는 포함되지 않는다.",
-        "지연시간은 이 호스트(단일 Linux 컨테이너, cryptography 50.0.2 네이티브 ML-KEM, CPython)에서 실측했다. 논문(CSI) 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.",
+        f"지연시간은 이 호스트({host})에서 실측했다. 논문(CSI) 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.",
         "DEK 재래핑은 이미 수확된 과거 사본을 되돌리지 못하고 미래 노출 창만 줄인다(CSI 논문 한계와 동일).",
         "Mode B는 행마다 새 봉투를 만들어 소형 필드의 상대 오버헤드가 크다. 운영에서는 행 단위 봉투(여러 컬럼 묶음)로 완화할 수 있다.",
         "마스터 키는 PoC에서 마스터 패스프레이즈(scrypt) 봉인 파일 키스토어로 보호한다. HSM/PKCS#11 어댑터는 인터페이스와 가용성 점검만 제공하며 실제 토큰 연동은 운영 배포 단계다.",
         "Python/OpenSSL 내부 키 객체는 메모리에서 직접 zeroize할 수 없어, DEK·평문 비밀은 bytearray 버퍼로만 소거한다. 운영에서는 프로세스 격리·수명 최소화를 함께 적용해야 한다.",
         "스캐너는 정규식·토큰·PEM 메타데이터 기반이며 컴파일된 바이너리나 런타임 암호 트래픽 탐지는 하지 않는다.",
         "감사 로그 해시 체인은 로컬 변조 탐지용이며 외부 타임스탬프(TSA) 앵커링은 오프라인 환경 특성상 미포함이다.",
-        "오프라인 wheelhouse는 현재 호스트(Linux x86_64, CPython 3.12) 기준으로 빌드했다. 실제 폐쇄망 타깃 서버의 OS·Python 버전에 맞춰 재빌드해야 한다.",
+        "오프라인 wheelhouse는 Linux x86_64·CPython 3.12(manylinux)용 휠로 구성되어 있다. 실제 폐쇄망 타깃 서버의 OS·Python 버전에 맞춰 재빌드해야 한다.",
         "사업계획서의 시장 규모·단가·매출·지원금 금액은 검증된 실적이 아니라 명시된 가정에 기반한 목표/추정치다.",
     ]
 

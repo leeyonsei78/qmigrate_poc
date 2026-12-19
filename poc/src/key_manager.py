@@ -33,6 +33,7 @@ Everything here is local-file only. No network, no cloud KMS calls.
 from __future__ import annotations
 
 import base64
+import contextlib
 import datetime as dt
 import importlib.util
 import json
@@ -177,14 +178,13 @@ class PassphraseMasterKeySealer(MasterKeySealer):
 
 
 class Pkcs11HsmSealer(MasterKeySealer):
-    """PKCS#11/HSM master-key adapter (production boundary).
+    """PKCS#11 AES-GCM master-key sealer.
 
-    Production: the Master KEK lives inside the HSM and ``seal``/``unseal`` are
-    performed by the HSM (C_WrapKey / C_UnwrapKey or C_Encrypt / C_Decrypt with
-    a non-extractable master key). This PoC ships the interface and an
-    availability probe only; when no PKCS#11 module/token is present it raises
-    ``HsmUnavailableError`` so the software passphrase keystore is used
-    explicitly instead of silently faking HSM protection.
+    The token contains a non-extractable AES-256 KEK.  The random Master KEK
+    remains in the process only long enough to be encrypted/decrypted by the
+    token.  ``python-pkcs11`` and a configured SoftHSM2/vendor library are
+    optional; no module, token, or PIN is guessed and no network fallback is
+    attempted.
     """
 
     name = "pkcs11-hsm"
@@ -208,21 +208,167 @@ class Pkcs11HsmSealer(MasterKeySealer):
             return False
         return True
 
+    @staticmethod
+    def discover_soft_hsm2_module() -> str | None:
+        """Find a locally installed SoftHSM2 library on common OS paths."""
+        candidates = [
+            os.environ.get("SOFTHSM2_LIB"),
+            os.environ.get("SOFTHSM2_LIBRARY"),
+        ]
+        if os.name == "nt":
+            candidates.extend(
+                [
+                    r"C:\Program Files\SoftHSM2\lib\softhsm2-x64.dll",
+                    r"C:\Program Files\SoftHSM2\bin\softhsm2-x64.dll",
+                    r"C:\Program Files (x86)\SoftHSM2\lib\softhsm2-x64.dll",
+                ]
+            )
+        else:
+            candidates.extend(
+                [
+                    "/usr/lib/softhsm/libsofthsm2.so",
+                    "/usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so",
+                    "/usr/local/lib/softhsm/libsofthsm2.so",
+                ]
+            )
+        for candidate in candidates:
+            if candidate and Path(candidate).is_file():
+                return str(Path(candidate))
+        return None
+
     def _require(self) -> None:
         if not self.is_available():
             raise HsmUnavailableError(
                 "PKCS#11 HSM adapter unavailable: python-pkcs11 module or PKCS#11 "
-                "library not present on this host. Use PassphraseMasterKeySealer "
-                "(air-gapped file keystore) for the PoC."
+                "library not present on this host. Install python-pkcs11 and "
+                "SoftHSM2/vendor PKCS#11 DLL, then configure module_path; otherwise "
+                "use the explicit PassphraseKeySealer fallback."
             )
 
-    def create(self, secret: str) -> tuple[dict[str, Any], bytearray]:
+    @contextlib.contextmanager
+    def _open_session(self, secret: str):
         self._require()
-        raise HsmUnavailableError("PKCS#11 HSM seal/unseal is not wired in the PoC build")
+        try:
+            import importlib
+
+            pkcs11 = importlib.import_module("pkcs11")
+            library = pkcs11.lib(self.module_path)
+            if self.token_label:
+                tokens = list(library.get_tokens(token_label=self.token_label))
+            else:
+                tokens = list(library.get_tokens())
+            if not tokens:
+                raise HsmUnavailableError(
+                    f"no PKCS#11 token found for label={self.token_label!r}; "
+                    "initialize SoftHSM2 and set token_label"
+                )
+            token = tokens[0]
+            with token.open(user_pin=self.pin or secret, rw=True) as session:
+                yield pkcs11, session
+        except HsmUnavailableError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - vendor bindings vary
+            raise HsmUnavailableError(
+                f"PKCS#11 token session failed ({exc.__class__.__name__}); "
+                "verify the SoftHSM2 DLL, token label, PIN, and token initialization"
+            ) from exc
+
+    @staticmethod
+    def _gcm_params(pkcs11: Any, nonce: bytes):
+        """Build the python-pkcs11 GCM parameter object across releases."""
+        import importlib
+
+        mechanisms = importlib.import_module("pkcs11.mechanisms")
+        for name in ("GCM_PARAMS", "GCMParams"):
+            cls = getattr(mechanisms, name, None)
+            if cls is not None:
+                return cls(nonce, _MASTER_AAD, 128)
+        # Some python-pkcs11 versions accept the PKCS#11 tuple directly.
+        return (nonce, _MASTER_AAD, 128)
+
+    def _get_or_create_key(self, pkcs11: Any, session: Any):
+        attr = pkcs11.Attribute
+        objects = session.get_objects({attr.LABEL: self.key_label})
+        key = next(iter(objects), None)
+        if key is not None:
+            return key
+        template = {
+            attr.SENSITIVE: True,
+            attr.EXTRACTABLE: False,
+            attr.ENCRYPT: True,
+            attr.DECRYPT: True,
+            attr.WRAP: True,
+            attr.UNWRAP: True,
+        }
+        return session.generate_key(
+            pkcs11.KeyType.AES,
+            key_length=32,
+            label=self.key_label,
+            store=True,
+            template=template,
+        )
+
+    def create(self, secret: str) -> tuple[dict[str, Any], bytearray]:
+        if not secret:
+            raise KeyManagerError("PKCS#11 user PIN is required")
+        with self._open_session(secret) as (pkcs11, session):
+            key = self._get_or_create_key(pkcs11, session)
+            master_key = bytearray(os.urandom(32))
+            nonce = os.urandom(12)
+            params = self._gcm_params(pkcs11, nonce)
+            try:
+                ciphertext = bytes(
+                    session.encrypt(
+                        key,
+                        bytes(master_key),
+                        mechanism=pkcs11.Mechanism.AES_GCM,
+                        mechanism_param=params,
+                    )
+                )
+            except Exception as exc:  # noqa: BLE001 - token-specific errors
+                zeroize(master_key)
+                raise HsmUnavailableError(
+                    f"PKCS#11 AES-GCM seal failed ({exc.__class__.__name__}); "
+                    "confirm the token AES-GCM mechanism is enabled"
+                ) from exc
+        return (
+            {
+                "sealer": self.name,
+                "module_path": self.module_path,
+                "token_label": self.token_label,
+                "key_label": self.key_label,
+                "wrap_mechanism": "AES-GCM",
+                "wrap_nonce_b64": _b64e(nonce),
+                "sealed_master_key_b64": _b64e(ciphertext),
+                "created_at": _utc_now(),
+            },
+            master_key,
+        )
 
     def unlock(self, master_record: dict[str, Any], secret: str) -> bytearray:
-        self._require()
-        raise HsmUnavailableError("PKCS#11 HSM seal/unseal is not wired in the PoC build")
+        if master_record.get("sealer") != self.name:
+            raise KeyManagerError(f"keystore sealer mismatch: {master_record.get('sealer')} != {self.name}")
+        if not secret:
+            raise KeyManagerError("PKCS#11 user PIN is required")
+        nonce = _b64d(master_record["wrap_nonce_b64"])
+        ciphertext = _b64d(master_record["sealed_master_key_b64"])
+        with self._open_session(secret) as (pkcs11, session):
+            key = self._get_or_create_key(pkcs11, session)
+            params = self._gcm_params(pkcs11, nonce)
+            try:
+                plain = session.decrypt(
+                    key,
+                    ciphertext,
+                    mechanism=pkcs11.Mechanism.AES_GCM,
+                    mechanism_param=params,
+                )
+            except Exception as exc:  # noqa: BLE001 - token-specific errors
+                raise KeyManagerError("PKCS#11 master-key authentication failed") from exc
+        master = bytearray(bytes(plain))
+        if len(master) != 32:
+            zeroize(master)
+            raise KeyManagerError("PKCS#11 returned an invalid Master KEK length")
+        return master
 
     def describe(self) -> dict[str, Any]:
         return {
@@ -234,13 +380,50 @@ class Pkcs11HsmSealer(MasterKeySealer):
         }
 
 
+# Backward-compatible name used by deployment documentation.
+PassphraseKeySealer = PassphraseMasterKeySealer
+
+
+def select_master_key_sealer(
+    *,
+    module_path: str | None = None,
+    token_label: str | None = None,
+    pin: str | None = None,
+    key_label: str = "qmigrate-master-kek",
+) -> tuple[MasterKeySealer, dict[str, Any]]:
+    """Select real PKCS#11 when present, otherwise return an explicit fallback."""
+    hsm = Pkcs11HsmSealer(
+        module_path=module_path or Pkcs11HsmSealer.discover_soft_hsm2_module(),
+        token_label=token_label,
+        pin=pin,
+        key_label=key_label,
+    )
+    if hsm.is_available():
+        return hsm, {"selected": hsm.name, "fallback": False, "reason": None}
+    fallback = PassphraseKeySealer()
+    return fallback, {
+        "selected": fallback.name,
+        "fallback": True,
+        "reason": (
+            "SoftHSM2/vendor PKCS#11 library or python-pkcs11 not installed; "
+            "using scrypt-sealed software keystore"
+        ),
+        "hsm": hsm.describe(),
+    }
+
+
 # ---------------------------------------------------------------------------
 # LocalKeyManager
 # ---------------------------------------------------------------------------
 class LocalKeyManager:
     """Offline, file-backed key manager with sealed keystore and audit chain."""
 
-    def __init__(self, keystore_path: str | Path, audit_log_path: str | Path | None = None):
+    def __init__(
+        self,
+        keystore_path: str | Path,
+        audit_log_path: str | Path | None = None,
+        sealer: MasterKeySealer | None = None,
+    ):
         self.keystore_path = Path(keystore_path)
         if audit_log_path is None:
             audit_log_path = self.keystore_path.with_name(self.keystore_path.stem + ".audit.jsonl")
@@ -248,7 +431,7 @@ class LocalKeyManager:
         self.audit_log_path = Path(audit_log_path)
         self._data: dict[str, Any] | None = None
         self._master_key: bytearray | None = None
-        self._sealer: MasterKeySealer = PassphraseMasterKeySealer()
+        self._sealer: MasterKeySealer = sealer or PassphraseMasterKeySealer()
 
     # ---- construction ----------------------------------------------------
     @classmethod
@@ -257,8 +440,9 @@ class LocalKeyManager:
         keystore_path: str | Path,
         passphrase: str,
         audit_log_path: str | Path | None = None,
+        sealer: MasterKeySealer | None = None,
     ) -> "LocalKeyManager":
-        km = cls(keystore_path, audit_log_path)
+        km = cls(keystore_path, audit_log_path, sealer=sealer)
         km.keystore_path.parent.mkdir(parents=True, exist_ok=True)
         master_record, master_key = km._sealer.create(passphrase)
         km._data = {
@@ -278,8 +462,9 @@ class LocalKeyManager:
         keystore_path: str | Path,
         passphrase: str | None = None,
         audit_log_path: str | Path | None = None,
+        sealer: MasterKeySealer | None = None,
     ) -> "LocalKeyManager":
-        km = cls(keystore_path, audit_log_path)
+        km = cls(keystore_path, audit_log_path, sealer=sealer)
         km._load()
         if passphrase is not None:
             km.unlock(passphrase)

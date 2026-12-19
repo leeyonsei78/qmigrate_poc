@@ -68,6 +68,28 @@ class Migrator:
             self._legacy_key_cache[ref] = env.load_rsa2048_private_key(self.legacy_private_pem(record))
         return self._legacy_key_cache[ref]
 
+    def _decrypt_mode_b_plaintext(self, record: dict[str, Any], pem_or_key) -> bytearray:
+        """Decrypt a direct RSA field, including chunked large-field fixtures.
+
+        Legacy RSA-OAEP-2048 can carry only a small plaintext.  Real systems
+        commonly split a direct field into RSA chunks, so the benchmark uses
+        ``legacy_ciphertext_chunks_b64`` for records larger than that limit.
+        The original single-ciphertext fixture format remains unchanged.
+        """
+        if record.get("legacy_ciphertext_chunks_b64") is not None:
+            chunks = record["legacy_ciphertext_chunks_b64"]
+            out = bytearray()
+            try:
+                for chunk in chunks:
+                    part = env.rsa2048_oaep_decrypt_raw(env.b64d(chunk), pem_or_key)
+                    out.extend(part)
+                    zeroize(part)
+                return out
+            except Exception:
+                zeroize(out)
+                raise
+        return env.rsa2048_oaep_decrypt_raw(env.b64d(record["legacy_ciphertext_b64"]), pem_or_key)
+
     # ---- migration -------------------------------------------------------
     def migrate_mode_a(
         self,
@@ -124,8 +146,7 @@ class Migrator:
         audit: bool = True,
     ) -> dict[str, Any]:
         pem = self.legacy_private_key(record)
-        legacy_ct = env.b64d(record["legacy_ciphertext_b64"])
-        plaintext = env.rsa2048_oaep_decrypt_raw(legacy_ct, pem)  # bytearray
+        plaintext = self._decrypt_mode_b_plaintext(record, pem)
         dek = bytearray(os.urandom(env.DEK_BYTES))
         try:
             aad = mode_b_aad(record["record_id"], record["field_name"])
@@ -199,6 +220,16 @@ def decrypt_legacy_record(record: dict[str, Any], legacy_key) -> bytes:
             finally:
                 zeroize(dek)
         if mode == "B":
+            if record.get("legacy_ciphertext_chunks_b64") is not None:
+                plain = bytearray()
+                try:
+                    for chunk in record["legacy_ciphertext_chunks_b64"]:
+                        part = env.rsa2048_oaep_decrypt_raw(env.b64d(chunk), legacy_key)
+                        plain.extend(part)
+                        zeroize(part)
+                    return bytes(plain)
+                finally:
+                    zeroize(plain)
             ct = env.b64d(record["legacy_ciphertext_b64"])
             plain = env.rsa2048_oaep_decrypt_raw(ct, legacy_key)
             return bytes(plain)

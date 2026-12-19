@@ -1,0 +1,7 @@
+# Line endings are fixed to LF so SHA-256 manifests are identical on Windows and Linux.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.docx binary
+*.png binary
+*.sqlite binary
+*.whl binary
