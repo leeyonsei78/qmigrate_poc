@@ -214,6 +214,7 @@ class Pkcs11HsmSealer(MasterKeySealer):
         candidates = [
             os.environ.get("SOFTHSM2_LIB"),
             os.environ.get("SOFTHSM2_LIBRARY"),
+            os.environ.get("QMIGRATE_PKCS11_MODULE"),
         ]
         if os.name == "nt":
             candidates.extend(
@@ -221,6 +222,8 @@ class Pkcs11HsmSealer(MasterKeySealer):
                     r"C:\Program Files\SoftHSM2\lib\softhsm2-x64.dll",
                     r"C:\Program Files\SoftHSM2\bin\softhsm2-x64.dll",
                     r"C:\Program Files (x86)\SoftHSM2\lib\softhsm2-x64.dll",
+                    r"C:\Program Files (x86)\SoftHSM2\bin\softhsm2-x64.dll",
+                    r"C:\SoftHSM2\lib\softhsm2-x64.dll",
                 ]
             )
         else:
@@ -228,12 +231,18 @@ class Pkcs11HsmSealer(MasterKeySealer):
                 [
                     "/usr/lib/softhsm/libsofthsm2.so",
                     "/usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so",
+                    "/usr/lib64/softhsm/libsofthsm2.so",
+                    "/usr/lib/aarch64-linux-gnu/softhsm/libsofthsm2.so",
+                    "/usr/lib64/pkcs11/libsofthsm2.so",
+                    "/usr/lib/x86_64-linux-gnu/pkcs11/libsofthsm2.so",
                     "/usr/local/lib/softhsm/libsofthsm2.so",
+                    "/usr/local/lib/softhsm2/libsofthsm2.so",
+                    "/opt/homebrew/lib/softhsm/libsofthsm2.so",
                 ]
             )
         for candidate in candidates:
-            if candidate and Path(candidate).is_file():
-                return str(Path(candidate))
+            if candidate and Path(candidate).expanduser().is_file():
+                return str(Path(candidate).expanduser())
         return None
 
     def _require(self) -> None:
@@ -300,13 +309,31 @@ class Pkcs11HsmSealer(MasterKeySealer):
             attr.WRAP: True,
             attr.UNWRAP: True,
         }
+        # python-pkcs11 takes key_length in bits (AES-256 = 256 bits).
         return session.generate_key(
             pkcs11.KeyType.AES,
-            key_length=32,
+            key_length=256,
             label=self.key_label,
             store=True,
             template=template,
         )
+
+    @staticmethod
+    def _aes_gcm_encrypt(pkcs11: Any, session: Any, key: Any, plaintext: bytes, params: Any) -> bytes:
+        """AES-GCM encrypt via python-pkcs11 (0.10+ exposes Key.encrypt)."""
+        mechanism = pkcs11.Mechanism.AES_GCM
+        if hasattr(key, "encrypt"):
+            return bytes(key.encrypt(plaintext, mechanism=mechanism, mechanism_param=params))
+        # Older python-pkcs11 releases exposed the call on the session.
+        return bytes(session.encrypt(key, plaintext, mechanism=mechanism, mechanism_param=params))
+
+    @staticmethod
+    def _aes_gcm_decrypt(pkcs11: Any, session: Any, key: Any, ciphertext: bytes, params: Any) -> bytes:
+        """AES-GCM decrypt via python-pkcs11 (0.10+ exposes Key.decrypt)."""
+        mechanism = pkcs11.Mechanism.AES_GCM
+        if hasattr(key, "decrypt"):
+            return bytes(key.decrypt(ciphertext, mechanism=mechanism, mechanism_param=params))
+        return bytes(session.decrypt(key, ciphertext, mechanism=mechanism, mechanism_param=params))
 
     def create(self, secret: str) -> tuple[dict[str, Any], bytearray]:
         if not secret:
@@ -317,14 +344,7 @@ class Pkcs11HsmSealer(MasterKeySealer):
             nonce = os.urandom(12)
             params = self._gcm_params(pkcs11, nonce)
             try:
-                ciphertext = bytes(
-                    session.encrypt(
-                        key,
-                        bytes(master_key),
-                        mechanism=pkcs11.Mechanism.AES_GCM,
-                        mechanism_param=params,
-                    )
-                )
+                ciphertext = self._aes_gcm_encrypt(pkcs11, session, key, bytes(master_key), params)
             except Exception as exc:  # noqa: BLE001 - token-specific errors
                 zeroize(master_key)
                 raise HsmUnavailableError(
@@ -356,12 +376,7 @@ class Pkcs11HsmSealer(MasterKeySealer):
             key = self._get_or_create_key(pkcs11, session)
             params = self._gcm_params(pkcs11, nonce)
             try:
-                plain = session.decrypt(
-                    key,
-                    ciphertext,
-                    mechanism=pkcs11.Mechanism.AES_GCM,
-                    mechanism_param=params,
-                )
+                plain = self._aes_gcm_decrypt(pkcs11, session, key, ciphertext, params)
             except Exception as exc:  # noqa: BLE001 - token-specific errors
                 raise KeyManagerError("PKCS#11 master-key authentication failed") from exc
         master = bytearray(bytes(plain))

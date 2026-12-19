@@ -38,11 +38,16 @@ poc/
 │   ├── offline_guard.py     # 런타임 에어갭 가드
 │   ├── audit_log.py, zeroize.py
 ├── examples/app_db_roundtrip.py   # SQLite 저장→조회→복호화 E2E
+├── demo_web/                      # 실전 B2B 시연용 Dual-Read 무중단 조회 데모 웹앱(오프라인)
+│   ├── server.py                  # 표준 라이브러리 http.server (기본 127.0.0.1:8765)
+│   ├── engine.py                  # 5단계 시연 상태 머신 (SQLite + app_crypto/key_manager/migrator/scanner)
+│   └── static/                    # 한국어 B2B 대시보드 HTML/CSS/JS (CDN·외부 호출 0건)
+├── docs/SOFTHSM2_GUIDE.md         # SoftHSM2 실토큰(PKCS#11/python-pkcs11) 연동 가이드
 ├── tools/offline_audit.py         # 정적 네트워크 감사 + wheelhouse 인벤토리
 ├── offline/                       # wheelhouse(9휠)·lock·설치 스크립트·안내
 ├── fixtures/                      # 합성 자산·정답·생성기
-├── scripts/bench_10k.py           # 10,000건 PQC 전환·복호화 성능 실측
-└── tests/                         # 기존 51개 + 확장 테스트
+├── scripts/                       # bench_10k.py·bench_signing.py, softhsm2_init.sh/.ps1
+└── tests/                         # 기존 51개 + 확장·데모 웹앱·SoftHSM2 토큰 테스트 (총 66개)
 ```
 
 ### 실행
@@ -50,13 +55,24 @@ poc/
 ```bash
 cd poc
 bash offline/install_offline.sh   # 오프라인 설치(인터넷 불필요)
-python3 -m pytest -q              # 기존 51개 + 신규 테스트
+python3 -m pytest -q              # 총 66개 (SoftHSM2 미설치 시 토큰 테스트 3개 자동 skip)
 python3 run_demo.py               # 전체 파이프라인 실행
 python3 examples/app_db_roundtrip.py
+python3 demo_web/server.py        # Dual-Read 무중단 전환 데모 웹앱 → http://127.0.0.1:8765/
 python3 scripts/bench_10k.py      # 10,000건 실측
 python3 tools/offline_audit.py    # 정적 네트워크 감사
 python3 tools/capture_repro.py    # 환경·산출물 해시
 ```
+
+### 데모 웹앱 · SoftHSM2
+
+* **데모 웹앱 (`poc/demo_web/`)**: 저장소 루트에서 `python poc/demo_web/server.py` 한 줄로 실행합니다(표준 라이브러리
+  `http.server` + `sqlite3`, 외부 웹 프레임워크·CDN 없음). 브라우저에서 ① 레거시 상태 초기화 → ② CBOM/HNDL
+  우선순위 → ③ 일부/전체 PQC 전환(혼재 상태) → ④ Dual-Read 조회·신규 PQC 저장 → ⑤ SHA-256 무결성 검증·
+  1바이트 변조 탐지 5단계를 버튼으로 시연합니다. 자세한 내용은 `poc/README.md` 참고.
+* **SoftHSM2 실토큰**: `pip install python-pkcs11` 후 `poc/scripts/softhsm2_init.sh`(Windows는 `.ps1`)로
+  토큰을 초기화하고 `python3 -m pytest tests/test_softhsm2_token.py -v` 로 검증합니다. 설치·환경변수·문제 해결은
+  `poc/docs/SOFTHSM2_GUIDE.md` 에 정리했습니다.
 
 ### 산출물
 

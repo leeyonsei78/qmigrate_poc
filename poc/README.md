@@ -11,7 +11,7 @@ cd work/pqc_migration/poc
 # 1) 오프라인 의존성 설치 (인터넷 불필요, wheelhouse 사용)
 bash offline/install_offline.sh
 
-# 2) 테스트 (기존 51개 + 확장 8개)
+# 2) 테스트 (기존 59개 + 데모 웹앱 3개 + SoftHSM2 토큰 3개 + 모듈 탐색 1개 = 66개; 토큰 미설치 시 3개 자동 skip)
 python3 -m pytest -q
 
 # 3) 1→2→3→4단계 + DB SDK E2E 전체 실행
@@ -26,6 +26,9 @@ python3 scripts/bench_10k.py
 # 6) 정적 오프라인 감사 및 재현성 매니페스트
 python3 tools/offline_audit.py
 python3 tools/capture_repro.py
+
+# 7) 실전 B2B 시연용 Dual-Read 무중단 조회 데모 웹앱 (표준 라이브러리 · 오프라인)
+python3 demo_web/server.py            # 브라우저에서 http://127.0.0.1:8765/
 ```
 
 ## 구성
@@ -45,9 +48,12 @@ python3 tools/capture_repro.py
 | `src/offline_guard.py` | 런타임 에어갭 가드 — `socket` 연결/DNS 차단·시도 횟수 기록 |
 | `src/audit_log.py`, `src/zeroize.py` | 해시 체인 JSONL 감사 로그, 메모리 소거 유틸 |
 | `examples/app_db_roundtrip.py` | 실제 SQLite에 저장→조회→복호화 E2E 데모(3세대 Dual-Read·로테이션·변조 거부·행/키 Crypto-Shredding·잠금/해제·감사 체인) |
+| `demo_web/` | **실전 B2B 시연용 Dual-Read 무중단 조회 데모 웹앱** — `server.py`(표준 라이브러리 `http.server`, 기본 `127.0.0.1:8765`), `engine.py`(5단계 시연 상태 머신), `static/`(한국어 B2B 대시보드 HTML/CSS/JS, CDN·외부 호출 0건). 초기화 → CBOM/HNDL 우선순위 → 일부/전체 PQC 전환(혼재 상태) → Dual-Read 조회·신규 PQC 저장 → SHA-256 검증·1바이트 변조 탐지 |
+| `docs/SOFTHSM2_GUIDE.md` | SoftHSM2 실토큰(PKCS#11/`python-pkcs11`) 연동·설치·토큰 초기화·문제 해결 가이드 |
+| `scripts/softhsm2_init.sh`, `scripts/softhsm2_init.ps1` | Linux/macOS·Windows용 SoftHSM2 토큰 초기화 스크립트 |
 | `tools/offline_audit.py` | 정적 네트워크 감사(AST import + 호출 패턴) + wheelhouse 인벤토리 |
 | `offline/` | 오프라인 배포: `wheelhouse/`(9 휠), lock 파일, `build_wheelhouse.sh`, `install_offline.sh`, `README_OFFLINE.md` |
-| `tests/` | 기존 회귀 51개 + Java/.NET·서명·PKCS#11 폴백 확장 테스트 — 총 59개 |
+| `tests/` | 기존 회귀 51개 + Java/.NET·서명·PKCS#11 폴백 확장 9개 + 데모 웹앱 3개 + SoftHSM2 실토큰 3개 — 총 66개(토큰 미설치 시 3개 자동 skip) |
 
 ## 실행 산출물 (기본 경로: 이 디렉터리)
 
@@ -79,6 +85,49 @@ python3 tools/capture_repro.py
 - DB SDK: Dual-Read 3세대 3/3, 회전·Crypto-Shredding·감사 체인 모두 통과
 
 정확한 최신 수치는 `experiment_results.md`와 `audit_report.json`을 본다.
+
+## 실전 B2B 데모 웹앱 (`demo_web/`)
+
+외부 웹 프레임워크 없이 Python 표준 라이브러리(`http.server`)와 `sqlite3`만으로 동작하는
+오프라인 시연 웹앱입니다. 저장소 루트든 `poc/` 든 한 줄로 실행합니다.
+
+```bash
+# 저장소 루트에서
+python poc/demo_web/server.py
+# 또는 poc/ 디렉터리에서
+python3 demo_web/server.py --port 8765
+```
+
+브라우저에서 `http://127.0.0.1:8765/` 를 열면 한국어 B2B 대시보드에서 5단계를 버튼으로 시연합니다.
+
+1. **초기화 / 레거시 상태** — RSA-2048-OAEP 래핑 DEK + AES-256-GCM 레거시 레코드 9건과 봉인 키스토어 생성
+2. **CBOM 스캔 & HNDL 우선순위** — `src/scanner.py`·`src/prioritizer.py` 로 26컴포넌트/35출현, WSPT 9건 우선순위 표시
+3. **무중단 PQC 전환** — 체크박스로 선택한 레코드만 또는 전체를 Mode A(DEK 재래핑)·Mode B(재암호화)로 ML-KEM-768 전환(일부만 전환해 혼재 상태 시연 가능)
+4. **Dual-Read 무중단 조회 & 신규 PQC 저장** — 레거시·PQC 행을 한 테이블에서 자동 판별 복호화, 웹 폼 신규 고객은 `app_crypto.DBCryptoService`로 즉시 ML-KEM-768 암호화 저장
+5. **SHA-256 무결성 검증 & 변조 탐지** — 원문 일치 검증, ‘1바이트 변조 테스트’로 DB 암호문 1비트 변조 시 즉시 차단·경고 및 해시 체인 감사 로그 기록
+
+* 상태 파일: `poc/out/demo_web/` (`demo.sqlite`, `keystore.json`, `keystore.audit.jsonl`). `--workspace`, `--fixtures`, `--port`, `--host` 옵션 지원.
+* 오프라인: 정적 자산에 CDN 폰트·스크립트·외부 URL 이 전혀 없고 CSP `default-src 'self'` 를 전송합니다.
+* E2E 테스트: `tests/test_demo_web.py` (서버 API·5단계 전체 시나리오·입력 검증).
+
+## SoftHSM2 실토큰 연동
+
+`src/key_manager.py` 의 `Pkcs11HsmSealer` 를 실제 SoftHSM2 PKCS#11 토큰에 연결해 마스터 KEK 를 토큰 내부
+비추출 AES-256 키로 봉인합니다. 설치는 [`docs/SOFTHSM2_GUIDE.md`](docs/SOFTHSM2_GUIDE.md) 를 참고하세요.
+
+```bash
+# 1) python-pkcs11 설치 (인터넷/내부 저장소)
+pip install python-pkcs11
+# 2) SoftHSM2 토큰 초기화 (Linux/macOS)
+bash scripts/softhsm2_init.sh --label qmigrate-demo --pin 1234 --so-pin 12345678
+# 3) 실토큰 통합 테스트 (환경변수는 스크립트가 안내)
+export QMIGRATE_SOFTHSM2_UTIL=$(command -v softhsm2-util)
+export QMIGRATE_PKCS11_MODULE=/usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so
+python3 -m pytest tests/test_softhsm2_token.py -v
+```
+
+Windows PowerShell 은 `scripts/softhsm2_init.ps1` 을 사용합니다. SoftHSM2·`python-pkcs11` 이 없는
+환경에서도 토큰 테스트는 자동 skip 되고, 키 관리는 명시적 `PassphraseKeySealer`(scrypt) 폴백으로 동작합니다.
 
 ## 로컬 PC 파일럿 확장 실측
 
