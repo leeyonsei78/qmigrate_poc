@@ -2,7 +2,9 @@
 
 ## 상태 및 범위
 
-- 상태: `PLANNED / 사용자 승인 대기`
+- 상태: `COMPLETED` — 2026-12-19 집 PC Windows 11(CPython 3.13.3, cryptography 51.0.1)에서 공식 10K 실측 실행 완료
+  (`experiment_results_10k.md`, `out/bench_10k.json`). 1차 시도(RSS API 0 반환) 원시 증거는
+  `out/bench_10k_run1_rss_failed/`에 보존했다.
 - 목적: 기존 폐쇄망 4단계 PoC의 합성 금융·보험 자료 10,000건 배치 전환
   처리량·지연·메모리·저장공간과 무결성 보존을 실측한다.
 - 외부 네트워크: 금지. `OfflineGuard` 범위 안에서 실행하며 차단 시도 수를
@@ -61,5 +63,5 @@
 - 원시 증거: `out/bench_10k_raw/legacy_input.jsonl`,
   `out/bench_10k_raw/pqc_output.jsonl`
 - 환경 증거: `repro_manifest.json`
-- 코드·프로토콜은 실행 중 변경하지 않는다. 결과 해석은 후보 실측값으로
-  표시하며 사용자 승인 전 공식 성능 주장으로 확정하지 않는다.
+- 코드·프로토콜은 실행 중 변경하지 않았다. 결과는 `experiment_results_10k.md`·
+  `out/bench_10k.json`의 실측값이며, 2026-12-19 Windows 로컬 PC 실행으로 확정했다.
