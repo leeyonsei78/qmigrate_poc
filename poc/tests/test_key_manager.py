@@ -58,8 +58,9 @@ def test_create_lock_unlock_and_wrong_passphrase(km, tmp_path: Path):
 def test_keystore_permissions_and_sealed_material(km, tmp_path: Path):
     km.generate_key("k1", suite=env.SUITE_MLKEM768)
     ks_path = tmp_path / "keystore.json"
-    mode = stat.S_IMODE(ks_path.stat().st_mode)
-    assert mode == 0o600
+    if os.name != "nt":
+        mode = stat.S_IMODE(ks_path.stat().st_mode)
+        assert mode == 0o600
     raw = json.loads(ks_path.read_text(encoding="utf-8"))
     entry = raw["keys"][0]
     assert "sealed_private" in entry and entry["sealed_private"]
