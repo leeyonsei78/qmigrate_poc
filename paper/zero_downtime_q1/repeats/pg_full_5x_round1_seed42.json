@@ -1,0 +1,946 @@
+{
+  "meta": {
+    "started_at": "2026-12-20T18:17:14+0900",
+    "profile": "full",
+    "backend": "postgresql",
+    "dsn_hint": "postgresql://***@localhost:5432/qmigrate",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu_count": 12,
+    "python": "3.13.3",
+    "cryptography": "51.0.1",
+    "kem_backend": {
+      "backend": "cryptography-native",
+      "cryptography_version": "51.0.1",
+      "mlkem_native_available": true,
+      "kyber_py_available": true
+    },
+    "seed": 42,
+    "finished_at": "2026-12-20T18:19:17+0900"
+  },
+  "experiments": {
+    "E1": {
+      "experiment": "E1",
+      "backend": "postgresql",
+      "config": {
+        "records": 2000,
+        "read_threads": 4,
+        "write_threads": 4,
+        "workload_seconds_target": 20.0,
+        "seed": 42
+      },
+      "init_ms": 6517.673,
+      "phase_timings_ms": {
+        "S1_transition_ms": 17.691,
+        "S2_transition_ms": 17.081,
+        "S2_backfill_ms": 39220.345,
+        "S3_transition_ms": 21.004,
+        "S3_seal_ms": 19.327,
+        "S4_transition_ms": 30.708
+      },
+      "backfill": {
+        "processed_this_run": 4265,
+        "skipped_concurrent_updates": 2406,
+        "backfill_done": 1890,
+        "backfill_total": 1890,
+        "backfill_pending": 0,
+        "verify_fail": 0,
+        "checkpoint_record_id": "wl-3-000147",
+        "elapsed_ms": 39203.045,
+        "records_per_sec": 108.79
+      },
+      "verify_S2_dual": {
+        "state": "S2",
+        "sealed": false,
+        "read_mode": "dual_verify",
+        "total": 5476,
+        "verified": 5476,
+        "sha256_match": 5476,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "error_count": 0,
+        "errors": [],
+        "external_mismatch_count": 0,
+        "external_mismatches": [],
+        "elapsed_ms": 24125.732
+      },
+      "verify_S3_pqc_primary": {
+        "state": "S3",
+        "sealed": false,
+        "read_mode": "pqc_primary_verify",
+        "total": 7517,
+        "verified": 7517,
+        "sha256_match": 7517,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "error_count": 0,
+        "errors": [],
+        "external_mismatch_count": 0,
+        "external_mismatches": [],
+        "elapsed_ms": 26127.652
+      },
+      "final_verify_S4": {
+        "state": "S4",
+        "sealed": true,
+        "read_mode": "pqc_only",
+        "total": 9624,
+        "verified": 9624,
+        "sha256_match": 9624,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "error_count": 0,
+        "errors": [],
+        "external_mismatch_count": 0,
+        "external_mismatches": [],
+        "elapsed_ms": 7669.04
+      },
+      "workload": {
+        "window_s": 91.0871,
+        "total_ops": 151573,
+        "reads": 98186,
+        "writes": 53387,
+        "ok_ops": 151573,
+        "errors": 0,
+        "error_rate": 0.0,
+        "tps": 1664.05,
+        "read_tps": 1077.94,
+        "write_tps": 586.11,
+        "committed_writes": 53387,
+        "latency_ms": {
+          "n": 151573,
+          "mean_ms": 4.7727,
+          "p50_ms": 4.4378,
+          "p95_ms": 8.3782,
+          "p99_ms": 10.1655,
+          "max_ms": 51.2475
+        },
+        "read_latency_ms": {
+          "n": 98186,
+          "mean_ms": 3.6866,
+          "p50_ms": 3.5517,
+          "p95_ms": 5.9491,
+          "p99_ms": 7.2262,
+          "max_ms": 49.6601
+        },
+        "write_latency_ms": {
+          "n": 53387,
+          "mean_ms": 6.7702,
+          "p50_ms": 6.6141,
+          "p95_ms": 9.4974,
+          "p99_ms": 11.1623,
+          "max_ms": 51.2475
+        },
+        "per_phase": {
+          "S0": {
+            "ops": 1558,
+            "ok": 1558,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 1558,
+              "mean_ms": 2.6847,
+              "p50_ms": 1.7242,
+              "p95_ms": 5.1297,
+              "p99_ms": 19.7018,
+              "max_ms": 51.2475
+            },
+            "window_s": 0.5132,
+            "approx_tps": 3036.05,
+            "reads": 1135,
+            "writes": 423
+          },
+          "S1": {
+            "ops": 703,
+            "ok": 703,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 703,
+              "mean_ms": 3.0108,
+              "p50_ms": 2.146,
+              "p95_ms": 6.2476,
+              "p99_ms": 17.1679,
+              "max_ms": 25.4596
+            },
+            "window_s": 0.2707,
+            "approx_tps": 2596.74,
+            "reads": 508,
+            "writes": 195
+          },
+          "S2": {
+            "ops": 101169,
+            "ok": 101169,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 101169,
+              "mean_ms": 4.9738,
+              "p50_ms": 4.7026,
+              "p95_ms": 8.2303,
+              "p99_ms": 9.9061,
+              "max_ms": 31.2896
+            },
+            "window_s": 63.3579,
+            "approx_tps": 1596.79,
+            "reads": 63289,
+            "writes": 37880
+          },
+          "S3-sealed": {
+            "ops": 589,
+            "ok": 589,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 589,
+              "mean_ms": 3.7961,
+              "p50_ms": 2.8382,
+              "p95_ms": 7.0516,
+              "p99_ms": 33.0549,
+              "max_ms": 38.6351
+            },
+            "window_s": 0.2861,
+            "approx_tps": 2059.02,
+            "reads": 412,
+            "writes": 177
+          },
+          "S3-unsealed": {
+            "ops": 47004,
+            "ok": 47004,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 47004,
+              "mean_ms": 4.4616,
+              "p50_ms": 3.8024,
+              "p95_ms": 8.7164,
+              "p99_ms": 10.569,
+              "max_ms": 29.9881
+            },
+            "window_s": 26.4081,
+            "approx_tps": 1779.91,
+            "reads": 32444,
+            "writes": 14560
+          },
+          "S4": {
+            "ops": 550,
+            "ok": 550,
+            "errors": 0,
+            "error_rate": 0.0,
+            "latency_ms": {
+              "n": 550,
+              "mean_ms": 3.6005,
+              "p50_ms": 2.8049,
+              "p95_ms": 7.0228,
+              "p99_ms": 9.427,
+              "max_ms": 32.1171
+            },
+            "window_s": 0.253,
+            "approx_tps": 2174.28,
+            "reads": 398,
+            "writes": 152
+          }
+        },
+        "error_samples": []
+      },
+      "h1": {
+        "accepted": true,
+        "error_rate": 0.0,
+        "baseline_S0_p95_ms": 5.1297,
+        "baseline_S0_p99_ms": 19.7018,
+        "backfill_S2_p95_ms": 8.2303,
+        "backfill_S2_p99_ms": 9.9061,
+        "limit_S2_p95_ms": 10.2594,
+        "limit_S2_p99_ms": 39.4036,
+        "ratio_S2_over_S0_p95": 1.604,
+        "ratio_S2_over_S0_p99": 0.503
+      },
+      "epoch": {
+        "epoch_id": "epoch-30fb43630d8a",
+        "state": "S4",
+        "sealed": true,
+        "seal_digest": "5b60fe39fb8f2a68cfba8039d8b8b4e292f024df854ac202676de633921d9482",
+        "legacy_shredded": true,
+        "transition_count": 5,
+        "history": [
+          {
+            "seq": 1,
+            "from": "S0",
+            "to": "S1",
+            "kind": "forward",
+            "reason": "E1: S0->S1 enable dual-write",
+            "at": "2026-12-20T09:17:22.263170Z"
+          },
+          {
+            "seq": 2,
+            "from": "S1",
+            "to": "S2",
+            "kind": "forward",
+            "reason": "E1: S1->S2 start online backfill",
+            "at": "2026-12-20T09:17:22.530629Z"
+          },
+          {
+            "seq": 3,
+            "from": "S2",
+            "to": "S3",
+            "kind": "forward",
+            "reason": "E1: S2->S3 cutover reads to PQC",
+            "at": "2026-12-20T09:18:25.883048Z"
+          },
+          {
+            "seq": 4,
+            "from": "S3",
+            "to": "S3",
+            "kind": "seal",
+            "reason": "E1: commit S3 epoch seal",
+            "at": "2026-12-20T09:18:52.285403Z"
+          },
+          {
+            "seq": 5,
+            "from": "S3",
+            "to": "S4",
+            "kind": "forward",
+            "reason": "E1: S3->S4 crypto-shred legacy key",
+            "at": "2026-12-20T09:18:52.555871Z"
+          }
+        ]
+      },
+      "invariants": {
+        "result": "PASS",
+        "violations": [],
+        "seal_ok": true,
+        "seal_digest": "5b60fe39fb8f2a68cfba8039d8b8b4e292f024df854ac202676de633921d9482"
+      },
+      "audit_chain": {
+        "ok": true,
+        "message": "ok (10 entries, head=14f3079d4f7a53ec...)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    "E2": {
+      "experiment": "E2",
+      "backend": "postgresql",
+      "config": {
+        "e2_records": 400,
+        "fractions": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "workload": true,
+        "seed": 42
+      },
+      "scenarios": [
+        {
+          "experiment": "E2",
+          "scenario": "crash",
+          "fraction": 0.25,
+          "num_records": 400,
+          "fault_injected": true,
+          "fault": {
+            "type": "SimulatedCrash",
+            "message": "simulated crash after backfill progress 100/400 (25.00%) at record rec-000100",
+            "fraction": 0.25,
+            "record_id": "rec-000100",
+            "backfill_done": 100,
+            "backfill_total": 400
+          },
+          "fault_detection_ms": 836.139,
+          "backfill_done_at_fault": 100,
+          "backfill_total": 400,
+          "checkpoint_at_fault": "rec-000100",
+          "recovery": {
+            "state_before": "S2",
+            "state_after": "S1",
+            "sealed_after": false,
+            "rollback_path": [
+              "S2->S1"
+            ],
+            "rollback_ms": 5.765,
+            "checkpoint_record_id": "rec-000100",
+            "backfill_done": 100,
+            "backfill_total": 400
+          },
+          "final_state": "S1",
+          "sealed": false,
+          "rollback_ms": 54.834,
+          "rto_ms": 516.759,
+          "verification": {
+            "state": "S1",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 427,
+            "verified": 427,
+            "sha256_match": 427,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 461.544
+          },
+          "workload": {
+            "window_s": 0.8969,
+            "total_ops": 739,
+            "reads": 544,
+            "writes": 195,
+            "ok_ops": 739,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 823.96,
+            "read_tps": 606.54,
+            "write_tps": 217.42,
+            "committed_writes": 195,
+            "latency_ms": {
+              "n": 739,
+              "mean_ms": 2.4083,
+              "p50_ms": 1.6107,
+              "p95_ms": 4.92,
+              "p99_ms": 5.9427,
+              "max_ms": 58.7538
+            },
+            "read_latency_ms": {
+              "n": 544,
+              "mean_ms": 1.6329,
+              "p50_ms": 1.4884,
+              "p95_ms": 2.0423,
+              "p99_ms": 2.3678,
+              "max_ms": 58.4371
+            },
+            "write_latency_ms": {
+              "n": 195,
+              "mean_ms": 4.5716,
+              "p50_ms": 4.0803,
+              "p95_ms": 5.7829,
+              "p99_ms": 6.2907,
+              "max_ms": 58.7538
+            },
+            "per_phase": {
+              "S2": {
+                "ops": 739,
+                "ok": 739,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 739,
+                  "mean_ms": 2.4083,
+                  "p50_ms": 1.6107,
+                  "p95_ms": 4.92,
+                  "p99_ms": 5.9427,
+                  "max_ms": 58.7538
+                },
+                "window_s": 0.8376,
+                "approx_tps": 882.27,
+                "reads": 544,
+                "writes": 195
+              }
+            },
+            "error_samples": []
+          },
+          "committed_writes": 195,
+          "missing_committed_records": 0,
+          "rpo_lost_records": 0,
+          "rpo_zero": true,
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (9 entries, head=298ad17ec6e66d09...)"
+          },
+          "passed": true,
+          "tag": "crash_25"
+        },
+        {
+          "experiment": "E2",
+          "scenario": "crash",
+          "fraction": 0.5,
+          "num_records": 400,
+          "fault_injected": true,
+          "fault": {
+            "type": "SimulatedCrash",
+            "message": "simulated crash after backfill progress 200/400 (50.00%) at record rec-000200",
+            "fraction": 0.5,
+            "record_id": "rec-000200",
+            "backfill_done": 200,
+            "backfill_total": 400
+          },
+          "fault_detection_ms": 1941.02,
+          "backfill_done_at_fault": 200,
+          "backfill_total": 400,
+          "checkpoint_at_fault": "rec-000200",
+          "recovery": {
+            "state_before": "S2",
+            "state_after": "S1",
+            "sealed_after": false,
+            "rollback_path": [
+              "S2->S1"
+            ],
+            "rollback_ms": 5.984,
+            "checkpoint_record_id": "rec-000200",
+            "backfill_done": 200,
+            "backfill_total": 400
+          },
+          "final_state": "S1",
+          "sealed": false,
+          "rollback_ms": 59.758,
+          "rto_ms": 582.81,
+          "verification": {
+            "state": "S1",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 456,
+            "verified": 456,
+            "sha256_match": 456,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 522.661
+          },
+          "workload": {
+            "window_s": 1.9851,
+            "total_ops": 1584,
+            "reads": 1187,
+            "writes": 397,
+            "ok_ops": 1584,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 797.93,
+            "read_tps": 597.95,
+            "write_tps": 199.99,
+            "committed_writes": 397,
+            "latency_ms": {
+              "n": 1584,
+              "mean_ms": 2.4908,
+              "p50_ms": 1.7135,
+              "p95_ms": 5.8161,
+              "p99_ms": 8.1247,
+              "max_ms": 42.1447
+            },
+            "read_latency_ms": {
+              "n": 1187,
+              "mean_ms": 1.6577,
+              "p50_ms": 1.5859,
+              "p95_ms": 2.1961,
+              "p99_ms": 2.4566,
+              "max_ms": 42.1447
+            },
+            "write_latency_ms": {
+              "n": 397,
+              "mean_ms": 4.9815,
+              "p50_ms": 4.4384,
+              "p95_ms": 8.0011,
+              "p99_ms": 8.6611,
+              "max_ms": 42.0659
+            },
+            "per_phase": {
+              "S2": {
+                "ops": 1584,
+                "ok": 1584,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1584,
+                  "mean_ms": 2.4908,
+                  "p50_ms": 1.7135,
+                  "p95_ms": 5.8161,
+                  "p99_ms": 8.1247,
+                  "max_ms": 42.1447
+                },
+                "window_s": 1.9427,
+                "approx_tps": 815.35,
+                "reads": 1187,
+                "writes": 397
+              }
+            },
+            "error_samples": []
+          },
+          "committed_writes": 397,
+          "missing_committed_records": 0,
+          "rpo_lost_records": 0,
+          "rpo_zero": true,
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (9 entries, head=0184db3d69689d55...)"
+          },
+          "passed": true,
+          "tag": "crash_50"
+        },
+        {
+          "experiment": "E2",
+          "scenario": "crash",
+          "fraction": 0.75,
+          "num_records": 400,
+          "fault_injected": true,
+          "fault": {
+            "type": "SimulatedCrash",
+            "message": "simulated crash after backfill progress 300/400 (75.00%) at record rec-000300",
+            "fraction": 0.75,
+            "record_id": "rec-000300",
+            "backfill_done": 300,
+            "backfill_total": 400
+          },
+          "fault_detection_ms": 2621.125,
+          "backfill_done_at_fault": 300,
+          "backfill_total": 400,
+          "checkpoint_at_fault": "rec-000300",
+          "recovery": {
+            "state_before": "S2",
+            "state_after": "S1",
+            "sealed_after": false,
+            "rollback_path": [
+              "S2->S1"
+            ],
+            "rollback_ms": 6.224,
+            "checkpoint_record_id": "rec-000300",
+            "backfill_done": 300,
+            "backfill_total": 400
+          },
+          "final_state": "S1",
+          "sealed": false,
+          "rollback_ms": 55.681,
+          "rto_ms": 602.142,
+          "verification": {
+            "state": "S1",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 485,
+            "verified": 485,
+            "sha256_match": 485,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 546.174
+          },
+          "workload": {
+            "window_s": 2.6689,
+            "total_ops": 2308,
+            "reads": 1712,
+            "writes": 596,
+            "ok_ops": 2308,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 864.79,
+            "read_tps": 641.47,
+            "write_tps": 223.32,
+            "committed_writes": 596,
+            "latency_ms": {
+              "n": 2308,
+              "mean_ms": 2.2972,
+              "p50_ms": 1.5935,
+              "p95_ms": 4.9913,
+              "p99_ms": 5.8997,
+              "max_ms": 46.4297
+            },
+            "read_latency_ms": {
+              "n": 1712,
+              "mean_ms": 1.5443,
+              "p50_ms": 1.46,
+              "p95_ms": 2.0278,
+              "p99_ms": 2.3428,
+              "max_ms": 46.4297
+            },
+            "write_latency_ms": {
+              "n": 596,
+              "mean_ms": 4.4596,
+              "p50_ms": 4.1,
+              "p95_ms": 5.8457,
+              "p99_ms": 6.3097,
+              "max_ms": 45.5557
+            },
+            "per_phase": {
+              "S2": {
+                "ops": 2308,
+                "ok": 2308,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 2308,
+                  "mean_ms": 2.2972,
+                  "p50_ms": 1.5935,
+                  "p95_ms": 4.9913,
+                  "p99_ms": 5.8997,
+                  "max_ms": 46.4297
+                },
+                "window_s": 2.6229,
+                "approx_tps": 879.93,
+                "reads": 1712,
+                "writes": 596
+              }
+            },
+            "error_samples": []
+          },
+          "committed_writes": 596,
+          "missing_committed_records": 0,
+          "rpo_lost_records": 0,
+          "rpo_zero": true,
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (9 entries, head=d9d1ad6a61a8a999...)"
+          },
+          "passed": true,
+          "tag": "crash_75"
+        },
+        {
+          "experiment": "E2",
+          "scenario": "hsm_timeout",
+          "fraction": 0.5,
+          "num_records": 400,
+          "fault_injected": true,
+          "fault": {
+            "type": "HsmTimeoutError",
+            "message": "injected HSM timeout during unwrap at backfill progress 200/400 (50.00%)",
+            "fraction": 0.5,
+            "triggered": "hsm_timeout_at_fraction:0.5"
+          },
+          "fault_detection_ms": 1706.428,
+          "backfill_done_at_fault": 200,
+          "backfill_total": 400,
+          "checkpoint_at_fault": "rec-000200",
+          "recovery": {
+            "state_before": "S2",
+            "state_after": "S1",
+            "sealed_after": false,
+            "rollback_path": [
+              "S2->S1"
+            ],
+            "rollback_ms": 7.847,
+            "checkpoint_record_id": "rec-000200",
+            "backfill_done": 200,
+            "backfill_total": 400
+          },
+          "final_state": "S1",
+          "sealed": false,
+          "rollback_ms": 70.809,
+          "rto_ms": 681.732,
+          "verification": {
+            "state": "S1",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 457,
+            "verified": 457,
+            "sha256_match": 457,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 610.593
+          },
+          "workload": {
+            "window_s": 1.7509,
+            "total_ops": 1508,
+            "reads": 1106,
+            "writes": 402,
+            "ok_ops": 1508,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 861.25,
+            "read_tps": 631.66,
+            "write_tps": 229.59,
+            "committed_writes": 402,
+            "latency_ms": {
+              "n": 1508,
+              "mean_ms": 2.3065,
+              "p50_ms": 1.6199,
+              "p95_ms": 4.9131,
+              "p99_ms": 5.8864,
+              "max_ms": 42.5693
+            },
+            "read_latency_ms": {
+              "n": 1106,
+              "mean_ms": 1.5696,
+              "p50_ms": 1.485,
+              "p95_ms": 2.0327,
+              "p99_ms": 2.2634,
+              "max_ms": 42.5693
+            },
+            "write_latency_ms": {
+              "n": 402,
+              "mean_ms": 4.3339,
+              "p50_ms": 4.0479,
+              "p95_ms": 5.7187,
+              "p99_ms": 6.1981,
+              "max_ms": 42.34
+            },
+            "per_phase": {
+              "S2": {
+                "ops": 1508,
+                "ok": 1508,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1508,
+                  "mean_ms": 2.3065,
+                  "p50_ms": 1.6199,
+                  "p95_ms": 4.9131,
+                  "p99_ms": 5.8864,
+                  "max_ms": 42.5693
+                },
+                "window_s": 1.708,
+                "approx_tps": 882.91,
+                "reads": 1106,
+                "writes": 402
+              }
+            },
+            "error_samples": []
+          },
+          "committed_writes": 402,
+          "missing_committed_records": 0,
+          "rpo_lost_records": 0,
+          "rpo_zero": true,
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (9 entries, head=133aef4e7a8c67ec...)"
+          },
+          "passed": true,
+          "tag": "hsm_timeout_50"
+        }
+      ],
+      "summary": {
+        "scenarios_run": 4,
+        "all_passed": true,
+        "max_rpo_lost_records": 0,
+        "min_rpo_lost_records": 0,
+        "max_rto_ms": 681.732,
+        "mean_rto_ms": 595.861,
+        "max_rollback_ms": 70.809
+      },
+      "h2": {
+        "accepted": true,
+        "criterion": "all fault scenarios: injected, auto-rollback to S1, RPO lost == 0, SHA-256 100%, RTO <= 5000 ms"
+      }
+    },
+    "E3": {
+      "experiment": "E3",
+      "config": {
+        "iterations": 300,
+        "mini_backfill_records": 16
+      },
+      "sw": {
+        "sealer": "passphrase-scrypt",
+        "mlkem768_keyops": {
+          "keystore_create_ms": 37.169,
+          "wrap": {
+            "n": 300,
+            "mean_us": 86.2,
+            "p50_us": 67.4,
+            "p95_us": 150.3,
+            "p99_us": 209.4,
+            "max_us": 247.4
+          },
+          "unwrap": {
+            "n": 300,
+            "mean_us": 218.2,
+            "p50_us": 184.4,
+            "p95_us": 337.4,
+            "p99_us": 391.2,
+            "max_us": 502.6
+          },
+          "combined_ops_per_s": 6570.3
+        },
+        "mini_backfill": {
+          "records": 16,
+          "elapsed_ms": 59.84,
+          "records_per_sec": 267.38,
+          "verified": 16
+        }
+      },
+      "softhsm2": {
+        "available": false,
+        "reason": "SoftHSM2 PKCS#11 module or softhsm2-util not found; set QMIGRATE_PKCS11_MODULE and QMIGRATE_SOFTHSM2_UTIL to include E3 HSM data"
+      },
+      "comparison": {},
+      "h3": {
+        "accepted": null
+      }
+    },
+    "E4": {
+      "experiment": "E4",
+      "result": "PASS",
+      "method": "bounded exhaustive BFS over abstract state space using state_machine guards",
+      "states_explored": 128,
+      "transitions_explored": 1152,
+      "max_depth": 11,
+      "unreadable_states": 0,
+      "invariant_violations": 0,
+      "unreadable_example": null,
+      "invariant_example": null,
+      "all_edges_covered": true,
+      "edges_used": [
+        "S0->S1",
+        "S1->S0",
+        "S1->S2",
+        "S2->S1",
+        "S2->S3",
+        "S3->S2",
+        "S3->S4"
+      ],
+      "edges_missing": [],
+      "guard_blocks": {
+        "BACKFILL_STEP": 112,
+        "SEAL": 122,
+        "ROLLBACK": 64,
+        "CRASH": 64,
+        "HSM_TIMEOUT": 100,
+        "INJECT_VERIFY_FAIL": 114,
+        "SHRED_ATTEMPT": 110,
+        "ADVANCE": 46
+      },
+      "blocked_transitions_total": 732,
+      "sealed_states": 36,
+      "absorbing_shred_states": 18,
+      "row_archetype_bound": 2,
+      "ablation": {
+        "description": "all forward transition/seal/shred guards bypassed (edge structure only); checker must find unreadable states",
+        "ran": true,
+        "unreadable_states": 48,
+        "invariant_violations": 724,
+        "unreadable_example": {
+          "state": "S4",
+          "rows": [
+            "legacy_only:1"
+          ],
+          "path": [
+            "WRITE->S0",
+            "ADVANCE->S1",
+            "ADVANCE->S2",
+            "ADVANCE->S3",
+            "ADVANCE->S4"
+          ]
+        },
+        "guard_necessary": true
+      },
+      "elapsed_ms": 60.65
+    }
+  }
+}
