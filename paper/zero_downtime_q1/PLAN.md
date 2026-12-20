@@ -6,6 +6,7 @@
 > **저자:** Jong-Jae Lee · Independent Researcher · ORCID `0009-0001-2693-1482`
 > **브랜치:** `exp/zero-downtime-q1` (저장소 `leeyonsei78/qmigrate-poc`, `main` 미수정)
 > **연결 사업 코어:** `Q-Migrate v2` 상용 전환 엔진의 1차 설계·구현 뼈대
+> **상태(2026-12-20):** 본실험 완료 — Windows 11 · PostgreSQL 16 `--profile full`(`pg_full_results.json`, 커밋 `d6e9639`)과 Linux · SoftHSM2 E3 기준선(`baseline_smoke_results.json`) 실측치 반영. 사전 가설 최종 판정: **H1 채택 · H2 채택 · H3 기각(재정의) · H4 채택**(§9). 영문 초고 `manuscript_cose.md`, 재현성 봉인 `repro_manifest.json`.
 
 ---
 
@@ -144,15 +145,16 @@
 
 ### 공통 실험 환경
 
-| 항목 | 로컬 스모크(CI/개발) | 집 PC 본실험(예정) |
+| 항목 | 로컬 스모크(CI/개발) — 기준선 실측 | 집 PC 본실험 — 완료(2026-12-20) |
 |---|---|---|
-| 저장소 | SQLite WAL(스레드별 연결, busy_timeout, `ON CONFLICT` 원자 갱신) | **PostgreSQL 16** (`docker/docker-compose.yml`, `psycopg`) |
-| 키 저장소 | `LocalKeyManager`(scrypt 봉인) 또는 SoftHSM2 `Pkcs11HsmSealer` | 동일 + SoftHSM2 PKCS#11 토큰 |
-| PQC | ML-KEM-768 (`cryptography` 네이티브, kyber-py 폴백) | 동일 |
+| 호스트/OS | Linux 6.12 x86_64 · 4 CPU · Python 3.12.16 · cryptography 50.0.2 | **Windows 11 (10.0.26300) AMD64 · 12 CPU · Python 3.13.3 · cryptography 51.0.1** |
+| 저장소 | SQLite WAL(스레드별 연결, busy_timeout, `ON CONFLICT` 원자 갱신) | **PostgreSQL 16** (`docker/docker-compose.yml`, `psycopg`, `synchronous_commit=on`) |
+| 키 저장소 | `LocalKeyManager`(scrypt 봉인) 또는 SoftHSM2 `Pkcs11HsmSealer` | SW scrypt E3만 실행(해당 호스트에서 SoftHSM2 미탐지 → E3 `softhsm2.available=false`); HSM E3 실측은 Linux 기준선에서 확보 |
+| PQC | ML-KEM-768 (`cryptography` 네이티브, kyber-py 폴백) | 동일 (`cryptography-native`, `mlkem_native_available=true`) |
 | 레거시 | RSA-2048-OAEP 봉투 + AES-256-GCM | 동일 |
-| 레코드 | 합성 평문 96~384B, 시드 고정(기본 20261220) | 2,000건(확장 곡선 별도) |
-| 러너 | `poc/scripts/run_zero_downtime_e1_e4.py --profile smoke` | `--dsn ... --profile full` |
-| 반복 | 스모크 1회 | 논문 표는 ≥5회 반복(중앙값·IQR) |
+| 레코드 | 합성 평문 96~384B, 시드 고정 20261220, 120건 | 2,000건(동시 워크로드 중 신규 레코드 삽입 포함, 최종 9,641행) |
+| 러너 | `poc/scripts/run_zero_downtime_e1_e4.py --profile smoke` | `--dsn ... --profile full --out out\zero_downtime\pg_full_results.json` |
+| 반복 | 스모크 1회(기능 검증 기준선) | **본실험 1회 실행**(2분 28초); ≥5회 반복·중앙값·IQR은 투고 전 보강 과제(§9.6) |
 
 ### E1 — PostgreSQL 동시 부하 중 무중단 백필
 
@@ -206,7 +208,16 @@
 | **H3** (HSM bottleneck) | *If key operations are forced to HSM round-trips, SoftHSM2 becomes the bottleneck: a per-operation PKCS#11 AES-GCM round-trip p50 is at least 3× the software ML-KEM-768 DEK wrap p50.* | E3: `token_aes_gcm_round_trip_p50 ≥ 3 × sw_mlkem_wrap_p50` (토큰 미탐지 시 판정 불가로 별도 기록) | 비율 < 3 (또는 토큰 미탐지) — 이 경우에도 unlock 비율·미니 백필 처리량·병목 위치를 보고 |
 | **H4** (Formal safety) | *Exhaustive exploration of the abstract transition system — executing the production guards — reaches zero unreadable states, covers every state-machine edge, and guard ablation exposes unreadable states.* | E4: `unreadable_states == 0` AND `invariant_violations == 0` AND `all_edges_covered` AND `ablation.unreadable_states > 0` | 복호화 불가 상태 ≥1, 불변식 위반 ≥1, 미탐색 전이, 또는 어블레이션에서도 위반 0 |
 
-> **스모크 단계 관찰(참고, 부록 A):** H1·H2·H4는 로컬 SQLite WAL 스모크에서 합격, **H3는 0.96×로 기각**되었다(SoftHSM2 2.6.1은 호스트 CPU를 쓰는 소프트웨어 토큰이므로 토큰 AES-GCM 왕복 63.0µs < 소프트웨어 ML-KEM wrap 65.4µs). 대신 키스토어 unlock(SHA-256 봉인 KEK 1회 복호화)은 p50 1,367.6µs로 ML-KEM wrap의 약 20.9배였다. H3 기준은 조작하지 않고 그대로 두고, 본실험에서 동일 기준으로 재판정한다.
+### 6.1 사전 가설 최종 판정 (2026-12-20, 기준 조작 없음)
+
+| ID | 판정 | 실측 근거(출처 JSON) |
+|---|---|---|
+| **H1** (Zero-downtime) | **채택 (accepted=true)** | PostgreSQL 16 풀 실행: 에러율 **0.0** (150,640 ops / 에러 0), S0 p95 **6.4651ms** → 백필 S2 p95 **10.0993ms** = **1.562×** (한도 `max(2×6.4651, 6.4651+5)=12.9302ms` 이내), S2 p99 **12.1382ms** = S0 p99 **0.395×** (한도 61.52ms 이내), 최종 전수 SHA-256 **9,641/9,641** |
+| **H2** (Rollback-safe, RPO=0) | **채택 (accepted=true)** | PostgreSQL 16 풀 실행 4개 시나리오(크래시 25/50/75% + HSM 타임아웃 50%): 전건 장애 주입·자동 롤백 S2→S1·`rpo_lost_records=0`·SHA-256 100%(427/427·456/456·484/484·456/456)·불변식 PASS. **최대 RTO 793.534ms**(평균 728.153ms, 롤백 단독 최대 68.001ms) ≤ 5,000ms |
+| **H3** (HSM bottleneck) | **기각 · 재정의 (accepted=false)** | Linux 기준선 SoftHSM2 실측: 토큰 AES-GCM 왕복 p50 **63.0µs** vs 소프트웨어 ML-KEM-768 wrap p50 **65.4µs** → 비율 **0.96× < 3×** 기준 미달로 기각. 원인: 본 엔진은 레코드마다 PKCS#11 왕복을 하지 않고 **마스터 KEK를 세션 언락 시 SoftHSM2 AES-GCM으로 1회 언실**한 뒤 프로세스 메모리에서 레코드별 ML-KEM-768 랩/언랩을 수행한다. 병목은 레코드 연산이 아니라 **언락 1회(p50 1,367.6µs ≈ SW ML-KEM wrap의 20.91배)** 로 이동 → 가설을 “레코드당 연산 병목”에서 “세션 언락·상주 키 관리 병목”으로 재정의(§9.4). Windows 풀 실행의 E3는 해당 호스트에 SoftHSM2가 없어 `available=false`, `h3.accepted=null`(판정 불가)로 기록되고 SW 기준선만 확보(wrap p50 96.3µs, unwrap p50 245.9µs, 미니 백필 251.88 rec/s) |
+| **H4** (Formal safety) | **채택 (accepted=true)** | E4(BFS 전수 탐색): 상태 **128**개·전이 시도 **1,152**회·최대 깊이 11, `unreadable_states=0`, `invariant_violations=0`, 허용 전이 7/7 탐색(`all_edges_covered=true`), 가드 차단 732회. 가드 제거 어블레이션: `unreadable_states=48`, `invariant_violations=724` → 가드 필요성 입증. 두 실행(PG 풀·Linux 스모크)에서 동일 결과 |
+
+> **스모크 단계 관찰(참고, 부록 A):** H1·H2·H4는 로컬 SQLite WAL 스모크에서도 합격, H3는 Linux SoftHSM2 기준선(80회 반복)에서 0.96×로 기각되었다(SoftHSM2 2.6.1은 호스트 CPU를 쓰는 소프트웨어 토큰이므로 토큰 AES-GCM 왕복 63.0µs < 소프트웨어 ML-KEM wrap 65.4µs). H3 기준은 조작하지 않고 그대로 두었고, 본실험(PostgreSQL 16)에서 H1·H2·H4를 동일 기준으로 재판정해 모두 채택되었다.
 
 ---
 
@@ -266,11 +277,124 @@ docker compose -f C:\work\qmigrate_poc\docker\docker-compose.yml down
 - 실험 시드·레코드 수·스레드 수·배치 크기는 결과 JSON의 `config`에 남는다.
 - 사내 실데이터·비밀값은 사용하지 않는다: 평문은 전부 결정적 합성 문자열, SoftHSM2 PIN·임시 비밀번호는 로컬 데모용 공개 값이다.
 
-### 8.4 다음 단계(PC 본실험 후)
+### 8.4 진행 상태와 남은 단계(2026-12-20 갱신)
 
-1. `PC_RUN_GUIDE.md`에 따라 Windows 11 집 PC·PostgreSQL 16·SoftHSM2에서 `--profile full` 실행(≥5회 반복, 배치 크기·스레드 수·N sweep 추가).
-2. 결과 JSON으로 표·그림 생성 스크립트(`paper/zero_downtime_q1/make_tables.py` 예정) 작성 및 H1~H4 최종 판정 고정.
-3. `repro_manifest.json` 갱신 후 원고 초안(초록·서론·S0~S4·엔진·평가·논의) 작성 → COSE 양식 투고본 → (기각 시) FGCS 양식 전환.
+- [x] Windows 11 집 PC·Docker PostgreSQL 16에서 `--profile full` 실행 → `pg_full_results.json` 커밋 `d6e9639`로 푸시(1회 실행, 2분 28초).
+- [x] H1~H4 최종 판정 고정(§6.1, §9). H3는 Linux 기준선 SoftHSM2 실측으로 기각·재정의.
+- [x] `paper/zero_downtime_q1/repro_manifest.json` 생성(코드·스크립트·결과 JSON SHA-256 봉인).
+- [x] COSE 초고 `paper/zero_downtime_q1/manuscript_cose.md` 작성(제목·저자·비교표·RQ/H·형식 모델·E1~E4 실측 표·Threats to Validity).
+- [ ] (투고 전 보강) ≥5회 반복 실행·중앙값/IQR, 레코드 수/배치 크기/체크포인트 간격 sweep, 실제 하드웨어 HSM 벤더 검증, TLA+/LTS 명세 대조 — §9.6 참조.
+
+---
+
+## 9. 본실험 실측 결과 — PostgreSQL 16 풀 실행 + Linux SoftHSM2 E3 (2026-12-20)
+
+### 9.1 데이터 검증과 민감정보 점검
+
+- **원본:** `paper/zero_downtime_q1/pg_full_results.json` (커밋 `d6e9639`, SHA-256 `2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af`), `paper/zero_downtime_q1/baseline_smoke_results.json` (SHA-256 `244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48`).
+- **민감정보 점검:** 두 JSON 전체를 호스트명·로컬 경로(`C:\Users\...`, `/home/...`)·메일·비밀번호 패턴으로 검색해 **일치 0건** 확인. `meta.dsn_hint`는 이미 `postgresql://***@localhost:5432/qmigrate`로 마스킹되어 있고 사용자명·비밀번호·호스트 식별자 없음. 평문은 전부 결정적 합성 문자열. **실측 수치는 일절 수정하지 않음.**
+- **정합성 검증(스크립트 대조):** E1 세 번의 전수 검증 모두 `verified == total == sha256_match`, mismatch/error/external_mismatch 0; E2 네 시나리오 모두 `sha256_match == total`, `rpo_lost_records=0`, `invariants=PASS`, `audit_chain.ok=true`; H1~H4 판정 필드가 기준식과 일치.
+- **환경·백엔드 구분(반드시 분리 표기):**
+
+| 실행 | 호스트/OS | 저장소 백엔드 | 프로필 | Python / cryptography | E1·E2·E4 | E3 HSM |
+|---|---|---|---|---|---|---|
+| **본실험(주 수치)** | Windows 11 10.0.26300 AMD64 · 12 CPU | **PostgreSQL 16** (Docker `postgres:16-alpine`) | `full` | 3.13.3 / 51.0.1 (`cryptography-native`) | 실측 완료 | **미탐지(`softhsm2.available=false`) → SW 기준선만** |
+| **기준선(보조)** | Linux 6.12 x86_64 · 4 CPU | SQLite WAL | `smoke` | 3.12.16 / 50.0.2 (`cryptography-native`) | 스모크(기능 검증) | **SoftHSM2 실측(80회 반복)** |
+
+> 논문 표·본문에서는 PostgreSQL 16 풀 실측(E1·E2·E4 및 E3 소프트웨어 기준선)과 Linux SoftHSM2 실측(E3 HSM 부분)을 항상 출처와 함께 분리 표기한다. 두 실행의 하드웨어·백엔드가 달라 E3 비율은 같은 Linux 스모크 실행 내부의 짝지은 수치로만 계산한다.
+
+### 9.2 E1 — PostgreSQL 16 동시 부하 중 무중단 백필 (full, 2026-12-20 17:52:56~17:55:24 KST)
+
+설정: records 2,000 · read_threads 4 · write_threads 4 · workload_seconds_target 20.0 · seed 20261220 · batch_size 128. 총 워크로드 창 110.0132s, **150,640 ops**(읽기 97,139 / 쓰기 53,501, 커밋된 쓰기 53,501), 오류 0, 오류율 0.0, 전체 TPS 1,369.29(읽기 882.98 / 쓰기 486.31).
+
+| 단계 | ops | 읽기 | 쓰기 | approx TPS | p50 (ms) | p95 (ms) | p99 (ms) | max (ms) | 창 (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| S0 (Legacy) | 1,260 | 936 | 324 | 2,392.93 | 1.9996 | **6.4651** | **30.76** | 60.323 | 0.5266 |
+| S1 (Dual-Write) | 471 | 331 | 140 | 1,674.73 | 3.4033 | 8.989 | 30.8675 | 39.0633 | 0.2812 |
+| S2 (Backfill·Dual-Verify) | 100,930 | 63,213 | 37,717 | 1,326.06 | 5.6369 | **10.0993** | **12.1382** | 43.2775 | 76.1129 |
+| S3 비봉인 (PQC-Primary) | 47,054 | 32,021 | 15,033 | 1,445.65 | 4.8022 | 10.6865 | 13.0774 | 55.1163 | 32.5488 |
+| S3 봉인 (PQC-Only) | 459 | 318 | 141 | 1,567.63 | 3.723 | 9.2621 | 39.4534 | 45.5358 | 0.2928 |
+| S4 (Crypto-Shred) | 466 | 320 | 146 | 1,828.73 | 3.6338 | 8.3773 | 10.3809 | 14.3625 | 0.2548 |
+
+전체 지연(ms): mean 5.794 · p50 5.3848 · p95 10.2659 · p99 12.4988 · max 60.323 (읽기: mean 4.4928 / p95 7.4738 / p99 9.2411; 쓰기: mean 8.1566 / p95 11.6636 / p99 13.8626).
+
+- **전이·백필:** init 7,680.544ms · S1 전이 25.296 · S2 전이 25.967 · **S2 백필 47,917.567ms**(백필 단독 경과 47,891.543ms) · S3 전이 24.381 · S3 봉인 21.525 · S4 전이 37.451ms. S2 진입 시점 legacy-only `backfill_total=1,924`, 완료 `backfill_done=1,924`, 잔여 0, `verify_fail=0`, `processed_this_run=4,232`, `skipped_concurrent_updates=2,384`, 체크포인트 `wl-3-000112`, **88.37 rec/s**.
+- **전수 검증:** S2 dual-verify **5,435/5,435**(28,189.738ms) · S3 PQC-primary **7,469/7,469**(32,267.667ms) · 최종 S4 PQC-only **9,641/9,641**(10,543.282ms), 불일치·오류·외부 불일치 모두 0.
+- **Epoch·불변식:** `epoch-93b0d295abb5`, 최종 상태 S4, `sealed=true`, `legacy_shredded=true`, `transition_count=5` (S0→S1 08:53:05.254490Z → S1→S2 08:53:05.529059Z → S2→S3 08:54:21.640926Z → S3 봉인 08:54:54.186314Z → S3→S4 08:54:54.463383Z), `seal_digest=9769f2a0cc11c3515da20f7f12d10fa6f91fb1874909776846b97458a919b585`, 불변식 PASS(`seal_ok=true`), 감사 체인 ok(10 entries, head `d611905fb7c5592b...`), `passed=true`.
+- **H1 판정:** **채택** — 오류율 0, S2/S0 p95 = **1.562×**(≤2×, 한도 12.9302ms), S2/S0 p99 = **0.395×**(한도 61.52ms), 최종 SHA-256 100%.
+
+### 9.3 E2 — 크래시(25/50/75%)·HSM 타임아웃(50%) 장애 주입 및 자동 롤백 (PostgreSQL 16, 레코드 400건)
+
+| 시나리오 | 주입된 장애 | 장애 시점 | 체크포인트 | 롤백 경로 | 롤백 단독(ms) | 재기동+롤백(ms) | **RTO(ms)** | 전수 검증 | 커밋된 쓰기/ops | RPO 손실 |
+|---|---|---|---|---|---:|---:|---:|---|---:|---:|
+| `crash_25` | `SimulatedCrash` | 100/400 (25.00%) | `rec-000100` | S2→S1 | 4.502 | 58.083 | **624.695** | 427/427 (0 err) | 193 / 699 | **0** |
+| `crash_50` | `SimulatedCrash` | 200/400 (50.00%) | `rec-000200` | S2→S1 | 8.273 | 64.49 | **793.534** | 456/456 (0 err) | 395 / 1,438 | **0** |
+| `crash_75` | `SimulatedCrash` | 300/400 (75.00%) | `rec-000300` | S2→S1 | 7.692 | 68.001 | **764.0** | 484/484 (0 err) | 592 / 2,074 | **0** |
+| `hsm_timeout_50` | `HsmTimeoutError` (unwrap 중) | 200/400 (50.00%) | `rec-000200` | S2→S1 | 6.915 | 66.017 | **730.384** | 456/456 (0 err) | 398 / 1,427 | **0** |
+
+- 장애 감지 시간(ms): 867.253 · 1,925.595 · 3,272.709 · 2,071.353. 롤백 후 최종 상태는 전건 S1, `sealed=false`, 불변식 PASS, 감사 체인 ok(각 9 entries).
+- 요약: 4/4 `passed=true`, `max_rpo_lost_records=0`, `min_rpo_lost_records=0`, **최대 RTO 793.534ms · 평균 728.153ms · 최대 롤백 단독 68.001ms**.
+- 장애 중 워크로드(1읽기/1쓰기 스레드) 지연: p95 5.1315 / 5.8294 / 6.1859 / 6.0249ms, p99 6.1395 / 6.425 / 7.3421 / 6.9022ms, 오류 0.
+- **H2 판정:** **채택** — 4개 시나리오 전건 장애 주입·자동 롤백·RPO=0·SHA-256 100%·불변식 PASS·RTO ≤ 5,000ms.
+
+### 9.4 E3 — SoftHSM2 vs 소프트웨어 ML-KEM-768 병목 비교 (환경 분리 표기)
+
+**(a) Windows 11 · PostgreSQL 16 풀 실행 — 소프트웨어 기준선만 (SoftHSM2 미탐지, 300회 반복)**
+
+| 측정 항목 | n | mean (µs) | p50 (µs) | p95 (µs) | p99 (µs) | max (µs) |
+|---|---:|---:|---:|---:|---:|---:|
+| ML-KEM-768 DEK wrap (SW) | 300 | 110.2 | **96.3** | 162.8 | 202.3 | 387.7 |
+| ML-KEM-768 DEK unwrap (SW) | 300 | 272.5 | **245.9** | 375.8 | 451.2 | 540.7 |
+
+- 키스토어 생성 48.559ms, SW wrap+unwrap 합산 5,226.4 ops/s, 미니 백필(16건) 63.523ms · **251.88 rec/s** · 검증 16/16.
+- `softhsm2.available=false` (사유: PKCS#11 모듈/`softhsm2-util` 미발견), `comparison={}`, `h3.accepted=null` → 이 호스트 실행만으로는 H3 판정 불가.
+
+**(b) Linux x86_64 · SQLite WAL 기준선 — SoftHSM2 실토큰 실측 (80회 반복, 40회 왕복)**
+
+| 측정 항목 | n | mean (µs) | p50 (µs) | p95 (µs) | p99 (µs) | max (µs) |
+|---|---:|---:|---:|---:|---:|---:|
+| ML-KEM-768 DEK wrap (SW, scrypt 키스토어) | 80 | 69.9 | **65.4** | 74.0 | 164.3 | 304.0 |
+| ML-KEM-768 DEK unwrap (SW) | 80 | 143.4 | **140.6** | 163.9 | 187.1 | 187.9 |
+| SoftHSM2 키스토어 unlock (마스터 KEK 1회 언실) | 20 | 1,371.7 | **1,367.6** | 1,492.8 | 1,670.8 | 1,715.3 |
+| ML-KEM-768 DEK wrap (HSM-봉인 키스토어) | 80 | 70.5 | 65.8 | 80.6 | 144.4 | 327.9 |
+| ML-KEM-768 DEK unwrap (HSM-봉인 키스토어) | 80 | 139.6 | 137.7 | 148.6 | 190.7 | 224.6 |
+| PKCS#11 토큰 AES-GCM encrypt | 40 | 38.8 | 31.3 | 40.4 | 192.9 | 286.5 |
+| PKCS#11 토큰 AES-GCM decrypt | 40 | 32.7 | 31.6 | 34.1 | 52.0 | 61.9 |
+| PKCS#11 토큰 AES-GCM 왕복(enc+dec) | 40 | 71.5 | **63.0** | 76.8 | 243.9 | 348.4 |
+
+- 토큰 초기화 20.618ms, HSM-봉인 키스토어 생성 87.584ms; SW 결합 9,375.1 ops/s vs HSM-봉인 키스토어 9,518.9 ops/s; 미니 백필(16건) SW 53.983ms · **296.39 rec/s** vs HSM-봉인 50.036ms · **319.77 rec/s** (각 verified 16/16).
+- 비율(짝지은 스모크 실행): **토큰 AES-GCM 왕복 / SW ML-KEM wrap p50 = 0.96×**(63.0 / 65.4), **키스토어 unlock / SW ML-KEM wrap p50 = 20.91×**(1,367.6 / 65.4).
+- **H3 판정:** **기각(observed_ratio 0.96 < threshold 3.0) · 재정의** — 본 엔진은 레코드마다 HSM 왕복을 하지 않는다. 마스터 KEK(L0)를 세션 언락 시 SoftHSM2 AES-GCM으로 1회 언실하고, 레코드별 ML-KEM-768 DEK 랩/언랩(L1 키)은 프로세스 메모리에 상주한 마스터 키로 소프트웨어에서 수행한다(`LocalKeyManager` 구조). 따라서 “레코드당 HSM 연산이 병목이 된다”는 H3의 전제 자체가 이 아키텍처에서는 성립하지 않으며, 병목은 **세션 언락 1회(20.91×)와 상주 키의 메모리 위험·키 회전 단위**로 이동한다. H3는 기각으로 솔직히 보고하고, 논문에서는 이를 “HSM 병목 제거 아키텍처의 대가와 전제(SoftHSM2는 소프트 토큰; 실제 하드웨어 HSM에서는 토큰 왕복·세션 비용이 달라질 수 있음)”로 논의한다.
+
+### 9.5 E4 — 상태 전이 전수 모델 체킹 (BFS)
+
+| 지표 | 본실험(PG 풀) | 기준선(Linux 스모크) |
+|---|---:|---:|
+| 탐색 상태 수 | **128** | 128 |
+| 탐색 전이 시도 수 | **1,152** | 1,152 |
+| 최대 깊이 | 11 | 11 |
+| **`unreadable_states`** | **0** | 0 |
+| `invariant_violations` | **0** | 0 |
+| 허용 전이 7개 탐색(`all_edges_covered`) | true (누락 0) | true |
+| 가드 차단 총계 | **732** | 732 |
+| 봉인 상태 수 / 흡수 상태(S4) 수 | 36 / 18 | 36 / 18 |
+| 행 원형 상한(`row_archetype_bound`) | 2 | 2 |
+| 어블레이션 `unreadable_states` | **48** | 48 |
+| 어블레이션 `invariant_violations` | **724** | 724 |
+| 실행 시간(ms) | 78.808 | 60.351 |
+
+- 가드 차단 세부: `BACKFILL_STEP` 112 · `SEAL` 122 · `ROLLBACK` 64 · `CRASH` 64 · `HSM_TIMEOUT` 100 · `INJECT_VERIFY_FAIL` 114 · `SHRED_ATTEMPT` 110 · `ADVANCE` 46.
+- 어블레이션 반례: 상태 S4에 `legacy_only:1` 행, 경로 `WRITE->S0 → ADVANCE->S1 → ADVANCE->S2 → ADVANCE->S3 → ADVANCE->S4` → 가드 제거 시 복호화 불가 상태 도달 가능(`guard_necessary=true`).
+- **H4 판정:** **채택** — `unreadable_states=0`, `invariant_violations=0`, 7/7 전이 탐색, 어블레이션 `unreadable_states=48 > 0`.
+
+### 9.6 한계와 투고 전 보강 목록
+
+1. **반복 수:** 두 JSON 모두 프로필별 1회 실행이다. 투고본에는 ≥5회 반복의 중앙값·IQR(또는 신뢰구간)이 필요하다(특히 S0 표본 1,260 ops의 p99 30.76ms는 소표본 꼬리 영향).
+2. **E3 환경 분리:** SoftHSM2 실측은 Linux 4-CPU SQLite 스모크(80회)에서만 확보했고 Windows 풀 실행에서는 미탐지였다. 동일 호스트에서 SoftHSM2를 켜고 `--experiments E3 --e3-iterations 300`으로 재측정하면 H3 기술통계의 짝지음 표를 통일할 수 있다.
+3. **하드웨어 HSM:** SoftHSM2는 호스트 CPU를 쓰는 소프트웨어 토큰이다. 실제 PKCS#11 하드웨어 HSM(벤더 장비)에서 언락·왕복 비용과 레코드당 연산 강제 아키텍처 비교가 필요하다.
+4. **단일 노드·합성 데이터:** 단일 노드 PostgreSQL 16 + 합성 레코드(96~384B). 다중 노드·복제 DB, 대용량 레코드/LOB, 실부하 trace는 향후 과제.
+5. **추상 모델 유계성:** E4는 행 원형별 다중도 0..2로 유계한 128상태 추상화의 전수 탐색이며 무한 상태 공간의 정리 증명은 아니다. TLA+/LTS 명세 대조는 §3의 향후 과제.
+6. **수치 고정:** 논문·표의 모든 수치는 `pg_full_results.json`·`baseline_smoke_results.json`에서 읽은 값만 사용하고, 재현성 봉인은 `paper/zero_downtime_q1/repro_manifest.json`(코드·스크립트·테스트·결과 JSON SHA-256, 실행 명령, 환경 메타)에 기록한다.
 
 ---
 
@@ -281,4 +405,4 @@ docker compose -f C:\work\qmigrate_poc\docker\docker-compose.yml down
 - **E2:** 4개 시나리오(크래시 25/50/75%, HSM 타임아웃 50%) 모두 PASS. 체크포인트 12/48·24/48·36/48·24/48, 자동 롤백 S2→S1, 검증 80/80·101/101·117/117·109/109(SHA-256 100%), RPO 손실 0, 롤백 단독 41.7·41.3·49.0·43.5ms, RTO 105.3·113.6·126.5·113.5ms(최대 126.53ms, 평균 114.74ms), H2 합격.
 - **E3:** SW ML-KEM-768 wrap p50 65.4µs / unwrap p50 140.6µs; SoftHSM2 키스토어 unlock p50 1,367.6µs(≈20.9×), 토큰 AES-GCM 암 31.3µs·복 31.6µs·왕복 63.0µs(≈0.96×), 미니 백필 SW 296.4 rec/s vs HSM-봉인 319.8 rec/s → **H3 기각(비율 0.96× < 3× 기준)**.
 - **E4:** 128개 상태·1,152개 전이 탐색, `unreadable_states=0`, `invariant_violations=0`, 모든 전이(7개) 탐색, 가드 차단 732회; 가드 제거 어블레이션에서 `unreadable_states=48`(가드 필요성 입증) → H4 합격.
-- 원본: `paper/zero_downtime_q1/baseline_smoke_results.json` (실행 환경 로그 경로 포함, PC/PostgreSQL 본실험으로 대체 예정).
+- 원본: `paper/zero_downtime_q1/baseline_smoke_results.json` (민감정보 점검 결과 로컬 경로·호스트명·자격증명 없음 확인; E3 HSM 실측의 출처로 유지).

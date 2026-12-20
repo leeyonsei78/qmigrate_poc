@@ -1,0 +1,298 @@
+{
+  "manifest_version": "1.0",
+  "schema": "qmigrate-zero-downtime-q1/repro-manifest/1",
+  "title": "Removing Operational Barriers to Post-Quantum Migration: Formalized Zero-Downtime, Rollback-Safe Key Transition for Enterprise Databases and HSMs",
+  "target_journal": "Computers & Security (COSE), Elsevier",
+  "author": {
+    "name": "Jong-Jae Lee",
+    "affiliation": "Independent Researcher",
+    "orcid": "0009-0001-2693-1482"
+  },
+  "captured_at_utc": "2026-12-20T09:03:44Z",
+  "repository": "leeyonsei78/qmigrate-poc",
+  "branch": "exp/zero-downtime-q1",
+  "base_commit_before_manuscript": "d6e96398c5333bf0da637658a665dfbc09c26680",
+  "seed": 20261220,
+  "environment": {
+    "primary_full_run": {
+      "results_file": "paper/zero_downtime_q1/pg_full_results.json",
+      "profile": "full",
+      "backend": "postgresql",
+      "dsn_hint_masked": "postgresql://***@localhost:5432/qmigrate",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "python": "3.13.3",
+      "cryptography": "51.0.1",
+      "kem_backend": {
+        "backend": "cryptography-native",
+        "cryptography_version": "51.0.1",
+        "mlkem_native_available": true,
+        "kyber_py_available": true
+      },
+      "seed": 20261220,
+      "started_at": "2026-12-20T17:52:56+0900",
+      "finished_at": "2026-12-20T17:55:24+0900",
+      "database_image": "postgres:16-alpine (docker/docker-compose.yml, synchronous_commit=on)",
+      "experiments": {
+        "E1": "concurrent workload + online backfill/cutover/seal/shred (full profile)",
+        "E2": "crash 25/50/75% + HSM timeout 50% (full profile)",
+        "E3": "software ML-KEM-768 baseline only; SoftHSM2 not detected (available=false, h3.accepted=null)",
+        "E4": "bounded BFS model check + guard ablation"
+      }
+    },
+    "baseline_smoke_run": {
+      "results_file": "paper/zero_downtime_q1/baseline_smoke_results.json",
+      "profile": "smoke",
+      "backend": "sqlite-wal",
+      "platform": "Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "cpu_count": 4,
+      "python": "3.12.16",
+      "cryptography": "50.0.2",
+      "kem_backend": {
+        "backend": "cryptography-native",
+        "cryptography_version": "50.0.2",
+        "mlkem_native_available": true,
+        "kyber_py_available": true
+      },
+      "seed": 20261220,
+      "started_at": "2026-12-20T16:35:40+0900",
+      "finished_at": "2026-12-20T16:35:45+0900",
+      "softhsm2_available": true,
+      "experiments": {
+        "E1": "smoke-level functional confirmation (SQLite WAL)",
+        "E2": "smoke-level fault scenarios (SQLite WAL)",
+        "E3": "SoftHSM2 PKCS#11 token + software ML-KEM-768 comparison (80 iterations, 40 round-trips) — source of the E3 HSM measurements",
+        "E4": "bounded BFS model check + guard ablation"
+      }
+    }
+  },
+  "run_commands": [
+    {
+      "id": "pg_full",
+      "cwd": "poc/",
+      "precondition": "docker compose -f docker/docker-compose.yml up -d  (postgres:16-alpine, healthy on localhost:5432/qmigrate)",
+      "command": "python scripts\\run_zero_downtime_e1_e4.py --dsn \"postgresql://qmigrate:<local-experiment-password>@localhost:5432/qmigrate\" --profile full --out out\\zero_downtime\\pg_full_results.json",
+      "postcondition": "docker compose -f docker/docker-compose.yml down",
+      "output": "paper/zero_downtime_q1/pg_full_results.json"
+    },
+    {
+      "id": "baseline_smoke",
+      "cwd": "poc/",
+      "precondition": "SoftHSM2 available via QMIGRATE_SOFTHSM2_UTIL and QMIGRATE_PKCS11_MODULE for the E3 HSM portion",
+      "command": "python3 scripts/run_zero_downtime_e1_e4.py --profile smoke --out out/zero_downtime/smoke_results.json",
+      "output": "paper/zero_downtime_q1/baseline_smoke_results.json"
+    },
+    {
+      "id": "tests",
+      "cwd": "poc/",
+      "command": "python -m pytest -q",
+      "note": "pytest suite including poc/tests/test_zero_downtime.py (PostgreSQL optional test skipped unless QMIGRATE_TEST_DSN is set)"
+    }
+  ],
+  "code_artifacts": {
+    "poc/src/zero_downtime/__init__.py": {
+      "sha256": "7995990b169486140b1c5fe29bda3b8fae460e26e597ef6dd02abcc736ab7e3f",
+      "bytes": 2075,
+      "lines": 85
+    },
+    "poc/src/zero_downtime/state_machine.py": {
+      "sha256": "0f63af2ffe1161fcb956722d1804ec2d84a9f47bbf925d0f6ce24dae9cfa46e9",
+      "bytes": 22704,
+      "lines": 625
+    },
+    "poc/src/zero_downtime/storage.py": {
+      "sha256": "20124dabc0e695cc34f034a842ab92599882f7413e53bf9c1d0d6c5d41250a51",
+      "bytes": 31616,
+      "lines": 865
+    },
+    "poc/src/zero_downtime/engine.py": {
+      "sha256": "1afda4ee42d088890754a71d4440cf8ec73c4331c37391ffa4634cfb53a01607",
+      "bytes": 49954,
+      "lines": 1185
+    },
+    "poc/src/zero_downtime/fault_injection.py": {
+      "sha256": "f33b2567e813c18474c6682def9bc2dc07b3aa924af801a0d3c2a4cf95f9de33",
+      "bytes": 12581,
+      "lines": 328
+    },
+    "poc/src/zero_downtime/model_checker.py": {
+      "sha256": "cc11fab2a3366d51cbd73b547abb1adaf70294cb24110ab271d41cc097781b37",
+      "bytes": 16227,
+      "lines": 420
+    },
+    "poc/src/key_manager.py": {
+      "sha256": "e4d5ee716f078deda617aa7ad36b72bb380280459d22445d81d2176efd71e841",
+      "bytes": 34735,
+      "lines": 861
+    },
+    "poc/src/envelope.py": {
+      "sha256": "8f63f343c9a1c8dbe530c8082cb113103bdd1aaa70de740d495e5691b05ec435",
+      "bytes": 15288,
+      "lines": 367
+    },
+    "poc/src/kem.py": {
+      "sha256": "22192c6764d1c83de3158aed1c86acbd7aa630ddb2476688511cafb08b4efb93",
+      "bytes": 5034,
+      "lines": 131
+    },
+    "poc/src/app_crypto.py": {
+      "sha256": "19e3c54f6edca310840437e083328ac137a7418e8b46cb462abb4f1e1b26b6dc",
+      "bytes": 13600,
+      "lines": 342
+    },
+    "poc/src/audit_log.py": {
+      "sha256": "bc283fbecf496ffd46a997eb17c9db2fef20e4e659adaef84e4394d23cc916c5",
+      "bytes": 3039,
+      "lines": 81
+    },
+    "poc/src/zeroize.py": {
+      "sha256": "2dffb6382572ef06ff890347f23f089b12c60ec5d722edf7c3667c456ea46a90",
+      "bytes": 1726,
+      "lines": 53
+    },
+    "poc/scripts/run_zero_downtime_e1_e4.py": {
+      "sha256": "2a5e5fa1583e924d07657f41e5d00b3f2d14fd221bdf6367ef15ce40ffe072a6",
+      "bytes": 32714,
+      "lines": 840
+    },
+    "poc/tests/test_zero_downtime.py": {
+      "sha256": "2920f2c8d7333387192a30a2d34a27ecd03d9f9f91d3540fcae17e418ab7d4ae",
+      "bytes": 24184,
+      "lines": 599
+    },
+    "docker/docker-compose.yml": {
+      "sha256": "d08b8a306a381733ecb86e322c62016349a1ef88e2c6ecea9dce98a9af809f04",
+      "bytes": 1303,
+      "lines": 44
+    }
+  },
+  "result_artifacts": {
+    "paper/zero_downtime_q1/pg_full_results.json": {
+      "sha256": "2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af",
+      "bytes": 27233,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/baseline_smoke_results.json": {
+      "sha256": "244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48",
+      "bytes": 29359,
+      "lines": 1022
+    }
+  },
+  "document_artifacts": {
+    "paper/zero_downtime_q1/PLAN.md": {
+      "sha256": "7d465585cd1c5324e5f3ee90b62e88520161b64f7861b47ee453b927c59c7b7c",
+      "bytes": 49080,
+      "lines": 408
+    },
+    "paper/zero_downtime_q1/manuscript_cose.md": {
+      "sha256": "0aa1b1d2ee5efb6fd70fa7a5e52e62ed9c9dc88f3ca38026b550505dcea6ed6b",
+      "bytes": 71567,
+      "lines": 559
+    },
+    "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
+      "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
+      "bytes": 9638,
+      "lines": 177
+    }
+  },
+  "hypothesis_verdicts": {
+    "H1": {
+      "claim": "Zero-downtime online backfill: error_rate == 0 and backfill-phase S2 tail latency within max(2x S0, S0+5ms); final SHA-256 100%",
+      "accepted": true,
+      "observed": {
+        "error_rate": 0.0,
+        "S0_p95_ms": 6.4651,
+        "S2_p95_ms": 10.0993,
+        "S2_over_S0_p95_ratio": 1.562,
+        "S2_over_S0_p99_ratio": 0.395,
+        "limit_S2_p95_ms": 12.9302,
+        "limit_S2_p99_ms": 61.52,
+        "total_ops": 150640,
+        "errors": 0,
+        "final_verify": "9641/9641"
+      },
+      "source": "pg_full_results.json (E1.h1); baseline_smoke_results.json (E1.h1 accepted, smoke)"
+    },
+    "H2": {
+      "claim": "Rollback-safe, RPO=0 within 5000 ms: all fault scenarios injected, automatic S2->S1 rollback, rpo_lost_records == 0, SHA-256 100%, invariants PASS",
+      "accepted": true,
+      "observed": {
+        "scenarios_run": 4,
+        "all_passed": true,
+        "max_rpo_lost_records": 0,
+        "min_rpo_lost_records": 0,
+        "max_rto_ms": 793.534,
+        "mean_rto_ms": 728.153,
+        "max_rollback_ms": 68.001
+      },
+      "source": "pg_full_results.json (E2.h2); baseline_smoke_results.json (E2.h2 accepted, smoke)"
+    },
+    "H3": {
+      "claim": "HSM round-trip bottleneck: token AES-GCM round-trip p50 >= 3x software ML-KEM-768 wrap p50",
+      "accepted": false,
+      "verdict": "rejected_and_redefined",
+      "observed_baseline_smoke_linux_softhsm2": {
+        "observed_ratio": 0.96,
+        "threshold_ratio": 3.0,
+        "token_aes_gcm_round_trip_p50_us": 63.0,
+        "sw_mlkem_wrap_p50_us": 65.4,
+        "keystore_unlock_p50_us": 1367.6,
+        "ratio_unlock_vs_sw_wrap": 20.91,
+        "sw_mini_backfill_records_per_sec": 296.39,
+        "hsm_sealed_mini_backfill_records_per_sec": 319.77
+      },
+      "observed_primary_full_windows": {
+        "softhsm2_available": false,
+        "reason": "SoftHSM2 PKCS#11 module or softhsm2-util not found; set QMIGRATE_PKCS11_MODULE and QMIGRATE_SOFTHSM2_UTIL to include E3 HSM data",
+        "h3_accepted": null,
+        "sw_mlkem_wrap_p50_us": 96.3,
+        "sw_mlkem_unwrap_p50_us": 245.9,
+        "sw_mini_backfill_records_per_sec": 251.88
+      },
+      "redefinition": "Architecture unseals the Master KEK once per session via SoftHSM2 AES-GCM and performs per-record ML-KEM-768 wrap/unwrap in process memory, so the per-operation HSM bottleneck does not materialize; the bottleneck moves to session unlock (p50 1367.6 us = 20.91x software ML-KEM-768 wrap) and residency of the unsealed master key.",
+      "source": "baseline_smoke_results.json (E3 softhsm2 + comparison + h3) for HSM data; pg_full_results.json (E3 sw only, h3 null) for the Windows software baseline"
+    },
+    "H4": {
+      "claim": "Formal safety: unreadable_states == 0, invariant_violations == 0, all_edges_covered, ablation.unreadable_states > 0",
+      "accepted": true,
+      "observed": {
+        "states_explored": 128,
+        "transitions_explored": 1152,
+        "max_depth": 11,
+        "unreadable_states": 0,
+        "invariant_violations": 0,
+        "all_edges_covered": true,
+        "blocked_transitions_total": 732,
+        "ablation_unreadable_states": 48,
+        "ablation_invariant_violations": 724,
+        "row_archetype_bound": 2
+      },
+      "source": "pg_full_results.json (E4); identical in baseline_smoke_results.json (E4)"
+    }
+  },
+  "sanitization": {
+    "checked_files": [
+      "paper/zero_downtime_q1/pg_full_results.json",
+      "paper/zero_downtime_q1/baseline_smoke_results.json"
+    ],
+    "patterns_searched": [
+      "hostnames",
+      "local paths (C:\\Users\\..., /home/..., /Users/...)",
+      "email addresses",
+      "passwords/passphrases",
+      "usernames in DSN"
+    ],
+    "findings": "none",
+    "dsn_hint_pg_full": "postgresql://***@localhost:5432/qmigrate",
+    "credentials_masked": true,
+    "measured_values_modified": false,
+    "note": "meta fields retain only anonymized platform strings (OS version, machine architecture, CPU count, Python/cryptography versions, seed, timestamps). All record plaintexts are deterministic synthetic strings."
+  },
+  "notes": [
+    "Environment separation: primary full run = Windows 11 / PostgreSQL 16 / profile full (E1, E2, E4 + E3 software baseline); baseline smoke run = Linux x86_64 / SQLite WAL / profile smoke (E3 SoftHSM2 measurements). Ratios in E3 are paired within the Linux baseline run only.",
+    "The manifest does not contain its own hash; integrity is anchored by the git commit on branch exp/zero-downtime-q1.",
+    "Each profile was executed once (single-run point estimates); repeated runs with median/IQR are listed as pre-submission reinforcements in manuscript Section 7.4."
+  ]
+}
