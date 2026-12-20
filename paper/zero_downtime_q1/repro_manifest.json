@@ -1,11 +1,11 @@
 {
   "manifest_version": "1.0",
   "schema": "qmigrate-zero-downtime-q1/repro-manifest/1",
-  "title": "Removing Operational Barriers to Post-Quantum Migration: Formalized Zero-Downtime, Rollback-Safe Key Transition for Enterprise Databases and HSMs",
+  "title": "Zero-downtime, rollback-safe key transition for live enterprise databases and HSMs",
   "target_journal": "Computers & Security (COSE), Elsevier",
   "author": {
-    "name": "Jong-Jae Lee",
-    "affiliation": "Independent Researcher",
+    "name": "Jongjae Lee",
+    "affiliation": "Independent Researcher, Seoul, Republic of Korea",
     "orcid": "0009-0001-2693-1482"
   },
   "captured_at_utc": "2026-12-20T09:38:30Z",
@@ -414,19 +414,34 @@
   },
   "document_artifacts": {
     "paper/zero_downtime_q1/PLAN.md": {
-      "sha256": "c385ca779b9b627a4cedb6c77b3ae04428871092e93312351cd0c3bb3f788292",
-      "bytes": 62559,
-      "lines": 488
+      "sha256": "49fdd1b1bb30b42a629df4117c89ea3e42cbf4917631b141dc293288627df6e2",
+      "bytes": 62961,
+      "lines": 490
     },
     "paper/zero_downtime_q1/manuscript_cose.md": {
-      "sha256": "696c5d4a65533f3f6074c02b03cacfabbffcb5d63a28cc95ffbe0a893f84e3e2",
-      "bytes": 96956,
-      "lines": 714
+      "sha256": "2b093079a5e5e95829da3a4dfb194594cd98157fc1f7ff090b858d957875f1e4",
+      "bytes": 75131,
+      "lines": 581
     },
     "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
       "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
       "bytes": 9638,
       "lines": 177
+    },
+    "paper/zero_downtime_q1/supplementary_cose.md": {
+      "sha256": "6d613f2100c64adcf5cb157e114e8a227233a2fe7bff6a5ad75926291d809e4e",
+      "bytes": 17416,
+      "lines": 186
+    },
+    "paper/zero_downtime_q1/highlights_cose.md": {
+      "sha256": "b07cf729caf387e31fc407c96ff6f29322e21726dc5d2264c0112771f3fb85dc",
+      "bytes": 374,
+      "lines": 7
+    },
+    "paper/zero_downtime_q1/cover_letter_cose.md": {
+      "sha256": "33007af75b5fa95434118397a308d0b9dd030643ec008919ef379019f47a0db5",
+      "bytes": 2484,
+      "lines": 23
     }
   },
   "hypothesis_verdicts": {
@@ -697,7 +712,8 @@
     "The manifest does not contain its own hash; integrity is anchored by the git commit on branch exp/zero-downtime-q1.",
     "Full-profile evaluation: five repeated runs with seeds 42-46 (repeats/pg_full_5x_summary.json; median/Q1/Q3/IQR; rounds_passed=5, all_rounds_passed=true; H1/H2/H4 accepted 5/5, H3 null 5/5 on Windows) are the headline results. The seed-20261220 single full run (pg_full_results.json) remains as the detailed reference artifact (per-phase tables, epoch evidence, fault-scenario table, E3 300-iteration software baseline); the Linux SoftHSM2 smoke baseline remains the sole HSM E3 measurement.",
     "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged.",
-    "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified."
+    "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified.",
+    "COSE re-scoping revision (2026-12-20, evening): after internal review (scope, pre-registered wording, format, length) the manuscript was repositioned as a database-operations/security-management paper. Title/keywords/abstract (245 words) revised; 'pre-registered' -> 'pre-specified' with smoke-stage disclosure; declarations (competing interests incl. Q-Migrate business plan, related manuscript, funding, CRediT, GenAI) added; detailed reference/5x tables moved to supplementary_cose.md (Tables S1-S6); main-text tables renumbered 1-12; new highlights_cose.md and cover_letter_cose.md. Measured values unchanged. Hashes refreshed for changed/new document artifacts; code and result artifact hashes untouched."
   ],
   "repeat_seeds": [
     42,

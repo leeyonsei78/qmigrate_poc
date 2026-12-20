@@ -20,7 +20,7 @@ Pipeline
      "Page X of Y" footer;
    - Times New Roman 11 pt body, black heading hierarchy, justified text,
      centred title/author block, hanging-indent reference list;
-   - all 18 tables: fixed layout, content-measured column widths that always sum
+   - all Markdown tables: fixed layout, content-measured column widths that always sum
      exactly to the text width (cannot overflow the margins), borders (top/bottom
      + header rule + light inner horizontal rules), light-grey shaded and repeated
      header row, cell padding, 9 pt table text (8.5 pt only for the 11-column
@@ -968,8 +968,9 @@ def set_core_properties(doc):
 def audit_docx(docx_path: Path, markdown_text: str, table_summary: list[dict]) -> list[str]:
     problems = []
     d = Document(str(docx_path))
-    if len(d.tables) != 18:
-        problems.append(f"expected 18 tables, found {len(d.tables)}")
+    md_tables = sum(1 for ln in markdown_text.split("\n") if ln.strip().startswith("|---"))
+    if len(d.tables) != md_tables:
+        problems.append(f"table count mismatch: docx {len(d.tables)} vs markdown {md_tables}")
     # widths must not exceed the text area
     for t in table_summary:
         if t["total_pt"] > TEXT_W_PT + 0.2:
@@ -1007,10 +1008,6 @@ def audit_docx(docx_path: Path, markdown_text: str, table_summary: list[dict]) -
     footer_xml = d.sections[0].footer._element.xml
     if "PAGE" not in footer_xml or "NUMPAGES" not in footer_xml:
         problems.append("footer PAGE/NUMPAGES field missing")
-    # verify the source manuscript was not needed to change: table count in md
-    md_tables = sum(1 for ln in markdown_text.split("\n") if ln.strip().startswith("|---"))
-    if md_tables != 18:
-        problems.append(f"markdown table count changed? {md_tables}")
     return problems
 
 
@@ -1059,7 +1056,7 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
             for pr in problems:
                 print("[audit] PROBLEM:", pr)
             raise SystemExit(1)
-        print("[audit] OK: 18 tables, line numbers, page-number footer, no markdown leftovers")
+        print(f"[audit] OK: {len(table_summary)} tables, line numbers, page-number footer, no markdown leftovers")
         return out
     finally:
         if tmp_ctx is not None:
