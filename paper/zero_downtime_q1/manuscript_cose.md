@@ -4,13 +4,13 @@
 
 **Target journal:** *Computers & Security* (COSE), Elsevier — subscription (hybrid) publication, no APC.
 
-**Draft status:** Q1 manuscript draft (COS E-targeted), based on the PostgreSQL 16 full-profile run and the Linux SoftHSM2 baseline recorded in `paper/zero_downtime_q1/pg_full_results.json` and `paper/zero_downtime_q1/baseline_smoke_results.json`. All numeric values below are copied verbatim from those two files; no value is estimated or rounded beyond the precision stored in the JSON. All standards, literature, and software documentation cited below were re-verified against publisher records (DOI/Crossref metadata or official documentation pages) in the pre-submission reference check; every reference carries its identifier (DOI or URL) and no placeholder citations remain.
+**Draft status:** Q1 manuscript draft (COS E-targeted), based on five repeated PostgreSQL 16 full-profile runs (seeds 42–46; median/IQR in `paper/zero_downtime_q1/repeats/pg_full_5x_summary.json`), the single reference full-profile run and the Linux SoftHSM2 baseline recorded in `paper/zero_downtime_q1/pg_full_results.json` and `paper/zero_downtime_q1/baseline_smoke_results.json`. Headline results (Abstract, Section 6) are five-run medians with interquartile ranges (IQR) from the summary; the single full run (`pg_full_results.json`, seed 20261220) is kept as the detailed reference artifact (per-phase breakdown, epoch evidence, fault-scenario table, E3 software baseline). All numeric values below are copied verbatim from those files; no value is estimated or rounded beyond the precision stored in the JSON. All standards, literature, and software documentation cited below were re-verified against publisher records (DOI/Crossref metadata or official documentation pages) in the pre-submission reference check; every reference carries its identifier (DOI or URL) and no placeholder citations remain.
 
 ---
 
 ## Abstract
 
-Enterprises are advised to migrate long-lived encrypted data to post-quantum cryptography (PQC) well before harvest-now-decrypt-later risk materializes, yet most production databases remain on classical envelopes. The dominant barrier is operational rather than algorithmic: operators cannot stop live traffic, cannot guarantee that a failed migration is recoverable without data loss, and cannot demonstrate to auditors that every intermediate state preserves decryptability. This paper treats live PQC key transition as an unresolved consistency and recovery problem at the intersection of enterprise databases and hardware security modules (HSMs). We formalize zero-downtime transition as a five-state machine (S0 Legacy → S1 Dual-Write/Legacy-Read → S2 Backfill and Dual-Read Verify → S3 Cutover and Epoch Seal → S4 Legacy-Key Crypto-Shred) with explicit guard predicates, rollback edges, a SHA-256 epoch-seal digest, five safety invariants, and three liveness conditions. We implement the Q-Migrate v2 engine over PostgreSQL 16 and a PKCS#11/SoftHSM2 key store, with a checkpointed ML-KEM-768 backfill worker, conditional dual-write updates, and automatic post-fault rollback. In a full-profile run on Windows 11 with PostgreSQL 16, live read/write traffic (150,640 operations; four readers and four writers) completed with zero errors while backfill ran; tail latency during backfill stayed at 1.562× the S0 p95 baseline (limit 2×), and all 9,641 committed records verified by SHA-256. Four injected-fault scenarios (crashes at 25/50/75% backfill progress and an HSM timeout at 50%) recovered by automatic rollback to S1 with RPO=0 in at most 793.534 ms. Exhaustive BFS over an abstract state space that executes the production guards explored 128 states with zero unreadable states and full edge coverage; bypassing the guards exposed 48 unreadable states. A pre-registered HSM-bottleneck hypothesis was rejected and redefined: the engine unseals the master KEK once per session via SoftHSM2 AES-GCM (p50 1,367.6 µs, 20.91× a software ML-KEM-768 wrap of 65.4 µs), whereas per-record ML-KEM operations run in process memory. All artifacts, manifests, and threats to validity are reported for reproduction.
+Enterprises are advised to migrate long-lived encrypted data to post-quantum cryptography (PQC) well before harvest-now-decrypt-later risk materializes, yet most production databases remain on classical envelopes. The dominant barrier is operational rather than algorithmic: operators cannot stop live traffic, cannot guarantee that a failed migration is recoverable without data loss, and cannot demonstrate to auditors that every intermediate state preserves decryptability. This paper treats live PQC key transition as an unresolved consistency and recovery problem at the intersection of enterprise databases and hardware security modules (HSMs). We formalize zero-downtime transition as a five-state machine (S0 Legacy → S1 Dual-Write/Legacy-Read → S2 Backfill and Dual-Read Verify → S3 Cutover and Epoch Seal → S4 Legacy-Key Crypto-Shred) with explicit guard predicates, rollback edges, a SHA-256 epoch-seal digest, five safety invariants, and three liveness conditions. We implement the Q-Migrate v2 engine over PostgreSQL 16 and a PKCS#11/SoftHSM2 key store, with a checkpointed ML-KEM-768 backfill worker, conditional dual-write updates, and automatic post-fault rollback. Across five repeated full-profile runs on Windows 11 with PostgreSQL 16 (seeds 42–46), live read/write traffic (median 151,548 operations per run, IQR 934; four readers and four writers) completed with zero errors in every run while backfill ran; tail latency during backfill stayed at a median 1.575× the S0 p95 baseline (IQR 0.109; pre-registered limit 2×), and every committed record (median 9,623, IQR 20) verified by SHA-256 with zero mismatches. Four injected-fault scenarios (crashes at 25/50/75% backfill progress and an HSM timeout at 50%) recovered in all five repeats by automatic rollback to S1 with RPO=0, at a median maximum RTO of 574.957 ms (IQR 35.267; worst 681.732 ms). Exhaustive BFS over an abstract state space that executes the production guards explored 128 states with zero unreadable states and full edge coverage in every repeat; bypassing the guards exposed 48 unreadable states. A pre-registered HSM-bottleneck hypothesis was rejected and redefined: the engine unseals the master KEK once per session via SoftHSM2 AES-GCM (p50 1,367.6 µs, 20.91× a software ML-KEM-768 wrap of 65.4 µs), whereas per-record ML-KEM operations run in process memory; across the five repeats the Windows software baseline was a median wrap p50 of 66.0 µs (IQR 3.4 µs) and unwrap p50 of 182.3 µs (IQR 7.2 µs), with SoftHSM2 unavailable on that host in 5/5 runs. All artifacts, manifests, and threats to validity are reported for reproduction.
 
 **Keywords:** post-quantum cryptography; ML-KEM-768; cryptographic migration; zero-downtime deployment; rollback safety; hardware security module; PKCS#11; envelope encryption; formal verification; model checking; operational security management.
 
@@ -48,7 +48,7 @@ The gap is therefore the **joint** problem: concurrent reads/writes and a backfi
 | Manual key rotation / envelope SDKs | Steady-state rotation | ○ (per-record backfill not modeled) | ◐ | ○ | ◐ | ◐ |
 | Formal analysis of key-management protocols | Abstract correctness | ○ | ○ | ● (abstract model) | ○ | ○ |
 | Online schema/data migration tools | Backfill under traffic | ● (schema, not crypto) | ◐ | ○ | ○ | ○ |
-| **This work (Q-Migrate v2)** | **Operational PQC transition** | **● E1: 150,640 live ops, 0 errors, 1.562× p95** | **● E2: 4 fault scenarios, RPO=0, max RTO 793.534 ms** | **● E4: production guards, 128 states, 0 unreadable, ablation 48** | **● E3: unlock 20.91× vs per-op 0.96×; H3 rejected and redefined** | **● sealed epoch, SHA-256 digest, hash-chained audit, S4 absorbing** |
+| **This work (Q-Migrate v2)** | **Operational PQC transition** | **● E1: 151,548 median live ops (5×), 0 errors, 1.575× p95 (IQR 0.109)** | **● E2: 4 fault scenarios, RPO=0, median max RTO 574.957 ms (IQR 35.267)** | **● E4: production guards, 128 states, 0 unreadable, ablation 48** | **● E3: unlock 20.91× vs per-op 0.96×; H3 rejected and redefined** | **● sealed epoch, SHA-256 digest, hash-chained audit, S4 absorbing** |
 
 ### 1.3 Research questions and pre-registered hypotheses
 
@@ -63,7 +63,7 @@ We ask four questions, each tied to a hypothesis that was fixed before the Postg
 
 - **C1 — Formalized transition state machine.** A five-state model S0–S4 with state-dependent read/write modes, explicit guard predicates, rollback edges, an epoch-seal digest, five safety invariants (INV-1–INV-5), and three liveness conditions (L-1–L-3). The same Python guard functions run in production and in the model checker.
 - **C2 — Zero-downtime online transition engine.** Q-Migrate v2 executes live reads and writes concurrently with a checkpointed ML-KEM-768 backfill worker; writes and reads switch mode atomically by state, and backfill uses a conditional `set_pqc_if_missing` update so concurrent dual-writes and the backfill worker never clobber each other.
-- **C3 — Fault-injection rollback guarantee.** Crashes at 25/50/75% backfill progress and an HSM timeout at 50% are injected; after process re-open, the engine automatically rolls back (S2→S1) with RPO=0 and 100% SHA-256 verification. Measured on PostgreSQL 16: max RTO 793.534 ms.
+- **C3 — Fault-injection rollback guarantee.** Crashes at 25/50/75% backfill progress and an HSM timeout at 50% are injected; after process re-open, the engine automatically rolls back (S2→S1) with RPO=0 and 100% SHA-256 verification. Measured on PostgreSQL 16 across five repeats (seeds 42–46): median max RTO 574.957 ms (IQR 35.267; worst 681.732 ms).
 - **C4 — Exhaustive model checking against production guards.** A bounded abstraction of rows (archetypes bounded to multiplicity 2) is explored by BFS over nine events; `unreadable_states = 0`, all seven edges covered; guard ablation yields 48 unreadable states.
 - **C5 — HSM residency characterization and hypothesis redefinition.** SoftHSM2 vs. software ML-KEM-768 measurements show that the per-operation HSM-round-trip bottleneck does not appear in the one-time-unlock architecture (token AES-GCM round-trip p50 63.0 µs vs. SW ML-KEM wrap p50 65.4 µs, 0.96× < 3× threshold); the bottleneck moves to session unlock (p50 1,367.6 µs, 20.91×).
 
@@ -271,22 +271,83 @@ The E4 checker builds a finite abstraction `ModelState(phase, sealed, seal_diges
 
 ### 6.1 Experimental environments and separation of measurements
 
-Two runs provide the numbers in this paper, and they are deliberately kept separate (Table 5). The **primary full run** executed the `full` profile against PostgreSQL 16 on Windows 11 with 12 logical CPUs; it yields E1, E2, E4, and the software baseline of E3. The **baseline smoke run** executed the `smoke` profile against SQLite WAL on Linux with 4 CPUs; it yields the SoftHSM2 E3 measurements (the Windows host did not have the SoftHSM2 module available, so its E3 records `softhsm2.available=false` and `h3.accepted=null`). Both runs use seed 20261220, ML-KEM-768 via the `cryptography` native backend (`cryptography-native`, `mlkem_native_available=true`), legacy RSA-2048-OAEP, AES-256-GCM payloads, synthetic plaintexts of 96–384 bytes, and batch size 128 for the E1 backfill.
+Two host environments provide the numbers in this paper, and they are deliberately kept separate (Table 5). The **primary full profile** was executed five times against PostgreSQL 16 on Windows 11 with 12 logical CPUs (seeds 42–46; `repeats/pg_full_5x_summary.json`), and once earlier as the seed-20261220 reference run (`pg_full_results.json`); E1, E2, E4, and the software baseline of E3 are reported as five-run medians with interquartile ranges (IQR), while the single reference run supplies the detailed per-phase breakdown, epoch evidence, fault-scenario table, and 300-iteration E3 software baseline. The **baseline smoke run** executed the `smoke` profile against SQLite WAL on Linux with 4 CPUs; it yields the SoftHSM2 E3 measurements (the Windows host did not have the SoftHSM2 module available, so every full-profile run records `softhsm2.available=false` and `h3.accepted=null`). All runs share ML-KEM-768 via the `cryptography` native backend (`cryptography-native`, `mlkem_native_available=true`), legacy RSA-2048-OAEP, AES-256-GCM payloads, synthetic plaintexts of 96–384 bytes, and batch size 128 for the E1 backfill. Throughout Section 6, five-repeat statistics follow linear-interpolation percentiles (NumPy default / R type 7: position = (n−1)·p/100; Q1 = p25, median = p50, Q3 = p75, IQR = Q3 − Q1) over n = 5 rounds, and missing/non-numeric values are excluded from a metric's statistics with their null count recorded.
 
 **Table 5. Experimental environments and scope of each run.**
 
 | Run | Host / OS | Storage backend | Profile | Python / cryptography | E1, E2, E4 | E3 HSM |
 |---|---|---|---|---|---|---|
-| **Full run (primary)** | Windows 11 (10.0.26300), AMD64, 12 CPUs | **PostgreSQL 16** (`postgres:16-alpine`, `synchronous_commit=on`) | `full` (2,000 records; 4 read + 4 write threads; 400 records for E2; 300 E3 iterations) | 3.13.3 / 51.0.1 | Measured (17:52:56–17:55:24 +0900, 2026-12-20) | Not detected (`available=false`); software baseline only |
+| **Full-profile repeats (primary, n = 5)** | Windows 11 (10.0.26300), AMD64, 12 CPUs | **PostgreSQL 16** (`postgres:16-alpine`, `synchronous_commit=on`) | `full`, seeds 42–46 (same configuration as the single run) | 3.13.3 / 51.0.1 | Five repeats (18:17:14–18:27:11 +0900, 2026-12-20); median/IQR in Tables 6a, 8a, 9a, 11a | Not detected in 5/5 (`available=false`, `h3.accepted=null`); software baseline only |
+| **Full run (reference single run, n = 1)** | Windows 11 (10.0.26300), AMD64, 12 CPUs | **PostgreSQL 16** (`postgres:16-alpine`, `synchronous_commit=on`) | `full`, seed 20261220 (2,000 records; 4 read + 4 write threads; 400 records for E2; 300 E3 iterations) | 3.13.3 / 51.0.1 | Measured (17:52:56–17:55:24 +0900, 2026-12-20); detailed per-phase, per-scenario and epoch evidence | Not detected (`available=false`); software baseline only |
 | **Baseline run (secondary)** | Linux 6.12.118 x86_64, 4 CPUs | SQLite WAL | `smoke` (120 records; 2+1 threads; 48 records for E2; 80 E3 iterations) | 3.12.16 / 50.0.2 | Smoke-level functional confirmation | **SoftHSM2 measured** (`libsofthsm2.so`, 80 iterations, 40 round-trips) |
 
-Each profile was executed once. We treat this as a single-run full-profile evaluation and list repeated runs with median/IQR among the pre-submission reinforcements (Section 7.4). E1/E2/E4 values below are from the PostgreSQL 16 full run; E3 HSM values are from the Linux baseline run and are labeled accordingly wherever they appear.
+**Relationship between the repeats and the single reference run.** The headline numbers for E1, E2, E3 (software baseline) and E4 are the median and IQR over the five PostgreSQL 16 full-profile repeats (seeds 42–46; `pg_full_5x_summary.json`, all 5/5 rounds passed: `rounds_passed=5`, `all_rounds_passed=true`, H1/H2/H4 accepted 5/5); the single seed-20261220 full run (`pg_full_results.json`) is retained as the reference artifact for the detailed per-phase, per-scenario and epoch evidence. E3 HSM values are from the Linux baseline run and are labeled accordingly wherever they appear.
 
 ### 6.2 E1 — Zero-downtime online backfill under concurrent traffic (PostgreSQL 16)
 
-**Setup.** 2,000 seed rows in S0 (legacy-only). Four reader and four writer threads started before S0 sampling; writers update seeded rows and insert a new record every seventh write; readers pick uniformly from the live record pool. A warm-up precedes S1; the workflow then executes S0→S1, dwell, S1→S2, `run_backfill(batch_size=128)`, S2 full verification, S2→S3, dwell, S3 full verification, seal, dwell, S3→S4, dwell, workload stop, and final full verification against the workload's expected hashes.
+**Setup.** 2,000 seed rows in S0 (legacy-only). Four reader and four writer threads started before S0 sampling; writers update seeded rows and insert a new record every seventh write; readers pick uniformly from the live record pool. A warm-up precedes S1; the workflow then executes S0→S1, dwell, S1→S2, `run_backfill(batch_size=128)`, S2 full verification, S2→S3, dwell, S3 full verification, seal, dwell, S3→S4, dwell, workload stop, and final full verification against the workload's expected hashes. The five-repeat headline is given first (Table 6a); the detailed per-phase and epoch evidence of the single seed-20261220 reference run follows (Tables 6–7).
 
-**Table 6. E1 workload by phase (PostgreSQL 16 full run, 110.0132 s window, 150,640 operations).**
+**Five-repeat headline (Table 6a).** All five repeats (seeds 42–46) passed E1 and H1 (5/5). Across the five runs the workload executed a median 151,548 operations (Q1 150,639, Q3 151,573, IQR 934; range 148,556–151,668) with zero errors and error rate 0.0 in every run, at a median 1,695.48 TPS (IQR 6.38) over an 89.2278 s window (IQR 0.6462). Tail latency during backfill stayed at a median 1.575× the S0 p95 baseline (Q1 1.487, Q3 1.596, IQR 0.109; range 1.388–1.604) against a median limit of 10.324 ms (IQR 0.4566), and the S2/S0 p99 ratio was a median 0.512× (IQR 0.015) against a median limit of 37.2374 ms (IQR 2.405). Backfill completed its cohort in every run (median 1,887 / 1,887 rows, IQR 2; `pending` 0 and `verify_fail` 0 in all five) at a median 110.37 rec/s (IQR 1.72), and final SHA-256 verification matched a median 9,623 / 9,623 records (IQR 20; range 9,419–9,641) with zero mismatches and zero errors in all five runs. The IQRs are narrow relative to the medians (e.g., total-ops IQR 934 or 0.6% of the median; S2/S0 p95-ratio IQR 0.109), showing that the single-run result is stable across seeds.
+
+**Table 6a. E1 five-repeat results — median, Q1, Q3, IQR, and range across seeds 42–46 (PostgreSQL 16 full profile, Windows 11, 12 CPUs; all 5/5 runs passed E1/H1 with zero errors).**
+
+| Metric | Median | Q1 | Q3 | IQR | Min–Max |
+|---|---:|---:|---:|---:|---:|
+| Total operations | 151,548 | 150,639 | 151,573 | 934 | 148,556–151,668 |
+| Reads | 98,186 | 97,137 | 98,296 | 1,159 | 96,607–98,302 |
+| Writes (= committed writes) | 53,372 | 53,246 | 53,387 | 141 | 51,949–53,502 |
+| Errors / error rate | 0 / 0.0 | 0 / 0.0 | 0 / 0.0 | 0 | 0 in all 5 |
+| Throughput (TPS) | 1,695.48 | 1,693.4 | 1,699.78 | 6.38 | 1,664.05–1,723.56 |
+| Workload window (s) | 89.2278 | 88.8472 | 89.4934 | 0.6462 | 86.1915–91.0871 |
+| Overall latency mean (ms) | 4.6859 | 4.672 | 4.6899 | 0.0179 | 4.6077–4.7727 |
+| Overall latency p50 (ms) | 4.3617 | 4.3285 | 4.386 | 0.0575 | 4.2736–4.4378 |
+| Overall latency p95 (ms) | 8.1472 | 8.1084 | 8.2393 | 0.1309 | 8.0815–8.3782 |
+| Overall latency p99 (ms) | 9.9732 | 9.8346 | 9.9738 | 0.1392 | 9.7522–10.1655 |
+| Overall latency max (ms) | 105.8556 | 54.058 | 115.9882 | 61.9302 | 51.2475–282.1304 |
+| S0 ops | 1,558 | 1,538 | 1,598 | 60 | 1,507–1,708 |
+| S0 p50 (ms) | 1.7242 | 1.6755 | 1.7242 | 0.0487 | 1.4885–1.7275 |
+| S0 p95 (ms) | 5.162 | 5.1297 | 5.358 | 0.2283 | 4.9749–5.7468 |
+| S0 p99 (ms) | 18.6187 | 18.4993 | 19.7018 | 1.2025 | 17.2903–22.2049 |
+| S1 p95 (ms) | 5.9113 | 5.7894 | 5.9443 | 0.1549 | 5.7465–6.2476 |
+| S2 ops | 101,117 | 100,387 | 101,169 | 782 | 99,367–101,212 |
+| S2 reads | 63,289 | 62,834 | 63,541 | 707 | 62,391–63,600 |
+| S2 writes | 37,576 | 37,553 | 37,612 | 59 | 36,976–37,880 |
+| S2 p50 (ms) | 4.5807 | 4.5518 | 4.6042 | 0.0524 | 4.5438–4.7026 |
+| S2 p95 (ms) | 7.9784 | 7.9684 | 8.1297 | 0.1613 | 7.94–8.2303 |
+| S2 p99 (ms) | 9.5803 | 9.5658 | 9.7823 | 0.2165 | 9.5362–9.9061 |
+| S2 max (ms) | 105.8556 | 31.2896 | 115.9882 | 84.6986 | 25.8263–282.1304 |
+| S3 unsealed p95 (ms) | 8.5246 | 8.4419 | 8.6886 | 0.2467 | 8.3777–8.7164 |
+| S3 sealed p95 (ms) | 6.9339 | 6.7735 | 7.0516 | 0.2781 | 6.7068–7.1105 |
+| S4 p95 (ms) | 6.7463 | 6.5542 | 6.7812 | 0.227 | 6.4675–7.0228 |
+| H1: S2/S0 p95 ratio | 1.575 | 1.487 | 1.596 | 0.109 | 1.388–1.604 |
+| H1: S2/S0 p99 ratio | 0.512 | 0.503 | 0.518 | 0.015 | 0.431–0.566 |
+| H1: S2 p95 limit (ms) | 10.324 | 10.2594 | 10.716 | 0.4566 | 9.9749–11.4936 |
+| H1: S2 p99 limit (ms) | 37.2374 | 36.9986 | 39.4036 | 2.405 | 34.5806–44.4098 |
+| Init (ms) | 6,352.207 | 6,293.781 | 6,443.322 | 149.541 | 6,272.014–6,517.673 |
+| Transition S1 (ms) | 17.691 | 16.197 | 18.041 | 1.844 | 15.976–19.03 |
+| Transition S2 (ms) | 15.259 | 15.14 | 16.435 | 1.295 | 14.612–17.081 |
+| Transition S3 (ms) | 19.331 | 18.06 | 20.491 | 2.431 | 17.42–21.004 |
+| S3 seal (ms) | 19.41 | 19.327 | 20.274 | 0.947 | 18.471–21.508 |
+| Transition S4 (ms) | 29.149 | 27.732 | 29.663 | 1.931 | 27.333–30.708 |
+| S2 backfill phase (ms) | 38,448.534 | 38,133.424 | 38,941.12 | 807.696 | 37,869.524–39,220.345 |
+| Backfill call elapsed (ms) | 38,433.359 | 38,118.781 | 38,925.829 | 807.048 | 37,853.057–39,203.045 |
+| Backfill cohort done / total | 1,887 / 1,887 | 1,885 / 1,885 | 1,887 / 1,887 | 2 | 1,879–1,890 |
+| Backfill pending / verify_fail | 0 / 0 | 0 / 0 | 0 / 0 | 0 | 0 in all 5 |
+| Backfill processed this run | 4,245 | 4,242 | 4,265 | 23 | 4,242–4,268 |
+| Skipped concurrent updates | 2,390 | 2,386 | 2,406 | 20 | 2,381–2,412 |
+| Backfill rate (rec/s) | 110.37 | 109.64 | 111.36 | 1.72 | 108.79–112.06 |
+| S2 dual-verify total / SHA-256 matches | 5,457 / 5,457 | 5,448 / 5,448 | 5,476 / 5,476 | 28 | 5,445–5,479 |
+| S2 dual-verify elapsed (ms) | 23,265.853 | 22,789.981 | 23,283.397 | 493.416 | 22,410.858–24,125.732 |
+| S3 PQC-primary verify total / matches | 7,477 / 7,477 | 7,469 / 7,469 | 7,479 / 7,479 | 10 | 7,387–7,517 |
+| S3 PQC-primary verify elapsed (ms) | 26,001.669 | 25,663.051 | 26,127.652 | 464.601 | 24,302.002–26,214.993 |
+| Final S4 PQC-only verify total / matches | 9,623 / 9,623 | 9,604 / 9,604 | 9,624 / 9,624 | 20 | 9,419–9,641 |
+| Final verify mismatch / error count | 0 / 0 | 0 / 0 | 0 / 0 | 0 | 0 in all 5 |
+| Final verify elapsed (ms) | 7,442.019 | 7,375.814 | 7,669.04 | 293.226 | 7,374.741–8,090.111 |
+| H1 verdict | Accepted (5/5) | — | — | — | — |
+
+**Reference single run (Tables 6–7).** The seed-20261220 reference run is reported in full in Tables 6–7; its total operations (150,640), S2/S0 p95 ratio (1.562×) and final verification (9,641/9,641) lie inside the repeat range, while its overall latency and backfill rate are slower than the repeat medians (overall mean 5.794 ms vs. median 4.6859 ms; backfill 88.37 rec/s vs. median 110.37 rec/s), so the five-run median is the headline and the reference run is used for the per-phase and epoch detail.
+
+**Table 6. E1 workload by phase — reference single run (PostgreSQL 16 full profile, seed 20261220, 110.0132 s window, 150,640 operations).**
 
 | Phase | Ops | Reads | Writes | approx TPS | p50 (ms) | p95 (ms) | p99 (ms) | max (ms) | Window (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -300,7 +361,7 @@ Each profile was executed once. We treat this as a single-run full-profile evalu
 
 Overall latency: mean 5.794 ms, p50 5.3848 ms, p95 10.2659 ms, p99 12.4988 ms, max 60.323 ms. Read-only: mean 4.4928, p95 7.4738, p99 9.2411, max 59.043 ms. Write-only: mean 8.1566, p95 11.6636, p99 13.8626, max 60.323 ms. Errors: 0 of 150,640 (error rate 0.0); 53,501 committed writes.
 
-**Table 7. E1 migration progress, verification, and epoch evidence (PostgreSQL 16 full run).**
+**Table 7. E1 migration progress, verification, and epoch evidence — reference single run (PostgreSQL 16, seed 20261220).**
 
 | Item | Value |
 |---|---|
@@ -317,11 +378,13 @@ Overall latency: mean 5.794 ms, p50 5.3848 ms, p95 10.2659 ms, p99 12.4988 ms, m
 
 **H1 evaluation.** The pre-registered criterion required error rate 0, S2 p95 ≤ max(2·S0 p95, S0 p95 + 5 ms) = max(2 × 6.4651, 6.4651 + 5) = 12.9302 ms, S2 p99 ≤ max(2 × 30.76, 30.76 + 5) = 61.52 ms, and 100% final verification. Observed: error rate 0.0; S2 p95 10.0993 ms = **1.562×** S0 p95 (≤ 2×); S2 p99 12.1382 ms = **0.395×** S0 p99 (≤ limit 61.52 ms); final verification 9,641/9,641. **H1 is accepted.** Note that the S0 p99 baseline (30.76 ms) rests on only 1,260 operations during the short warm-up window and is dominated by a 60.323 ms maximum; the S2 p99 is actually lower than the S0 p99, while the p95 ratio (1.562×) is the conservative indicator. The per-phase view also shows S3 unsealed at p95 10.6865 ms (still within the limit) and S3 sealed at 9.2621 ms, with the S3-sealed p99 of 39.4534 ms reflecting a small-sample tail (459 operations, max 45.5358 ms).
 
+**Five-repeat H1 result.** H1 was accepted in all five repeats (5/5): the S2/S0 p95 ratio was a median 1.575 (Q1 1.487, Q3 1.596, IQR 0.109; range 1.388–1.604) against a median limit of 10.324 ms (IQR 0.4566), the S2/S0 p99 ratio a median 0.512 (IQR 0.015) against a median limit of 37.2374 ms (IQR 2.405), the error rate 0.0 in 5/5, and the final verification a median 9,623 / 9,623 (IQR 20) with zero mismatches. **H1 is accepted (5/5).**
+
 ### 6.3 E2 — Fault injection and automatic rollback (PostgreSQL 16)
 
 **Setup.** 400 seed records per scenario; the engine enters S2, a small concurrent workload (one reader, one writer) is started, and the backfill worker runs with the fault injector. After the fault, the workload is stopped, its committed writes' hashes are captured, the engine is closed and re-opened, `recover_after_fault()` rolls back S2→S1, and `verify_all(expected_hashes)` checks every row (seeded + workload-committed).
 
-**Table 8. E2 fault-injection results (PostgreSQL 16, 400 records per scenario).**
+**Table 8. E2 fault-injection results — reference single run (PostgreSQL 16, seed 20261220, 400 records per scenario).**
 
 | Scenario | Fault injected | Progress at fault | Checkpoint at fault | Rollback path | Recovery rollback (ms) | Rollback incl. reopen (ms) | **RTO (ms)** | Verification | Committed writes / ops | RPO lost |
 |---|---|---|---:|---|---:|---:|---:|---|---:|---:|
@@ -334,11 +397,40 @@ Additional observations: fault detection latency was 867.253 ms, 1,925.595 ms, 3
 
 **H2 evaluation.** All scenarios met the pre-registered criterion (injected fault, automatic rollback to S1, RPO lost 0, SHA-256 100%, invariants PASS, RTO ≤ 5,000 ms). **H2 is accepted.**
 
+**Five-repeat headline (Table 8a).** All five repeats passed all four fault scenarios (4/4 per run; H2 accepted 5/5; `rounds_passed=5`), with RPO lost 0 (`max_rpo_lost_records=0`, `min_rpo_lost_records=0`), 100% SHA-256 verification and invariants PASS in every scenario of every repeat. The median per-repeat maximum RTO was 574.957 ms (Q1 564.788, Q3 600.055, IQR 35.267; range 561.738–681.732 ms), the median mean RTO was 555.533 ms (Q1 549.626, Q3 558.656, IQR 9.03), and the median maximum rollback-only time was 59.567 ms (Q1 57.895, Q3 60.688, IQR 2.793) — all far below the 5,000 ms bound.
+
+**Table 8a. E2 five-repeat results — median, Q1, Q3, IQR, and range across seeds 42–46 (PostgreSQL 16 full profile, 400 records per scenario; all 4/4 scenarios passed in every repeat, RPO lost 0).**
+
+| Scenario / metric | Median | Q1 | Q3 | IQR | Min–Max |
+|---|---:|---:|---:|---:|---:|
+| `crash_25` RTO (ms) | 516.759 | 510.711 | 525.369 | 14.658 | 508.396–558.994 |
+| `crash_25` rollback incl. reopen (ms) | 55.604 | 54.834 | 57.895 | 3.061 | 54.809–60.688 |
+| `crash_25` fault detection (ms) | 827.816 | 821.457 | 836.139 | 14.682 | 796.613–855.666 |
+| `crash_25` verification (SHA-256 matches / total) | 427 / 427 | 427 / 427 | 427 / 427 | 0 | 426–428 |
+| `crash_50` RTO (ms) | 545.753 | 539.119 | 546.302 | 7.183 | 537.692–582.81 |
+| `crash_50` rollback incl. reopen (ms) | 54.746 | 53.163 | 55.601 | 2.438 | 52.429–59.758 |
+| `crash_50` fault detection (ms) | 1,656.193 | 1,652.696 | 1,660.622 | 7.926 | 1,640.722–1,941.02 |
+| `crash_50` verification (SHA-256 matches / total) | 456 / 456 | 456 / 456 | 456 / 456 | 0 | 455–456 |
+| `crash_75` RTO (ms) | 574.957 | 561.738 | 600.055 | 38.317 | 559.229–602.142 |
+| `crash_75` rollback incl. reopen (ms) | 54.695 | 53.616 | 55.681 | 2.065 | 53.228–56.307 |
+| `crash_75` fault detection (ms) | 2,680.65 | 2,640.777 | 2,683.062 | 42.285 | 2,621.125–2,727.101 |
+| `crash_75` verification (SHA-256 matches / total) | 484 / 484 | 484 / 484 | 485 / 485 | 1 | 484–485 |
+| `hsm_timeout_50` RTO (ms) | 564.788 | 561.105 | 588.482 | 27.377 | 551.876–681.732 |
+| `hsm_timeout_50` rollback incl. reopen (ms) | 55.39 | 55.028 | 59.567 | 4.539 | 54.472–70.809 |
+| `hsm_timeout_50` fault detection (ms) | 1,670.462 | 1,642.733 | 1,689.715 | 46.982 | 1,621.586–1,706.428 |
+| `hsm_timeout_50` verification (SHA-256 matches / total) | 456 / 456 | 456 / 456 | 456 / 456 | 0 | 455–457 |
+| RPO lost records (all scenarios) | 0 | 0 | 0 | 0 | 0 in all 5 |
+| Max RTO per repeat (ms) | 574.957 | 564.788 | 600.055 | 35.267 | 561.738–681.732 |
+| Mean RTO per repeat (ms) | 555.533 | 549.626 | 558.656 | 9.03 | 544.827–595.861 |
+| Max rollback-only per repeat (ms) | 59.567 | 57.895 | 60.688 | 2.793 | 55.604–70.809 |
+| Scenarios run / passed | 4 / 4 | 4 / 4 | 4 / 4 | 0 | 4 / 4 in all 5 |
+| H2 verdict | Accepted (5/5) | — | — | — | — |
+
 ### 6.4 E3 — HSM vs. software ML-KEM-768: bottleneck location and hypothesis redefinition
 
 **Setup.** E3 measures (a) software ML-KEM-768 DEK wrap/unwrap from a passphrase-scrypt-sealed keystore, (b) SoftHSM2-sealed keystore unlock (one PKCS#11 AES-GCM decrypt of the sealed Master KEK), (c) ML-KEM-768 wrap/unwrap with the HSM-sealed keystore (per-record operations still in software while the master key is resident), (d) raw PKCS#11 AES-GCM encrypt/decrypt round-trip latency on a token-resident key, and (e) a 16-record mini-backfill throughput for software vs. HSM-sealed keystores.
 
-**Table 9. E3 software baseline from the PostgreSQL 16 full run (Windows 11, 300 iterations; SoftHSM2 not detected on this host).**
+**Table 9. E3 software baseline — reference single full run (PostgreSQL 16 full profile, seed 20261220, Windows 11, 300 iterations; SoftHSM2 not detected on this host).**
 
 | Operation | n | mean (µs) | p50 (µs) | p95 (µs) | p99 (µs) | max (µs) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -346,6 +438,22 @@ Additional observations: fault detection latency was 867.253 ms, 1,925.595 ms, 3
 | ML-KEM-768 DEK unwrap (SW) | 300 | 272.5 | **245.9** | 375.8 | 451.2 | 540.7 |
 
 Keystore creation 48.559 ms; combined wrap+unwrap 5,226.4 ops/s; 16-record mini-backfill 63.523 ms (251.88 rec/s, verified 16/16). `softhsm2.available=false`; `comparison={}`; `h3.accepted=null` (not evaluable on this host).
+
+**Five-repeat software baseline (Table 9a).** In all five repeats SoftHSM2 was not detected on the Windows host (`softhsm2_available=false` 5/5, `H3_accepted=null` 5/5), so every E3 HSM metric is null in all five rounds (n = 0, nulls = 5) and H3 remains not evaluable on this host. The five-repeat software baseline is: ML-KEM-768 DEK wrap p50 median 66.0 µs (Q1 63.8, Q3 67.2, IQR 3.4), unwrap p50 median 182.3 µs (Q1 176.7, Q3 183.9, IQR 7.2), combined wrap+unwrap median 7,254.9 ops/s (IQR 673.7), keystore creation median 37.169 ms (IQR 3.456), and 16-record mini-backfill median 337.64 rec/s (IQR 28.72). The single reference run's software figures (wrap p50 96.3 µs, unwrap p50 245.9 µs, combined 5,226.4 ops/s, mini-backfill 251.88 rec/s) lie outside the repeat range and are slower than the five-run medians; they remain in Table 9 only as the software record of the seed-20261220 reference run. The repeated Windows wrap p50 (median 66.0 µs) is close to the Linux baseline software wrap p50 (65.4 µs), which supports using the Linux baseline ratios below as the H3 reference comparison.
+
+**Table 9a. E3 software baseline across the five full-profile repeats — median, Q1, Q3, IQR, and range (Windows 11, PostgreSQL 16 full profile, seeds 42–46, 300 iterations per round; SoftHSM2 not detected and all HSM metrics null in 5/5).**
+
+| Metric | Median | Q1 | Q3 | IQR | Min–Max |
+|---|---:|---:|---:|---:|---:|
+| ML-KEM-768 DEK wrap p50 (µs) | 66.0 | 63.8 | 67.2 | 3.4 | 61.9–67.4 |
+| ML-KEM-768 DEK wrap p95 (µs) | 130.9 | 107.1 | 132.8 | 25.7 | 105.2–150.3 |
+| ML-KEM-768 DEK unwrap p50 (µs) | 182.3 | 176.7 | 183.9 | 7.2 | 173.1–184.4 |
+| ML-KEM-768 DEK unwrap p95 (µs) | 291.8 | 283.3 | 298.3 | 15.0 | 226.4–337.4 |
+| Combined wrap+unwrap (ops/s) | 7,254.9 | 7,124.3 | 7,798.0 | 673.7 | 6,570.3–7,824.0 |
+| Keystore creation (ms) | 37.169 | 36.746 | 40.202 | 3.456 | 36.345–45.181 |
+| 16-record mini-backfill (rec/s) | 337.64 | 311.73 | 340.45 | 28.72 | 267.38–344.46 |
+| HSM metrics (unlock / token AES-GCM / HSM-sealed wrap-unwrap / H3 ratio) | null (n = 0, nulls = 5) | — | — | — | — |
+| `softhsm2_available` / `H3_accepted` | false / null (5/5) | — | — | — | — |
 
 **Table 10. E3 SoftHSM2 vs. software measurements from the Linux baseline run (80 iterations; 40 AES-GCM round-trips).**
 
@@ -362,11 +470,11 @@ Keystore creation 48.559 ms; combined wrap+unwrap 5,226.4 ops/s; 16-record mini-
 
 Derived comparisons (paired within the Linux baseline run): software wrap p50 65.4 µs, unwrap p50 140.6 µs; keystore unlock p50 1,367.6 µs → **20.91×** the software ML-KEM-768 wrap p50; token AES-GCM round-trip p50 63.0 µs → **0.96×** the software wrap p50. Throughput: SW mini-backfill 296.39 rec/s vs. HSM-sealed keystore 319.77 rec/s (both 16/16 verified); SW combined key ops 9,375.1 ops/s vs. HSM-sealed 9,518.9 ops/s. Token initialization 20.618 ms; HSM-sealed keystore creation 87.584 ms.
 
-**H3 evaluation: rejected and redefined.** The pre-registered criterion required the SoftHSM2 per-operation PKCS#11 AES-GCM round-trip p50 to be at least 3× the software ML-KEM-768 DEK wrap p50. The observed ratio is **0.96×** (63.0 µs vs. 65.4 µs), so **H3 is rejected** (`observed_ratio=0.96 < threshold_ratio=3.0`). The reason is architectural, and it is the substantive finding: the engine does not perform a PKCS#11 round-trip per record. `LocalKeyManager` unseals the sealed Master KEK **once per session** via SoftHSM2 AES-GCM (the 1,367.6 µs unlock), after which per-record ML-KEM-768 wrap/unwrap runs in software while the master key is resident in process memory. Consequently the token AES-GCM operation is only slightly slower than a software ML-KEM wrap (both are software on the host CPU in SoftHSM2), and the per-record HSM bottleneck assumed by H3 does not materialize. Instead, the bottleneck moves to (i) the one-time session unlock (20.91× a software wrap) and (ii) the security trade-off of holding the unsealed master key in process memory for the session. This is why we redefine the operational guidance from "avoid per-record HSM round-trips" to "budget for session unlock and bound the residency window of the unsealed master key" — for example, short-lived migration sessions, key rotation granularity, and explicit zeroization on lock/close. SoftHSM2 is a software token; a hardware HSM would alter the absolute numbers (Section 7.4), which is precisely why the hypothesis is reported as rejected rather than quietly dropped.
+**H3 evaluation: rejected and redefined.** The pre-registered criterion required the SoftHSM2 per-operation PKCS#11 AES-GCM round-trip p50 to be at least 3× the software ML-KEM-768 DEK wrap p50. The observed ratio is **0.96×** (63.0 µs vs. 65.4 µs), so **H3 is rejected** (`observed_ratio=0.96 < threshold_ratio=3.0`). The reason is architectural, and it is the substantive finding: the engine does not perform a PKCS#11 round-trip per record. `LocalKeyManager` unseals the sealed Master KEK **once per session** via SoftHSM2 AES-GCM (the 1,367.6 µs unlock), after which per-record ML-KEM-768 wrap/unwrap runs in software while the master key is resident in process memory. Consequently the token AES-GCM operation is only slightly slower than a software ML-KEM wrap (both are software on the host CPU in SoftHSM2), and the per-record HSM bottleneck assumed by H3 does not materialize. Instead, the bottleneck moves to (i) the one-time session unlock (20.91× a software wrap) and (ii) the security trade-off of holding the unsealed master key in process memory for the session. This is why we redefine the operational guidance from "avoid per-record HSM round-trips" to "budget for session unlock and bound the residency window of the unsealed master key" — for example, short-lived migration sessions, key rotation granularity, and explicit zeroization on lock/close. SoftHSM2 is a software token; a hardware HSM would alter the absolute numbers (Section 7.4), which is precisely why the hypothesis is reported as rejected rather than quietly dropped. The five full-profile repeats do not change this verdict: SoftHSM2 was unavailable on the Windows host in all five (`softhsm2_available=false`, `H3_accepted=null` 5/5), so the H3 evaluation remains the Linux SoftHSM2 baseline measurement of Table 10.
 
 ### 6.5 E4 — Exhaustive model checking against production guards
 
-**Table 11. E4 results (identical in the PostgreSQL 16 full run and the Linux baseline run).**
+**Table 11. E4 results — reference single runs (identical in the PostgreSQL 16 full run, the Linux baseline run, and all five full-profile repeats; repeat statistics in Table 11a).**
 
 | Metric | Value |
 |---|---:|
@@ -382,24 +490,43 @@ Derived comparisons (paired within the Linux baseline run): software wrap p50 65
 | Row-archetype bound | 2 |
 | Ablation `unreadable_states` | **48** |
 | Ablation `invariant_violations` | **724** |
-| Runtime (ms) | 78.808 (full run) / 60.351 (baseline run) |
+| Runtime (ms) | 78.808 (reference full run) / 60.351 (baseline run); five-repeat median 58.807, IQR 3.15 (Table 11a) |
 
 In the ablation, bypassing forward, seal, and shred guards while keeping the edge structure exposes 48 unreadable states; the first counterexample is state S4 containing a `legacy_only:1` row reached by `WRITE->S0, ADVANCE->S1, ADVANCE->S2, ADVANCE->S3, ADVANCE->S4` — that is, rampaging to cutover and shredding the legacy key before the row was ever re-wrapped. **H4 is accepted**: `unreadable_states=0`, `invariant_violations=0`, `all_edges_covered=true`, and ablation `unreadable_states=48 > 0` (`guard_necessary=true`).
 
+**Five-repeat H4 result (Table 11a).** E4 passed in all five repeats (`E4_result=PASS`, `E4_all_edges_covered=true`, `H4_accepted=true` 5/5), and every structural metric was identical in all five rounds: 128 states, 1,152 transitions, depth 11, `unreadable_states=0`, `invariant_violations=0`, 732 blocked transitions, 36 sealed states, 18 absorbing S4 states, ablation `unreadable_states=48` and ablation `invariant_violations=724` (IQR 0 for all of these). Only the runtime varied: median 58.807 ms (Q1 57.5, Q3 60.65, IQR 3.15; range 55.976–63.46 ms). **H4 is accepted (5/5).**
+
+**Table 11a. E4 across the five full-profile repeats (seeds 42–46): structural metrics identical in 5/5 rounds; runtime median, Q1, Q3, IQR, and range.**
+
+| Metric | Median | Q1 | Q3 | IQR | Min–Max |
+|---|---:|---:|---:|---:|---:|
+| States explored | 128 | 128 | 128 | 0 | 128–128 |
+| Transitions explored | 1,152 | 1,152 | 1,152 | 0 | 1,152–1,152 |
+| Max depth | 11 | 11 | 11 | 0 | 11–11 |
+| `unreadable_states` | 0 | 0 | 0 | 0 | 0–0 |
+| `invariant_violations` | 0 | 0 | 0 | 0 | 0–0 |
+| Blocked transitions total | 732 | 732 | 732 | 0 | 732–732 |
+| Sealed states | 36 | 36 | 36 | 0 | 36–36 |
+| Absorbing S4 states | 18 | 18 | 18 | 0 | 18–18 |
+| Ablation `unreadable_states` | 48 | 48 | 48 | 0 | 48–48 |
+| Ablation `invariant_violations` | 724 | 724 | 724 | 0 | 724–724 |
+| Runtime (ms) | 58.807 | 57.5 | 60.65 | 3.15 | 55.976–63.46 |
+| `E4_result` / `all_edges_covered` / `H4_accepted` | PASS / true / true (5/5) | — | — | — | — |
+
 ### 6.6 Hypothesis verdict summary
 
-**Table 12. Pre-registered hypotheses and final verdicts.**
+**Table 12. Pre-registered hypotheses and final verdicts (five-repeat medians with IQR; reference single run noted where relevant).**
 
 | ID | Hypothesis (short) | Pre-registered criterion | Observed (source) | Verdict |
 |---|---|---|---|---|
-| H1 | Zero-downtime backfill with bounded tail latency | error_rate 0; S2 p95 ≤ max(2·S0 p95, S0 p95+5 ms); S2 p99 analog; final SHA-256 100% | error 0; S2/S0 p95 1.562× (limit 12.9302 ms); p99 ratio 0.395× (limit 61.52 ms); 9,641/9,641 (PG full) | **Accepted** |
-| H2 | Rollback-safe, RPO=0 within 5 s | 4 fault scenarios: injected, S2→S1, RPO lost 0, SHA-256 100%, invariants PASS, RTO ≤ 5,000 ms | 4/4 passed; RPO 0; max RTO 793.534 ms; mean 728.153 ms; max rollback-only 68.001 ms (PG full) | **Accepted** |
-| H3 | HSM per-operation bottleneck ≥ 3× software | token AES-GCM round-trip p50 ≥ 3 × SW ML-KEM wrap p50 | 0.96× (63.0 µs vs. 65.4 µs); unlock 20.91× (1,367.6 µs vs. 65.4 µs) (Linux SoftHSM2 baseline; PG full E3 HSM unavailable → `null`) | **Rejected and redefined** |
-| H4 | Exhaustive model check: zero unreadable states; ablation exposes violations | unreadable 0; violations 0; all edges; ablation unreadable > 0 | 128 states, 1,152 transitions, unreadable 0, violations 0, 7/7 edges, 732 blocks; ablation 48 unreadable / 724 violations (both runs) | **Accepted** |
+| H1 | Zero-downtime backfill with bounded tail latency | error_rate 0; S2 p95 ≤ max(2·S0 p95, S0 p95+5 ms); S2 p99 analog; final SHA-256 100% | 5/5 accepted; error 0 in every round; S2/S0 p95 median 1.575× (Q1 1.487–Q3 1.596; IQR 0.109; range 1.388–1.604; limit median 10.324 ms, IQR 0.4566); p99 ratio median 0.512× (IQR 0.015; limit median 37.2374 ms); final verification median 9,623/9,623 (IQR 20), 0 mismatches (5× PG full); reference single run 1.562×, 9,641/9,641 | **Accepted (5/5)** |
+| H2 | Rollback-safe, RPO=0 within 5 s | 4 fault scenarios: injected, S2→S1, RPO lost 0, SHA-256 100%, invariants PASS, RTO ≤ 5,000 ms | 5/5 accepted; 4/4 scenarios passed in every round; RPO 0; max RTO median 574.957 ms (IQR 35.267; range 561.738–681.732); mean RTO median 555.533 ms (IQR 9.03); max rollback-only median 59.567 ms (IQR 2.793) (5× PG full); reference single run max RTO 793.534 ms | **Accepted (5/5)** |
+| H3 | HSM per-operation bottleneck ≥ 3× software | token AES-GCM round-trip p50 ≥ 3 × SW ML-KEM wrap p50 | 0.96× (63.0 µs vs. 65.4 µs); unlock 20.91× (1,367.6 µs vs. 65.4 µs) (Linux SoftHSM2 baseline; PG full E3 HSM unavailable → `null` in 5/5 repeats) | **Rejected and redefined** |
+| H4 | Exhaustive model check: zero unreadable states; ablation exposes violations | unreadable 0; violations 0; all edges; ablation unreadable > 0 | identical 5/5: 128 states, 1,152 transitions, unreadable 0, violations 0, 7/7 edges, 732 blocks; ablation 48 unreadable / 724 violations; runtime median 58.807 ms (IQR 3.15) (5× repeats; also both single runs) | **Accepted (5/5)** |
 
 ### 6.7 Cross-run reference: SQLite WAL smoke vs. PostgreSQL 16 full
 
-For completeness, the Linux SQLite WAL smoke run (`smoke`, 120 records, 2+1 threads) also passed H1/H2/H4: E1 executed 5,478 ops (3,392 reads / 2,086 writes) at 2,667.38 TPS with zero errors, S0 p95 0.8732 ms → S2 p95 2.0297 ms (2.324×, within the `S0 + 5 ms` allowance of 5.8732 ms), p99 ratio 1.631× (limit 6.6295 ms), backfill 54/54 in 290.273 ms (186.03 rec/s), final verification 417/417; E2 recovered all four scenarios with maximum RTO 126.53 ms (mean 114.735 ms, max rollback-only 49.036 ms) and verifications 80/80, 101/101, 117/117, 109/109, RPO 0. These numbers are **not** directly comparable to the PostgreSQL 16 full run (different OS, CPU count, storage backend, record count, thread counts, and Python/cryptography versions) and are reported only as a functional cross-check; the primary results in Tables 6–8 and 11 come from the PostgreSQL 16 full run.
+For completeness, the Linux SQLite WAL smoke run (`smoke`, 120 records, 2+1 threads) also passed H1/H2/H4: E1 executed 5,478 ops (3,392 reads / 2,086 writes) at 2,667.38 TPS with zero errors, S0 p95 0.8732 ms → S2 p95 2.0297 ms (2.324×, within the `S0 + 5 ms` allowance of 5.8732 ms), p99 ratio 1.631× (limit 6.6295 ms), backfill 54/54 in 290.273 ms (186.03 rec/s), final verification 417/417; E2 recovered all four scenarios with maximum RTO 126.53 ms (mean 114.735 ms, max rollback-only 49.036 ms) and verifications 80/80, 101/101, 117/117, 109/109, RPO 0. These numbers are **not** directly comparable to the PostgreSQL 16 full run (different OS, CPU count, storage backend, record count, thread counts, and Python/cryptography versions) and are reported only as a functional cross-check; the primary results in Tables 6a, 8a, 9a and 11a are five-repeat medians/IQRs from the PostgreSQL 16 full profile, the single-run detail is in Tables 6–11, and the E3 HSM values in Table 10 come from the Linux baseline run.
 
 ---
 
@@ -431,19 +558,19 @@ H3's rejection is informative rather than disappointing. The intuition "HSM roun
 
 ### 7.3 What "zero downtime" means here — and what it does not
 
-The E1 result supports a precise claim: during a 110.0132 s workload window with 150,640 operations spanning S0 through S4, no read or write failed, and the backfill phase's p95 latency stayed within 1.562× of the S0 baseline (p99 12.1382 ms vs. S0 p99 30.76 ms). It does not claim that latency is unaffected — mean latency rose from 3.3791 ms (S0) to 5.9823 ms (S2), consistent with the extra dual-read verification and dual-write encryption — nor that arbitrary workloads cannot degrade further. The hypothesis was pre-registered with an explicit bound precisely so the claim stays falsifiable. Backfill throughput was 88.37 rec/s in this full run (2,000 seed rows, concurrent 4+4 workload, ML-KEM-768 native cryptography), which is a planning input for migration windows: a corpus millions of records large needs capacity planning even though the service stays online.
+The E1 result supports a precise claim: across the five full-profile repeats (seeds 42–46), a median 151,548 operations per run (IQR 934) over 89.2278 s (IQR 0.6462) spanning S0 through S4 completed with no read or write failure, and the backfill phase's p95 latency stayed at a median 1.575× the S0 baseline (IQR 0.109; p99 ratio median 0.512×, IQR 0.015). The same holds in the seed-20261220 reference run quoted in detail in Section 6.2 (110.0132 s window, 150,640 operations, 1.562× p95, S2 p99 12.1382 ms vs. S0 p99 30.76 ms). It does not claim that latency is unaffected — in the reference run mean latency rose from 3.3791 ms (S0) to 5.9823 ms (S2), consistent with the extra dual-read verification and dual-write encryption — nor that arbitrary workloads cannot degrade further. The hypothesis was pre-registered with an explicit bound precisely so the claim stays falsifiable. Backfill throughput was a median 110.37 rec/s across the repeats (IQR 1.72; 88.37 rec/s in the reference run; 2,000 seed rows, concurrent 4+4 workload, ML-KEM-768 native cryptography), which is a planning input for migration windows: a corpus millions of records large needs capacity planning even though the service stays online.
 
 ### 7.4 Threats to validity
 
 **Construct validity.** Latency is measured client-side per operation around the engine call; the workload includes a zero-sleep yield between operations, so absolute TPS reflects both engine work and Python thread scheduling. "RTO" is measured from the start of `reopen()` through rollback and full verification (`rto_ms`), while `rollback_ms` is the reopen-plus-rollback duration; both are reported so readers can re-derive the decomposition. RPO is operationalized as mismatches + errors + external mismatches + missing committed records, which is a strict check against the workload's own hash records.
 
-**Internal validity.** The S0 phase window is short (0.5266 s, 1,260 operations), so its p99 and max are dominated by a few outliers (max 60.323 ms) and the p95 ratio (1.562×) is the primary basis for H1. Fault injection is deterministic at checkpoint boundaries and thread-local, which isolates the backfill worker but does not emulate arbitrary crash points inside a database transaction (the storage layer's own atomicity is assumed). E2 uses 400 records per scenario; RTO will scale with the number of rows verified during recovery.
+**Internal validity.** The S0 phase window is short (0.5266 s, 1,260 operations in the reference run; median 1,558 operations across the repeats), so its p99 and max are dominated by a few outliers (max 60.323 ms) and the p95 ratio (median 1.575× across five repeats, IQR 0.109) is the primary basis for H1. Fault injection is deterministic at checkpoint boundaries and thread-local, which isolates the backfill worker but does not emulate arbitrary crash points inside a database transaction (the storage layer's own atomicity is assumed). E2 uses 400 records per scenario; RTO will scale with the number of rows verified during recovery.
 
-**External validity.** The primary run is a **single-node PostgreSQL 16 container on Windows 11 (12 CPUs)** with synthetic 96–384-byte records and one process hosting readers, writers, and the backfill worker. Replicated clusters, connection pools crossing process boundaries, large LOBs, and production workload traces are outside the measurement. The E3 HSM data come from a different host (Linux, 4 CPUs, SQLite WAL smoke profile) because SoftHSM2 was unavailable on the Windows host during the full run; the 0.96× and 20.91× ratios are paired within that Linux run and must not be conflated with the Windows software baseline (wrap p50 96.3 µs, unwrap p50 245.9 µs). SoftHSM2 is a software token, not a hardware HSM.
+**External validity.** The primary runs are **single-node PostgreSQL 16 containers on Windows 11 (12 CPUs)** with synthetic 96–384-byte records and one process hosting readers, writers, and the backfill worker. Replicated clusters, connection pools crossing process boundaries, large LOBs, and production workload traces are outside the measurement. The E3 HSM data come from a different host (Linux, 4 CPUs, SQLite WAL smoke profile) because SoftHSM2 was unavailable on the Windows host in all five full-profile repeats; the 0.96× and 20.91× ratios are paired within that Linux run and must not be conflated with the Windows software baseline (five-repeat median wrap p50 66.0 µs, IQR 3.4 µs, unwrap p50 182.3 µs, IQR 7.2 µs; single reference run wrap p50 96.3 µs, unwrap p50 245.9 µs). SoftHSM2 is a software token, not a hardware HSM.
 
-**Conclusion validity.** Each profile was executed once; the paper reports point estimates without repeated-run confidence intervals. The E4 claim is bounded: row archetype multiplicity is saturated at 2 (128 states), so it is an exhaustive check of the abstraction, not an unbounded proof of arbitrary row counts; the abstraction's validity rests on guards depending only on zero/non-zero and on-or-above-threshold comparisons that are monotone in row counts. Finally, the H3 verdict rests on an 80-iteration software-token measurement and is reported as rejected rather than re-tuned.
+**Conclusion validity.** Stability is established by five repeated full-profile runs (seeds 42–46) reported as median and IQR for every metric (Section 6): all 5/5 rounds passed H1, H2 and H4, with narrow IQRs (e.g., S2/S0 p95 ratio IQR 0.109 on a median of 1.575×; max-RTO IQR 35.267 ms on a median of 574.957 ms; E1 total-ops IQR 934 on a median of 151,548). The remaining single-run measurements are the Linux SoftHSM2 E3 baseline (the Windows host lacked SoftHSM2 in all five repeats), the single seed-20261220 reference run kept for the detailed per-phase, per-scenario and epoch evidence, and the 80-iteration software-token H3 measurement, which is reported as rejected rather than re-tuned. The E4 claim is bounded: row archetype multiplicity is saturated at 2 (128 states), so it is an exhaustive check of the abstraction, not an unbounded proof of arbitrary row counts; the abstraction's validity rests on guards depending only on zero/non-zero and on-or-above-threshold comparisons that are monotone in row counts.
 
-**Pre-submission reinforcements.** (i) ≥5 repeated full-profile runs with median/IQR; (ii) rerun E3 with SoftHSM2 enabled on the same Windows host (`--experiments E3 --e3-iterations 300`) to pair the HSM ratios with the 300-iteration software baseline; (iii) record-count and batch-size sweeps, and checkpoint-granularity sweep for the RTO trade-off; (iv) hardware-HSM validation through a vendor PKCS#11 module; (v) a TLA+/LTS specification cross-check of S0–S4 and the nine events.
+**Pre-submission reinforcements.** (i) ≥5 repeated full-profile runs with median/IQR — **completed**: five full-profile runs, seeds 42–46, median/IQR in `repeats/pg_full_5x_summary.json` (Section 6; H1/H2/H4 accepted 5/5); (ii) rerun E3 with SoftHSM2 enabled on the same Windows host (`--experiments E3 --e3-iterations 300`) to pair the HSM ratios with the 300-iteration software baseline — still open (SoftHSM2 was unavailable on the Windows host in 5/5 repeats); (iii) record-count and batch-size sweeps, and checkpoint-granularity sweep for the RTO trade-off; (iv) hardware-HSM validation through a vendor PKCS#11 module; (v) a TLA+/LTS specification cross-check of S0–S4 and the nine events.
 
 ### 7.5 Limitations and future work
 
@@ -453,16 +580,17 @@ Beyond the threats above, the model currently assumes a single writer process an
 
 ## 8. Conclusion
 
-This paper treated the operational barrier to post-quantum migration — not algorithm speed — as the research problem. We formalized live PQC key transition as an S0–S4 state machine with explicit guards, rollback edges, an epoch-seal digest, five safety invariants, and three liveness conditions, and implemented it in the Q-Migrate v2 engine over PostgreSQL 16 and a PKCS#11/SoftHSM2 key store. In the PostgreSQL 16 full run, 150,640 live operations completed with zero errors while online backfill ran; backfill-phase tail latency stayed at 1.562× the S0 p95 baseline (pre-registered limit 2×), and all 9,641 rows verified by SHA-256. Four fault-injection scenarios — crashes at 25/50/75% backfill progress and an HSM timeout at 50% — recovered by automatic rollback to S1 with RPO=0, 100% verification, and a maximum RTO of 793.534 ms. Exhaustive exploration of the bounded abstraction using the production guards found zero unreadable states across 128 states and all seven edges, while guard ablation exposed 48 unreadable states. The pre-registered HSM per-operation bottleneck hypothesis was rejected (0.96× < 3×) and redefined: in the one-time-unlock architecture the bottleneck is the session unlock (p50 1,367.6 µs, 20.91× a software ML-KEM wrap) and the residency of the unsealed master key, not per-record operations. Together these results show a concrete, auditable path to removing the operational barriers that keep enterprise databases on classical envelopes.
+This paper treated the operational barrier to post-quantum migration — not algorithm speed — as the research problem. We formalized live PQC key transition as an S0–S4 state machine with explicit guards, rollback edges, an epoch-seal digest, five safety invariants, and three liveness conditions, and implemented it in the Q-Migrate v2 engine over PostgreSQL 16 and a PKCS#11/SoftHSM2 key store. Across five repeated PostgreSQL 16 full-profile runs on Windows 11 (seeds 42–46), a median 151,548 live operations per run (IQR 934) completed with zero errors while online backfill ran; backfill-phase tail latency stayed at a median 1.575× the S0 p95 baseline (IQR 0.109; pre-registered limit 2×), and all rows in the final PQC-only verification (median 9,623 per run, IQR 20) matched by SHA-256 with zero mismatches. Four fault-injection scenarios — crashes at 25/50/75% backfill progress and an HSM timeout at 50% — recovered in every repeat by automatic rollback to S1 with RPO=0, 100% verification, and a median maximum RTO of 574.957 ms (IQR 35.267; worst 681.732 ms). Exhaustive exploration of the bounded abstraction using the production guards found zero unreadable states across 128 states and all seven edges in all five repeats, while guard ablation exposed 48 unreadable states. The pre-registered HSM per-operation bottleneck hypothesis was rejected (0.96× < 3×) and redefined: in the one-time-unlock architecture the bottleneck is the session unlock (p50 1,367.6 µs, 20.91× a software ML-KEM wrap) and the residency of the unsealed master key, not per-record operations. Together these results show a concrete, auditable path to removing the operational barriers that keep enterprise databases on classical envelopes.
 
 ---
 
 ## Data and Code Availability
 
 - Repository: `leeyonsei78/qmigrate_poc`, branch `exp/zero-downtime-q1` (`main` untouched). Engine: `poc/src/zero_downtime/{state_machine,storage,engine,fault_injection,model_checker}.py`; runner: `poc/scripts/run_zero_downtime_e1_e4.py`; repeat-run helper: `poc/scripts/summarize_repeats.py` (median/IQR aggregation); one-shot 5× PostgreSQL 16 script: `paper/zero_downtime_q1/run_5x_pg.ps1`; tests: `poc/tests/test_zero_downtime.py` and `poc/tests/test_summarize_repeats.py`; PostgreSQL service definition: `docker/docker-compose.yml`.
-- Results: `paper/zero_downtime_q1/pg_full_results.json` (PostgreSQL 16 full run; SHA-256 `2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af`) and `paper/zero_downtime_q1/baseline_smoke_results.json` (Linux SQLite WAL smoke + SoftHSM2 E3; SHA-256 `244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48`).
-- Reproducibility manifest: `paper/zero_downtime_q1/repro_manifest.json` (SHA-256 hashes of code, scripts, tests, Docker definition, results, and this manuscript; run commands; environment metadata; sanitization check record).
-- Sanitization: both result JSONs were checked for hostnames, local paths, credentials, and personal data; none were present (`dsn_hint` is masked as `postgresql://***@localhost:5432/qmigrate`). No measured value was altered.
+- Results: `paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json` … `round5_seed46.json` (five PostgreSQL 16 full-profile repeats, seeds 42–46) and `paper/zero_downtime_q1/repeats/pg_full_5x_summary.json` (median/Q1/Q3/IQR aggregate; SHA-256 `96dc144757a8aafe30f3d219570adeb8df3a033697c1958c8dd0c6a8d17c6f5a`), plus the single reference full run `paper/zero_downtime_q1/pg_full_results.json` (seed 20261220; SHA-256 `2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af`) and the Linux SQLite WAL smoke + SoftHSM2 E3 baseline `paper/zero_downtime_q1/baseline_smoke_results.json` (SHA-256 `244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48`). Headline results (E1, E2, E3 software baseline, E4) are five-run medians with IQRs from the summary; the single reference run is retained only for the detailed per-phase, per-scenario and epoch evidence.
+- Five-repeat headline (median [Q1–Q3; IQR], n = 5, seeds 42–46; all 5/5 rounds passed, `rounds_passed=5`, `all_rounds_passed=true`; H1, H2, H4 accepted 5/5; H3 `null` in 5/5 on Windows): E1 total ops 151,548 [150,639–151,573; 934], errors 0, S2/S0 p95 ratio 1.575 [1.487–1.596; 0.109], final verification 9,623 [9,604–9,624; 20] with 0 mismatches; E2 max RTO 574.957 ms [564.788–600.055; 35.267], mean RTO 555.533 ms [549.626–558.656; 9.03], max rollback-only 59.567 ms [57.895–60.688; 2.793], RPO lost 0; E3 software wrap p50 66.0 µs [63.8–67.2; 3.4], unwrap p50 182.3 µs [176.7–183.9; 7.2], combined 7,254.9 ops/s [7,124.3–7,798.0; 673.7], mini-backfill 337.64 rec/s [311.73–340.45; 28.72] (HSM metrics null in 5/5, `softhsm2_available=false`); E4 128 states, 1,152 transitions, 0 unreadable states, 0 invariant violations, 732 blocked transitions, ablation 48 unreadable / 724 violations, identical in 5/5, runtime 58.807 ms [57.5–60.65; 3.15].
+- Reproducibility manifest: `paper/zero_downtime_q1/repro_manifest.json` (SHA-256 hashes of code, scripts, tests, Docker definition, results — including the five repeat files and the summary — and this manuscript; run commands; environment metadata; sanitization check record).
+- Sanitization: all result JSONs (the single runs, the five repeat files and the summary) were checked for hostnames, user-identifying local paths (`C:\Users\...`, `/home/...`), credentials, and personal data; none were present (`dsn_hint` is masked as `postgresql://***@localhost:5432/qmigrate`). The repeat summary records its input files under the project working directory `C:\work\qmigrate_poc\paper\zero_downtime_q1\repeats\` (no user name or host name). The summary's `inputs[].sha256` values are hashes of the Windows working copies (CRLF line endings, e.g. 28,161 bytes for round 1), whereas the committed LF-normalized files are 27,216 bytes; the manifest registers the LF repository-file hashes, and normalizing CRLF→LF reproduces them exactly. No measured value was altered.
 
 ## References
 
@@ -558,7 +686,7 @@ python scripts\summarize_repeats.py --input-dir ..\paper\zero_downtime_q1\repeat
 
 Environment variables for SoftHSM2 on Windows: `QMIGRATE_SOFTHSM2_UTIL`, `QMIGRATE_PKCS11_MODULE` (see `paper/zero_downtime_q1/PC_RUN_GUIDE.md`). In both result JSONs, `meta` records timestamps, profile, backend, platform, CPU count, Python and cryptography versions, KEM backend, and seed (20261220); each experiment's `config` records record counts, thread counts, fractions, iteration counts, and seed.
 
-**A.2 Sealed manifest.** `paper/zero_downtime_q1/repro_manifest.json` lists SHA-256 digests for the engine modules (`state_machine.py`, `storage.py`, `engine.py`, `fault_injection.py`, `model_checker.py`), support modules (`key_manager.py`, `envelope.py`, `kem.py`, `app_crypto.py`, `audit_log.py`, `zeroize.py`), the runner, the repeat-run summarizer (`summarize_repeats.py`), the 5× PowerShell script (`run_5x_pg.ps1`), the zero-downtime and summarizer test files, `docker/docker-compose.yml`, the result JSONs, `PLAN.md`, and this manuscript; it also records the run commands, environment metadata extracted from the result files, the final hypothesis verdicts, and the sanitization check. The manifest itself is not self-hashed; its integrity is anchored by the git commit on `exp/zero-downtime-q1`.
+**A.2 Sealed manifest.** `paper/zero_downtime_q1/repro_manifest.json` lists SHA-256 digests for the engine modules (`state_machine.py`, `storage.py`, `engine.py`, `fault_injection.py`, `model_checker.py`), support modules (`key_manager.py`, `envelope.py`, `kem.py`, `app_crypto.py`, `audit_log.py`, `zeroize.py`), the runner, the repeat-run summarizer (`summarize_repeats.py`), the 5× PowerShell script (`run_5x_pg.ps1`), the zero-downtime and summarizer test files, `docker/docker-compose.yml`, the result JSONs (`pg_full_results.json`, `baseline_smoke_results.json`, the five `repeats/pg_full_5x_round*_seed*.json` files and `repeats/pg_full_5x_summary.json`), `PLAN.md`, and this manuscript; it also records the run commands, environment metadata extracted from the result files, the final hypothesis verdicts (five-repeat medians/IQRs plus the reference single run), and the sanitization check. The manifest itself is not self-hashed; its integrity is anchored by the git commit on `exp/zero-downtime-q1`.
 
 ## Appendix B. Guard Predicates and Model-Checker Event Semantics
 

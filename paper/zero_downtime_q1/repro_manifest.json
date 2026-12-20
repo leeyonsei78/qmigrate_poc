@@ -8,7 +8,7 @@
     "affiliation": "Independent Researcher",
     "orcid": "0009-0001-2693-1482"
   },
-  "captured_at_utc": "2026-12-20T09:03:44Z",
+  "captured_at_utc": "2026-12-20T09:38:30Z",
   "repository": "leeyonsei78/qmigrate_poc",
   "branch": "exp/zero-downtime-q1",
   "base_commit_before_manuscript": "d6e96398c5333bf0da637658a665dfbc09c26680",
@@ -66,6 +66,179 @@
         "E3": "SoftHSM2 PKCS#11 token + software ML-KEM-768 comparison (80 iterations, 40 round-trips) — source of the E3 HSM measurements",
         "E4": "bounded BFS model check + guard ablation"
       }
+    },
+    "full_profile_repeats_5x": {
+      "summary_file": "paper/zero_downtime_q1/repeats/pg_full_5x_summary.json",
+      "round_files": [
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round2_seed43.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round3_seed44.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round4_seed45.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round5_seed46.json"
+      ],
+      "profile": "full",
+      "backend": "postgresql",
+      "dsn_hint_masked": "postgresql://***@localhost:5432/qmigrate",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "python": "3.13.3",
+      "cryptography": "51.0.1",
+      "kem_backend": {
+        "backend": "cryptography-native",
+        "cryptography_version": "51.0.1",
+        "mlkem_native_available": true,
+        "kyber_py_available": true
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "started_at": "2026-12-20T18:17:14+0900",
+      "finished_at": "2026-12-20T18:27:11+0900",
+      "rounds": [
+        {
+          "round": 1,
+          "seed": 42,
+          "file": "pg_full_5x_round1_seed42.json",
+          "started_at": "2026-12-20T18:17:14+0900",
+          "finished_at": "2026-12-20T18:19:17+0900",
+          "duration_s": 123.0,
+          "sha256_repository_lf": "920057b6de22796ec5dc9bd72af4653c504380c89ec9edba9cf17b8b2d798c02"
+        },
+        {
+          "round": 2,
+          "seed": 43,
+          "file": "pg_full_5x_round2_seed43.json",
+          "started_at": "2026-12-20T18:19:17+0900",
+          "finished_at": "2026-12-20T18:21:13+0900",
+          "duration_s": 116.0,
+          "sha256_repository_lf": "e19959f7772f1382408547604270cf9087d1e184add7b85391c56ba6a9941a53"
+        },
+        {
+          "round": 3,
+          "seed": 44,
+          "file": "pg_full_5x_round3_seed44.json",
+          "started_at": "2026-12-20T18:21:13+0900",
+          "finished_at": "2026-12-20T18:23:12+0900",
+          "duration_s": 119.0,
+          "sha256_repository_lf": "895870fd5dde9fdcf0a418da417bd3da6d55ec1f06d0389a6f2efdb1e63573b2"
+        },
+        {
+          "round": 4,
+          "seed": 45,
+          "file": "pg_full_5x_round4_seed45.json",
+          "started_at": "2026-12-20T18:23:13+0900",
+          "finished_at": "2026-12-20T18:25:12+0900",
+          "duration_s": 119.0,
+          "sha256_repository_lf": "34b224bcdf358aa1adc405a2639778084187a3dfe957fac3a7112946aaec118c"
+        },
+        {
+          "round": 5,
+          "seed": 46,
+          "file": "pg_full_5x_round5_seed46.json",
+          "started_at": "2026-12-20T18:25:13+0900",
+          "finished_at": "2026-12-20T18:27:11+0900",
+          "duration_s": 118.0,
+          "sha256_repository_lf": "e78afe44642647ba5e12ead62487e6f649a46ed7aa8d7298866e0dabf4facc0c"
+        }
+      ],
+      "aggregation": {
+        "statistic_method": "linear-interpolation percentile (NumPy default / R type 7): pos=(n-1)*p/100; Q1=p25, median=p50, Q3=p75, IQR=Q3-Q1",
+        "n_rounds": 5,
+        "expected_rounds": 5,
+        "rounds_complete": true,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "null_handling": "missing/non-numeric values are excluded from statistics (nulls counted per metric)"
+      },
+      "pass_summary": {
+        "rounds_passed": 5,
+        "rounds_failed": 0,
+        "rounds_unknown": 0,
+        "all_rounds_passed": true
+      },
+      "verdict_counts": {
+        "E1_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "H1_accepted": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E2_all_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "H2_accepted": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "H3_accepted": {
+          "true": 0,
+          "false": 0,
+          "null": 5
+        },
+        "softhsm2_available": {
+          "true": 0,
+          "false": 5,
+          "null": 0
+        },
+        "E4_result_PASS": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E4_all_edges_covered": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "H4_accepted": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "round_ok": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E2_crash_25_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E2_crash_50_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E2_crash_75_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        },
+        "E2_hsm_timeout_50_passed": {
+          "true": 5,
+          "false": 0,
+          "null": 0
+        }
+      },
+      "note": "Five full-profile repeats (seeds 42-46), 2026-12-20 18:17:14-18:27:11 +0900. Headline E1/E2/E3-software/E4 results are the median [Q1-Q3; IQR] over these five rounds; the seed-20261220 single run above remains the reference detail artifact. H3 is null in 5/5 (SoftHSM2 unavailable on the Windows host)."
     }
   },
   "run_commands": [
@@ -207,18 +380,48 @@
       "sha256": "244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48",
       "bytes": 29359,
       "lines": 1022
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json": {
+      "sha256": "920057b6de22796ec5dc9bd72af4653c504380c89ec9edba9cf17b8b2d798c02",
+      "bytes": 27216,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_round2_seed43.json": {
+      "sha256": "e19959f7772f1382408547604270cf9087d1e184add7b85391c56ba6a9941a53",
+      "bytes": 27217,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_round3_seed44.json": {
+      "sha256": "895870fd5dde9fdcf0a418da417bd3da6d55ec1f06d0389a6f2efdb1e63573b2",
+      "bytes": 27221,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_round4_seed45.json": {
+      "sha256": "34b224bcdf358aa1adc405a2639778084187a3dfe957fac3a7112946aaec118c",
+      "bytes": 27218,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_round5_seed46.json": {
+      "sha256": "e78afe44642647ba5e12ead62487e6f649a46ed7aa8d7298866e0dabf4facc0c",
+      "bytes": 27208,
+      "lines": 946
+    },
+    "paper/zero_downtime_q1/repeats/pg_full_5x_summary.json": {
+      "sha256": "96dc144757a8aafe30f3d219570adeb8df3a033697c1958c8dd0c6a8d17c6f5a",
+      "bytes": 75536,
+      "lines": 3095
     }
   },
   "document_artifacts": {
     "paper/zero_downtime_q1/PLAN.md": {
-      "sha256": "7d465585cd1c5324e5f3ee90b62e88520161b64f7861b47ee453b927c59c7b7c",
-      "bytes": 49080,
-      "lines": 408
+      "sha256": "c385ca779b9b627a4cedb6c77b3ae04428871092e93312351cd0c3bb3f788292",
+      "bytes": 62559,
+      "lines": 488
     },
     "paper/zero_downtime_q1/manuscript_cose.md": {
-      "sha256": "f9be4db867df211ac86397af82b7b752c77c8a9e54b1dfd75aefbca3b63bed3f",
-      "bytes": 76124,
-      "lines": 586
+      "sha256": "696c5d4a65533f3f6074c02b03cacfabbffcb5d63a28cc95ffbe0a893f84e3e2",
+      "bytes": 96956,
+      "lines": 714
     },
     "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
       "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
@@ -231,6 +434,47 @@
       "claim": "Zero-downtime online backfill: error_rate == 0 and backfill-phase S2 tail latency within max(2x S0, S0+5ms); final SHA-256 100%",
       "accepted": true,
       "observed": {
+        "n_rounds": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "error_rate": 0.0,
+        "errors": 0.0,
+        "total_ops_median": 151548.0,
+        "total_ops_q1": 150639.0,
+        "total_ops_q3": 151573.0,
+        "total_ops_iqr": 934.0,
+        "S0_p95_ms_median": 5.162,
+        "S0_p95_ms_iqr": 0.2283,
+        "S2_p95_ms_median": 7.9784,
+        "S2_p95_ms_iqr": 0.1613,
+        "S2_over_S0_p95_ratio_median": 1.575,
+        "S2_over_S0_p95_ratio_q1": 1.487,
+        "S2_over_S0_p95_ratio_q3": 1.596,
+        "S2_over_S0_p95_ratio_iqr": 0.109,
+        "S2_over_S0_p95_ratio_min": 1.388,
+        "S2_over_S0_p95_ratio_max": 1.604,
+        "S2_over_S0_p99_ratio_median": 0.512,
+        "S2_over_S0_p99_ratio_iqr": 0.015,
+        "limit_S2_p95_ms_median": 10.324,
+        "limit_S2_p95_ms_iqr": 0.4566,
+        "limit_S2_p99_ms_median": 37.2374,
+        "limit_S2_p99_ms_iqr": 2.405,
+        "final_verify_median": 9623.0,
+        "final_verify_q1": 9604.0,
+        "final_verify_q3": 9624.0,
+        "final_verify_iqr": 20.0,
+        "final_verify_mismatch_count": 0.0,
+        "final_verify_error_count": 0.0,
+        "accepted_rounds": "5/5"
+      },
+      "source": "repeats/pg_full_5x_summary.json (five repeats, seeds 42-46; median/IQR) for the headline; pg_full_results.json (reference single run, seed 20261220); baseline_smoke_results.json (smoke)",
+      "accepted_rounds_5x": "5/5",
+      "observed_reference_single_run": {
         "error_rate": 0.0,
         "S0_p95_ms": 6.4651,
         "S2_p95_ms": 10.0993,
@@ -241,13 +485,59 @@
         "total_ops": 150640,
         "errors": 0,
         "final_verify": "9641/9641"
-      },
-      "source": "pg_full_results.json (E1.h1); baseline_smoke_results.json (E1.h1 accepted, smoke)"
+      }
     },
     "H2": {
       "claim": "Rollback-safe, RPO=0 within 5000 ms: all fault scenarios injected, automatic S2->S1 rollback, rpo_lost_records == 0, SHA-256 100%, invariants PASS",
       "accepted": true,
       "observed": {
+        "n_rounds": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "scenarios_run": 4.0,
+        "all_passed": true,
+        "max_rpo_lost_records": 0.0,
+        "min_rpo_lost_records": 0.0,
+        "max_rto_ms_median": 574.957,
+        "max_rto_ms_q1": 564.788,
+        "max_rto_ms_q3": 600.055,
+        "max_rto_ms_iqr": 35.267,
+        "max_rto_ms_min": 561.738,
+        "max_rto_ms_max": 681.732,
+        "mean_rto_ms_median": 555.533,
+        "mean_rto_ms_iqr": 9.03,
+        "max_rollback_ms_median": 59.567,
+        "max_rollback_ms_q1": 57.895,
+        "max_rollback_ms_q3": 60.688,
+        "max_rollback_ms_iqr": 2.793,
+        "per_scenario_rto_ms_median": {
+          "crash_25": 516.759,
+          "crash_50": 545.753,
+          "crash_75": 574.957,
+          "hsm_timeout_50": 564.788
+        },
+        "per_scenario_rto_ms_iqr": {
+          "crash_25": 14.658,
+          "crash_50": 7.183,
+          "crash_75": 38.317,
+          "hsm_timeout_50": 27.377
+        },
+        "per_scenario_verify_median": {
+          "crash_25": 427.0,
+          "crash_50": 456.0,
+          "crash_75": 484.0,
+          "hsm_timeout_50": 456.0
+        },
+        "accepted_rounds": "5/5"
+      },
+      "source": "repeats/pg_full_5x_summary.json (five repeats, seeds 42-46; median/IQR) for the headline; pg_full_results.json (reference single run, seed 20261220); baseline_smoke_results.json (smoke)",
+      "accepted_rounds_5x": "5/5",
+      "observed_reference_single_run": {
         "scenarios_run": 4,
         "all_passed": true,
         "max_rpo_lost_records": 0,
@@ -255,8 +545,7 @@
         "max_rto_ms": 793.534,
         "mean_rto_ms": 728.153,
         "max_rollback_ms": 68.001
-      },
-      "source": "pg_full_results.json (E2.h2); baseline_smoke_results.json (E2.h2 accepted, smoke)"
+      }
     },
     "H3": {
       "claim": "HSM round-trip bottleneck: token AES-GCM round-trip p50 >= 3x software ML-KEM-768 wrap p50",
@@ -281,12 +570,62 @@
         "sw_mini_backfill_records_per_sec": 251.88
       },
       "redefinition": "Architecture unseals the Master KEK once per session via SoftHSM2 AES-GCM and performs per-record ML-KEM-768 wrap/unwrap in process memory, so the per-operation HSM bottleneck does not materialize; the bottleneck moves to session unlock (p50 1367.6 us = 20.91x software ML-KEM-768 wrap) and residency of the unsealed master key.",
-      "source": "baseline_smoke_results.json (E3 softhsm2 + comparison + h3) for HSM data; pg_full_results.json (E3 sw only, h3 null) for the Windows software baseline"
+      "source": "baseline_smoke_results.json (E3 softhsm2 + comparison + h3) for HSM data; pg_full_results.json (reference single run, E3 sw only, h3 null); repeats/pg_full_5x_summary.json (five repeats: E3 sw baseline median/IQR; HSM metrics null 5/5, h3 null 5/5)",
+      "observed_5x_repeats_windows": {
+        "n_rounds": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "softhsm2_available": false,
+        "h3_accepted": null,
+        "hsm_metrics": "null in 5/5 (n=0, nulls=5)",
+        "sw_mlkem_wrap_p50_us_median": 66.0,
+        "sw_mlkem_wrap_p50_us_iqr": 3.4,
+        "sw_mlkem_unwrap_p50_us_median": 182.3,
+        "sw_mlkem_unwrap_p50_us_iqr": 7.2,
+        "sw_combined_ops_per_s_median": 7254.9,
+        "sw_combined_ops_per_s_iqr": 673.7,
+        "sw_mini_backfill_records_per_sec_median": 337.64,
+        "sw_mini_backfill_records_per_sec_iqr": 28.72
+      }
     },
     "H4": {
       "claim": "Formal safety: unreadable_states == 0, invariant_violations == 0, all_edges_covered, ablation.unreadable_states > 0",
       "accepted": true,
       "observed": {
+        "n_rounds": 5,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "identical_all_rounds": true,
+        "states_explored": 128.0,
+        "transitions_explored": 1152.0,
+        "max_depth": 11.0,
+        "unreadable_states": 0.0,
+        "invariant_violations": 0.0,
+        "all_edges_covered": true,
+        "blocked_transitions_total": 732.0,
+        "sealed_states": 36.0,
+        "absorbing_shred_states": 18.0,
+        "ablation_unreadable_states": 48.0,
+        "ablation_invariant_violations": 724.0,
+        "runtime_ms_median": 58.807,
+        "runtime_ms_q1": 57.5,
+        "runtime_ms_q3": 60.65,
+        "runtime_ms_iqr": 3.15,
+        "accepted_rounds": "5/5"
+      },
+      "source": "repeats/pg_full_5x_summary.json (five repeats, seeds 42-46; structural metrics identical 5/5, runtime median/IQR); pg_full_results.json (reference single run); baseline_smoke_results.json (smoke); identical in both single runs",
+      "accepted_rounds_5x": "5/5",
+      "observed_reference_single_run": {
         "states_explored": 128,
         "transitions_explored": 1152,
         "max_depth": 11,
@@ -297,32 +636,74 @@
         "ablation_unreadable_states": 48,
         "ablation_invariant_violations": 724,
         "row_archetype_bound": 2
-      },
-      "source": "pg_full_results.json (E4); identical in baseline_smoke_results.json (E4)"
+      }
     }
   },
   "sanitization": {
     "checked_files": [
       "paper/zero_downtime_q1/pg_full_results.json",
-      "paper/zero_downtime_q1/baseline_smoke_results.json"
+      "paper/zero_downtime_q1/baseline_smoke_results.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_round2_seed43.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_round3_seed44.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_round4_seed45.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_round5_seed46.json",
+      "paper/zero_downtime_q1/repeats/pg_full_5x_summary.json"
     ],
     "patterns_searched": [
       "hostnames",
-      "local paths (C:\\Users\\..., /home/..., /Users/...)",
+      "local paths (C:\\\\Users\\\\..., /home/..., /Users/...) and project working path C:\\\\work\\\\... (no username)",
       "email addresses",
       "passwords/passphrases",
-      "usernames in DSN"
+      "usernames in DSN",
+      "API keys/tokens or other credentials"
     ],
-    "findings": "none",
+    "findings": "none (no hostnames, user-identifying local paths, email addresses, passwords, credentials, or personal data in any checked file)",
     "dsn_hint_pg_full": "postgresql://***@localhost:5432/qmigrate",
     "credentials_masked": true,
     "measured_values_modified": false,
-    "note": "meta fields retain only anonymized platform strings (OS version, machine architecture, CPU count, Python/cryptography versions, seed, timestamps). All record plaintexts are deterministic synthetic strings."
+    "note": "meta fields retain only anonymized platform strings (OS version, machine architecture, CPU count, Python/cryptography versions, seed, timestamps). All record plaintexts are deterministic synthetic strings. Repeat round files carry the same anonymized meta fields only. The repeats summary's inputs[].path fields contain the project working directory C:\\\\work\\\\qmigrate_poc\\\\... (no user name or host name); measured values were not modified.",
+    "repeats_5x": {
+      "files_checked": [
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round2_seed43.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round3_seed44.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round4_seed45.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_round5_seed46.json",
+        "paper/zero_downtime_q1/repeats/pg_full_5x_summary.json"
+      ],
+      "user_identifying_paths": "none (no C:\\\\Users\\\\... or hostname); repeats summary inputs[].path records only the project working directory C:\\\\work\\\\qmigrate_poc\\\\paper\\\\zero_downtime_q1\\\\repeats\\\\pg_full_5x_round<i>_seed<s>.json",
+      "dsn_hint_repeats": "postgresql://***@localhost:5432/qmigrate",
+      "meta_fields_in_round_files": [
+        "seed",
+        "profile",
+        "backend",
+        "platform",
+        "machine",
+        "cpu_count",
+        "python",
+        "cryptography",
+        "seed_header",
+        "started_at",
+        "finished_at",
+        "duration_s"
+      ],
+      "measured_values_modified": false,
+      "jwt_secret_check": "n/a"
+    }
   },
   "notes": [
     "Environment separation: primary full run = Windows 11 / PostgreSQL 16 / profile full (E1, E2, E4 + E3 software baseline); baseline smoke run = Linux x86_64 / SQLite WAL / profile smoke (E3 SoftHSM2 measurements). Ratios in E3 are paired within the Linux baseline run only.",
     "The manifest does not contain its own hash; integrity is anchored by the git commit on branch exp/zero-downtime-q1.",
-    "Each profile was executed once (single-run point estimates); repeated runs with median/IQR are listed as pre-submission reinforcements in manuscript Section 7.4.",
-    "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged."
+    "Full-profile evaluation: five repeated runs with seeds 42-46 (repeats/pg_full_5x_summary.json; median/Q1/Q3/IQR; rounds_passed=5, all_rounds_passed=true; H1/H2/H4 accepted 5/5, H3 null 5/5 on Windows) are the headline results. The seed-20261220 single full run (pg_full_results.json) remains as the detailed reference artifact (per-phase tables, epoch evidence, fault-scenario table, E3 300-iteration software baseline); the Linux SoftHSM2 smoke baseline remains the sole HSM E3 measurement.",
+    "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged.",
+    "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified."
+  ],
+  "repeat_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
   ]
 }
