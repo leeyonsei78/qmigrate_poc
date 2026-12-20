@@ -1,13 +1,15 @@
 # Q1 논문·실험 설계서 — 운영 장벽 해소형 무중단 PQC 전환
 
 > **확정 가제(A안, COSE 직격 · 운영 장벽 해소형)**
-> **“Removing Operational Barriers to Post-Quantum Migration: Formalized Zero-Downtime, Rollback-Safe Key Transition for Enterprise Databases and HSMs”**
+> **“Re-encrypting live databases without downtime or data loss: a guarded, auditable procedure for cryptographic key transition”**
 >
-> **저자:** Jong-Jae Lee · Independent Researcher · ORCID `0009-0001-2693-1482`
+> **저자:** Jongjae Lee · Independent Researcher · ORCID `0009-0001-2693-1482`
 > **브랜치:** `exp/zero-downtime-q1` (저장소 `leeyonsei78/qmigrate_poc`, `main` 미수정)
 > **연결 사업 코어:** `Q-Migrate v2` 상용 전환 엔진의 1차 설계·구현 뼈대
 > **상태(2026-12-20):** 5회 반복 실측 완료 — Windows 11 · PostgreSQL 16 `--profile full` 본실험 5회(시드 42–46, `repeats/pg_full_5x_summary.json`, 5/5 통과)와 참조 단일 실행(`pg_full_results.json`, 커밋 `d6e9639`), Linux · SoftHSM2 E3 기준선(`baseline_smoke_results.json`) 반영. 사전 가설 최종 판정: **H1 채택(5/5) · H2 채택(5/5) · H3 기각(재정의, Windows 5/5 null) · H4 채택(5/5)**(§6.1, §9). 영문 초고 `manuscript_cose.md`(5회 중앙값·IQR 반영), 재현성 봉인 `repro_manifest.json`.
 
+
+> **2026-12-20 저녁 개정 메모:** 2026-12-20 COSE 투고 전 리뷰(범위·pre-registered·형식·분량)를 반영해 `manuscript_cose.md`를 운영·보안 관리 프레임으로 재포지셔닝했다(제목·초록 245단어·키워드 7개·Table 재번호·보충자료 S1–S6 분리·선언 추가). 이 문서의 초록·프레임 서술은 낮까지의 기록이며, 현행 원고는 `manuscript_cose.md`와 `supplementary_cose.md`가 기준이다. 같은 날 밤 두 수정본을 합친 원고가 `paper/cose-rewrite` 브랜치에 있다(DB 변경관리 프레임, Word 기준 약 7,200단어, 보충자료 S1–S7, 그림 2개).
 ---
 
 ## 0. 한 줄 요지와 포지셔닝

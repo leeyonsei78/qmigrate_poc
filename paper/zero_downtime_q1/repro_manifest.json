@@ -414,14 +414,14 @@
   },
   "document_artifacts": {
     "paper/zero_downtime_q1/PLAN.md": {
-      "sha256": "c385ca779b9b627a4cedb6c77b3ae04428871092e93312351cd0c3bb3f788292",
-      "bytes": 62559,
-      "lines": 488
+      "sha256": "5cb00c6b57fa1e43ace9c02973f799df998f8c83e7bac73cbfbdf0f2b3a9a0a2",
+      "bytes": 63184,
+      "lines": 490
     },
     "paper/zero_downtime_q1/manuscript_cose.md": {
-      "sha256": "b0854a7c4677b9b4f6e64caeee914093d590ae125f372fdfd158dd2a1ccd2edb",
-      "bytes": 49501,
-      "lines": 423
+      "sha256": "e7cdafe8ed93550d2f11dd33c45f6794ee8fd8e6ed8fee17d88d956036411978",
+      "bytes": 49832,
+      "lines": 425
     },
     "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
       "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
@@ -457,6 +457,16 @@
       "sha256": "a2ee23783ec22fddb1288b5a6148befb9b711f399fca76c490b7c5185a299fb0",
       "bytes": 57114,
       "lines": 125
+    },
+    "paper/zero_downtime_q1/cover_letter_cose.md": {
+      "sha256": "1ec5198e756a46573bd5972e4fe1bd5ae32a23b8354362f4aed42be99bcb093e",
+      "bytes": 2470,
+      "lines": 23
+    },
+    "paper/zero_downtime_q1/EXTRA_EXPERIMENTS_PROMPT.md": {
+      "sha256": "7021b19190e2455a3ec5a79d0307b23de73e5ccae5bb6fc220fefaf2679ae444",
+      "bytes": 5420,
+      "lines": 65
     }
   },
   "hypothesis_verdicts": {
@@ -728,7 +738,8 @@
     "Full-profile evaluation: five repeated runs with seeds 42-46 (repeats/pg_full_5x_summary.json; median/Q1/Q3/IQR; rounds_passed=5, all_rounds_passed=true; H1/H2/H4 accepted 5/5, H3 null 5/5 on Windows) are the headline results. The seed-20261220 single full run (pg_full_results.json) remains as the detailed reference artifact (per-phase tables, epoch evidence, fault-scenario table, E3 300-iteration software baseline); the Linux SoftHSM2 smoke baseline remains the sole HSM E3 measurement.",
     "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged.",
     "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified.",
-    "2026-12-20 COSE rewrite (branch paper/cose-rewrite): manuscript reframed as database change-management paper, shortened, detailed tables moved to supplementary_cose.md; no result file changed. Hypotheses described as pre-specified (fixed in commit 98eb71a before the PostgreSQL 16 full runs); H3 reported as exploratory because the smoke result was recorded in the same commit."
+    "2026-12-20 COSE rewrite (branch paper/cose-rewrite): manuscript reframed as database change-management paper, shortened, detailed tables moved to supplementary_cose.md; no result file changed. Hypotheses described as pre-specified (fixed in commit 98eb71a before the PostgreSQL 16 full runs); H3 reported as exploratory because the smoke result was recorded in the same commit.",
+    "2026-12-20 merge: competing-interest, related-manuscript and generative-AI wording, cover letter, PLAN note and EXTRA_EXPERIMENTS_PROMPT.md carried over from exp/zero-downtime-q1 (e845a31, c43e360); manuscript stays on the change-management framing."
   ],
   "repeat_seeds": [
     42,

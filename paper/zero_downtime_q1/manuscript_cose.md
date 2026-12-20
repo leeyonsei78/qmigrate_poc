@@ -346,13 +346,15 @@ We treated the re-encryption of live database records, and the destruction of th
 
 **CRediT authorship contribution statement.** Jongjae Lee: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing.
 
-**Declaration of competing interest.** [Author to complete before submission. If no commercial plan or product related to the engine described here exists, use: "The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper." Otherwise describe the interest.]
+**Declaration of competing interest.** The author has prepared a business plan for a commercial version of the engine described here (Q-Migrate); no company funded or had any role in this research. The author declares no other competing interests.
+
+**Related manuscripts.** A companion manuscript on tiered re-wrapping and on-chain crypto-shredding for long-term records is under review at another journal; it concerns scheduling and on-chain registry design, whereas this paper concerns online state transitions and rollback in live databases.
 
 **Funding.** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used Claude Code (Anthropic) to assist with drafting and revising the manuscript and with cross-checking reported values against the result files, and OpenCode to execute the experiment runs from a written run prompt. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+**Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used OpenCode and Claude Code (Anthropic) to run experiment and analysis scripts, and Claude Code to assist with drafting, revising and language-editing the manuscript and with cross-checking reported values against the result files. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
-**Data availability.** Code, run scripts, tests, raw result files and a SHA-256 manifest of all artifacts are available at https://github.com/leeyonsei78/qmigrate_poc (branch paper/cose-rewrite; manuscript and results in paper/zero_downtime_q1/). Supplementary Material contains the complete statistics for every metric, the single reference run, the software key-operation baseline, the smoke run, reproduction commands and the guard and event definitions.
+**Data availability.** Code, run scripts, tests, raw result files and a SHA-256 manifest of all artifacts are available at https://github.com/leeyonsei78/qmigrate_poc (branch paper/cose-rewrite; manuscript and results in paper/zero_downtime_q1/). All result files were checked for hostnames, user-identifying paths, credentials and personal data, and none were present. Supplementary Material contains the complete statistics for every metric, the single reference run, the software key-operation baseline, the smoke run, reproduction commands and the guard and event definitions.
 
 ## References
 
