@@ -89,6 +89,20 @@
       "cwd": "poc/",
       "command": "python -m pytest -q",
       "note": "pytest suite including poc/tests/test_zero_downtime.py (PostgreSQL optional test skipped unless QMIGRATE_TEST_DSN is set)"
+    },
+    {
+      "id": "pg_full_repeats_5x",
+      "cwd": "repository root (the script resolves paths from $PSScriptRoot and switches to poc/ internally)",
+      "precondition": "Docker Desktop running with postgres:16-alpine available; SoftHSM2 optional (E3 records softhsm2.available=false and the run continues); python + psycopg installed",
+      "command": "powershell -ExecutionPolicy Bypass -File paper\\zero_downtime_q1\\run_5x_pg.ps1",
+      "note": "One-shot: docker compose -f docker\\docker-compose.yml up -d -> wait healthy -> 5x run_zero_downtime_e1_e4.py --dsn <dsn> --profile full --seed 42..46 (default Repeats=5, SeedStart=42) -> scripts\\summarize_repeats.py --expected 5 --strict -> docker compose down. Optional switches: -Repeats, -SeedStart, -OutDir, -WorkDir, -LeaveRunning.",
+      "output": "paper/zero_downtime_q1/repeats/pg_full_5x_round<i>_seed<s>.json and paper/zero_downtime_q1/repeats/pg_full_5x_summary.json"
+    },
+    {
+      "id": "summarize_repeats",
+      "cwd": "poc/",
+      "command": "python scripts\\summarize_repeats.py --input-dir ..\\paper\\zero_downtime_q1\\repeats --pattern \"pg_full_5x_round*.json\" --out ..\\paper\\zero_downtime_q1\\repeats\\pg_full_5x_summary.json --expected 5",
+      "note": "Median/Q1/Q3/IQR summary over repeated runs (linear-interpolation percentiles, NumPy/R type 7; missing/null metrics excluded with null counts). Unit-tested by poc/tests/test_summarize_repeats.py against pg_full_results.json and baseline_smoke_results.json."
     }
   ],
   "code_artifacts": {
@@ -166,6 +180,21 @@
       "sha256": "d08b8a306a381733ecb86e322c62016349a1ef88e2c6ecea9dce98a9af809f04",
       "bytes": 1303,
       "lines": 44
+    },
+    "poc/scripts/summarize_repeats.py": {
+      "sha256": "e15ee5eae1b38df575a6e6b8a809eeb053eb227d21b2311bf0e8a8d0aa114315",
+      "bytes": 31448,
+      "lines": 708
+    },
+    "poc/tests/test_summarize_repeats.py": {
+      "sha256": "a025848ce418995179bc52ffd549aa48fad7ad65a8fe5ecd5f96e4ae226576b3",
+      "bytes": 12310,
+      "lines": 275
+    },
+    "paper/zero_downtime_q1/run_5x_pg.ps1": {
+      "sha256": "e89abb07cc0903f7d33c8c46d202d4fff1d1e36db524b44ba3a41cd365d3318c",
+      "bytes": 9800,
+      "lines": 223
     }
   },
   "result_artifacts": {
@@ -187,9 +216,9 @@
       "lines": 408
     },
     "paper/zero_downtime_q1/manuscript_cose.md": {
-      "sha256": "0aa1b1d2ee5efb6fd70fa7a5e52e62ed9c9dc88f3ca38026b550505dcea6ed6b",
-      "bytes": 71567,
-      "lines": 559
+      "sha256": "2676ef01331dbd9dbc96f331d9d277d59afb73247b0bf12336b524b269860040",
+      "bytes": 76124,
+      "lines": 586
     },
     "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
       "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
@@ -293,6 +322,7 @@
   "notes": [
     "Environment separation: primary full run = Windows 11 / PostgreSQL 16 / profile full (E1, E2, E4 + E3 software baseline); baseline smoke run = Linux x86_64 / SQLite WAL / profile smoke (E3 SoftHSM2 measurements). Ratios in E3 are paired within the Linux baseline run only.",
     "The manifest does not contain its own hash; integrity is anchored by the git commit on branch exp/zero-downtime-q1.",
-    "Each profile was executed once (single-run point estimates); repeated runs with median/IQR are listed as pre-submission reinforcements in manuscript Section 7.4."
+    "Each profile was executed once (single-run point estimates); repeated runs with median/IQR are listed as pre-submission reinforcements in manuscript Section 7.4.",
+    "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged."
   ]
 }

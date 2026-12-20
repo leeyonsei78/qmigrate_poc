@@ -4,7 +4,7 @@
 
 **Target journal:** *Computers & Security* (COSE), Elsevier — subscription (hybrid) publication, no APC.
 
-**Draft status:** Q1 manuscript draft (COS E-targeted), based on the PostgreSQL 16 full-profile run and the Linux SoftHSM2 baseline recorded in `paper/zero_downtime_q1/pg_full_results.json` and `paper/zero_downtime_q1/baseline_smoke_results.json`. All numeric values below are copied verbatim from those two files; no value is estimated or rounded beyond the precision stored in the JSON. Items marked `[REF: ...]` require a final bibliographic check before submission; verified standards and literature are listed in the References with their identifiers.
+**Draft status:** Q1 manuscript draft (COS E-targeted), based on the PostgreSQL 16 full-profile run and the Linux SoftHSM2 baseline recorded in `paper/zero_downtime_q1/pg_full_results.json` and `paper/zero_downtime_q1/baseline_smoke_results.json`. All numeric values below are copied verbatim from those two files; no value is estimated or rounded beyond the precision stored in the JSON. All standards, literature, and software documentation cited below were re-verified against publisher records (DOI/Crossref metadata or official documentation pages) in the pre-submission reference check; every reference carries its identifier (DOI or URL) and no placeholder citations remain.
 
 ---
 
@@ -22,7 +22,7 @@ Enterprises are advised to migrate long-lived encrypted data to post-quantum cry
 
 Quantum-resistant algorithms are no longer the bottleneck. ML-KEM (FIPS 203 [3]), ML-DSA (FIPS 204 [4]), and SLH-DSA (FIPS 205 [4]) were standardized in August 2024, and NIST's transition guidance (NIST IR 8547 [5]) together with national-security timelines such as CNSA 2.0 [6] and NSM-10's 2035 target make the direction clear. The classical threat model that motivates urgency is well understood: an adversary can collect encrypted records today and decrypt them after a cryptographically relevant quantum computer exists — the "harvest-now, decrypt-later" (HNDL) problem formalized in Mosca's risk inequality [2] and reiterated in NIST's transition report [5].
 
-Yet enterprise databases holding long-lived records — insurance policies, claims, health data, financial ledgers — remain on classical RSA or ECDH envelopes. The reason is rarely the speed of ML-KEM-768. In conversations with practitioners and in standard migration guidance, the recurring blockers are operational (cf. [5], [REF: enterprise PQC migration case studies]):
+Yet enterprise databases holding long-lived records — insurance policies, claims, health data, financial ledgers — remain on classical RSA or ECDH envelopes. The reason is rarely the speed of ML-KEM-768. In conversations with practitioners and in standard migration guidance, the recurring blockers are operational (cf. [5], [21], [22]):
 
 - **Cannot stop production traffic.** A re-encryption sweep over a live table while reads and writes continue must not fail, lose writes, or produce inconsistent decryptions.
 - **Cannot guarantee recoverability.** If a crash occurs halfway through a backfill, the operator must know that the system can return to a fully consistent, legacy-readable epoch without losing committed data (RPO=0) — and within a bounded time.
@@ -34,7 +34,7 @@ These are exactly the concerns of usable security and security management: remov
 
 ### 1.2 The unresolved problem and the gap
 
-Existing work addresses parts of this problem. PQC benchmarks measure ML-KEM and ML-DSA key-exchange and signature costs, often in isolation. Offline dump-and-re-encrypt procedures assume downtime. Dual-system operation keeps the old and new stacks side by side but leaves the cutover, rollback window, and key destruction to ad-hoc runbooks. Envelope-encryption SDKs offer key rotation for steady-state operation, not for concurrent re-wrapping of a historical corpus during live traffic. Formal-methods work verifies abstract key-management protocols, but rarely executes the same guard predicates that ship in production code, and even more rarely ties the model to a fault-injected implementation. Online schema-migration tools (e.g., [REF: gh-ost], [REF: pt-online-schema-change]) show how to backfill rows under concurrent traffic, but they operate on schema and data shape, not on cryptographic envelope consistency, epoch sealing, or key destruction.
+Existing work addresses parts of this problem. PQC benchmarks measure ML-KEM and ML-DSA key-exchange and signature costs, often in isolation. Offline dump-and-re-encrypt procedures assume downtime. Dual-system operation keeps the old and new stacks side by side but leaves the cutover, rollback window, and key destruction to ad-hoc runbooks. Envelope-encryption SDKs offer key rotation for steady-state operation, not for concurrent re-wrapping of a historical corpus during live traffic. Formal-methods work verifies abstract key-management protocols, but rarely executes the same guard predicates that ship in production code, and even more rarely ties the model to a fault-injected implementation. Online schema-migration tools (e.g., `gh-ost` [26], `pt-online-schema-change` [27]) show how to backfill rows under concurrent traffic, but they operate on schema and data shape, not on cryptographic envelope consistency, epoch sealing, or key destruction.
 
 The gap is therefore the **joint** problem: concurrent reads/writes and a backfill worker operating on the same rows while the read/write path changes atomically by state; crash recovery during partial backfill with RPO=0; machine-checked guards that guarantee no reachable state is unreadable; and an honest account of where HSM residency moves the bottleneck. **Table 1** contrasts these approach families with the present work.
 
@@ -77,23 +77,23 @@ Section 2 reviews related work. Section 3 defines the threat model, requirements
 
 ### 2.1 Post-quantum standardization and migration guidance
 
-Shor's polynomial-time algorithms for factoring and discrete logarithms [1] underpin the quantum threat to RSA and ECDH. Mosca's inequality — security shelf life + migration time must not exceed the time to a cryptographically relevant quantum computer [2] — motivates starting migration well before an algorithm is broken. FIPS 203 specifies ML-KEM (with parameter sets ML-KEM-512/768/1024) [3]; FIPS 204 and FIPS 205 complete the initial suite for signatures [4]. NIST IR 8547 [5] describes the transition approach and timelines for deprecating and disallowing quantum-vulnerable algorithms (initial public draft November 12, 2024; final version October 2026). CNSA 2.0 [6] sets suite requirements for national security systems. These documents define *what* to migrate to and *when*, and explicitly note that deprecation schedules create operational pressure; they do not prescribe how a live relational database transitions under concurrent load with rollback guarantees. Surveys and industrial playbooks discuss inventory, crypto-agility, and prioritization `[REF: crypto-agility and enterprise PQC migration surveys — verify before submission]`, but the consistency-and-recovery problem addressed here remains open.
+Shor's polynomial-time algorithms for factoring and discrete logarithms [1] underpin the quantum threat to RSA and ECDH. Mosca's inequality — security shelf life + migration time must not exceed the time to a cryptographically relevant quantum computer [2] — motivates starting migration well before an algorithm is broken. FIPS 203 specifies ML-KEM (with parameter sets ML-KEM-512/768/1024) [3]; FIPS 204 and FIPS 205 complete the initial suite for signatures [4]. NIST IR 8547 [5] describes the transition approach and timelines for deprecating and disallowing quantum-vulnerable algorithms (initial public draft November 12, 2024; final version October 2026). CNSA 2.0 [6] sets suite requirements for national security systems. Regional regulators have also published explicit migration timelines: the European Commission's Commission Recommendation (EU) 2024/1101 [32] calls on Member States to develop a coordinated implementation roadmap for the transition to PQC, and the UK National Cyber Security Centre [33] sets 2028/2031/2035 milestones for discovery and planning, high-priority migration, and completion. Together with ENISA's post-standardization studies [23], these documents define *what* to migrate to and *when*, and explicitly note that deprecation schedules create operational pressure; they do not prescribe how a live relational database transitions under concurrent load with rollback guarantees. Surveys and organizational studies discuss inventory, crypto-agility, and prioritization [19]–[22], but the consistency-and-recovery problem addressed here remains open.
 
 ### 2.2 Database encryption, envelope formats, and key rotation
 
-Envelope encryption with per-record data-encryption keys (DEKs) wrapped under a key-encryption key (KEK) is standard practice; envelope formats and key-management lifecycles are described in NIST SP 800-57 Part 1 Rev. 5 [9]. Symmetric protection uses AES-256-GCM (FIPS 197 [8]; NIST SP 800-38D [7]), and the legacy envelope in this work uses RSA-2048-OAEP-SHA-256 [10]. For ML-KEM-768, our envelope encapsulates to the epoch public key, derives a wrap key with HKDF-SHA256 from the shared secret, and AES-256-GCM-wraps the DEK. Key status transitions (active → decrypt_only → retired) and crypto-shredding (destroying the sealed private key so that wrapped DEKs become unrecoverable) follow the key-lifecycle spirit of SP 800-57 [9]. What standard key-rotation guidance does not cover is the *mass re-wrapping of historical records while live traffic continues*, nor the gating of key destruction on an auditable, sealed epoch. `[REF: database encryption / TDE and envelope SDK documentation — verify]`
+Envelope encryption with per-record data-encryption keys (DEKs) wrapped under a key-encryption key (KEK) is standard practice; envelope formats and key-management lifecycles are described in NIST SP 800-57 Part 1 Rev. 5 [9]. Symmetric protection uses AES-256-GCM (FIPS 197 [8]; NIST SP 800-38D [7]), and the legacy envelope in this work uses RSA-2048-OAEP-SHA-256 [10]. For ML-KEM-768, our envelope encapsulates to the epoch public key, derives a wrap key with HKDF-SHA256 from the shared secret, and AES-256-GCM-wraps the DEK. Key status transitions (active → decrypt_only → retired) and crypto-shredding (destroying the sealed private key so that wrapped DEKs become unrecoverable) follow the key-lifecycle spirit of SP 800-57 [9]. Transparent data encryption (TDE) for relational databases [25] and cloud KMS envelope-encryption documentation [24] describe at-rest file encryption and per-object data-key wrapping with steady-state rotation. What standard key-rotation guidance does not cover is the *mass re-wrapping of historical records while live traffic continues*, nor the gating of key destruction on an auditable, sealed epoch.
 
 ### 2.3 Online migration under concurrent traffic
 
-Relational engines provide the primitives on which our engine relies: PostgreSQL's MVCC and row-level locking [13] and SQLite's write-ahead log with snapshot isolation [14]. Online schema-change tools such as `gh-ost` and `pt-online-schema-change` `[REF: verify tool citations]` demonstrate the pattern of a shadow structure plus a bounded, resumable backfill under live load. However, their correctness target is schema compatibility and row copying, not cryptographic consistency: they do not face two envelopes per row (legacy and PQC), dual-read SHA-256 comparison, a rollback window that closes only at an epoch seal, or irreversible key destruction. Our work applies the online-migration pattern to cryptographic state while adding epoch sealing, invariant guards, and fault-injected recovery.
+Relational engines provide the primitives on which our engine relies: PostgreSQL's MVCC and row-level locking [13] and SQLite's write-ahead log with snapshot isolation [14]. Online schema-change tools such as `gh-ost` [26] and `pt-online-schema-change` [27] demonstrate the pattern of a shadow structure plus a bounded, resumable backfill under live load. However, their correctness target is schema compatibility and row copying, not cryptographic consistency: they do not face two envelopes per row (legacy and PQC), dual-read SHA-256 comparison, a rollback window that closes only at an epoch seal, or irreversible key destruction. Our work applies the online-migration pattern to cryptographic state while adding epoch sealing, invariant guards, and fault-injected recovery.
 
 ### 2.4 HSMs, PKCS#11, and performance of key operations
 
-Hardware security modules and PKCS#11 interfaces [11] keep private keys inside a boundary; FIPS 140-3 [21] defines module security requirements. SoftHSM2 [12] is a software PKCS#11 implementation commonly used for testing. Prior benchmarking often asks whether an HSM can sustain signing or key-exchange rates; the operationally relevant question for live migration is different: when an organization mandates HSM residency, *which* operation is forced through the token — every per-record DEK wrap/unwrap, or a single master-KEK unseal per session — determines whether the HSM becomes the throughput bottleneck. Section 6.4 quantifies this distinction and reports that our hypothesis of a per-operation HSM bottleneck (H3) did not hold under the one-time-unlock architecture.
+Hardware security modules and PKCS#11 interfaces [11] keep private keys inside a boundary; FIPS 140-3 [18] defines module security requirements. SoftHSM2 [12] is a software PKCS#11 implementation commonly used for testing. Prior benchmarking often asks whether an HSM can sustain signing or key-exchange rates; the operationally relevant question for live migration is different: when an organization mandates HSM residency, *which* operation is forced through the token — every per-record DEK wrap/unwrap, or a single master-KEK unseal per session — determines whether the HSM becomes the throughput bottleneck. Section 6.4 quantifies this distinction and reports that our hypothesis of a per-operation HSM bottleneck (H3) did not hold under the one-time-unlock architecture.
 
 ### 2.5 Formal verification and model checking
 
-Model checking exhaustively explores finite-state transition systems against temporal or invariant properties (Clarke, Grumberg, and Peled [15]); TLA+ provides a specification language for distributed and concurrent systems (Lamport [16]). Security protocol and key-management analyses often model idealized operations rather than the exact guard functions shipped in code. Our E4 model checker executes the production `apply_transition`, `seal_epoch`, and `check_invariants` functions over a bounded abstraction of row archetypes, and adds a guard-ablation experiment to show that the guards are necessary rather than vacuous. We do not claim an unbounded proof; Section 7.4 makes the boundedness explicit.
+Model checking exhaustively explores finite-state transition systems against temporal or invariant properties (Clarke, Grumberg, and Peled [15]); TLA+ provides a specification language for distributed and concurrent systems (Lamport [16]). Formal analyses of security APIs and key-management protocols — PKCS#11 and its proprietary extensions [28], [29], [31] and symmetric key-management APIs for cryptographic devices [30] — establish secrecy properties over token models and symbolic protocol models, but they model idealized API operations and abstract state rather than the exact guard functions shipped in code. Our E4 model checker executes the production `apply_transition`, `seal_epoch`, and `check_invariants` functions over a bounded abstraction of row archetypes, and adds a guard-ablation experiment to show that the guards are necessary rather than vacuous. We do not claim an unbounded proof; Section 7.4 makes the boundedness explicit.
 
 ### 2.6 Synthesis
 
@@ -459,7 +459,7 @@ This paper treated the operational barrier to post-quantum migration — not alg
 
 ## Data and Code Availability
 
-- Repository: `leeyonsei78/qmigrate-poc`, branch `exp/zero-downtime-q1` (`main` untouched). Engine: `poc/src/zero_downtime/{state_machine,storage,engine,fault_injection,model_checker}.py`; runner: `poc/scripts/run_zero_downtime_e1_e4.py`; tests: `poc/tests/test_zero_downtime.py`; PostgreSQL service definition: `docker/docker-compose.yml`.
+- Repository: `leeyonsei78/qmigrate-poc`, branch `exp/zero-downtime-q1` (`main` untouched). Engine: `poc/src/zero_downtime/{state_machine,storage,engine,fault_injection,model_checker}.py`; runner: `poc/scripts/run_zero_downtime_e1_e4.py`; repeat-run helper: `poc/scripts/summarize_repeats.py` (median/IQR aggregation); one-shot 5× PostgreSQL 16 script: `paper/zero_downtime_q1/run_5x_pg.ps1`; tests: `poc/tests/test_zero_downtime.py` and `poc/tests/test_summarize_repeats.py`; PostgreSQL service definition: `docker/docker-compose.yml`.
 - Results: `paper/zero_downtime_q1/pg_full_results.json` (PostgreSQL 16 full run; SHA-256 `2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af`) and `paper/zero_downtime_q1/baseline_smoke_results.json` (Linux SQLite WAL smoke + SoftHSM2 E3; SHA-256 `244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48`).
 - Reproducibility manifest: `paper/zero_downtime_q1/repro_manifest.json` (SHA-256 hashes of code, scripts, tests, Docker definition, results, and this manuscript; run commands; environment metadata; sanitization check record).
 - Sanitization: both result JSONs were checked for hostnames, local paths, credentials, and personal data; none were present (`dsn_hint` is masked as `postgresql://***@localhost:5432/qmigrate`). No measured value was altered.
@@ -504,14 +504,35 @@ Verified standards, literature, and software documentation (identifiers as check
 
 [18] National Institute of Standards and Technology, *FIPS 140-3: Security Requirements for Cryptographic Modules*, Mar. 2019.
 
-References requiring verification before submission (no fabricated identifiers are supplied):
+[19] L. Marchesi, M. Marchesi, and R. Tonelli, "A survey on Cryptoagility and agile practices in the light of quantum resistance," *Information and Software Technology*, vol. 178, art. no. 107604, Feb. 2025 (online Oct. 21, 2024). DOI: 10.1016/j.infsof.2024.107604.
 
-- `[REF: enterprise PQC migration surveys / crypto-agility literature — add verified citations]`
-- `[REF: industrial PQC migration playbooks and case studies — add verified citations]`
-- `[REF: database encryption / transparent data encryption and envelope SDK documentation — add verified citations]`
-- `[REF: gh-ost (GitHub) and pt-online-schema-change (Percona) documentation — add verified citations]`
-- `[REF: prior formal analyses of key-management / HSM protocols — add verified citations]`
-- `[REF: regulatory guidance on cryptographic migration timelines beyond NIST/CNSA (e.g., regional advisories) — add verified citations]`
+[20] D. Ott, K. G. Paterson, and D. Moreau, "Where is the research on cryptographic transition and agility?" *Communications of the ACM*, vol. 66, no. 4, pp. 29–32, Apr. 2023. DOI: 10.1145/3567825.
+
+[21] C. Näther, D. Herzinger, S.-L. Gazdag, J.-P. Steghöfer, S. Daum, and D. Loebenberger, "Migrating software systems toward post-quantum cryptography—A systematic literature review," *IEEE Access*, vol. 12, pp. 132107–132126, 2024. DOI: 10.1109/ACCESS.2024.3450306.
+
+[22] D. Joseph, R. Misoczki, M. Manzano, J. Tricot, F. Dominguez Pinuaga, O. Lacombe, S. Leichenauer, J. Hidary, P. Venables, and R. Hansen, "Transitioning organizations to post-quantum cryptography," *Nature*, vol. 605, pp. 237–243, May 2022. DOI: 10.1038/s41586-022-04623-2.
+
+[23] European Union Agency for Cybersecurity (ENISA), *Post-Quantum Cryptography: Current State and Quantum Mitigation*, v2, May 2021, https://www.enisa.europa.eu/publications/post-quantum-cryptography-current-state-and-quantum-mitigation; and *Post-Quantum Cryptography: Integration Study*, Oct. 2022, https://www.enisa.europa.eu/publications/post-quantum-cryptography-integration-study (accessed Dec. 2026).
+
+[24] Amazon Web Services, *AWS Key Management Service Developer Guide — AWS KMS cryptography essentials (envelope encryption)*, https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html (accessed Dec. 2026).
+
+[25] Microsoft, *Transparent data encryption (TDE) — SQL Server*, Microsoft Learn, https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption (accessed Dec. 2026).
+
+[26] GitHub, *gh-ost: GitHub's online schema-migration tool for MySQL*, repository and documentation, https://github.com/github/gh-ost (accessed Dec. 2026).
+
+[27] Percona LLC, *pt-online-schema-change — Percona Toolkit Documentation*, https://docs.percona.com/percona-toolkit/pt-online-schema-change.html (accessed Dec. 2026).
+
+[28] S. Delaune, S. Kremer, and G. Steel, "Formal security analysis of PKCS#11 and proprietary extensions," *Journal of Computer Security*, vol. 18, no. 6, pp. 1211–1245, 2010. DOI: 10.3233/JCS-2009-0394.
+
+[29] S. Fröschle and G. Steel, "Analysing PKCS#11 key management APIs with unbounded fresh data," in *Foundations and Applications of Security Analysis (ARSPA-WITS 2009)*, Lecture Notes in Computer Science, vol. 5511, Springer, 2009, pp. 92–106. DOI: 10.1007/978-3-642-03459-6_7.
+
+[30] V. Cortier and G. Steel, "A generic security API for symmetric key management on cryptographic devices," *Information and Computation*, vol. 238, pp. 208–232, Nov. 2014. DOI: 10.1016/j.ic.2014.07.010.
+
+[31] R. Künnemann, "Automated backward analysis of PKCS#11 v2.20," in *Principles of Security and Trust (POST 2015)*, Lecture Notes in Computer Science, vol. 9036, Springer, 2015, pp. 219–238. DOI: 10.1007/978-3-662-46666-7_12.
+
+[32] European Commission, *Commission Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography*, Official Journal of the European Union, OJ L, 2024/1101, Apr. 12, 2024. ELI: http://data.europa.eu/eli/reco/2024/1101/oj.
+
+[33] UK National Cyber Security Centre, *Timelines for migration to post-quantum cryptography*, Mar. 20, 2025, https://www.ncsc.gov.uk/guidance/pqc-migration-timelines (accessed Dec. 2026).
 
 ---
 
@@ -527,11 +548,17 @@ docker compose -f docker\docker-compose.yml down
 
 # Baseline smoke run: SQLite WAL (+ SoftHSM2 E3 when environment variables are set)
 python scripts\run_zero_downtime_e1_e4.py --profile smoke --out out\zero_downtime\smoke_results.json
+
+# Repeated full-profile runs (N=5, seeds 42..46) + median/IQR summary: one shot from the repo root
+#   Docker up -> wait healthy -> 5 runs -> summarize_repeats.py -> Docker down (E3 SoftHSM2 optional)
+powershell -ExecutionPolicy Bypass -File paper\zero_downtime_q1\run_5x_pg.ps1
+# Summary only, from previously saved round JSONs (run from poc\):
+python scripts\summarize_repeats.py --input-dir ..\paper\zero_downtime_q1\repeats --pattern "pg_full_5x_round*.json" --out ..\paper\zero_downtime_q1\repeats\pg_full_5x_summary.json --expected 5
 ```
 
 Environment variables for SoftHSM2 on Windows: `QMIGRATE_SOFTHSM2_UTIL`, `QMIGRATE_PKCS11_MODULE` (see `paper/zero_downtime_q1/PC_RUN_GUIDE.md`). In both result JSONs, `meta` records timestamps, profile, backend, platform, CPU count, Python and cryptography versions, KEM backend, and seed (20261220); each experiment's `config` records record counts, thread counts, fractions, iteration counts, and seed.
 
-**A.2 Sealed manifest.** `paper/zero_downtime_q1/repro_manifest.json` lists SHA-256 digests for the engine modules (`state_machine.py`, `storage.py`, `engine.py`, `fault_injection.py`, `model_checker.py`), support modules (`key_manager.py`, `envelope.py`, `kem.py`, `app_crypto.py`, `audit_log.py`, `zeroize.py`), the runner, the zero-downtime test file, `docker/docker-compose.yml`, the result JSONs, `PLAN.md`, and this manuscript; it also records the run commands, environment metadata extracted from the result files, the final hypothesis verdicts, and the sanitization check. The manifest itself is not self-hashed; its integrity is anchored by the git commit on `exp/zero-downtime-q1`.
+**A.2 Sealed manifest.** `paper/zero_downtime_q1/repro_manifest.json` lists SHA-256 digests for the engine modules (`state_machine.py`, `storage.py`, `engine.py`, `fault_injection.py`, `model_checker.py`), support modules (`key_manager.py`, `envelope.py`, `kem.py`, `app_crypto.py`, `audit_log.py`, `zeroize.py`), the runner, the repeat-run summarizer (`summarize_repeats.py`), the 5× PowerShell script (`run_5x_pg.ps1`), the zero-downtime and summarizer test files, `docker/docker-compose.yml`, the result JSONs, `PLAN.md`, and this manuscript; it also records the run commands, environment metadata extracted from the result files, the final hypothesis verdicts, and the sanitization check. The manifest itself is not self-hashed; its integrity is anchored by the git commit on `exp/zero-downtime-q1`.
 
 ## Appendix B. Guard Predicates and Model-Checker Event Semantics
 
