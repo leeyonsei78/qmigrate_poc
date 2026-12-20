@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   집 PC(Windows 11 / Docker PostgreSQL 16)에서 E1~E4 full 프로필을 N회(기본 5회) 반복 실행하고
   중앙값 / IQR 요약 JSON(pg_full_5x_summary.json)을 자동 산출한다.
