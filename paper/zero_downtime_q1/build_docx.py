@@ -20,11 +20,11 @@ Pipeline
      "Page X of Y" footer;
    - Times New Roman 11 pt body, black heading hierarchy, justified text,
      centred title/author block, hanging-indent reference list;
-   - all 18 tables: fixed layout, content-measured column widths that always sum
+   - all tables: fixed layout, content-measured column widths that always sum
      exactly to the text width (cannot overflow the margins), borders (top/bottom
      + header rule + light inner horizontal rules), light-grey shaded and repeated
-     header row, cell padding, 9 pt table text (8.5 pt only for the 11-column
-     Table 8), rows cannot split across pages; tables up to 16 rows are kept on
+     header row, cell padding, 9 pt table text (smaller only where a wide table
+     needs it), rows cannot split across pages; tables up to 16 rows are kept on
      one page together with their caption;
    - fenced code blocks: Consolas 8 pt, wrapping enabled, light shading/border;
    - table captions: 9.5 pt, keep-with-next; reference entries: 10 pt hanging.
@@ -388,8 +388,11 @@ def find_pandoc(explicit: str | None) -> str:
         "pandoc not found: pass --pandoc PATH, set PANDOC, or put pandoc on PATH")
 
 
-def run_pandoc(pandoc: str, src_md: Path, out_docx: Path):
+def run_pandoc(pandoc: str, src_md: Path, out_docx: Path, resource_dir: Path | None = None):
     cmd = [pandoc, str(src_md), "-f", "markdown", "-t", "docx", "-o", str(out_docx)]
+    if resource_dir is not None:
+        # figures are referenced relative to the source manuscript directory
+        cmd += ["--resource-path", str(resource_dir)]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"pandoc failed ({res.returncode}): {res.stderr.strip()}")
@@ -804,9 +807,9 @@ def format_paragraphs(doc):
                 style_run_font(r, SERIF, 11.5, bold=True, italic=False, color=RGBColor(0, 0, 0))
             continue
 
-        # Title-page author block: "Jong-Jae Lee" / "Independent Researcher · ORCID: ..."
+        # Title-page author block: "Jongjae Lee" / "Independent Researcher · ORCID: ..."
         m = AUTHOR_LINE_RE.match(text.strip())
-        if m and len(text) < 200 and "Jong-Jae Lee" in text:
+        if m and len(text) < 200 and "Jongjae Lee" in text:
             rest = m.group(1).strip()
             parts = [s.strip() for s in rest.split(" · ") if s.strip()]
             for r in list(p.runs):
@@ -952,8 +955,8 @@ def set_core_properties(doc):
             keywords = p.text.split(":", 1)[1].strip()
     cp = doc.core_properties
     cp.title = title
-    cp.author = "Jong-Jae Lee"
-    cp.last_modified_by = "Jong-Jae Lee"
+    cp.author = "Jongjae Lee"
+    cp.last_modified_by = "Jongjae Lee"
     cp.subject = "Manuscript for Computers & Security (COSE)"
     cp.keywords = keywords
     cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Computers & "
@@ -968,8 +971,9 @@ def set_core_properties(doc):
 def audit_docx(docx_path: Path, markdown_text: str, table_summary: list[dict]) -> list[str]:
     problems = []
     d = Document(str(docx_path))
-    if len(d.tables) != 18:
-        problems.append(f"expected 18 tables, found {len(d.tables)}")
+    expected_tables = sum(1 for ln in markdown_text.split("\n") if ln.strip().startswith("|---"))
+    if len(d.tables) != expected_tables:
+        problems.append(f"expected {expected_tables} tables, found {len(d.tables)}")
     # widths must not exceed the text area
     for t in table_summary:
         if t["total_pt"] > TEXT_W_PT + 0.2:
@@ -1007,10 +1011,6 @@ def audit_docx(docx_path: Path, markdown_text: str, table_summary: list[dict]) -
     footer_xml = d.sections[0].footer._element.xml
     if "PAGE" not in footer_xml or "NUMPAGES" not in footer_xml:
         problems.append("footer PAGE/NUMPAGES field missing")
-    # verify the source manuscript was not needed to change: table count in md
-    md_tables = sum(1 for ln in markdown_text.split("\n") if ln.strip().startswith("|---"))
-    if md_tables != 18:
-        problems.append(f"markdown table count changed? {md_tables}")
     return problems
 
 
@@ -1036,7 +1036,7 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
         md_path.write_text(cleaned, encoding="utf-8")
         pandoc_bin = find_pandoc(pandoc)
         print(f"[pandoc] {pandoc_bin}")
-        run_pandoc(pandoc_bin, md_path, base_docx)
+        run_pandoc(pandoc_bin, md_path, base_docx, resource_dir=src.resolve().parent)
 
         doc = Document(str(base_docx))
         print(f"[docx] pandoc output: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables")
@@ -1059,7 +1059,7 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
             for pr in problems:
                 print("[audit] PROBLEM:", pr)
             raise SystemExit(1)
-        print("[audit] OK: 18 tables, line numbers, page-number footer, no markdown leftovers")
+        print(f"[audit] OK: {len(Document(str(out)).tables)} tables, line numbers, page-number footer, no markdown leftovers")
         return out
     finally:
         if tmp_ctx is not None:

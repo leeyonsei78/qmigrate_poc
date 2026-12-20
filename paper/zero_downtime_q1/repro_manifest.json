@@ -1,16 +1,16 @@
 {
   "manifest_version": "1.0",
   "schema": "qmigrate-zero-downtime-q1/repro-manifest/1",
-  "title": "Removing Operational Barriers to Post-Quantum Migration: Formalized Zero-Downtime, Rollback-Safe Key Transition for Enterprise Databases and HSMs",
+  "title": "Re-encrypting live databases without downtime or data loss: a guarded, auditable procedure for cryptographic key transition",
   "target_journal": "Computers & Security (COSE), Elsevier",
   "author": {
-    "name": "Jong-Jae Lee",
-    "affiliation": "Independent Researcher",
+    "name": "Jongjae Lee",
+    "affiliation": "Independent Researcher, Seoul, Republic of Korea",
     "orcid": "0009-0001-2693-1482"
   },
   "captured_at_utc": "2026-12-20T09:38:30Z",
   "repository": "leeyonsei78/qmigrate_poc",
-  "branch": "exp/zero-downtime-q1",
+  "branch": "paper/cose-rewrite",
   "base_commit_before_manuscript": "d6e96398c5333bf0da637658a665dfbc09c26680",
   "seed": 20261220,
   "environment": {
@@ -374,37 +374,37 @@
     "paper/zero_downtime_q1/pg_full_results.json": {
       "sha256": "2661ff5e5bbbcc606cba8d4df85df9acf2037df0faa419d828cbdeae1c6829af",
       "bytes": 27233,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/baseline_smoke_results.json": {
       "sha256": "244862ab3daae03fc4d613a030a62182a5c09c6860eba96980f5a4c3792b8d48",
       "bytes": 29359,
-      "lines": 1022
+      "lines": 1021
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_round1_seed42.json": {
       "sha256": "920057b6de22796ec5dc9bd72af4653c504380c89ec9edba9cf17b8b2d798c02",
       "bytes": 27216,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_round2_seed43.json": {
       "sha256": "e19959f7772f1382408547604270cf9087d1e184add7b85391c56ba6a9941a53",
       "bytes": 27217,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_round3_seed44.json": {
       "sha256": "895870fd5dde9fdcf0a418da417bd3da6d55ec1f06d0389a6f2efdb1e63573b2",
       "bytes": 27221,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_round4_seed45.json": {
       "sha256": "34b224bcdf358aa1adc405a2639778084187a3dfe957fac3a7112946aaec118c",
       "bytes": 27218,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_round5_seed46.json": {
       "sha256": "e78afe44642647ba5e12ead62487e6f649a46ed7aa8d7298866e0dabf4facc0c",
       "bytes": 27208,
-      "lines": 946
+      "lines": 945
     },
     "paper/zero_downtime_q1/repeats/pg_full_5x_summary.json": {
       "sha256": "96dc144757a8aafe30f3d219570adeb8df3a033697c1958c8dd0c6a8d17c6f5a",
@@ -419,14 +419,44 @@
       "lines": 488
     },
     "paper/zero_downtime_q1/manuscript_cose.md": {
-      "sha256": "696c5d4a65533f3f6074c02b03cacfabbffcb5d63a28cc95ffbe0a893f84e3e2",
-      "bytes": 96956,
-      "lines": 714
+      "sha256": "b0854a7c4677b9b4f6e64caeee914093d590ae125f372fdfd158dd2a1ccd2edb",
+      "bytes": 49501,
+      "lines": 423
     },
     "paper/zero_downtime_q1/PC_RUN_GUIDE.md": {
       "sha256": "de1aa8e037549d9979114a4d6b639f2b234250cf1a550b248cd4165178d7dd29",
       "bytes": 9638,
       "lines": 177
+    },
+    "paper/zero_downtime_q1/supplementary_cose.md": {
+      "sha256": "e51b894fb4ab85968002ec3b291f2a0db480b4450647e78734e3f316ebf298b0",
+      "bytes": 23570,
+      "lines": 243
+    },
+    "paper/zero_downtime_q1/highlights_cose.md": {
+      "sha256": "1011fca079311dfc353f6863b925d8838d64540505990de9a8bac2e4db8eaebb",
+      "bytes": 424,
+      "lines": 7
+    },
+    "paper/zero_downtime_q1/build_docx.py": {
+      "sha256": "4e11d71dbdef2808eb78d6700149b2beb6ae472ab1153e00e1ae26a93895f8e7",
+      "bytes": 43556,
+      "lines": 1082
+    },
+    "paper/zero_downtime_q1/make_figures.py": {
+      "sha256": "a0233c09f899b7eea5883de0a2c9a3999803f7a77827fafd479a55e50c57c4aa",
+      "bytes": 3800,
+      "lines": 82
+    },
+    "paper/zero_downtime_q1/figures/fig1_state_machine.png": {
+      "sha256": "0587c84b614fbb808018c80d71f8ba0dbacfd6eed39cd4209da1e89a76d0de4c",
+      "bytes": 111912,
+      "lines": 318
+    },
+    "paper/zero_downtime_q1/figures/fig2_phase_p95.png": {
+      "sha256": "a2ee23783ec22fddb1288b5a6148befb9b711f399fca76c490b7c5185a299fb0",
+      "bytes": 57114,
+      "lines": 125
     }
   },
   "hypothesis_verdicts": {
@@ -697,7 +727,8 @@
     "The manifest does not contain its own hash; integrity is anchored by the git commit on branch exp/zero-downtime-q1.",
     "Full-profile evaluation: five repeated runs with seeds 42-46 (repeats/pg_full_5x_summary.json; median/Q1/Q3/IQR; rounds_passed=5, all_rounds_passed=true; H1/H2/H4 accepted 5/5, H3 null 5/5 on Windows) are the headline results. The seed-20261220 single full run (pg_full_results.json) remains as the detailed reference artifact (per-phase tables, epoch evidence, fault-scenario table, E3 300-iteration software baseline); the Linux SoftHSM2 smoke baseline remains the sole HSM E3 measurement.",
     "Pre-submission update (2026-12-20): manuscript [REF: ...] placeholders resolved with verified references [19]-[33] (Crossref/publisher metadata and official documentation checked; no fabricated identifiers); added poc/scripts/summarize_repeats.py, poc/tests/test_summarize_repeats.py and paper/zero_downtime_q1/run_5x_pg.ps1 for the >=5 repeated full-profile runs with median/IQR. Only these four files changed/were added relative to the capture above; all other artifact hashes are unchanged.",
-    "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified."
+    "Final sealing update (2026-12-20): registered repeats/pg_full_5x_round1_seed42.json ... round5_seed46.json and repeats/pg_full_5x_summary.json in result_artifacts; refreshed manuscript_cose.md and PLAN.md hashes after adding five-run median/IQR results (Abstract, Section 6 Tables 6a/8a/9a/11a, Section 7.4, Section 8, Data Availability; PLAN Section 9.6); all listed artifact hashes verified against the working tree. Line endings: .gitattributes sets eol=lf, so the committed repeat files are LF (27,216 / 27,217 / 27,221 / 27,218 / 27,208 bytes; summary 75,536 bytes) and those SHA-256 digests are registered here. The summary's own inputs[].sha256 values (bfe64af6..., b10d53cb..., 1a169497..., 159dc397..., bdfd18b3...) are hashes of the Windows CRLF working copies (28,161 / 28,162 / 28,166 / 28,163 / 28,153 bytes); converting those CRLF copies to LF reproduces the registered LF hashes byte-for-byte. Measured values were not modified.",
+    "2026-12-20 COSE rewrite (branch paper/cose-rewrite): manuscript reframed as database change-management paper, shortened, detailed tables moved to supplementary_cose.md; no result file changed. Hypotheses described as pre-specified (fixed in commit 98eb71a before the PostgreSQL 16 full runs); H3 reported as exploratory because the smoke result was recorded in the same commit."
   ],
   "repeat_seeds": [
     42,
