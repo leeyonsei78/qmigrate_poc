@@ -137,6 +137,7 @@ class GuardContext:
     backfill_done: int = 0
     backfill_verify_ok: int = 0
     backfill_verify_fail: int = 0
+    max_record_id: str | None = None
     legacy_key_alive: bool = True
     pqc_key_alive: bool = True
     sealed: bool = False
@@ -196,6 +197,10 @@ class EpochMetadata:
     backfill_verify_ok: int = 0
     backfill_verify_fail: int = 0
     checkpoint_record_id: str | None = None
+    # Highest record_id that existed when S2 began: the backfill walk is bounded
+    # to this cohort so rows created later by live traffic are not counted as
+    # backfill progress.
+    backfill_upper_bound: str | None = None
     sealed: bool = False
     seal_digest: str | None = None
     sealed_at: str | None = None
@@ -494,6 +499,7 @@ def apply_transition(
         new.backfill_verify_ok = 0
         new.backfill_verify_fail = 0
         new.checkpoint_record_id = None
+        new.backfill_upper_bound = ctx.max_record_id
         new.sealed = False
         new.seal_digest = None
         new.sealed_at = None
@@ -515,6 +521,7 @@ def apply_transition(
         new.backfill_verify_ok = 0
         new.backfill_verify_fail = 0
         new.checkpoint_record_id = None
+        new.backfill_upper_bound = None
         new.sealed = False
         new.seal_digest = None
         new.sealed_at = None

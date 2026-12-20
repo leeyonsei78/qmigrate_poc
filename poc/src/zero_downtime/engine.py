@@ -504,6 +504,7 @@ class ZeroDowntimeEngine:
             backfill_done=int(self._epoch.backfill_done),
             backfill_verify_ok=int(self._epoch.backfill_verify_ok),
             backfill_verify_fail=int(self._epoch.backfill_verify_fail),
+            max_record_id=self.storage.max_record_id(),
             legacy_key_alive=self._key_alive(self.legacy_key_version),
             pqc_key_alive=self._key_alive(self.pqc_key_version),
             sealed=bool(self._epoch.sealed),
@@ -753,10 +754,16 @@ class ZeroDowntimeEngine:
     ) -> dict[str, Any]:
         """Run the resumable backfill worker while in S2.
 
-        Each legacy-only row is decrypted (legacy key), re-encrypted to the active
-        PQC epoch key, verified (SHA-256 of the re-decrypted plaintext must equal
-        the stored plaintext hash) and written with a conditional update.
-        Checkpoint + counters are persisted after every row.
+        The worker walks every record that existed when S2 began (up to
+        ``backfill_upper_bound``) in ``record_id`` order. A legacy-only row is
+        decrypted (legacy key), re-encrypted to the active PQC epoch key,
+        verified (SHA-256 of the re-decrypted plaintext must equal the stored
+        plaintext hash) and written with a conditional update. A row that a
+        concurrent dual-write already covered is verified through its PQC
+        envelope and counted as processed. Because each cohort row is visited
+        exactly once regardless of thread scheduling, ``backfill_done`` advances
+        deterministically (one per row) and checkpoint + counters are persisted
+        after every row.
         """
         with self._lock:
             assert self._epoch is not None
@@ -764,6 +771,21 @@ class ZeroDowntimeEngine:
                 raise EngineStateError(
                     f"backfill requires S2, current state is {self.state.value}"
                 )
+            total_at_entry = int(self._epoch.backfill_total)
+            if total_at_entry == 0:
+                return {
+                    "processed_this_run": 0,
+                    "skipped_concurrent_updates": 0,
+                    "backfill_done": int(self._epoch.backfill_done),
+                    "backfill_total": int(self._epoch.backfill_total),
+                    "backfill_pending": max(
+                        0, int(self._epoch.backfill_total) - int(self._epoch.backfill_done)
+                    ),
+                    "verify_fail": int(self._epoch.backfill_verify_fail),
+                    "checkpoint_record_id": self._epoch.checkpoint_record_id,
+                    "elapsed_ms": 0.0,
+                    "records_per_sec": 0.0,
+                }
         assert self._svc is not None
         t0 = time.perf_counter()
         processed = 0
@@ -777,12 +799,42 @@ class ZeroDowntimeEngine:
                 with self._lock:
                     assert self._epoch is not None
                     checkpoint = self._epoch.checkpoint_record_id
-                rows = self.storage.list_legacy_only_after(checkpoint, batch_size)
+                    upper_bound = self._epoch.backfill_upper_bound
+                rows = self.storage.list_records_after(checkpoint, batch_size, upper_bound)
                 if not rows:
                     break
                 for row in rows:
                     if max_records is not None and processed >= max_records:
                         break
+                    if row.pqc_envelope:
+                        # A concurrent dual-write already supplied the PQC copy for
+                        # this cohort row. Verify it and count the row as processed
+                        # so progress does not depend on who wrote the copy first.
+                        try:
+                            pqc_plain = self._decrypt_envelope(row.pqc_envelope)
+                            verify_ok = sha256_hex(pqc_plain) == row.plaintext_sha256
+                        except DBCryptoError:
+                            verify_ok = False
+                        with self._lock:
+                            assert self._epoch is not None
+                            total = int(self._epoch.backfill_total)
+                            self._epoch.backfill_done = min(total, self._epoch.backfill_done + 1)
+                            if verify_ok:
+                                self._epoch.backfill_verify_ok = min(
+                                    total, self._epoch.backfill_verify_ok + 1
+                                )
+                            else:
+                                self._epoch.backfill_verify_fail += 1
+                            self._epoch.checkpoint_record_id = row.record_id
+                            self._save_epoch()
+                            done = int(self._epoch.backfill_done)
+                        skipped_existing += 1
+                        processed += 1
+                        if progress_callback is not None:
+                            progress_callback(done, total, row.record_id)
+                        if fault_injector is not None:
+                            fault_injector.maybe_crash(self, record_id=row.record_id)
+                        continue
                     plain = self._decrypt_envelope(row.legacy_envelope or "")
                     legacy_ok = sha256_hex(plain) == row.plaintext_sha256
                     pqc_env = self._svc.encrypt_for_db(
@@ -798,10 +850,13 @@ class ZeroDowntimeEngine:
                     )
                     with self._lock:
                         assert self._epoch is not None
+                        total = int(self._epoch.backfill_total)
                         if updated:
-                            self._epoch.backfill_done += 1
+                            self._epoch.backfill_done = min(total, self._epoch.backfill_done + 1)
                             if verify_ok:
-                                self._epoch.backfill_verify_ok += 1
+                                self._epoch.backfill_verify_ok = min(
+                                    total, self._epoch.backfill_verify_ok + 1
+                                )
                             else:
                                 self._epoch.backfill_verify_fail += 1
                         else:
@@ -809,19 +864,22 @@ class ZeroDowntimeEngine:
                             skipped_existing += 1
                             current = self.storage.get_record(row.record_id)
                             if current is not None and current.pqc_envelope:
-                                self._epoch.backfill_done += 1
+                                self._epoch.backfill_done = min(
+                                    total, self._epoch.backfill_done + 1
+                                )
                                 try:
                                     cplain = self._decrypt_envelope(current.pqc_envelope)
                                     if sha256_hex(cplain) == current.plaintext_sha256:
-                                        self._epoch.backfill_verify_ok += 1
+                                        self._epoch.backfill_verify_ok = min(
+                                            total, self._epoch.backfill_verify_ok + 1
+                                        )
                                     else:
                                         self._epoch.backfill_verify_fail += 1
                                 except DBCryptoError:
                                     self._epoch.backfill_verify_fail += 1
                         self._epoch.checkpoint_record_id = row.record_id
                         self._save_epoch()
-                        done = self._epoch.backfill_done
-                        total = self._epoch.backfill_total
+                        done = int(self._epoch.backfill_done)
                     processed += 1
                     if progress_callback is not None:
                         progress_callback(done, total, row.record_id)
@@ -832,9 +890,9 @@ class ZeroDowntimeEngine:
         elapsed = time.perf_counter() - t0
         with self._lock:
             assert self._epoch is not None
-            done = self._epoch.backfill_done
-            total = self._epoch.backfill_total
-            fail = self._epoch.backfill_verify_fail
+            done = int(self._epoch.backfill_done)
+            total = int(self._epoch.backfill_total)
+            fail = int(self._epoch.backfill_verify_fail)
             checkpoint = self._epoch.checkpoint_record_id
         return {
             "processed_this_run": processed,

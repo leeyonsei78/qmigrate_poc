@@ -23,6 +23,9 @@ writers, backfill workers and readers can interleave without lost updates:
   (``set_pqc_if_missing``), so a concurrent dual-write always wins cleanly.
 * ``list_legacy_only_after`` walks rows in ``record_id`` order for the
   resumable checkpoint cursor.
+* ``list_records_after`` walks every row (covered or not) up to an upper bound,
+  so the backfill worker can deterministically visit every record that existed
+  when S2 began even when a concurrent dual-write has already added its PQC copy.
 """
 from __future__ import annotations
 
@@ -164,6 +167,19 @@ class StorageAdapter(ABC):
     @abstractmethod
     def list_legacy_only_after(self, after_record_id: str | None, limit: int) -> list[RecordRow]:
         """Rows with legacy copy but no PQC copy, ordered by record_id, > cursor."""
+
+    @abstractmethod
+    def list_records_after(
+        self,
+        after_record_id: str | None,
+        limit: int,
+        up_to_record_id: str | None = None,
+    ) -> list[RecordRow]:
+        """All rows in record_id order strictly after cursor (and <= upper bound when set)."""
+
+    @abstractmethod
+    def max_record_id(self) -> str | None:
+        """Highest record_id currently stored, or None if the table is empty."""
 
     @abstractmethod
     def count_records(self) -> int: ...
@@ -457,6 +473,37 @@ class SQLiteStorage(StorageAdapter):
 
         return self._run(_op)
 
+    def list_records_after(
+        self,
+        after_record_id: str | None,
+        limit: int,
+        up_to_record_id: str | None = None,
+    ) -> list[RecordRow]:
+        def _op(conn: sqlite3.Connection) -> list[RecordRow]:
+            sql = self._select_clause() + " WHERE 1 = 1"
+            params: list[Any] = []
+            if after_record_id is not None:
+                sql += " AND record_id > ?"
+                params.append(after_record_id)
+            if up_to_record_id is not None:
+                sql += " AND record_id <= ?"
+                params.append(up_to_record_id)
+            sql += " ORDER BY record_id LIMIT ?"
+            params.append(int(limit))
+            rows = conn.execute(sql, tuple(params)).fetchall()
+            return [RecordRow.from_tuple(tuple(r)) for r in rows]
+
+        return self._run(_op)
+
+    def max_record_id(self) -> str | None:
+        def _op(conn: sqlite3.Connection) -> str | None:
+            row = conn.execute(
+                "SELECT record_id FROM qm_records ORDER BY record_id DESC LIMIT 1"
+            ).fetchone()
+            return str(row[0]) if row is not None else None
+
+        return self._run(_op)
+
     def _count_where(self, where: str) -> int:
         def _op(conn: sqlite3.Connection) -> int:
             row = conn.execute(f"SELECT COUNT(*) FROM qm_records WHERE {where}").fetchone()
@@ -743,6 +790,29 @@ class PostgresStorage(StorageAdapter):
                 (after_record_id, int(limit)),
             )
         return [RecordRow.from_tuple(r) for r in rows]
+
+    def list_records_after(
+        self,
+        after_record_id: str | None,
+        limit: int,
+        up_to_record_id: str | None = None,
+    ) -> list[RecordRow]:
+        sql = self._select_clause() + " WHERE TRUE"
+        params: list[Any] = []
+        if after_record_id is not None:
+            sql += " AND record_id > %s"
+            params.append(after_record_id)
+        if up_to_record_id is not None:
+            sql += " AND record_id <= %s"
+            params.append(up_to_record_id)
+        sql += " ORDER BY record_id LIMIT %s"
+        params.append(int(limit))
+        rows = self._query(sql, tuple(params))
+        return [RecordRow.from_tuple(r) for r in rows]
+
+    def max_record_id(self) -> str | None:
+        rows = self._query("SELECT record_id FROM qm_records ORDER BY record_id DESC LIMIT 1")
+        return str(rows[0][0]) if rows else None
 
     def _count_where(self, where: str) -> int:
         rows = self._query(f"SELECT COUNT(*) FROM qm_records WHERE {where}")

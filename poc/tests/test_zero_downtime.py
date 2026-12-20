@@ -21,6 +21,7 @@ from src.zero_downtime import (
     ConcurrentWorkload,
     FaultInjector,
     HsmTimeoutError,
+    SimulatedCrash,
     SQLiteStorage,
     ZeroDowntimeEngine,
     PostgresStorage,
@@ -238,6 +239,12 @@ def test_sqlite_storage_adapter_contract(tmp_path: Path):
     assert [r.record_id for r in page1] == ["rec-000001", "rec-000002"]
     page2 = st.list_legacy_only_after("rec-000002", 2)
     assert [r.record_id for r in page2] == ["rec-000003"]
+    # full-cohort walk used by the backfill worker (all rows, bounded)
+    assert [r.record_id for r in st.list_records_after(None, 2)] == ["rec-000001", "rec-000002"]
+    assert [
+        r.record_id for r in st.list_records_after("rec-000001", 10, "rec-000002")
+    ] == ["rec-000002"]
+    assert st.max_record_id() == "rec-000003"
 
     # conditional backfill update only lands once / only on matching hash
     assert st.set_pqc_if_missing("rec-000001", "pqc-1", "epoch-x", "sha-1") is True
@@ -477,6 +484,52 @@ def test_e2_crash_rollback_rpo_zero(tmp_path: Path, fraction: float):
         resumed = complete_migration(engine)
         assert resumed["epoch"]["state"] == "S4"
         assert resumed["final_verify"]["error_count"] == 0
+        assert resumed["final_verify"]["sha256_match"] == resumed["final_verify"]["total"]
+        assert resumed["invariants"]["result"] == "PASS"
+    finally:
+        engine.close()
+
+
+@pytest.mark.parametrize("fraction", [0.25, 0.50, 0.75])
+def test_e2_crash_deterministic_when_concurrent_writes_cover_all_rows(
+    tmp_path: Path, fraction: float
+):
+    """Regression: a fast concurrent writer that dual-writes every seeded row
+    before the backfill worker reaches it must not starve the injected crash.
+
+    On Windows the workload thread could cover all 24 rows during the startup
+    window, leaving zero legacy-only rows; the old worker only listed legacy-only
+    rows, so backfill_done stayed 0 and the fault became NoFaultTriggered.
+    """
+    engine, storage, _ = _fresh_engine(
+        tmp_path, f"crash_race_{int(fraction * 100)}", num_records=24, seed=21
+    )
+    try:
+        engine.enter_dual_write("race: S1")
+        engine.start_backfill_phase("race: S2")
+        # Deterministically simulate the concurrent workload winning the race:
+        # every seeded row is dual-written (legacy + PQC) before backfill runs.
+        for i in range(1, 25):
+            engine.write_record(f"rec-{i:06d}", f"concurrent-{i}")
+        assert storage.count_legacy_only() == 0
+
+        inj = FaultInjector(crash_at_fraction=fraction)
+        with pytest.raises(SimulatedCrash) as excinfo:
+            engine.run_backfill(fault_injector=inj)
+        expected_done = int(round(24 * fraction))
+        assert excinfo.value.backfill_done == expected_done
+        epoch = engine.epoch_dict()
+        assert epoch["backfill_done"] == expected_done
+        assert epoch["checkpoint_record_id"] is not None
+
+        # automatic rollback S2 -> S1, RPO=0, resume completes to S4
+        rec = engine.recover_after_fault("race rollback")
+        assert rec["rollback_path"] == ["S2->S1"] and rec["state_after"] == "S1"
+        v = engine.verify_all()
+        assert v["error_count"] == 0 and v["mismatch_count"] == 0
+        assert v["sha256_match"] == v["total"]
+        resumed = complete_migration(engine)
+        assert resumed["epoch"]["state"] == "S4"
         assert resumed["final_verify"]["sha256_match"] == resumed["final_verify"]["total"]
         assert resumed["invariants"]["result"] == "PASS"
     finally:
