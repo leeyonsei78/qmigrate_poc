@@ -355,7 +355,7 @@ def build(src: Path, out: Path) -> None:
     # footer with page numbers
     footer_p = sec.footer.paragraphs[0]
     footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = footer_p.add_run("Q-Migrate(PQC-Migration Suite) 사업계획서 v1.0  ·  ")
+    run = footer_p.add_run("Q-Migrate(PQC-Migration Suite) 사업계획서 v1.2  ·  ")
     set_font(run, 8, color=GRAY)
     fld_begin = OxmlElement("w:fldChar")
     fld_begin.set(qn("w:fldCharType"), "begin")
@@ -401,10 +401,10 @@ def build(src: Path, out: Path) -> None:
     cover_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     cover_rows = [
         ("문서명", "Q-Migrate(PQC-Migration Suite) 사업계획서"),
-        ("버전 / 기준일", "v1.0 / 2026-12-19"),
+        ("버전 / 기준일", "v1.2 / 2026-12-21"),
         ("작성자", "이종재 (가칭 대표)"),
         ("문서 성격", "내부 사업계획서 + 정부 지원과제 대응 구조 통합본"),
-        ("근거 자산", "PoC 프로그램·실측(work/pqc_migration/poc), SCIE 투고 2편, 《IT와 법 연구》 입법 초고 v5"),
+        ("근거 자산", "PoC 프로그램·실측(work/pqc_migration/poc), SCIE 투고 2편, 《IT와 법 연구》 입법 초고 v8"),
         ("보안 등급", "대외비 — 대외 배포 금지"),
     ]
     for i, (k, v) in enumerate(cover_rows):
