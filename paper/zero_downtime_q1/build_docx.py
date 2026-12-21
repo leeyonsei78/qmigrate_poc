@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Build the Computers & Security (COSE) submission manuscript DOCX.
+"""Build an Elsevier submission manuscript DOCX (COSE or JSS).
 
-Target journal check (Elsevier, Computers & Security, ISSN 0167-4048):
-the Guide for Authors states "This journal follows a single anonymized review
-process" (checked 2026-12-20), i.e. single-blind.  A single complete
-manuscript that carries the author block is therefore what is built:
+Target journal check: the Guides for Authors of Computers & Security (COSE) and
+the Journal of Systems and Software (JSS) state "This journal follows a single
+anonymized review process" (single-blind).  A single complete manuscript that
+carries the author block is therefore what is built; journal-specific document
+properties are chosen from the source file name:
 
     paper/zero_downtime_q1/out/manuscript_cose.docx
+    paper/zero_downtime_q1/out/manuscript_jss.docx
 
 Pipeline
 --------
-1. Preprocess ``manuscript_cose.md`` in memory (the source file is never
+1. Preprocess ``manuscript_cose.md`` / ``manuscript_jss.md`` in memory (the source file is never
    modified): drop the internal drafting metadata lines (``**Target journal:**``,
    ``**Draft status:**``) and the Markdown thematic-break lines (``---``).
 2. Convert the cleaned Markdown to DOCX with pandoc (pipe tables, inline
@@ -36,6 +38,8 @@ conservative character-width estimate if Pillow/fonts are unavailable).
 Usage:
     python3 paper/zero_downtime_q1/build_docx.py
     python3 paper/zero_downtime_q1/build_docx.py --out /tmp/manuscript_cose.docx
+    python3 paper/zero_downtime_q1/build_docx.py --src paper/zero_downtime_q1/manuscript_jss.md \
+        --out paper/zero_downtime_q1/out/manuscript_jss.docx
 """
 
 from __future__ import annotations
@@ -945,7 +949,7 @@ def format_tables(doc, measurer: TextMeasurer) -> list[dict]:
     return summary
 
 
-def set_core_properties(doc):
+def set_core_properties(doc, src: Path | None = None):
     title = ""
     keywords = ""
     for p in doc.paragraphs:
@@ -957,11 +961,17 @@ def set_core_properties(doc):
     cp.title = title
     cp.author = "Jongjae Lee"
     cp.last_modified_by = "Jongjae Lee"
-    cp.subject = "Manuscript for Computers & Security (COSE)"
+    if src is not None and "jss" in src.name.lower():
+        cp.subject = "Manuscript for Journal of Systems and Software (JSS)"
+        cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Journal of "
+                       "Systems and Software Guide for Authors; complete manuscript with author "
+                       "block, continuous line numbers and page numbers.")
+    else:
+        cp.subject = "Manuscript for Computers & Security (COSE)"
+        cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Computers & "
+                       "Security Guide for Authors; complete manuscript with author block, "
+                       "continuous line numbers and page numbers.")
     cp.keywords = keywords
-    cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Computers & "
-                   "Security Guide for Authors; complete manuscript with author block, "
-                   "continuous line numbers and page numbers.")
     cp.category = "Research article"
 
 
@@ -1027,12 +1037,12 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
     if not measurer._paths:
         print("[warn] Liberation fonts not found; using conservative width estimates")
 
-    tmp_ctx = tempfile.TemporaryDirectory(prefix="cose_docx_") if keep_intermediate is None else None
+    tmp_ctx = tempfile.TemporaryDirectory(prefix="docx_build_") if keep_intermediate is None else None
     work = Path(tmp_ctx.name) if tmp_ctx is not None else Path(keep_intermediate)
     work.mkdir(parents=True, exist_ok=True)
     try:
-        md_path = work / "manuscript_cose.preprocessed.md"
-        base_docx = work / "manuscript_cose.base.docx"
+        md_path = work / f"{src.stem}.preprocessed.md"
+        base_docx = work / f"{src.stem}.base.docx"
         md_path.write_text(cleaned, encoding="utf-8")
         pandoc_bin = find_pandoc(pandoc)
         print(f"[pandoc] {pandoc_bin}")
@@ -1048,7 +1058,7 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
         for t in table_summary:
             print(f"  table {t['index']:2d}: {t['rows']:2d}x{t['cols']:2d} font={t['font_pt']} pt "
                   f"widths={t['widths_cm']} total={t['total_pt']} pt")
-        set_core_properties(doc)
+        set_core_properties(doc, src)
 
         out.parent.mkdir(parents=True, exist_ok=True)
         doc.save(str(out))
@@ -1067,7 +1077,7 @@ def build(src: Path = DEFAULT_SRC, out: Path = DEFAULT_OUT, pandoc: str | None =
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build COSE manuscript DOCX from manuscript_cose.md")
+    ap = argparse.ArgumentParser(description="Build a COSE/JSS manuscript DOCX from Markdown")
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--pandoc", default=None, help="path to pandoc binary")
