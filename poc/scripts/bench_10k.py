@@ -101,10 +101,12 @@ def _rss_mb() -> float:
     try:
         if resource is None:
             return 0.0
-        # Linux reports KiB; macOS reports bytes.  This runner is expected to
-        # work on both for staging evidence.
+        # Linux (and other POSIX systems) report ru_maxrss in KiB; macOS
+        # reports bytes.  Normalise both to MiB.
         value = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-        return value / (1024 * 1024) if platform.system() == "Linux" else value / (1024 * 1024)
+        if platform.system() == "Darwin":
+            return value / (1024.0 * 1024.0)
+        return value / 1024.0
     except Exception:
         return 0.0
 
@@ -391,7 +393,7 @@ def run_benchmark(count: int = DEFAULT_COUNT, output_dir: Path | None = None) ->
             "rss_start_mb": rss_start,
             "max_rss_mb": max_rss,
             "rss_delta_mb": max_rss - rss_start,
-            "measurement": "Windows WorkingSetSize via GetProcessMemoryInfo; Unix ru_maxrss fallback",
+            "measurement": "Windows WorkingSetSize via GetProcessMemoryInfo; Unix ru_maxrss fallback (KiB on Linux/POSIX, bytes on macOS)",
         },
         "storage": {
             "legacy_input_path": "out/bench_10k_raw/legacy_input.jsonl",

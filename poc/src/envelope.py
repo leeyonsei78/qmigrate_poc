@@ -1,7 +1,7 @@
 """Envelope primitives: DEK wrapping for RSA-2048 (legacy), ML-KEM-768 and
 X25519+ML-KEM-768 (hybrid).
 
-Wrapped-DEK wire formats (byte-exact, matching the CSI paper's size table):
+Wrapped-DEK wire formats (byte-exact, matching the companion manuscript's size table):
     ML-KEM-768        : kem_ct(1088) || nonce(12) || AES-256-GCM(wrap_key, DEK)(48)          = 1148 B
     X25519+ML-KEM-768 : eph_pub(32) || kem_ct(1088) || nonce(12) || AES-256-GCM(wrap)(48)   = 1180 B
     RSA-2048-OAEP     : RSA-OAEP-SHA256 ciphertext of the 32-byte DEK                       =  256 B

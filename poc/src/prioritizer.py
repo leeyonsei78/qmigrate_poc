@@ -10,7 +10,7 @@ Method
   re-encryption costs slightly more.
 * Priority score is Smith's WSPT ratio ``w / p`` — optimal for the weighted
   completion time objective Σ w_i C_i when one pipeline stage dominates
-  (Theorem 1 of the CSI submission ``open_insurance_pqc_hndl``). In this PoC
+  (Theorem 1 of the companion manuscript on tiered re-wrapping, under review). In this PoC
   both stages are O(1) per record, so the order closely follows risk weight.
 """
 from __future__ import annotations
@@ -184,7 +184,7 @@ def build_priority_plan(cbom: dict[str, Any] | None, records: list[dict[str, Any
         "method": {
             "name": "HNDL-aware WSPT (Smith's rule)",
             "formula": "wspt_score = w / p_est ; order = non-increasing wspt_score (tie: record_id asc)",
-            "reference": "open_insurance_pqc_hndl (CSI submission) Theorem 1; IT와 법 연구 v5 §VI.4 Mosca differential criteria",
+            "reference": "companion manuscript (tiered re-wrapping and on-chain crypto-shredding, under review) Theorem 1; IT와 법 연구 v5 §VI.4 Mosca differential criteria",
             "base_year": BASE_YEAR,
             "Z_target_year": Z_TARGET_YEAR,
             "Z_remaining_years": Z_TARGET_YEAR - BASE_YEAR,
@@ -193,7 +193,7 @@ def build_priority_plan(cbom: dict[str, Any] | None, records: list[dict[str, Any
             "sensitivity_scores": SENSITIVITY_SCORE,
             "exposure_scores": EXPOSURE_SCORE,
             "processing_estimates_seconds": EST_PROCESSING_SECONDS,
-            "processing_estimate_note": "PoC constants derived from the native cryptographic primitive cost; replace with the CSI scheduler's measured CPU service time in production.",
+            "processing_estimate_note": "PoC constants derived from the native cryptographic primitive cost; replace with the companion manuscript's scheduler measured CPU service time in production.",
         },
         "tiers_summary": tiers,
         "risk_label_summary": labels,

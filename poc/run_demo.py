@@ -14,7 +14,7 @@ Outputs (default: this directory):
     out/keystore.audit.jsonl   Hash-chained key/audit log
     out/latency_samples.json   Raw latency samples (ns)
     out/app_db_demo/           SQLite E2E demo (DB, keystore, audit log, summary)
-    audit_report.json          Stage 4 audit report (G-Supervisor/KISA submission evidence)
+    audit_report.json          Stage 4 audit report (structured audit evidence package)
     experiment_results.md      Measured results (markdown)
     audit_manifest.sha256      Detached SHA-256 manifest of the outputs
 """

@@ -1,7 +1,7 @@
 # Q-Migrate PoC 실험 결과 (실측치)
 
-- 생성 시각(UTC): 2026-12-19T05:06:55Z
-- 실행 환경: Python 3.12.16 (CPython), Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41, CPU 4논리코어, cryptography 50.0.2, ML-KEM 백엔드 `cryptography-native`
+- 생성 시각(UTC): 2026-12-23T02:13:03Z
+- 실행 환경: Python 3.12.16 (CPython), Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41, CPU 4논리코어, cryptography 50.0.2, ML-KEM 백엔드 `cryptography-native`
 - 데이터: `fixtures/`의 **합성** 보험·금융 샘플만 사용(실고객 정보 없음)
 - 배포 전제: **폐쇄망(온프레미스) 오프라인 실행** — 실행 중 소켓 가드가 네트워크 호출을 차단
 - 재현: `cd work/pqc_migration/poc && python3 -m pytest -q && python3 run_demo.py`
@@ -17,7 +17,7 @@
 | 복호화 SHA-256 일치율 (pass1+pass2 전체) | 15/15 (100.0%) |
 | 변조 탐지 테스트 | 12/12 탐지 |
 | 외부 네트워크 호출(차단 건수) | 0 |
-| 키스토어 감사 체인 검증 | 통과 (ok (44 entries, head=cdd78fe2f33d7eeb...)) |
+| 키스토어 감사 체인 검증 | 통과 (ok (44 entries, head=29503aaee35164c1...)) |
 
 ## 1단계 — CBOM 스캔 (fixtures/, 결정론적 규칙 기반)
 
@@ -40,10 +40,10 @@
 
 ## 2단계 — HNDL 인식 WSPT 우선순위
 
-- 점수: `wspt_score = w / p_est` (Smith의 WSPT 법칙; CSI 투고 논문 Theorem 1)
+- 점수: `wspt_score = w / p_est` (Smith의 WSPT 법칙; 컴패니언 논문 Theorem 1)
 - 위험 가중치 `w` = 0.45·보존기간 + 0.25·민감도 + 0.15·노출도 + 0.15·Mosca
 - Mosca: X(보존연수) + Y(3년 전환 리드타임) > Z잔여(9년, 목표 2035년) → 위험권역
-- 처리시간 추정 `p_est`: Mode A 0.95 ms, Mode B 1.05 ms (PoC 상수, 운영에서는 CSI 스케줄러의 실측 CPU service time으로 대체)
+- 처리시간 추정 `p_est`: Mode A 0.95 ms, Mode B 1.05 ms (PoC 상수, 운영에서는 컴패니언 스케줄러의 실측 CPU service time으로 대체)
 
 | 순위 | 레코드 | 모드 | 보존 X | 민감도 | 노출 | w | p_est(ms) | WSPT | X+Y>9 | 등급 | Tier |
 |---:|---|---|---:|---|---|---:|---:|---:|:---:|:---:|:---:|
@@ -133,30 +133,30 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 
 | 그룹 | 모드 | 스위트 | 레코드×반복 = 연산 수 | 변환 mean / p50 / p95 (ms) | 검증 복호화 mean / p50 / p95 (ms) |
 |---|---|---|---|---|---|
-| mode_a_mlkem768 | A | ML-KEM-768 | 6×100 = 600 | 0.2582 / 0.2511 / 0.2747 | 0.1005 / 0.0993 / 0.1068 |
-| mode_b_mlkem768 | B | ML-KEM-768 | 3×100 = 300 | 0.2599 / 0.2546 / 0.2721 | 0.0987 / 0.0980 / 0.1026 |
-| mode_a_hybrid | A | X25519+ML-KEM-768 | 6×100 = 600 | 0.3035 / 0.2966 / 0.3205 | 0.1435 / 0.1424 / 0.1509 |
+| mode_a_mlkem768 | A | ML-KEM-768 | 6×100 = 600 | 0.3480 / 0.3359 / 0.3686 | 0.1475 / 0.1463 / 0.1571 |
+| mode_b_mlkem768 | B | ML-KEM-768 | 3×100 = 300 | 0.3472 / 0.3346 / 0.3854 | 0.1433 / 0.1410 / 0.1593 |
+| mode_a_hybrid | A | X25519+ML-KEM-768 | 6×100 = 600 | 0.4243 / 0.4117 / 0.4613 | 0.2182 / 0.2153 / 0.2334 |
 
 ### 프리미티브 마이크로벤치마크
 
 | 연산 | n | mean (µs) | p50 (µs) | p95 (µs) |
 |---|---:|---:|---:|---:|
-| rsa2048_oaep_wrap_dek_32B | 200 | 23.94 | 23.88 | 24.09 |
-| rsa2048_oaep_unwrap_dek_32B | 200 | 205.08 | 198.19 | 211.30 |
-| legacy_rsa2048_pem_load_once | 20 | 25572.56 | 25512.81 | 25888.50 |
-| mlkem768_keygen | 100 | 79.19 | 78.93 | 82.39 |
-| mlkem768_encapsulate | 200 | 28.45 | 28.38 | 28.68 |
-| mlkem768_decapsulate | 200 | 81.22 | 80.92 | 82.03 |
-| mlkem768_wrap_dek_full | 200 | 32.68 | 32.55 | 32.98 |
-| mlkem768_unwrap_dek_full | 200 | 86.49 | 86.02 | 88.57 |
-| hybrid_wrap_dek_full | 200 | 75.97 | 75.72 | 76.44 |
-| hybrid_unwrap_dek_full | 200 | 129.57 | 126.80 | 129.20 |
-| aes256gcm_encrypt_2048B | 200 | 0.725 | 0.720 | 0.740 |
-| aes256gcm_decrypt_2048B | 200 | 0.726 | 0.720 | 0.740 |
+| rsa2048_oaep_wrap_dek_32B | 200 | 32.90 | 32.70 | 33.49 |
+| rsa2048_oaep_unwrap_dek_32B | 200 | 250.47 | 241.18 | 255.21 |
+| legacy_rsa2048_pem_load_once | 20 | 35525.49 | 35118.54 | 38426.79 |
+| mlkem768_keygen | 100 | 100.59 | 99.85 | 101.82 |
+| mlkem768_encapsulate | 200 | 36.60 | 36.35 | 36.91 |
+| mlkem768_decapsulate | 200 | 107.26 | 105.67 | 114.64 |
+| mlkem768_wrap_dek_full | 200 | 42.92 | 42.58 | 43.58 |
+| mlkem768_unwrap_dek_full | 200 | 114.51 | 113.84 | 116.06 |
+| hybrid_wrap_dek_full | 200 | 110.12 | 109.55 | 111.42 |
+| hybrid_unwrap_dek_full | 200 | 180.65 | 178.85 | 192.39 |
+| aes256gcm_encrypt_2048B | 200 | 0.963 | 0.950 | 1.02 |
+| aes256gcm_decrypt_2048B | 200 | 0.971 | 0.970 | 1.02 |
 
 > 변환·검증 지연 측정에서는 레거시 RSA-2048 개인키를 실행 시작 시 1회 파싱해 메모리 캐시했다(운영 KMS/HSM 보유 키에 해당). PEM 파싱 비용은 `legacy_rsa2048_pem_load_once`로 별도 보고하며, 호스트에 따라 수십 ms로 변환 지연보다 커질 수 있다.
 
-> 참고(논문 값, **다른 호스트**): CSI 투고본(`open_insurance_pqc_hndl`)은 Windows/CPython 3.13.3에서 native ML-KEM-768 rewrap p50 92.8 µs(별도 calibration 130.75 µs), RSA-2048-OAEP rewrap p50 546.35 µs·p95 1049.085 µs, hybrid rewrap p50 198.9 µs·p95 379.625 µs, 래핑 DEK 1148 B(ML-KEM-768)·1180 B(hybrid)·256 B(RSA-2048)을 보고했다. 본 PoC 수치는 이 호스트 실측이므로 논문 값과 직접 비교하지 않는다.
+> 참고(컴패니언 논문 값, **다른 호스트**): 컴패니언 논문(보존기간 계층 재래핑·온체인 크립토슈레딩, under review)은 Windows/CPython 3.13.3에서 native ML-KEM-768 rewrap p50 92.8 µs(별도 calibration 130.75 µs), RSA-2048-OAEP rewrap p50 546.35 µs·p95 1049.085 µs, hybrid rewrap p50 198.9 µs·p95 379.625 µs, 래핑 DEK 1148 B(ML-KEM-768)·1180 B(hybrid)·256 B(RSA-2048)을 보고했다. 본 PoC 수치는 이 호스트 실측이므로 논문 값과 직접 비교하지 않는다.
 
 ## 응용 앱 DB 암·복호화 SDK + SQLite E2E (오프라인)
 
@@ -171,7 +171,7 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 - 행 단위 Crypto-Shredding: 복호화 실패 ✅, 다른 행 정상 ✅
 - 키 버전 단위 Crypto-Shredding: 파기 전 복호화 ✅, 파기 후 실패 ✅
 - 잠금 상태 거부: ✅ / 해제 후 복호화: ✅
-- 감사 로그 해시 체인: 통과 — ok (27 entries, head=3b97461f5a9c454c...)
+- 감사 로그 해시 체인: 통과 — ok (27 entries, head=d954601aa3def87d...)
 
 ## 폐쇄망(에어갭) 검증
 
@@ -194,8 +194,8 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 ## 한계
 
 - 합성 fixture만 사용했으며 실고객·실계약 데이터는 포함되지 않는다.
-- 지연시간은 이 호스트(Linux x86_64, CPython 3.12.16, cryptography 50.0.2, ML-KEM 백엔드 cryptography-native)에서 실측했다. 논문(CSI) 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.
-- DEK 재래핑은 이미 수확된 과거 사본을 되돌리지 못하고 미래 노출 창만 줄인다(CSI 논문 한계와 동일).
+- 지연시간은 이 호스트(Linux x86_64, CPython 3.12.16, cryptography 50.0.2, ML-KEM 백엔드 cryptography-native)에서 실측했다. 컴패니언 논문 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.
+- DEK 재래핑은 이미 수확된 과거 사본을 되돌리지 못하고 미래 노출 창만 줄인다(컴패니언 논문 한계와 동일).
 - Mode B는 행마다 새 봉투를 만들어 소형 필드의 상대 오버헤드가 크다. 운영에서는 행 단위 봉투(여러 컬럼 묶음)로 완화할 수 있다.
 - 마스터 키는 PoC에서 마스터 패스프레이즈(scrypt) 봉인 파일 키스토어로 보호한다. HSM/PKCS#11 어댑터는 인터페이스와 가용성 점검만 제공하며 실제 토큰 연동은 운영 배포 단계다.
 - Python/OpenSSL 내부 키 객체는 메모리에서 직접 zeroize할 수 없어, DEK·평문 비밀은 bytearray 버퍼로만 소거한다. 운영에서는 프로세스 격리·수명 최소화를 함께 적용해야 한다.
@@ -208,13 +208,13 @@ Mode B(레거시 직접 암호화 필드 → ML-KEM-768 + AES-256-GCM 봉투):
 
 | 파일 | SHA-256 |
 |---|---|
-| `cbom.json` | `02f25087049a2444970a3d03ebf7e0367c8c55bdb85682e8be754fdef4dceb6f` |
-| `out/priority_plan.json` | `fb512e5cb53bf0830f1e05e7dd814cf22935485f744b93926269832fdcad68f9` |
-| `out/migrated_records.json` | `7f7e78dc63e4e3746bb7c25ad844f2630940d09381e26880855103a8eed3be07` |
-| `out/latency_samples.json` | `fca5967af1cfc6ba4e5c5a9e98cbd30b5cf52518f3f23a92e214e63776b9978d` |
-| `out/keystore.json` | `6118194db870b666cc1d5cda06e000f8fc09e083683f67a0b6c1aaf9a1efe24a` |
-| `out/keystore.audit.jsonl` | `dbefa476a4e145ca29cc7c66c617c4995bf6a7bdb29b67071cbf4aa1ecce76d5` |
-| `out/app_db_demo/keystore.json` | `2d79840dc1baf952f58cc5d6a955fe71bbe1ca851a00a14805ee2ed74843490f` |
-| `out/app_db_demo/audit_log.jsonl` | `1caf385adc4069e123fb8309e763d6565afd79f789d3888e6c7a616c2f6ab678` |
-| `out/app_db_demo/app_db_demo_summary.json` | `8a512b66a2b7cfff53ad59f7ca5f4a6bff60220119ef6618318df00df8e104a0` |
-| `out/app_db_demo/app_db_demo.sqlite` | `f4bf920f7fe02d3012f73435136c0dd266fd247b7dfed8bea3e2fdb7bd8a39e5` |
+| `cbom.json` | `a52cbe3f7024df31133ae44cfc0b945ecfc0bb1f9728f332e8a4c047711d6485` |
+| `out/priority_plan.json` | `f66f094713c1ad18cedbb34b55e91f166fbbb8b433db2a97e53e48f1fcfee337` |
+| `out/migrated_records.json` | `3ca51fcadfa2e1c70a7427d99055faf9bb6a679f426b232ec8a8470555da4d51` |
+| `out/latency_samples.json` | `c0bbd8806f332a634ca05b667452c515ca5262b931386571686e933570ad6bfc` |
+| `out/keystore.json` | `01414a80c8ed2f138f2ac893b606a09f60d624633f97858a43acbec6c4ec0878` |
+| `out/keystore.audit.jsonl` | `6d2ce4c7972b832029ee5f825b38a10d87c8223b42c4e84c33132c09837f5780` |
+| `out/app_db_demo/keystore.json` | `e1279631da6766f17d665aee5a563633ef0cad4e8a0c4abf1bec1fc33c7853ee` |
+| `out/app_db_demo/audit_log.jsonl` | `5315d4844d980a6b8c653209da373f7305136cff1a496dae9ee9ee37f760efdc` |
+| `out/app_db_demo/app_db_demo_summary.json` | `10b619b86b627808c8976f5f28f8a1162722285d6b91f24d9f7c7702efdd2e31` |
+| `out/app_db_demo/app_db_demo.sqlite` | `a620be6e24509e3fd259e9395bbb4f26cd78e57edc811f106f945efb51e851ef` |

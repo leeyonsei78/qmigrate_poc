@@ -2,9 +2,10 @@
 tests, audit report and experiment-results writer.
 
 All numbers written to ``audit_report.json`` and ``experiment_results.md`` come
-from the actual run of this PoC on the current host. Values cited from the CSI
-paper (``open_insurance_pqc_hndl``) are always labelled as paper-reported and
-measured on a different host/backend.
+from the actual run of this PoC on the current host. Values cited from the
+companion manuscript (tiered re-wrapping and on-chain crypto-shredding, under
+review) are always labelled as companion-reported and measured on a different
+host/backend.
 """
 from __future__ import annotations
 
@@ -575,8 +576,8 @@ def default_limitations() -> list[str]:
     )
     return [
         "합성 fixture만 사용했으며 실고객·실계약 데이터는 포함되지 않는다.",
-        f"지연시간은 이 호스트({host})에서 실측했다. 논문(CSI) 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.",
-        "DEK 재래핑은 이미 수확된 과거 사본을 되돌리지 못하고 미래 노출 창만 줄인다(CSI 논문 한계와 동일).",
+        f"지연시간은 이 호스트({host})에서 실측했다. 컴패니언 논문 수치는 별도 Windows 호스트 실측이므로 직접 비교하지 않는다.",
+        "DEK 재래핑은 이미 수확된 과거 사본을 되돌리지 못하고 미래 노출 창만 줄인다(컴패니언 논문 한계와 동일).",
         "Mode B는 행마다 새 봉투를 만들어 소형 필드의 상대 오버헤드가 크다. 운영에서는 행 단위 봉투(여러 컬럼 묶음)로 완화할 수 있다.",
         "마스터 키는 PoC에서 마스터 패스프레이즈(scrypt) 봉인 파일 키스토어로 보호한다. HSM/PKCS#11 어댑터는 인터페이스와 가용성 점검만 제공하며 실제 토큰 연동은 운영 배포 단계다.",
         "Python/OpenSSL 내부 키 객체는 메모리에서 직접 zeroize할 수 없어, DEK·평문 비밀은 bytearray 버퍼로만 소거한다. 운영에서는 프로세스 격리·수명 최소화를 함께 적용해야 한다.",
@@ -747,10 +748,10 @@ def render_experiment_md(report: dict[str, Any]) -> str:
     a("## 2단계 — HNDL 인식 WSPT 우선순위")
     a("")
     m = prio["method"]
-    a(f"- 점수: `wspt_score = w / p_est` (Smith의 WSPT 법칙; CSI 투고 논문 Theorem 1)")
+    a(f"- 점수: `wspt_score = w / p_est` (Smith의 WSPT 법칙; 컴패니언 논문 Theorem 1)")
     a(f"- 위험 가중치 `w` = {m['weights']['retention']}·보존기간 + {m['weights']['sensitivity']}·민감도 + {m['weights']['exposure']}·노출도 + {m['weights']['mosca']}·Mosca")
     a(f"- Mosca: X(보존연수) + Y({m['Y_transition_lead_years']}년 전환 리드타임) > Z잔여({m['Z_remaining_years']}년, 목표 {m['Z_target_year']}년) → 위험권역")
-    a(f"- 처리시간 추정 `p_est`: Mode A {m['processing_estimates_seconds']['A'] * 1000:.2f} ms, Mode B {m['processing_estimates_seconds']['B'] * 1000:.2f} ms (PoC 상수, 운영에서는 CSI 스케줄러의 실측 CPU service time으로 대체)")
+    a(f"- 처리시간 추정 `p_est`: Mode A {m['processing_estimates_seconds']['A'] * 1000:.2f} ms, Mode B {m['processing_estimates_seconds']['B'] * 1000:.2f} ms (PoC 상수, 운영에서는 컴패니언 스케줄러의 실측 CPU service time으로 대체)")
     a("")
     a("| 순위 | 레코드 | 모드 | 보존 X | 민감도 | 노출 | w | p_est(ms) | WSPT | X+Y>9 | 등급 | Tier |")
     a("|---:|---|---|---:|---|---|---:|---:|---:|:---:|:---:|:---:|")
@@ -868,7 +869,7 @@ def render_experiment_md(report: dict[str, Any]) -> str:
     a("")
     a("> 변환·검증 지연 측정에서는 레거시 RSA-2048 개인키를 실행 시작 시 1회 파싱해 메모리 캐시했다(운영 KMS/HSM 보유 키에 해당). PEM 파싱 비용은 `legacy_rsa2048_pem_load_once`로 별도 보고하며, 호스트에 따라 수십 ms로 변환 지연보다 커질 수 있다.")
     a("")
-    a("> 참고(논문 값, **다른 호스트**): CSI 투고본(`open_insurance_pqc_hndl`)은 Windows/CPython 3.13.3에서 native ML-KEM-768 rewrap p50 92.8 µs(별도 calibration 130.75 µs), RSA-2048-OAEP rewrap p50 546.35 µs·p95 1049.085 µs, hybrid rewrap p50 198.9 µs·p95 379.625 µs, 래핑 DEK 1148 B(ML-KEM-768)·1180 B(hybrid)·256 B(RSA-2048)을 보고했다. 본 PoC 수치는 이 호스트 실측이므로 논문 값과 직접 비교하지 않는다.")
+    a("> 참고(컴패니언 논문 값, **다른 호스트**): 컴패니언 논문(보존기간 계층 재래핑·온체인 크립토슈레딩, under review)은 Windows/CPython 3.13.3에서 native ML-KEM-768 rewrap p50 92.8 µs(별도 calibration 130.75 µs), RSA-2048-OAEP rewrap p50 546.35 µs·p95 1049.085 µs, hybrid rewrap p50 198.9 µs·p95 379.625 µs, 래핑 DEK 1148 B(ML-KEM-768)·1180 B(hybrid)·256 B(RSA-2048)을 보고했다. 본 PoC 수치는 이 호스트 실측이므로 논문 값과 직접 비교하지 않는다.")
     a("")
 
     # ---- App DB ----
