@@ -448,7 +448,7 @@ We presented Q-Migrate, an air-gapped four-stage software pipeline for post-quan
 
 **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.** During the preparation of this work the author used Claude (Anthropic) to assist with drafting, revising and language-editing the manuscript and with cross-checking reported values against the result files, and used OpenCode and Claude Code to run experiment and analysis scripts. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
-**Data availability.** Code, run scripts, tests, fixtures, result files and SHA-256 manifests are available at https://github.com/leeyonsei78/qmigrate_poc (branch `paper/ist-submission`; artifact snapshot commit `8973691`; manuscript package in `paper/ist/`). All data are synthetic; no real customer, policy or credential data are included. The PoC code and artifacts are released under the MIT License; the business-plan documents in the repository are internal planning documents and are not part of the research data.
+**Data availability.** Code, run scripts, tests, fixtures, result files and SHA-256 manifests are available at https://github.com/leeyonsei78/qmigrate_poc (branch `paper/ist-submission`; artifact snapshot commit `8973691`, reproducibility manifest refreshed in `e39c6cf`; manuscript package in `paper/ist/`). All data are synthetic; no real customer, policy or credential data are included. The PoC code and artifacts are released under the MIT License; the business-plan documents in the repository are internal planning documents and are not part of the research data.
 
 ## References
 
@@ -526,7 +526,7 @@ We presented Q-Migrate, an air-gapped four-stage software pipeline for post-quan
 
 ## Appendix A. Artifact map and reproduction commands
 
-Artifact snapshot: `leeyonsei78/qmigrate_poc`, branch `paper/ist-submission`, commit `8973691` (PoC code and regenerated artifacts). The files below are the evidence base for the numbers in this paper.
+Artifact snapshot: `leeyonsei78/qmigrate_poc`, branch `paper/ist-submission`, commit `8973691` (PoC code and regenerated artifacts; the reproducibility manifest was refreshed in `e39c6cf`). The files below are the evidence base for the numbers in this paper.
 
 | Artifact | Role | Primary numbers |
 |---|---|---|

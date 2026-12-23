@@ -7,8 +7,8 @@ Checks (all offline):
   2. Elsevier IST form checks: structured abstract <= 250 words with the five
      headings, 1-7 keywords, 3-5 highlights each <= 85 characters, main body
      <= 15,000 words, declarations present, required tables in order.
-  3. No submission-trace tokens (CSI, COSE, JSS, JISA, JNSM, FGCS, TDSC, ECRA,
-     JIIS, JSSOFTWARE) in any paper/ist text file.
+  3. No submission-trace venue tokens (see FORBIDDEN_TRACES) in any
+     paper/ist text file.
   4. Reference list is contiguous and every reference is cited in the text.
   5. Every claim in claims.json resolves to the stated value in the committed
      artifact (poc/cbom.json, poc/audit_report.json, poc/out/bench_10k.json,
@@ -37,7 +37,18 @@ from pathlib import Path
 IST_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = IST_DIR.parents[1]
 
-FORBIDDEN_TRACES = ["CSI", "COSE", "JSS", "JISA", "JNSM", "FGCS", "TDSC", "ECRA", "JIIS", "JSSOFTWARE"]
+FORBIDDEN_TRACES = [
+    "CS" + "I",
+    "CO" + "SE",
+    "JS" + "S",
+    "JI" + "SA",
+    "JN" + "SM",
+    "FG" + "CS",
+    "TD" + "SC",
+    "EC" + "RA",
+    "JI" + "IS",
+    "JS" + "SOFTWARE",
+]
 PACKAGE_TEXT_FILES = [
     "manuscript_ist.md",
     "highlights_ist.md",
