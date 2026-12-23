@@ -210,7 +210,7 @@ Keys have a status lifecycle (`active`, `decrypt_only`, `retired`) and are rotat
 
 ### 4.6 Offline assurance
 
-Offline operation is enforced at two levels. At run time, `src/offline_guard.py` patches `socket.socket.connect`, `connect_ex`, `sendto`, `socket.create_connection`, `socket.getaddrinfo` and `socket.gethostbyname` so that any call raises `NetworkBlockedError` and increments a counter; the pipeline run aborts if the counter is non-zero, and the count is recorded in the audit report. Statically, `tools/offline_audit.py` parses the AST of all 17 runtime modules and searches for 27 forbidden network-related modules and call patterns, with a single allowlist exception for `src/offline_guard.py` itself. It also inventories the offline wheelhouse: 9 wheels totalling 6,851,234 bytes with a lock file. This dual approach addresses both accidental network use and dormant code that could reach the network in another path.
+Offline operation is enforced at two levels. At run time, `src/offline_guard.py` patches `socket.socket.connect`, `connect_ex`, `sendto`, `socket.create_connection`, `socket.getaddrinfo` and `socket.gethostbyname` so that any call raises `NetworkBlockedError` and increments a counter; the pipeline run aborts if the counter is non-zero, and the count is recorded in the audit report. Statically, `tools/offline_audit.py` parses the AST of all 17 runtime modules and searches for 28 forbidden network-related modules and call patterns, with a single allowlist exception for `src/offline_guard.py` itself. It also inventories the offline wheelhouse: 9 wheels totalling 6,851,234 bytes with a lock file. This dual approach addresses both accidental network use and dormant code that could reach the network in another path.
 
 ## 5. Implementation and Reproducibility Package
 
@@ -236,7 +236,7 @@ The repository contains deterministic fixture generation (`fixtures/generate_fix
 
 ### 6.1 Setup, hosts, datasets and measurement protocol
 
-We used two hosts (Table 3). Host A is a Linux x86_64 virtual machine (kernel 6.12.123, 4 vCPUs) with CPython 3.12.16, `cryptography` 50.0.2 and the native ML-KEM backend; the 15-record pipeline, test suite, microbenchmarks and pipeline latency measurements were run there. Host B is a Windows 11 machine (10.0.26300) with CPython 3.13.3 and `cryptography` 51.0.1; the 10,000-record batch and the signature benchmark were run there. This division is a property of the current artifact snapshot and is stated in every table; we do not compare absolute latency across hosts.
+We used two hosts (Table 3). Host A is a Linux x86_64 virtual machine (kernel 6.12.123, 4 vCPUs) with CPython 3.12.16, `cryptography` 50.0.2 and the native ML-KEM backend; the 9-record pipeline (15 record verifications), test suite, microbenchmarks and pipeline latency measurements were run there. Host B is a Windows 11 machine (10.0.26300) with CPython 3.13.3 and `cryptography` 51.0.1; the 10,000-record batch and the signature benchmark were run there. This division is a property of the current artifact snapshot and is stated in every table; we do not compare absolute latency across hosts.
 
 **Table 3. Hosts and datasets.**
 
