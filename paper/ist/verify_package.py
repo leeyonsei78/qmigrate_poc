@@ -294,24 +294,48 @@ def main() -> int:
         check("pytest collection == 67", False, repr(exc))
 
     # 7. Manifest checks
+    # Files under poc/out/ other than the committed benchmark JSONs are
+    # gitignored outputs of run_demo.py.  In a fresh clone they are absent:
+    # report them as SKIP instead of FAIL, while any present file must match.
+    tracked_proc = subprocess.run(["git", "ls-files"], cwd=str(poc), capture_output=True, text=True)
+    tracked = set(tracked_proc.stdout.split()) if tracked_proc.returncode == 0 else set()
+
     manifest_path = poc / "audit_manifest.sha256"
     manifest_lines = [l for l in manifest_path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    bad = []
+    bad: list[str] = []
+    skipped_gen: list[str] = []
     for line in manifest_lines:
         digest, rel = line.split(None, 1)
         rel = rel.strip()
         target = poc / rel
-        if not target.is_file() or sha256_file(target) != digest:
+        if not target.is_file():
+            if tracked and rel not in tracked:
+                skipped_gen.append(rel)
+            else:
+                bad.append(rel)
+        elif sha256_file(target) != digest:
             bad.append(rel)
-    check("audit_manifest.sha256 verifies", not bad, f"{len(manifest_lines)} entries, bad={bad}")
+    check("audit_manifest.sha256 verifies", not bad,
+          f"{len(manifest_lines) - len(skipped_gen)} checked, {len(skipped_gen)} generated-not-in-git skipped, bad={bad}")
+    if skipped_gen:
+        print("NOTE  generated outputs absent (run `python poc/run_demo.py` to recreate): " + ", ".join(skipped_gen))
 
     repro = json.loads((poc / "repro_manifest.json").read_text(encoding="utf-8"))
-    bad2 = []
+    bad2: list[str] = []
+    skipped2: list[str] = []
     for rel, digest in repro.get("output_sha256", {}).items():
         target = poc / rel
-        if not target.is_file() or sha256_file(target) != digest:
+        if not target.is_file():
+            if tracked and rel not in tracked:
+                skipped2.append(rel)
+            else:
+                bad2.append(rel)
+        elif sha256_file(target) != digest:
             bad2.append(rel)
-    check("repro_manifest.json output hashes verify", not bad2, f"{len(repro.get('output_sha256', {}))} hashed, bad={bad2}")
+    check("repro_manifest.json output hashes verify", not bad2,
+          f"{len(repro.get('output_sha256', {})) - len(skipped2)} checked, {len(skipped2)} generated-not-in-git skipped, bad={bad2}")
+    if skipped2:
+        print("NOTE  generated outputs absent (run `python poc/run_demo.py` to recreate): " + ", ".join(skipped2))
     check("repro_manifest records artifact commit 8973691 on paper/ist-submission",
           str(repro.get("git_commit", "")).startswith("8973691") and repro.get("git_branch") == "paper/ist-submission",
           f"commit={repro.get('git_commit')} branch={repro.get('git_branch')}")

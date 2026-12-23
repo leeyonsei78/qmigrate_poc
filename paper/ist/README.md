@@ -55,3 +55,5 @@ python paper/ist/verify_package.py
 ```
 
 검증 항목: 패키지 파일 존재, 초록 ≤250단어·5개 소제목, 키워드 1–7, Highlights 3–5개·85자 이내, 본문 ≤15,000단어, Declarations 6종, Table 1–13 순서, 투고 흔적 토큰 0건(`verify_package.py`의 `FORBIDDEN_TRACES` 참고), 참고문헌 1–36 연속·전건 인용, claims.json 105개 수치-산출물 매핑, 확장 스캐너 재계산(14파일/33컴포넌트/42출현/26·16), pytest 수집 67개·파일별 일치, `audit_manifest.sha256` 12개·`repro_manifest.json` 8개 해시, `[TBD-3RUN]` 대기 표시.
+
+> 새 클론에서 실행하면 `poc/out/` 아래 `run_demo.py`가 만드는 gitignore 대상 산출물 9개(audit_manifest)·1개(repro_manifest: `out/latency_samples.json`)는 아직 없으므로 `generated-not-in-git skipped`로 표시됩니다. 커밋된 산출물(`cbom.json`·`audit_report.json`·`experiment_results.md`·`bench_10k.json`·`signing_benchmark.json`·매니페스트)은 그대로 해시 검증됩니다. 생성 산출물까지 검증하려면 클론에서 `cd poc && python run_demo.py`를 한 번 실행하세요(단, 새 실행은 새 매니페스트를 만들므로 커밋된 해시와는 별개의 재현 실행이 됩니다).
