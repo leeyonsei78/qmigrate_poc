@@ -19,6 +19,12 @@ Checks (all offline):
      collection counts (67 tests) from the repository.
   7. Verify every SHA-256 in poc/audit_manifest.sha256 and the output hashes in
      poc/repro_manifest.json.
+  8. Check the 3-repeat benchmark outputs in paper/ist/repeats: summary.json
+     exists with the six raw run JSONs, all runs share one environment, every
+     batch run has integrity.sha256_matches == 10000 and
+     offline.network_attempts_blocked == 0, and the medians/IQRs in
+     summary.json recompute from the raw run files (inclusive quartiles).
+  9. Confirm no [TBD-3RUN] placeholder remains in the manuscript or abstract.
 
 Usage (from anywhere):
     python paper/ist/verify_package.py
@@ -30,6 +36,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import statistics
 import subprocess
 import sys
 from pathlib import Path
@@ -235,7 +242,7 @@ def main() -> int:
                 extra_fail += 1
                 failures.append(f"extra text {block['id']}: {s!r} missing")
                 print(f"FAIL  extra text {block['id']} — {s!r} missing in manuscript")
-    check("extra text checks (run-1 values, companion boundary, pending markers)", extra_fail == 0)
+    check("extra text checks (run-1 values, companion boundary, repeat run ids)", extra_fail == 0)
 
     # 6. Recomputed checks
     if str(poc) not in sys.path:
@@ -340,11 +347,98 @@ def main() -> int:
           str(repro.get("git_commit", "")).startswith("8973691") and repro.get("git_branch") == "paper/ist-submission",
           f"commit={repro.get('git_commit')} branch={repro.get('git_branch')}")
 
-    # Pending markers
+    # 3-repeat benchmark summary (paper/ist/repeats) and pending markers
     pending = manuscript.count("[TBD-3RUN]")
-    check("pending markers present and intentional", pending >= 3, f"{pending} occurrences of [TBD-3RUN]")
+    check("no pending [TBD-3RUN] markers remain in manuscript", pending == 0, f"{pending} occurrences")
     in_abstract = "[TBD-3RUN]" in abstract if m else False
-    check("abstract carries the pending marker", in_abstract)
+    check("abstract carries no pending marker", not in_abstract, "abstract clean")
+
+    repeats_dir = IST_DIR / "repeats"
+    req = ["summary.json"] + [f"bench_10k_run{i}.json" for i in (1, 2, 3)] + [
+        f"signing_benchmark_run{i}.json" for i in (1, 2, 3)
+    ]
+    missing = [f for f in req if not (repeats_dir / f).is_file()]
+    check("3-repeat files present (summary + 3 batch + 3 signing JSON)", not missing,
+          f"missing={missing}" if missing else f"{len(req)} files")
+    try:
+        summary = json.loads((repeats_dir / "summary.json").read_text(encoding="utf-8"))
+        bruns = [json.loads((repeats_dir / f"bench_10k_run{i}.json").read_text(encoding="utf-8")) for i in (1, 2, 3)]
+        sruns = [json.loads((repeats_dir / f"signing_benchmark_run{i}.json").read_text(encoding="utf-8")) for i in (1, 2, 3)]
+        envs = summary["bench_10k"]["environments"]
+        same_env = len(envs) == 3 and all(e == envs[0] for e in envs)
+        check("3-repeat environments identical across runs", same_env,
+              f"{envs[0]} x3" if same_env else str(envs))
+        if same_env:
+            run_envs_match = all(
+                (r["run"].get("python"), r["run"].get("platform"), r["run"].get("cryptography"))
+                == (envs[0]["python"], envs[0]["platform"], envs[0]["cryptography"])
+                for r in bruns
+            ) and all(
+                (r.get("python"), r.get("platform")) == (envs[0]["python"], envs[0]["platform"])
+                for r in sruns
+            )
+            check("3-repeat environments match per-run JSON metadata", run_envs_match, envs[0]["platform"])
+        check("all 3 batch runs: integrity.sha256_matches == 10000",
+              all(r["integrity"]["total"] == 10000 and r["integrity"]["sha256_matches"] == 10000
+                  and r["integrity"]["sha256_mismatches"] == 0 for r in bruns),
+              str([r["integrity"]["sha256_matches"] for r in bruns]))
+        check("all 3 batch runs: offline.network_attempts_blocked == 0",
+              all(r["offline"]["network_attempts_blocked"] == 0 and r["offline"]["network_calls_allowed"] == 0
+                  for r in bruns),
+              str([(r["offline"]["network_attempts_blocked"], r["offline"]["network_calls_allowed"]) for r in bruns]))
+
+        def iqr_stats(vals):
+            q = statistics.quantiles(vals, n=4, method="inclusive")
+            return {"median": statistics.median(vals), "q1": q[0], "q3": q[2],
+                    "iqr": q[2] - q[0], "min": min(vals), "max": max(vals)}
+
+        def dig(doc, path):
+            cur = doc
+            for key in path.split("."):
+                cur = cur[key]
+            return float(cur)
+
+        bench_paths = {
+            "total_seconds": "performance.total_seconds",
+            "records_per_second": "performance.records_per_second",
+            "latency_p50_ms": "performance.latency_ms.p50",
+            "latency_p95_ms": "performance.latency_ms.p95",
+            "latency_p99_ms": "performance.latency_ms.p99",
+            "max_rss_mb": "memory.max_rss_mb",
+            "rss_delta_mb": "memory.rss_delta_mb",
+            "storage_increase_bytes": "storage.increase_bytes",
+            "storage_increase_percent": "storage.increase_percent",
+            "sha256_matches": "integrity.sha256_matches",
+            "network_attempts_blocked": "offline.network_attempts_blocked",
+        }
+        sign_paths = {
+            "ecdsa_p256_der_bytes": "measurement.signature_bytes.ecdsa_p256_der",
+            "ml_dsa_65_bytes": "measurement.signature_bytes.ml_dsa_65",
+            "hybrid_packed_bytes": "measurement.signature_bytes.hybrid_packed",
+            "ecdsa_verify_p50_ms": "measurement.latency_ms.ecdsa_verify_p50",
+            "ml_dsa_verify_p50_ms": "measurement.latency_ms.ml_dsa_verify_p50",
+            "ml_dsa_verify_p95_ms": "measurement.latency_ms.ml_dsa_verify_p95",
+            "ml_dsa_verify_p99_ms": "measurement.latency_ms.ml_dsa_verify_p99",
+            "hybrid_verify_p50_ms": "measurement.latency_ms.hybrid_verify_p50",
+            "hybrid_verify_p95_ms": "measurement.latency_ms.hybrid_verify_p95",
+            "hybrid_verify_p99_ms": "measurement.latency_ms.hybrid_verify_p99",
+            "ml_dsa_sign_p50_ms": "measurement.latency_ms.ml_dsa_sign_p50",
+        }
+        bad_stats: list[str] = []
+        for key, path in bench_paths.items():
+            rec = iqr_stats([dig(r, path) for r in bruns])
+            ref = summary["bench_10k"]["metrics"][key]
+            if any(abs(rec[k] - ref[k]) > 1e-9 * max(1.0, abs(ref[k])) for k in rec):
+                bad_stats.append(f"bench_10k.{key}")
+        for key, path in sign_paths.items():
+            rec = iqr_stats([dig(r, path) for r in sruns])
+            ref = summary["signing"]["metrics"][key]
+            if any(abs(rec[k] - ref[k]) > 1e-9 * max(1.0, abs(ref[k])) for k in rec):
+                bad_stats.append(f"signing.{key}")
+        check("summary.json medians/IQRs recompute from the 6 raw run JSONs", not bad_stats,
+              f"{len(bench_paths) + len(sign_paths)} metrics match" if not bad_stats else f"mismatch: {bad_stats}")
+    except Exception as exc:  # noqa: BLE001
+        check("3-repeat summary self-consistency", False, repr(exc))
 
     print()
     print(f"RESULT: {len(passed)} checks passed, {len(failures)} failed")

@@ -2,10 +2,12 @@
 
 _작성 2026-12-23 · 대상: `leeyonsei78/qmigrate_poc` 브랜치 `paper/ist-submission`_
 
+> **완료(2026-12-23):** 이 안내대로 집 PC에서 3회 반복을 마쳐 `paper/ist/repeats/`(summary.json + run JSON 6개)가 커밋 `3e957de`로 푸시되었고, 원고의 3회 반복 수치도 반영되었습니다. 이 문서는 실행 기록으로 남겨 둡니다.
+
 이 작업은 리눅스 워크스페이스에서 대신 실행할 수 없는 두 가지를 같은 Windows PC에서 확정하기 위한 것입니다.
 
-1. 10,000건 배치 **3회 반복** → median/IQR 확정 (단일 실행 간 76.757 s ↔ 98.349 s 변동 정리, 원고 Table 10·초록 `[TBD-3RUN]` 채움)
-2. 서명 벤치마크 **3회 반복** → median/IQR 확정 (원고 Table 11 `[TBD-3RUN]` 채움)
+1. 10,000건 배치 **3회 반복** → median/IQR 확정 (단일 실행 간 76.757 s ↔ 98.349 s 변동 정리, 원고 Table 10·초록에 반영 — 완료)
+2. 서명 벤치마크 **3회 반복** → median/IQR 확정 (원고 Table 11에 반영 — 완료)
 
 ## 실행 전 준비
 
@@ -173,7 +175,7 @@ powershell -ExecutionPolicy Bypass -File paper\ist\pc_repeats.ps1
 
 ## 결과 전달 방법 (둘 중 하나)
 
-- **A. 채팅에 붙여넣기**: `paper\ist\repeats\summary.json` 파일 전체 내용을 복사해 보내 주세요. 제가 그 값으로 원고 Table 10·11과 초록의 `[TBD-3RUN]` 을 채우고 패키지 검증을 다시 돌립니다.
+- **A. 채팅에 붙여넣기**: `paper\ist\repeats\summary.json` 파일 전체 내용을 복사해 보내 주세요. 그 값으로 원고 Table 10·11과 초록의 3회 반복 수치를 채우고 패키지 검증을 다시 돌립니다.
 - **B. 브랜치에 푸시**: PowerShell에서 아래 3줄을 실행하면 제가 다음 작업에서 바로 받습니다.
 
 ```powershell

@@ -788,6 +788,538 @@
       "path": "measurement.overhead.hybrid_signature_size_ratio_vs_ecdsa",
       "format": "{:.2f}",
       "expect": 48.3
+    },
+    {
+      "id": "rep10k_total_seconds_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.total_seconds.median",
+      "format": "{:.3f}",
+      "expect": 93.3927012
+    },
+    {
+      "id": "rep10k_total_seconds_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.total_seconds.iqr",
+      "format": "{:.3f}",
+      "expect": 0.3996661000000046
+    },
+    {
+      "id": "rep10k_total_seconds_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.total_seconds.min",
+      "format": "{:.3f}",
+      "expect": 93.0973176
+    },
+    {
+      "id": "rep10k_total_seconds_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.total_seconds.max",
+      "format": "{:.3f}",
+      "expect": 93.8966498
+    },
+    {
+      "id": "rep10k_records_per_second_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.records_per_second.median",
+      "format": "{:.2f}",
+      "expect": 107.07474857788993
+    },
+    {
+      "id": "rep10k_records_per_second_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.records_per_second.iqr",
+      "format": "{:.2f}",
+      "expect": 0.45720402773548585
+    },
+    {
+      "id": "rep10k_records_per_second_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.records_per_second.min",
+      "format": "{:.2f}",
+      "expect": 106.50007238064418
+    },
+    {
+      "id": "rep10k_records_per_second_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.records_per_second.max",
+      "format": "{:.2f}",
+      "expect": 107.41448043611517
+    },
+    {
+      "id": "rep10k_latency_p50_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p50_ms.median",
+      "format": "{:.4f}",
+      "expect": 1.0704
+    },
+    {
+      "id": "rep10k_latency_p50_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p50_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 0.06099999999999994
+    },
+    {
+      "id": "rep10k_latency_p50_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p50_ms.min",
+      "format": "{:.4f}",
+      "expect": 0.965
+    },
+    {
+      "id": "rep10k_latency_p50_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p50_ms.max",
+      "format": "{:.4f}",
+      "expect": 1.087
+    },
+    {
+      "id": "rep10k_latency_p95_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p95_ms.median",
+      "format": "{:.4f}",
+      "expect": 42.3731
+    },
+    {
+      "id": "rep10k_latency_p95_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p95_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 0.4874500000000026
+    },
+    {
+      "id": "rep10k_latency_p95_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p95_ms.min",
+      "format": "{:.4f}",
+      "expect": 41.5495
+    },
+    {
+      "id": "rep10k_latency_p95_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p95_ms.max",
+      "format": "{:.4f}",
+      "expect": 42.5244
+    },
+    {
+      "id": "rep10k_latency_p99_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p99_ms.median",
+      "format": "{:.4f}",
+      "expect": 52.3899
+    },
+    {
+      "id": "rep10k_latency_p99_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p99_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 1.111450000000005
+    },
+    {
+      "id": "rep10k_latency_p99_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p99_ms.min",
+      "format": "{:.4f}",
+      "expect": 51.5457
+    },
+    {
+      "id": "rep10k_latency_p99_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.latency_p99_ms.max",
+      "format": "{:.4f}",
+      "expect": 53.7686
+    },
+    {
+      "id": "rep10k_max_rss_mb_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.max_rss_mb.median",
+      "format": "{:.2f}",
+      "expect": 109.01953125
+    },
+    {
+      "id": "rep10k_max_rss_mb_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.max_rss_mb.iqr",
+      "format": "{:.2f}",
+      "expect": 0.2265625
+    },
+    {
+      "id": "rep10k_max_rss_mb_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.max_rss_mb.min",
+      "format": "{:.2f}",
+      "expect": 108.90625
+    },
+    {
+      "id": "rep10k_max_rss_mb_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.max_rss_mb.max",
+      "format": "{:.2f}",
+      "expect": 109.359375
+    },
+    {
+      "id": "rep10k_rss_delta_mb_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.rss_delta_mb.median",
+      "format": "{:.2f}",
+      "expect": 81.9140625
+    },
+    {
+      "id": "rep10k_rss_delta_mb_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.rss_delta_mb.iqr",
+      "format": "{:.2f}",
+      "expect": 0.228515625
+    },
+    {
+      "id": "rep10k_rss_delta_mb_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.rss_delta_mb.min",
+      "format": "{:.2f}",
+      "expect": 81.51171875
+    },
+    {
+      "id": "rep10k_rss_delta_mb_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.rss_delta_mb.max",
+      "format": "{:.2f}",
+      "expect": 81.96875
+    },
+    {
+      "id": "rep10k_storage_increase_percent_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.storage_increase_percent.median",
+      "format": "{:.2f}",
+      "expect": 2.7332633517161566
+    },
+    {
+      "id": "rep10k_storage_increase_percent_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.storage_increase_percent.min",
+      "format": "{:.2f}",
+      "expect": 2.7332633517161566
+    },
+    {
+      "id": "rep10k_storage_increase_percent_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.storage_increase_percent.max",
+      "format": "{:.2f}",
+      "expect": 2.7332633517161566
+    },
+    {
+      "id": "rep10k_storage_increase_bytes_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.storage_increase_bytes.median",
+      "format": "{:,.0f}",
+      "expect": 3504235.0
+    },
+    {
+      "id": "rep10k_sha256_matches_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.sha256_matches.median",
+      "format": "{:,.0f}",
+      "expect": 10000.0
+    },
+    {
+      "id": "rep10k_network_attempts_blocked_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "bench_10k.metrics.network_attempts_blocked.median",
+      "format": "{:.0f}",
+      "expect": 0.0
+    },
+    {
+      "id": "repsign_ecdsa_p256_der_bytes_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_p256_der_bytes.median",
+      "format": "{:.0f}",
+      "expect": 71.0
+    },
+    {
+      "id": "repsign_ecdsa_p256_der_bytes_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_p256_der_bytes.iqr",
+      "format": "{:.1f}",
+      "expect": 0.5
+    },
+    {
+      "id": "repsign_ecdsa_p256_der_bytes_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_p256_der_bytes.min",
+      "format": "{:.0f}",
+      "expect": 71.0
+    },
+    {
+      "id": "repsign_ecdsa_p256_der_bytes_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_p256_der_bytes.max",
+      "format": "{:.0f}",
+      "expect": 72.0
+    },
+    {
+      "id": "repsign_ml_dsa_65_bytes_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_65_bytes.median",
+      "format": "{:,.0f}",
+      "expect": 3309.0
+    },
+    {
+      "id": "repsign_ml_dsa_65_bytes_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_65_bytes.min",
+      "format": "{:,.0f}",
+      "expect": 3309.0
+    },
+    {
+      "id": "repsign_ml_dsa_65_bytes_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_65_bytes.max",
+      "format": "{:,.0f}",
+      "expect": 3309.0
+    },
+    {
+      "id": "repsign_hybrid_packed_bytes_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_packed_bytes.median",
+      "format": "{:,.0f}",
+      "expect": 3382.0
+    },
+    {
+      "id": "repsign_hybrid_packed_bytes_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_packed_bytes.iqr",
+      "format": "{:.1f}",
+      "expect": 0.5
+    },
+    {
+      "id": "repsign_hybrid_packed_bytes_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_packed_bytes.min",
+      "format": "{:,.0f}",
+      "expect": 3382.0
+    },
+    {
+      "id": "repsign_hybrid_packed_bytes_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_packed_bytes.max",
+      "format": "{:,.0f}",
+      "expect": 3383.0
+    },
+    {
+      "id": "repsign_ecdsa_verify_p50_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_verify_p50_ms.median",
+      "format": "{:.4f}",
+      "expect": 0.0743
+    },
+    {
+      "id": "repsign_ecdsa_verify_p50_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_verify_p50_ms.min",
+      "format": "{:.4f}",
+      "expect": 0.0743
+    },
+    {
+      "id": "repsign_ecdsa_verify_p50_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ecdsa_verify_p50_ms.max",
+      "format": "{:.4f}",
+      "expect": 0.0743
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p50_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p50_ms.median",
+      "format": "{:.4f}",
+      "expect": 7.6003
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p50_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p50_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 0.056849999999999845
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p50_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p50_ms.min",
+      "format": "{:.4f}",
+      "expect": 7.5592
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p50_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p50_ms.max",
+      "format": "{:.4f}",
+      "expect": 7.6729
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p95_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p95_ms.median",
+      "format": "{:.4f}",
+      "expect": 12.4826
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p95_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p95_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 1.7708499999999994
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p95_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p95_ms.min",
+      "format": "{:.4f}",
+      "expect": 11.7758
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p95_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p95_ms.max",
+      "format": "{:.4f}",
+      "expect": 15.3175
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p99_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p99_ms.median",
+      "format": "{:.4f}",
+      "expect": 13.2166
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p99_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p99_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 1.4613499999999995
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p99_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p99_ms.min",
+      "format": "{:.4f}",
+      "expect": 12.6385
+    },
+    {
+      "id": "repsign_ml_dsa_verify_p99_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_verify_p99_ms.max",
+      "format": "{:.4f}",
+      "expect": 15.5612
+    },
+    {
+      "id": "repsign_hybrid_verify_p50_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p50_ms.median",
+      "format": "{:.4f}",
+      "expect": 7.6615
+    },
+    {
+      "id": "repsign_hybrid_verify_p50_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p50_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 0.06064999999999987
+    },
+    {
+      "id": "repsign_hybrid_verify_p50_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p50_ms.min",
+      "format": "{:.4f}",
+      "expect": 7.6354
+    },
+    {
+      "id": "repsign_hybrid_verify_p50_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p50_ms.max",
+      "format": "{:.4f}",
+      "expect": 7.7567
+    },
+    {
+      "id": "repsign_hybrid_verify_p95_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p95_ms.median",
+      "format": "{:.4f}",
+      "expect": 13.2239
+    },
+    {
+      "id": "repsign_hybrid_verify_p95_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p95_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 1.7554500000000015
+    },
+    {
+      "id": "repsign_hybrid_verify_p95_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p95_ms.min",
+      "format": "{:.4f}",
+      "expect": 10.6581
+    },
+    {
+      "id": "repsign_hybrid_verify_p95_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p95_ms.max",
+      "format": "{:.4f}",
+      "expect": 14.169
+    },
+    {
+      "id": "repsign_hybrid_verify_p99_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p99_ms.median",
+      "format": "{:.4f}",
+      "expect": 14.4863
+    },
+    {
+      "id": "repsign_hybrid_verify_p99_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p99_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 0.7403000000000013
+    },
+    {
+      "id": "repsign_hybrid_verify_p99_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p99_ms.min",
+      "format": "{:.4f}",
+      "expect": 13.796
+    },
+    {
+      "id": "repsign_hybrid_verify_p99_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.hybrid_verify_p99_ms.max",
+      "format": "{:.4f}",
+      "expect": 15.2766
+    },
+    {
+      "id": "repsign_ml_dsa_sign_p50_ms_median",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_sign_p50_ms.median",
+      "format": "{:.4f}",
+      "expect": 29.8526
+    },
+    {
+      "id": "repsign_ml_dsa_sign_p50_ms_iqr",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_sign_p50_ms.iqr",
+      "format": "{:.4f}",
+      "expect": 5.834299999999999
+    },
+    {
+      "id": "repsign_ml_dsa_sign_p50_ms_min",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_sign_p50_ms.min",
+      "format": "{:.4f}",
+      "expect": 26.8418
+    },
+    {
+      "id": "repsign_ml_dsa_sign_p50_ms_max",
+      "file": "paper/ist/repeats/summary.json",
+      "path": "signing.metrics.ml_dsa_sign_p50_ms.max",
+      "format": "{:.4f}",
+      "expect": 38.5104
     }
   ],
   "extra_text_checks": [
@@ -821,9 +1353,14 @@
       ]
     },
     {
-      "id": "pending_markers",
+      "id": "repeat_run_ids",
       "strings": [
-        "[TBD-3RUN]"
+        "bench-10k-20261223T023454Z",
+        "bench-10k-20261223T023628Z",
+        "bench-10k-20261223T023802Z",
+        "02:39:36Z",
+        "02:39:39Z",
+        "02:39:41Z"
       ]
     }
   ]
