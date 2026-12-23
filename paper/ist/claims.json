@@ -1,0 +1,830 @@
+{
+  "note": "Each claim maps a number/string that appears in paper/ist/manuscript_ist.md to a value read from a committed repository artifact. verify_package.py resolves the source value, formats it, and requires the formatted text to appear in the manuscript.",
+  "claims": [
+    {
+      "id": "cbom_files",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.files_scanned_count",
+      "format": "{}",
+      "expect": 11,
+      "must_appear": [
+        "11 files"
+      ]
+    },
+    {
+      "id": "cbom_components",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.components_total",
+      "format": "{}",
+      "expect": 26,
+      "must_appear": [
+        "26 components"
+      ]
+    },
+    {
+      "id": "cbom_occurrences",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.occurrences_total",
+      "format": "{}",
+      "expect": 35,
+      "must_appear": [
+        "35 occurrences"
+      ]
+    },
+    {
+      "id": "cbom_quantum_vulnerable",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.quantum_vulnerable_occurrences",
+      "format": "{}",
+      "expect": 21
+    },
+    {
+      "id": "cbom_classically_weak",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.classically_weak_occurrences",
+      "format": "{}",
+      "expect": 14
+    },
+    {
+      "id": "cbom_rsa2048_occ",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.by_algorithm.RSA-2048.occurrences",
+      "format": "{}",
+      "expect": 15
+    },
+    {
+      "id": "cbom_ecdsa_occ",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.by_algorithm.ECDSA-P256.occurrences",
+      "format": "{}",
+      "expect": 4
+    },
+    {
+      "id": "cbom_aes128cbc_occ",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.by_algorithm.AES-128-CBC.occurrences",
+      "format": "{}",
+      "expect": 6
+    },
+    {
+      "id": "cbom_sha1_occ",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.by_algorithm.SHA-1.occurrences",
+      "format": "{}",
+      "expect": 5
+    },
+    {
+      "id": "cbom_md5_occ",
+      "file": "poc/cbom.json",
+      "path": "qmigrate_summary.by_algorithm.MD5.occurrences",
+      "format": "{}",
+      "expect": 3
+    },
+    {
+      "id": "env_python",
+      "file": "poc/audit_report.json",
+      "path": "environment.python",
+      "format": "{}",
+      "expect": "3.12.16"
+    },
+    {
+      "id": "env_cryptography",
+      "file": "poc/audit_report.json",
+      "path": "environment.cryptography_version",
+      "format": "{}",
+      "expect": "50.0.2"
+    },
+    {
+      "id": "env_cpu",
+      "file": "poc/audit_report.json",
+      "path": "environment.cpu_count",
+      "format": "{}",
+      "expect": 4,
+      "must_appear": [
+        "4 vCPUs"
+      ]
+    },
+    {
+      "id": "priority_units",
+      "file": "poc/audit_report.json",
+      "path": "prioritization.unit_count",
+      "format": "{}",
+      "expect": 9,
+      "must_appear": [
+        "9 units"
+      ]
+    },
+    {
+      "id": "priority_p1",
+      "file": "poc/audit_report.json",
+      "path": "prioritization.tiers_summary.P1",
+      "format": "{}",
+      "expect": 4
+    },
+    {
+      "id": "priority_p2",
+      "file": "poc/audit_report.json",
+      "path": "prioritization.tiers_summary.P2",
+      "format": "{}",
+      "expect": 3
+    },
+    {
+      "id": "priority_p3",
+      "file": "poc/audit_report.json",
+      "path": "prioritization.tiers_summary.P3",
+      "format": "{}",
+      "expect": 2
+    },
+    {
+      "id": "risk_zone",
+      "file": "poc/audit_report.json",
+      "path": "prioritization.full_units",
+      "aggregate": "count_true",
+      "field": "mosca.in_risk_zone",
+      "format": "{}",
+      "expect": 6,
+      "must_appear": [
+        "6 units are in the Mosca risk zone"
+      ]
+    },
+    {
+      "id": "verification_total",
+      "file": "poc/audit_report.json",
+      "path": "verification.total",
+      "format": "{}",
+      "expect": 15,
+      "must_appear": [
+        "15/15"
+      ]
+    },
+    {
+      "id": "verification_matched",
+      "file": "poc/audit_report.json",
+      "path": "verification.matched",
+      "format": "{}",
+      "expect": 15
+    },
+    {
+      "id": "payload_unchanged_count",
+      "file": "poc/audit_report.json",
+      "path": "verification.results",
+      "aggregate": "count_true",
+      "field": "payload_unchanged",
+      "format": "{}",
+      "expect": 12,
+      "must_appear": [
+        "12/12"
+      ]
+    },
+    {
+      "id": "post_rotation_total",
+      "file": "poc/audit_report.json",
+      "path": "post_rotation_readability.total",
+      "format": "{}",
+      "expect": 9,
+      "must_appear": [
+        "9/9"
+      ]
+    },
+    {
+      "id": "post_rotation_matched",
+      "file": "poc/audit_report.json",
+      "path": "post_rotation_readability.matched",
+      "format": "{}",
+      "expect": 9
+    },
+    {
+      "id": "tamper_total",
+      "file": "poc/audit_report.json",
+      "path": "tamper_tests",
+      "aggregate": "len",
+      "format": "{}",
+      "expect": 12,
+      "must_appear": [
+        "12/12"
+      ]
+    },
+    {
+      "id": "tamper_detected",
+      "file": "poc/audit_report.json",
+      "path": "tamper_tests",
+      "aggregate": "count_true",
+      "field": "detected",
+      "format": "{}",
+      "expect": 12
+    },
+    {
+      "id": "audit_chain_ok",
+      "file": "poc/audit_report.json",
+      "path": "key_management.audit_chain_ok",
+      "expect": true,
+      "check_render": false,
+      "must_appear": [
+        "44 entries"
+      ]
+    },
+    {
+      "id": "audit_entries",
+      "file": "poc/audit_report.json",
+      "path": "key_management.audit_entries_total",
+      "format": "{}",
+      "expect": 44
+    },
+    {
+      "id": "wrapped_dek_rsa",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.wrapped_dek_bytes.RSA-2048-OAEP",
+      "format": "{}",
+      "expect": 256
+    },
+    {
+      "id": "wrapped_dek_mlkem",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.wrapped_dek_bytes.ML-KEM-768",
+      "format": "{:,}",
+      "expect": 1148
+    },
+    {
+      "id": "wrapped_dek_hybrid",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.wrapped_dek_bytes.X25519+ML-KEM-768",
+      "format": "{:,}",
+      "expect": 1180
+    },
+    {
+      "id": "wrapped_dek_delta_mlkem",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.wrapped_dek_bytes.delta_mlkem_vs_rsa",
+      "format": "+{}",
+      "expect": 892
+    },
+    {
+      "id": "wrapped_dek_delta_hybrid",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.wrapped_dek_bytes.delta_hybrid_vs_rsa",
+      "format": "+{}",
+      "expect": 924
+    },
+    {
+      "id": "mode_a_avg_legacy",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_a_summary.avg_legacy_envelope_bytes",
+      "format": "{:,.1f}",
+      "expect": 1936.0
+    },
+    {
+      "id": "mode_a_avg_mlkem",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_a_summary.avg_mlkem768_envelope_bytes",
+      "format": "{:,.1f}",
+      "expect": 2828.0
+    },
+    {
+      "id": "mode_a_avg_hybrid",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_a_summary.avg_hybrid_envelope_bytes",
+      "format": "{:,.1f}",
+      "expect": 2860.0
+    },
+    {
+      "id": "mode_a_pct_mlkem",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_a_summary.avg_relative_delta_mlkem_pct",
+      "format": "{:.2f}",
+      "expect": 62.763
+    },
+    {
+      "id": "mode_a_pct_hybrid",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_a_summary.avg_relative_delta_hybrid_pct",
+      "format": "{:.2f}",
+      "expect": 65.014
+    },
+    {
+      "id": "mode_b_avg_legacy",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_b_summary.avg_legacy_ciphertext_bytes",
+      "format": "{:.1f}",
+      "expect": 256.0
+    },
+    {
+      "id": "mode_b_avg_new",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_b_summary.avg_new_envelope_bytes",
+      "format": "{:,.1f}",
+      "expect": 1178.0
+    },
+    {
+      "id": "mode_b_avg_delta",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_b_summary.avg_delta_bytes",
+      "format": "{:.1f}",
+      "expect": 922.0
+    },
+    {
+      "id": "mode_b_ratio",
+      "file": "poc/audit_report.json",
+      "path": "size_metrics.mode_b_summary.avg_ratio",
+      "format": "{:.2f}",
+      "expect": 4.602
+    },
+    {
+      "id": "lat_a_mlkem_mig_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_mlkem768].migrate.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.33587
+    },
+    {
+      "id": "lat_a_mlkem_mig_p95",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_mlkem768].migrate.p95_ms",
+      "format": "{:.4f}",
+      "expect": 0.368551
+    },
+    {
+      "id": "lat_a_mlkem_ver_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_mlkem768].verify.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.146265
+    },
+    {
+      "id": "lat_b_mlkem_mig_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_b_mlkem768].migrate.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.33459
+    },
+    {
+      "id": "lat_b_mlkem_mig_p95",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_b_mlkem768].migrate.p95_ms",
+      "format": "{:.4f}",
+      "expect": 0.385446
+    },
+    {
+      "id": "lat_b_mlkem_ver_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_b_mlkem768].verify.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.141035
+    },
+    {
+      "id": "lat_hybrid_mig_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_hybrid].migrate.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.41171
+    },
+    {
+      "id": "lat_hybrid_mig_p95",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_hybrid].migrate.p95_ms",
+      "format": "{:.4f}",
+      "expect": 0.461291
+    },
+    {
+      "id": "lat_hybrid_ver_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.groups[name=mode_a_hybrid].verify.p50_ms",
+      "format": "{:.4f}",
+      "expect": 0.215345
+    },
+    {
+      "id": "mb_rsa_wrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=rsa2048_oaep_wrap_dek_32B].p50_us",
+      "format": "{:.2f}",
+      "expect": 32.7
+    },
+    {
+      "id": "mb_rsa_unwrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=rsa2048_oaep_unwrap_dek_32B].p50_us",
+      "format": "{:.2f}",
+      "expect": 241.18
+    },
+    {
+      "id": "mb_pem_load_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=legacy_rsa2048_pem_load_once].p50_us",
+      "format": "{:,.2f}",
+      "expect": 35118.54
+    },
+    {
+      "id": "mb_mlkem_decap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=mlkem768_decapsulate].p50_us",
+      "format": "{:.2f}",
+      "expect": 105.675
+    },
+    {
+      "id": "mb_mlkem_wrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=mlkem768_wrap_dek_full].p50_us",
+      "format": "{:.2f}",
+      "expect": 42.58
+    },
+    {
+      "id": "mb_mlkem_unwrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=mlkem768_unwrap_dek_full].p50_us",
+      "format": "{:.2f}",
+      "expect": 113.84
+    },
+    {
+      "id": "mb_hybrid_wrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=hybrid_wrap_dek_full].p50_us",
+      "format": "{:.2f}",
+      "expect": 109.55
+    },
+    {
+      "id": "mb_hybrid_unwrap_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=hybrid_unwrap_dek_full].p50_us",
+      "format": "{:.2f}",
+      "expect": 178.851
+    },
+    {
+      "id": "mb_aes_enc_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=aes256gcm_encrypt_2048B].p50_us",
+      "format": "{:.2f}",
+      "expect": 0.95
+    },
+    {
+      "id": "mb_aes_dec_p50",
+      "file": "poc/audit_report.json",
+      "path": "latency.microbenchmarks[name=aes256gcm_decrypt_2048B].p50_us",
+      "format": "{:.2f}",
+      "expect": 0.97
+    },
+    {
+      "id": "appdb_dual_read",
+      "file": "poc/audit_report.json",
+      "path": "app_db_demo.dual_read",
+      "aggregate": "len",
+      "format": "{}",
+      "expect": 3,
+      "must_appear": [
+        "3/3"
+      ]
+    },
+    {
+      "id": "appdb_active_write",
+      "file": "poc/audit_report.json",
+      "path": "app_db_demo.new_write_uses_active_version",
+      "expect": true,
+      "check_render": false
+    },
+    {
+      "id": "appdb_tamper",
+      "file": "poc/audit_report.json",
+      "path": "app_db_demo.tamper_rejected",
+      "expect": true,
+      "check_render": false
+    },
+    {
+      "id": "appdb_chain_entries",
+      "file": "poc/audit_report.json",
+      "path": "app_db_demo.audit_chain.entries",
+      "format": "{}",
+      "expect": 27,
+      "must_appear": [
+        "27-entry audit chain"
+      ]
+    },
+    {
+      "id": "airgap_attempts",
+      "file": "poc/audit_report.json",
+      "path": "airgap.network_attempts_blocked",
+      "format": "{}",
+      "expect": 0
+    },
+    {
+      "id": "static_files",
+      "file": "poc/audit_report.json",
+      "path": "offline_deployment.static_audit.files_scanned",
+      "format": "{}",
+      "expect": 17,
+      "must_appear": [
+        "17 runtime modules"
+      ]
+    },
+    {
+      "id": "static_imports",
+      "file": "poc/audit_report.json",
+      "path": "offline_deployment.static_audit.forbidden_imports_found",
+      "format": "{}",
+      "expect": 0
+    },
+    {
+      "id": "static_calls",
+      "file": "poc/audit_report.json",
+      "path": "offline_deployment.static_audit.forbidden_call_pattern_hits",
+      "format": "{}",
+      "expect": 0
+    },
+    {
+      "id": "wheel_count",
+      "file": "poc/audit_report.json",
+      "path": "offline_deployment.wheelhouse.wheel_count",
+      "format": "{}",
+      "expect": 9,
+      "must_appear": [
+        "9 wheels"
+      ]
+    },
+    {
+      "id": "wheel_bytes",
+      "file": "poc/audit_report.json",
+      "path": "offline_deployment.wheelhouse.total_bytes",
+      "format": "{:,}",
+      "expect": 6851234
+    },
+    {
+      "id": "scope_records",
+      "file": "poc/audit_report.json",
+      "path": "scope.records_total",
+      "format": "{}",
+      "expect": 9
+    },
+    {
+      "id": "scope_mode_a",
+      "file": "poc/audit_report.json",
+      "path": "scope.records_mode_a",
+      "format": "{}",
+      "expect": 6
+    },
+    {
+      "id": "scope_mode_b",
+      "file": "poc/audit_report.json",
+      "path": "scope.records_mode_b",
+      "format": "{}",
+      "expect": 3
+    },
+    {
+      "id": "bench_run_id",
+      "file": "poc/out/bench_10k.json",
+      "path": "run.run_id",
+      "format": "{}",
+      "expect": "bench-10k-20261219T015339Z"
+    },
+    {
+      "id": "bench_total_records",
+      "file": "poc/out/bench_10k.json",
+      "path": "records.total",
+      "format": "{:,}",
+      "expect": 10000
+    },
+    {
+      "id": "bench_mode_a",
+      "file": "poc/out/bench_10k.json",
+      "path": "records.mode_a",
+      "format": "{:,}",
+      "expect": 7000
+    },
+    {
+      "id": "bench_mode_b",
+      "file": "poc/out/bench_10k.json",
+      "path": "records.mode_b",
+      "format": "{:,}",
+      "expect": 3000
+    },
+    {
+      "id": "bench_plaintext_min",
+      "file": "poc/out/bench_10k.json",
+      "path": "records.plaintext_min_bytes",
+      "format": "{:,}",
+      "expect": 64
+    },
+    {
+      "id": "bench_plaintext_max",
+      "file": "poc/out/bench_10k.json",
+      "path": "records.plaintext_max_bytes",
+      "format": "{:,}",
+      "expect": 16383
+    },
+    {
+      "id": "bench_seed",
+      "file": "poc/out/bench_10k.json",
+      "path": "run.seed",
+      "format": "{}",
+      "expect": 20261219
+    },
+    {
+      "id": "bench_sha_matches",
+      "file": "poc/out/bench_10k.json",
+      "path": "integrity.sha256_matches",
+      "format": "{:,}",
+      "expect": 10000
+    },
+    {
+      "id": "bench_total_seconds",
+      "file": "poc/out/bench_10k.json",
+      "path": "performance.total_seconds",
+      "format": "{}",
+      "expect": 98.3488935
+    },
+    {
+      "id": "bench_rps",
+      "file": "poc/out/bench_10k.json",
+      "path": "performance.records_per_second",
+      "format": "{:.2f}",
+      "expect": 101.67882570026067
+    },
+    {
+      "id": "bench_p50",
+      "file": "poc/out/bench_10k.json",
+      "path": "performance.latency_ms.p50",
+      "format": "{:.4f}",
+      "expect": 1.3433
+    },
+    {
+      "id": "bench_p95",
+      "file": "poc/out/bench_10k.json",
+      "path": "performance.latency_ms.p95",
+      "format": "{:.4f}",
+      "expect": 43.5416
+    },
+    {
+      "id": "bench_p99",
+      "file": "poc/out/bench_10k.json",
+      "path": "performance.latency_ms.p99",
+      "format": "{:.4f}",
+      "expect": 53.6192
+    },
+    {
+      "id": "bench_max_rss",
+      "file": "poc/out/bench_10k.json",
+      "path": "memory.max_rss_mb",
+      "format": "{:.2f}",
+      "expect": 109.6484375
+    },
+    {
+      "id": "bench_storage_bytes",
+      "file": "poc/out/bench_10k.json",
+      "path": "storage.increase_bytes",
+      "format": "{:,}",
+      "expect": 3504235
+    },
+    {
+      "id": "bench_storage_pct",
+      "file": "poc/out/bench_10k.json",
+      "path": "storage.increase_percent",
+      "format": "{:.2f}",
+      "expect": 2.7332633517161566
+    },
+    {
+      "id": "bench_network",
+      "file": "poc/out/bench_10k.json",
+      "path": "offline.network_attempts_blocked",
+      "format": "{}",
+      "expect": 0
+    },
+    {
+      "id": "sign_iterations",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.iterations",
+      "format": "{}",
+      "expect": 32
+    },
+    {
+      "id": "sign_payload",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "payload_bytes",
+      "format": "{}",
+      "expect": 70
+    },
+    {
+      "id": "sign_ecdsa_bytes",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.signature_bytes.ecdsa_p256_der",
+      "format": "{}",
+      "expect": 70
+    },
+    {
+      "id": "sign_mldsa_bytes",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.signature_bytes.ml_dsa_65",
+      "format": "{:,}",
+      "expect": 3309
+    },
+    {
+      "id": "sign_hybrid_bytes",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.signature_bytes.hybrid_packed",
+      "format": "{:,}",
+      "expect": 3381
+    },
+    {
+      "id": "sign_ecdsa_verify_p50",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.ecdsa_verify_p50",
+      "format": "{:.4f}",
+      "expect": 0.0824
+    },
+    {
+      "id": "sign_mldsa_verify_p50",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.ml_dsa_verify_p50",
+      "format": "{:.4f}",
+      "expect": 11.1352
+    },
+    {
+      "id": "sign_mldsa_verify_p95",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.ml_dsa_verify_p95",
+      "format": "{:.4f}",
+      "expect": 14.3623
+    },
+    {
+      "id": "sign_mldsa_verify_p99",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.ml_dsa_verify_p99",
+      "format": "{:.4f}",
+      "expect": 14.5375
+    },
+    {
+      "id": "sign_hybrid_verify_p50",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.hybrid_verify_p50",
+      "format": "{:.4f}",
+      "expect": 9.3732
+    },
+    {
+      "id": "sign_hybrid_verify_p95",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.hybrid_verify_p95",
+      "format": "{:.4f}",
+      "expect": 13.9481
+    },
+    {
+      "id": "sign_hybrid_verify_p99",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.hybrid_verify_p99",
+      "format": "{:.4f}",
+      "expect": 14.3058
+    },
+    {
+      "id": "sign_mldsa_sign_p50",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.latency_ms.ml_dsa_sign_p50",
+      "format": "{:.4f}",
+      "expect": 32.3809
+    },
+    {
+      "id": "sign_size_ratio_mldsa",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.overhead.ml_dsa_signature_size_ratio_vs_ecdsa",
+      "format": "{:.2f}",
+      "expect": 47.27142857142857
+    },
+    {
+      "id": "sign_size_ratio_hybrid",
+      "file": "poc/out/signing_benchmark.json",
+      "path": "measurement.overhead.hybrid_signature_size_ratio_vs_ecdsa",
+      "format": "{:.2f}",
+      "expect": 48.3
+    }
+  ],
+  "extra_text_checks": [
+    {
+      "id": "run1_total",
+      "strings": [
+        "76.757 s",
+        "130.28 records/s",
+        "0.9618",
+        "34.5217",
+        "40.2469",
+        "109.04 MB"
+      ]
+    },
+    {
+      "id": "run1_signing",
+      "strings": [
+        "7.2504",
+        "7.4047",
+        "38.0823",
+        "71 B"
+      ]
+    },
+    {
+      "id": "companion_boundary",
+      "strings": [
+        "companion A",
+        "companion B",
+        "under review",
+        "No live-traffic, rollback, scheduling-optimality, cloud-KMS or on-chain results are reported here."
+      ]
+    },
+    {
+      "id": "pending_markers",
+      "strings": [
+        "[TBD-3RUN]"
+      ]
+    }
+  ]
+}
