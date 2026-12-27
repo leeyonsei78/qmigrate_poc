@@ -207,6 +207,11 @@ def main() -> int:
     aw = len(abstract.split())
     check(0 < aw <= 250, "abstract <= 250 words (single paragraph)", f"{aw} words")
     check("\n\n" not in abstract, "abstract is a single paragraph")
+    body_words = len(body.split())
+    total_words = len(md.split())
+    ref_words = len(refs_part.split())
+    check(0 < body_words, "word counts recorded (body / references / whole source markdown)",
+          f"body {body_words} words; references {ref_words} words; source markdown {total_words} words")
     kw_line = body.split("**Keywords:**", 1)[1].split("\n", 1)[0].strip()
     kws = [k.strip() for k in kw_line.split(";") if k.strip()]
     check(1 <= len(kws) <= 7, "keywords 1-7", f"{len(kws)}: {kw_line}")
