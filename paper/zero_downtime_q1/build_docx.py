@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build an Elsevier submission manuscript DOCX (COSE or JSS).
+"""Build an Elsevier submission manuscript DOCX (COSE, JSS or IS).
 
-Target journal check: the Guides for Authors of Computers & Security (COSE) and
-the Journal of Systems and Software (JSS) state "This journal follows a single
-anonymized review process" (single-blind).  A single complete manuscript that
-carries the author block is therefore what is built; journal-specific document
+Target journal check: the Guides for Authors of Computers & Security (COSE),
+the Journal of Systems and Software (JSS) and Information Systems (IS) state
+"This journal follows a single anonymized review process" (single-blind).  A
+single complete manuscript that carries the author block is therefore what is
+built; journal-specific document
 properties are chosen from the source file name:
 
     paper/zero_downtime_q1/out/manuscript_cose.docx
     paper/zero_downtime_q1/out/manuscript_jss.docx
+    paper/zero_downtime_q1/out/manuscript_is.docx
 
 Pipeline
 --------
@@ -961,7 +963,12 @@ def set_core_properties(doc, src: Path | None = None):
     cp.title = title
     cp.author = "Jongjae Lee"
     cp.last_modified_by = "Jongjae Lee"
-    if src is not None and "jss" in src.name.lower():
+    if src is not None and src.stem.lower().endswith("_is"):
+        cp.subject = "Manuscript for Information Systems (IS)"
+        cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Information "
+                       "Systems Guide for Authors; complete manuscript with author block, "
+                       "continuous line numbers and page numbers.")
+    elif src is not None and "jss" in src.name.lower():
         cp.subject = "Manuscript for Journal of Systems and Software (JSS)"
         cp.comments = ("Single-anonymized (single-blind) review per the Elsevier Journal of "
                        "Systems and Software Guide for Authors; complete manuscript with author "
