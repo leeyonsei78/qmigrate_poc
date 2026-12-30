@@ -1,0 +1,359 @@
+{
+  "_note": "Springer author-date (MathPhys/Basic) reference entries for the Automated Software Engineering submission package. Entries are alphabetical by sort key; the build script resolves {{cite:key}} tokens to (intext year). Existing 54 entries were converted from the Crossref-verified numbered reference list of the prior submission package (2026-12-30); 5 Automated Software Engineering journal papers were added and verified via Crossref on 2026-12-31. DOIs are full https://doi.org/ links per Springer style.",
+  "refs": {
+    "resiliencebench": {
+      "sort": "Aderaldo",
+      "intext": "Aderaldo et al.",
+      "year": "2025",
+      "entry": "Aderaldo, C.M., Costa, T.M., Vasconcelos, D.M., Mendonça, N.C., Cámara, J., Garlan, D.: A declarative approach and benchmark tool for controlled evaluation of microservice resiliency patterns. Softw. Pract. Exp. 55(1), 170–192 (2025). https://doi.org/10.1002/spe.3368"
+    },
+    "agentr": {
+      "sort": "Samanta",
+      "intext": "Samanta et al.",
+      "year": "2026",
+      "entry": "Samanta, R., Saha, B., Ghosh, S.K., Buyya, R.: AgentR: a stateful and recovery-aware software architecture for LLM-based auditable workflows. Softw. Pract. Exp. (2026). https://doi.org/10.1002/spe.70136"
+    },
+    "avizienis": {
+      "sort": "Avizienis",
+      "intext": "Avižienis et al.",
+      "year": "2004",
+      "entry": "Avižienis, A., Laprie, J.-C., Randell, B., Landwehr, C.: Basic concepts and taxonomy of dependable and secure computing. IEEE Trans. Dependable Secure Comput. 1(1), 11–33 (2004). https://doi.org/10.1109/TDSC.2004.2"
+    },
+    "ayub": {
+      "sort": "Ayub",
+      "intext": "Ayub et al.",
+      "year": "2024",
+      "entry": "Ayub, M., Khan, M.W., Janjua, M.U.: Sound analysis and migration of data from Ethereum smart contracts. Autom. Softw. Eng. 31(1), 21 (2024). https://doi.org/10.1007/s10515-024-00422-3"
+    },
+    "nist_sp80057": {
+      "sort": "Barker",
+      "intext": "Barker",
+      "year": "2020",
+      "entry": "Barker, E.: Recommendation for key management: part 1 – general. NIST Special Publication 800-57 Part 1 Revision 5. National Institute of Standards and Technology, Gaithersburg (2020). https://doi.org/10.6028/NIST.SP.800-57pt1r5"
+    },
+    "bennett": {
+      "sort": "Bennett",
+      "intext": "Bennett and Rajlich",
+      "year": "2000",
+      "entry": "Bennett, K.H., Rajlich, V.T.: Software maintenance and evolution: a roadmap. In: Proceedings of the Conference on the Future of Software Engineering, pp. 73–87. ACM, New York (2000). https://doi.org/10.1145/336512.336534"
+    },
+    "bullfrog": {
+      "sort": "Bhattacherjee",
+      "intext": "Bhattacherjee et al.",
+      "year": "2021",
+      "entry": "Bhattacherjee, S., Liao, G., Hicks, M., Abadi, D.J.: BullFrog: online schema evolution via lazy evaluation. In: Proceedings of the 2021 International Conference on Management of Data (SIGMOD), pp. 194–206. ACM, New York (2021). https://doi.org/10.1145/3448016.3452842"
+    },
+    "bifolco": {
+      "sort": "Bifolco",
+      "intext": "Bifolco et al.",
+      "year": "2025",
+      "entry": "Bifolco, D., Romano, S., Nocera, S., Francese, R., Scanniello, G., Di Penta, M.: An empirical study on the accuracy of GitHub's dependency graph and the nature of its inaccuracy. Inf. Softw. Technol. 187, 107854 (2025). https://doi.org/10.1016/j.infsof.2025.107854"
+    },
+    "bfcbom": {
+      "sort": "Bögli",
+      "intext": "Bögli et al.",
+      "year": "2026",
+      "entry": "Bögli, R., Spieler, J., Kehrer, T.: BF-CBOM: uncovering cryptographic assets through comparative CBOM analysis at scale. In: Proceedings of the 34th IEEE/ACM International Conference on Program Comprehension (ICPC), pp. 463–467. ACM, New York (2026). https://doi.org/10.1145/3794763.3794831"
+    },
+    "mp": {
+      "sort": "Cai",
+      "intext": "Cai",
+      "year": "2025",
+      "entry": "Cai, C.-H.: MP: motion program synthesis with machine learning interpretability and knowledge graph analogy. Autom. Softw. Eng. 32(1), 21 (2025). https://doi.org/10.1007/s10515-025-00495-8"
+    },
+    "campbell": {
+      "sort": "Campbell",
+      "intext": "Campbell",
+      "year": "2026",
+      "entry": "Campbell, R.: Enterprise migration to post-quantum cryptography: timeline analysis and strategic frameworks. Computers 15(1), 9 (2026). https://doi.org/10.3390/computers15010009"
+    },
+    "campos": {
+      "sort": "Campos",
+      "intext": "Campos et al.",
+      "year": "2026",
+      "entry": "Campos, G.N., de Moraes, F.R., de Almeida, N.R., de Almeida, D., Affonso, F.J.: Data schema evolution for the self-adaptive software domain: a systematic mapping study. Softw. Pract. Exp. 56(8), 1034–1062 (2026). https://doi.org/10.1002/spe.70083"
+    },
+    "chapin": {
+      "sort": "Chapin",
+      "intext": "Chapin et al.",
+      "year": "2001",
+      "entry": "Chapin, N., Hale, J.E., Khan, K.M., Ramil, J.F., Tan, W.-G.: Types of software evolution and software maintenance. J. Softw. Maint. Evol. Res. Pract. 13(1), 3–30 (2001). https://doi.org/10.1002/smr.220"
+    },
+    "companion_a": {
+      "sort": "Lee",
+      "intext": "Lee",
+      "year": "2026a",
+      "entry": "Lee, J.: Guarded, auditable key transition for live databases: an executable state-machine procedure with crash-safe rollback. Companion manuscript, under review (2026a)"
+    },
+    "companion_b": {
+      "sort": "Lee",
+      "intext": "Lee",
+      "year": "2026b",
+      "entry": "Lee, J.: Policy-aware tiered re-wrapping and on-chain crypto-shredding for long-term insurance records against harvest-now-decrypt-later threats. Companion manuscript, under review (2026b)"
+    },
+    "cryptoscope": {
+      "sort": "Moffie",
+      "intext": "Moffie et al.",
+      "year": "2025",
+      "entry": "Moffie, M., Boehm, O., Koyfman, A., et al.: Cryptoscope: analyzing cryptographic usages in modern software. arXiv:2503.19531 (2025). https://arxiv.org/abs/2503.19531. Accessed 30 December 2026"
+    },
+    "prism": {
+      "sort": "Curino",
+      "intext": "Curino et al.",
+      "year": "2009",
+      "entry": "Curino, C.A., Moon, H.J., Ham, M., Zaniolo, C.: The PRISM workbench: database schema evolution without tears. In: 2009 IEEE 25th International Conference on Data Engineering (ICDE), pp. 1523–1526. IEEE, Piscataway (2009). https://doi.org/10.1109/ICDE.2009.46"
+    },
+    "cyclonedx": {
+      "sort": "OWASP Foundation",
+      "intext": "OWASP Foundation",
+      "year": "2024",
+      "entry": "OWASP Foundation: CycloneDX 1.6 specification (ECMA-424, 1st ed.) and authoritative guide to CBOM. https://cyclonedx.org/docs/1.6/json/ (2024). Accessed 30 December 2026"
+    },
+    "searchsys": {
+      "sort": "Dakhama",
+      "intext": "Dakhama et al.",
+      "year": "2025",
+      "entry": "Dakhama, A., Even-Mendoza, K., Langdon, W.B., Menéndez, H.D., Petke, J.: Enhancing search-based testing with LLMs for finding bugs in system simulators. Autom. Softw. Eng. 32(2), 63 (2025). https://doi.org/10.1007/s10515-025-00531-7"
+    },
+    "dejong": {
+      "sort": "de Jong",
+      "intext": "de Jong et al.",
+      "year": "2017",
+      "entry": "de Jong, M., van Deursen, A., Cleve, A.: Zero-downtime SQL database schema evolution for continuous deployment. In: 2017 IEEE/ACM 39th International Conference on Software Engineering: Software Engineering in Practice Track (ICSE-SEIP), pp. 143–152. IEEE, Piscataway (2017). https://doi.org/10.1109/ICSE-SEIP.2017.5"
+    },
+    "gcm": {
+      "sort": "Dworkin",
+      "intext": "Dworkin",
+      "year": "2007",
+      "entry": "Dworkin, M.J.: Recommendation for block cipher modes of operation: Galois/Counter Mode (GCM) and GMAC. NIST Special Publication 800-38D. National Institute of Standards and Technology, Gaithersburg (2007). https://doi.org/10.6028/NIST.SP.800-38D"
+    },
+    "eu_2024_1101": {
+      "sort": "European Commission",
+      "intext": "European Commission",
+      "year": "2024",
+      "entry": "European Commission: Commission recommendation (EU) 2024/1101 of 11 April 2024 on a coordinated implementation roadmap for the transition to post-quantum cryptography. Off. J. Eur. Union (2024). https://eur-lex.europa.eu/eli/reco/2024/1101/oj. Accessed 30 December 2026"
+    },
+    "everspaugh": {
+      "sort": "Everspaugh",
+      "intext": "Everspaugh et al.",
+      "year": "2017",
+      "entry": "Everspaugh, A., Paterson, K., Ristenpart, T., Scott, S.: Key rotation for authenticated encryption. In: Advances in Cryptology – CRYPTO 2017. Lecture Notes in Computer Science, pp. 98–129. Springer, Cham (2017). https://doi.org/10.1007/978-3-319-63697-9_4"
+    },
+    "fritzsch": {
+      "sort": "Fritzsch",
+      "intext": "Fritzsch et al.",
+      "year": "2026",
+      "entry": "Fritzsch, J., Bogner, J., Haller, T., Koch, D., Knodel, M., Zimmermann, A., Wagner, S.: Developing a framework for the quality-driven migration to microservices: a multi-method design science study. Softw. Pract. Exp. 56(6), 658–686 (2026). https://doi.org/10.1002/spe.70062"
+    },
+    "herrera": {
+      "sort": "Herrera",
+      "intext": "Herrera et al.",
+      "year": "2026",
+      "entry": "Herrera, A.F., Gadimaliyev, M., Meng, Y., Wang, L.: A graph-based framework for cryptographic risk modeling in the post-quantum transition: TLS 1.3 and TLCP analysis. Inf. Softw. Technol. 195, 108099 (2026). https://doi.org/10.1016/j.infsof.2026.108099"
+    },
+    "rfc7696": {
+      "sort": "Housley",
+      "intext": "Housley",
+      "year": "2015",
+      "entry": "Housley, R.: Guidelines for cryptographic algorithm agility and selecting mandatory-to-implement algorithms. RFC 7696. Internet Engineering Task Force (2015). https://doi.org/10.17487/RFC7696"
+    },
+    "rfc8017": {
+      "sort": "Kaliski",
+      "intext": "Kaliski et al.",
+      "year": "2016",
+      "entry": "Kaliski, B., Jonsson, J., Rusch, A.: PKCS #1: RSA cryptography specifications version 2.2. RFC 8017. Internet Engineering Task Force (2016). https://doi.org/10.17487/RFC8017"
+    },
+    "panacea": {
+      "sort": "Kim",
+      "intext": "Kim et al.",
+      "year": "2025",
+      "entry": "Kim, D., Won, H., Gil, M.-S., Moon, Y.-S.: Panacea: an automatic data migration framework for constructing internet-scale open data lakes. Softw. Pract. Exp. 55(6), 1106–1126 (2025). https://doi.org/10.1002/spe.3411"
+    },
+    "rfc5869": {
+      "sort": "Krawczyk",
+      "intext": "Krawczyk and Eronen",
+      "year": "2010",
+      "entry": "Krawczyk, H., Eronen, P.: HMAC-based extract-and-expand key derivation function (HKDF). RFC 5869. Internet Engineering Task Force (2010). https://doi.org/10.17487/RFC5869"
+    },
+    "lano": {
+      "sort": "Lano",
+      "intext": "Lano and Siala",
+      "year": "2024",
+      "entry": "Lano, K., Siala, H.: Using model-driven engineering to automate software language translation. Autom. Softw. Eng. 31(1), 20 (2024). https://doi.org/10.1007/s10515-024-00419-y"
+    },
+    "rfc7748": {
+      "sort": "Langley",
+      "intext": "Langley et al.",
+      "year": "2016",
+      "entry": "Langley, A., Hamburg, M., Turner, S.: Elliptic curves for security. RFC 7748. Internet Engineering Task Force (2016). https://doi.org/10.17487/RFC7748"
+    },
+    "lehman": {
+      "sort": "Lehman",
+      "intext": "Lehman",
+      "year": "1980",
+      "entry": "Lehman, M.M.: Programs, life cycles, and laws of software evolution. Proc. IEEE 68(9), 1060–1076 (1980). https://doi.org/10.1109/PROC.1980.11805"
+    },
+    "leucker": {
+      "sort": "Leucker",
+      "intext": "Leucker and Schallhart",
+      "year": "2009",
+      "entry": "Leucker, M., Schallhart, C.: A brief account of runtime verification. J. Log. Algebr. Program. 78(5), 293–303 (2009). https://doi.org/10.1016/j.jlap.2008.08.004"
+    },
+    "marchesi": {
+      "sort": "Marchesi",
+      "intext": "Marchesi et al.",
+      "year": "2025",
+      "entry": "Marchesi, L., Marchesi, M., Tonelli, R.: A survey on cryptoagility and agile practices in the light of quantum resistance. Inf. Softw. Technol. 178, 107604 (2025). https://doi.org/10.1016/j.infsof.2024.107604"
+    },
+    "calchas": {
+      "sort": "Moon",
+      "intext": "Moon and Nam",
+      "year": "2026",
+      "entry": "Moon, H., Nam, J.: Calchas: eBPF-based runtime inventory of cryptographic parameters for cloud-native services. IEEE Trans. Netw. Serv. Manag. (2026). https://doi.org/10.1109/TNSM.2026.3759802"
+    },
+    "mosca": {
+      "sort": "Mosca",
+      "intext": "Mosca",
+      "year": "2018",
+      "entry": "Mosca, M.: Cybersecurity in an era with quantum computers: will we be ready? IEEE Secur. Priv. 16(5), 38–41 (2018). https://doi.org/10.1109/MSP.2018.3761723"
+    },
+    "naa": {
+      "sort": "Naa",
+      "intext": "Naa et al.",
+      "year": "2026",
+      "entry": "Naa, F., Boulahia-Cuppens, N., Cuppens, F.: A capability-driven framework for prioritizing post-quantum cryptography migration in enterprise architectures. In: Proceedings of the 23rd International Conference on Security and Cryptography (SECRYPT), pp. 181–192. SciTePress (2026). https://doi.org/10.5220/0015138600004103"
+    },
+    "ncsc": {
+      "sort": "National Cyber Security Centre",
+      "intext": "NCSC",
+      "year": "2025",
+      "entry": "National Cyber Security Centre (NCSC): Timelines for migration to post-quantum cryptography. https://www.ncsc.gov.uk/guidance/pqc-migration-timelines (2025). Accessed 30 December 2026"
+    },
+    "nist_fips203": {
+      "sort": "National Institute of Standards and Technology",
+      "intext": "NIST",
+      "year": "2024a",
+      "entry": "National Institute of Standards and Technology (NIST): Module-lattice-based key-encapsulation mechanism standard. Federal Information Processing Standards Publication 203. NIST, Gaithersburg (2024a). https://doi.org/10.6028/NIST.FIPS.203"
+    },
+    "nist_fips204": {
+      "sort": "National Institute of Standards and Technology",
+      "intext": "NIST",
+      "year": "2024b",
+      "entry": "National Institute of Standards and Technology (NIST): Module-lattice-based digital signature standard. Federal Information Processing Standards Publication 204. NIST, Gaithersburg (2024b). https://doi.org/10.6028/NIST.FIPS.204"
+    },
+    "nist_ir8589": {
+      "sort": "Newhouse",
+      "intext": "Newhouse",
+      "year": "2025",
+      "entry": "Newhouse, B.: Automated cryptographic discovery and inventory. NIST Internal Report 8589 (Initial Public Draft). National Institute of Standards and Technology, Gaithersburg (2025). https://doi.org/10.6028/NIST.IR.8589.ipd"
+    },
+    "iquantum": {
+      "sort": "Nguyen",
+      "intext": "Nguyen et al.",
+      "year": "2024",
+      "entry": "Nguyen, H.T., Usman, M., Buyya, R.: iQuantum: a toolkit for modeling and simulation of quantum computing environments. Softw. Pract. Exp. 54(6), 1141–1171 (2024). https://doi.org/10.1002/spe.3331"
+    },
+    "softhsm2": {
+      "sort": "OpenDNSSEC",
+      "intext": "OpenDNSSEC",
+      "year": "2026",
+      "entry": "OpenDNSSEC: SoftHSM2. https://github.com/opendnssec/SoftHSM2 (2026). Accessed 30 December 2026"
+    },
+    "kyberpy": {
+      "sort": "Pope",
+      "intext": "Pope",
+      "year": "2026a",
+      "entry": "Pope, G.: kyber-py: a pure Python implementation of ML-KEM (Kyber), version 1.2.0. https://github.com/GiacomoPope/kyber-py (2026a). Accessed 30 December 2026"
+    },
+    "dilithiumpy": {
+      "sort": "Pope",
+      "intext": "Pope",
+      "year": "2026b",
+      "entry": "Pope, G.: dilithium-py: a pure Python implementation of ML-DSA (Dilithium), version 1.5.1. https://github.com/GiacomoPope/dilithium-py (2026b). Accessed 30 December 2026"
+    },
+    "cryptography": {
+      "sort": "Python Cryptographic Authority",
+      "intext": "Python Cryptographic Authority",
+      "year": "2026",
+      "entry": "Python Cryptographic Authority: cryptography, versions 50.0.2 and 51.0.1. https://github.com/pyca/cryptography (2026). Accessed 30 December 2026"
+    },
+    "rae": {
+      "sort": "Rae",
+      "intext": "Rae et al.",
+      "year": "2013",
+      "entry": "Rae, I., Rollins, E., Shute, J., Sodhi, S., Vingralek, R.: Online, asynchronous schema change in F1. Proc. VLDB Endow. 6(11), 1045–1056 (2013). https://doi.org/10.14778/2536222.2536230"
+    },
+    "spldbsync": {
+      "sort": "Ramos-Vidal",
+      "intext": "Ramos-Vidal et al.",
+      "year": "2025",
+      "entry": "Ramos-Vidal, D., Assunção, W.K.G., Cortiñas, A., Luaces, M.R., Pedreira, O., Saavedra Places, Á.: SPL-DB-Sync: seamless database transformation during feature-driven changes. J. Syst. Softw. 222, 112285 (2025). https://doi.org/10.1016/j.jss.2024.112285"
+    },
+    "qed": {
+      "sort": "Rattanavipanon",
+      "intext": "Rattanavipanon et al.",
+      "year": "2025",
+      "entry": "Rattanavipanon, N., Suaboot, J., Werapun, W.: A toolchain for assisting migration of software executables towards post-quantum cryptography. IEEE Access 13, 4368–4380 (2025). https://doi.org/10.1109/ACCESS.2024.3524309"
+    },
+    "nist_ir8547": {
+      "sort": "Regenscheid",
+      "intext": "Regenscheid",
+      "year": "2024",
+      "entry": "Regenscheid, A.: Transition to post-quantum cryptography standards. NIST Internal Report 8547 (Initial Public Draft). National Institute of Standards and Technology, Gaithersburg (2024). https://doi.org/10.6028/NIST.IR.8547.ipd"
+    },
+    "rfc8446": {
+      "sort": "Rescorla",
+      "intext": "Rescorla",
+      "year": "2018",
+      "entry": "Rescorla, E.: The transport layer security (TLS) protocol version 1.3. RFC 8446. Internet Engineering Task Force (2018). https://doi.org/10.17487/RFC8446"
+    },
+    "sarkar": {
+      "sort": "Sarkar",
+      "intext": "Sarkar",
+      "year": "2024",
+      "entry": "Sarkar, A.: Automated quantum software engineering. Autom. Softw. Eng. 31(1), 36 (2024). https://doi.org/10.1007/s10515-024-00436-x"
+    },
+    "smith": {
+      "sort": "Smith",
+      "intext": "Smith",
+      "year": "1956",
+      "entry": "Smith, W.E.: Various optimizers for single-stage production. Nav. Res. Logist. Q. 3(1–2), 59–66 (1956). https://doi.org/10.1002/nav.3800030106"
+    },
+    "yrca": {
+      "sort": "Soldani",
+      "intext": "Soldani et al.",
+      "year": "2025",
+      "entry": "Soldani, J., Forti, S., Roveroni, L., Brogi, A.: Explaining microservices' cascading failures from their logs. Softw. Pract. Exp. 55(5), 809–828 (2025). https://doi.org/10.1002/spe.3400"
+    },
+    "song": {
+      "sort": "Song",
+      "intext": "Song et al.",
+      "year": "2025",
+      "entry": "Song, X., Yu, H., Wang, Y., Zhu, Z.: Debloating software through enhanced static analysis and constraint rules. Softw. Pract. Exp. 55(10), 1696–1710 (2025). https://doi.org/10.1002/spe.70003"
+    },
+    "soni": {
+      "sort": "Soni",
+      "intext": "Soni et al.",
+      "year": "2024",
+      "entry": "Soni, L., Chandra, H., Gupta, D.S.: Post-quantum attack resilience blockchain-assisted data authentication protocol for smart healthcare system. Softw. Pract. Exp. 54(11), 2170–2190 (2024). https://doi.org/10.1002/spe.3336"
+    },
+    "encloud": {
+      "sort": "Yoo",
+      "intext": "Yoo et al.",
+      "year": "2024",
+      "entry": "Yoo, S., Kim, Y., Park, H., Hwang, J., Kim, K.: enCloud: aspect-oriented trusted service migration on SGX-enabled cloud VM. Softw. Pract. Exp. 54(12), 2454–2480 (2024). https://doi.org/10.1002/spe.3357"
+    },
+    "zhang": {
+      "sort": "Zhang",
+      "intext": "L. Zhang",
+      "year": "2026",
+      "entry": "Zhang, L.: Toward quantum-safe software engineering: a vision for post-quantum cryptography migration. In: Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE), pp. 402–403. ACM, New York (2026). https://doi.org/10.1145/3774748.3795653"
+    },
+    "scag": {
+      "sort": "Zhang",
+      "intext": "M. Zhang et al.",
+      "year": "2026",
+      "entry": "Zhang, M., Peng, H., Zhang, Y., Zhang, Y., Yang, K., He, S.: S-CAG: a service-mesh-based crypto-agility governance framework for 5G/6G service-based architectures. IEEE Trans. Netw. Serv. Manag. (2026). https://doi.org/10.1109/TNSM.2026.3763052"
+    }
+  }
+}
