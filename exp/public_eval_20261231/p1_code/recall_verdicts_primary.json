@@ -1,0 +1,140 @@
+{
+ "R006": [
+  {"line": 135, "family": "SHA-1", "desc": "Keystore OID map: \"HMACSHA1\" -> id_hmacWithSHA1 (algorithm-name resolution for HMAC-SHA1)", "miss_detail": "no rule for HMACSHA1 name/OID maps (token patterns not applied to code)"},
+  {"line": 160, "family": "RSA", "desc": "Keystore public-key algorithm map: rsaEncryption OID -> \"RSA\" JCA name", "miss_detail": "no rule for OID->name algorithm maps"},
+  {"line": 1834, "family": "ECDSA", "desc": "AlgorithmIdentifier for ecdsa_with_SHA512 (BCFKS signature algorithm mapping)", "miss_detail": "no Java ECDSA OID/AlgorithmIdentifier rule (R10 only matches Signature.getInstance(\"SHA256withECDSA\"))"},
+  {"line": 1838, "family": "ECDSA", "desc": "AlgorithmIdentifier for id_ecdsa_with_sha3_512", "miss_detail": "no Java ECDSA OID/AlgorithmIdentifier rule"}
+ ],
+ "R019": [
+  {"line": 72, "family": "SHA-1", "desc": "X509Util algorithm name map: \"SHA1WITHDSA\" -> id_dsa_with_sha1", "miss_detail": "token patterns (SHA-1 etc.) not applied to Java code; name-map entries have no rule"},
+  {"line": 73, "family": "SHA-1", "desc": "X509Util algorithm name map: \"DSAWITHSHA1\" -> id_dsa_with_sha1", "miss_detail": "token patterns not applied to code; name-map entry has no rule"},
+  {"line": 78, "family": "ECDSA", "desc": "X509Util algorithm name map: \"SHA1WITHECDSA\" -> ecdsa_with_SHA1", "miss_detail": "name-map entry; R10 only matches literal Signature.getInstance(\"SHA256withECDSA\")"},
+  {"line": 79, "family": "ECDSA", "desc": "X509Util algorithm name map: \"ECDSAWITHSHA1\" -> ecdsa_with_SHA1", "miss_detail": "name-map entry; no rule"},
+  {"line": 80, "family": "ECDSA", "desc": "X509Util algorithm name map: \"SHA224WITHECDSA\" -> ecdsa_with_SHA224", "miss_detail": "name-map entry; no rule for Java ECDSA P-224"},
+  {"line": 81, "family": "ECDSA", "desc": "X509Util algorithm name map: \"SHA256WITHECDSA\" -> ecdsa_with_SHA256", "miss_detail": "name-map entry; R10 requires Signature.getInstance(\"SHA256withECDSA\") call form"},
+  {"line": 82, "family": "ECDSA", "desc": "X509Util algorithm name map: \"SHA384WITHECDSA\" -> ecdsa_with_SHA384", "miss_detail": "name-map entry; no rule for P-384 ECDSA"},
+  {"line": 83, "family": "ECDSA", "desc": "X509Util algorithm name map: \"SHA512WITHECDSA\" -> ecdsa_with_SHA512", "miss_detail": "name-map entry; no rule for P-521 ECDSA"},
+  {"line": 94, "family": "ECDSA", "desc": "noParams.add(ecdsa_with_SHA1) ASN.1 parameter rule for ECDSA-with-SHA1 OID", "miss_detail": "no OID reference rule"},
+  {"line": 95, "family": "ECDSA", "desc": "noParams.add(ecdsa_with_SHA224)", "miss_detail": "no OID reference rule"},
+  {"line": 96, "family": "ECDSA", "desc": "noParams.add(ecdsa_with_SHA256)", "miss_detail": "no OID reference rule"},
+  {"line": 97, "family": "ECDSA", "desc": "noParams.add(ecdsa_with_SHA384)", "miss_detail": "no OID reference rule"},
+  {"line": 98, "family": "ECDSA", "desc": "noParams.add(ecdsa_with_SHA512)", "miss_detail": "no OID reference rule"},
+  {"line": 99, "family": "SHA-1", "desc": "noParams.add(id_dsa_with_sha1) ASN.1 parameter rule for DSA-with-SHA1 OID", "miss_detail": "no OID reference rule; token patterns not applied to code"},
+  {"line": 100, "family": "SHA-1", "desc": "noParams.add(dsaWithSHA1)", "miss_detail": "no OID reference rule; token patterns not applied to code"},
+  {"line": 115, "family": "SHA-1", "desc": "AlgorithmIdentifier sha1AlgId = new AlgorithmIdentifier(idSHA1, DERNull) used for SHA1WITHRSAANDMGF1 PSS params", "miss_detail": "no Java SHA-1 OID/AlgorithmIdentifier rule (R04 code patterns cover hashlib.sha1, hashes.SHA1, MessageDigest.getInstance(\"SHA-1\"))"}
+ ],
+ "R025": [
+  {"line": 70, "family": "EC", "desc": "HPKE DHKEM(P-256): getDomainParameters(\"P-256\") selects NIST P-256 curve for ECDH KEM", "miss_detail": "no Java curve-name/P-256 string rule (R02 code pattern only matches SECP256R1/secp256r1/ec.SECP256R1() spellings; \"P-256\" and ECKeyPairGenerator are not matched)"},
+  {"line": 77, "family": "EC", "desc": "new ECKeyPairGenerator() for P-256 branch (BC lightweight API)", "miss_detail": "no rule for BC ECKeyPairGenerator / non-JCA EC keygen"},
+  {"line": 90, "family": "EC", "desc": "new ECKeyPairGenerator() for P-384 branch", "miss_detail": "no rule for BC ECKeyPairGenerator / P-384"},
+  {"line": 103, "family": "EC", "desc": "new ECKeyPairGenerator() for P-521 branch", "miss_detail": "no rule for BC ECKeyPairGenerator / P-521"}
+ ],
+ "R032": [
+  {"line": 290, "family": "MD5", "desc": "PBE SecretKeyFactory PBEwithMD5andDES (MD5, DES)", "miss_detail": "no Java PBE/hash-name registration rule"},
+  {"line": 302, "family": "MD5", "desc": "PBE SecretKeyFactory PBEwithMD5andRC2 (MD5, RC2)", "miss_detail": "no Java PBE/hash-name registration rule"},
+  {"line": 314, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHA1andDES (SHA1)", "miss_detail": "no Java SHA-1 rule (R04 Java pattern requires MessageDigest.getInstance(\"SHA-1\") exact hyphen)"},
+  {"line": 326, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHA1andRC2 (SHA1)", "miss_detail": "no Java SHA-1 rule"},
+  {"line": 338, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHAandDES3Key-CBC (SHA1, 3DES-CBC)", "miss_detail": "no Java SHA-1 / CBC PBE rule"},
+  {"line": 350, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHAandDES2Key-CBC (SHA1, 2-key 3DES-CBC)", "miss_detail": "no Java SHA-1 / CBC PBE rule"},
+  {"line": 362, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHAand128BitRC2-CBC (SHA1, RC2-CBC)", "miss_detail": "no Java SHA-1 / CBC PBE rule"},
+  {"line": 374, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHAand40BitRC2-CBC (SHA1, RC2-CBC)", "miss_detail": "no Java SHA-1 / CBC PBE rule"},
+  {"line": 386, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithSHAandTwofish-CBC (SHA1, Twofish-CBC)", "miss_detail": "no Java SHA-1 / CBC PBE rule"},
+  {"line": 398, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEWithSHAAnd128BitRC4 (SHA1, RC4)", "miss_detail": "no Java SHA-1 rule"},
+  {"line": 410, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEWithSHAAnd128BitRC4 (SHA1, RC4)", "miss_detail": "no Java SHA-1 rule"},
+  {"line": 434, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEwithHmacSHA (SHA1)", "miss_detail": "no Java SHA-1 rule"},
+  {"line": 458, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEWithSHA1And128BitAES-CBC-BC (SHA1, AES-128-CBC)", "miss_detail": "no Java SHA-1 / AES-CBC transformation rule"},
+  {"line": 470, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEWithSHA1And192BitAES-CBC-BC (SHA1, AES-192-CBC)", "miss_detail": "no Java SHA-1 / AES-CBC transformation rule"},
+  {"line": 482, "family": "SHA-1", "desc": "PBE SecretKeyFactory PBEWithSHA1And256BitAES-CBC-BC (SHA1, AES-256-CBC)", "miss_detail": "no Java SHA-1 / AES-CBC transformation rule"},
+  {"line": 494, "family": "AES-CBC", "desc": "PBE SecretKeyFactory PBEWithSHA256And128BitAES-CBC-BC (AES-128-CBC)", "miss_detail": "no Java AES/CBC transformation rule (R03 only matches Python modes.CBC()"},
+  {"line": 506, "family": "AES-CBC", "desc": "PBE SecretKeyFactory PBEWithSHA256And192BitAES-CBC-BC (AES-192-CBC)", "miss_detail": "no Java AES/CBC transformation rule"},
+  {"line": 518, "family": "AES-CBC", "desc": "PBE SecretKeyFactory PBEWithSHA256And256BitAES-CBC-BC (AES-256-CBC)", "miss_detail": "no Java AES/CBC transformation rule"},
+  {"line": 530, "family": "MD5", "desc": "PBE SecretKeyFactory PBEWithMD5And128BitAES-CBC-OpenSSL (MD5, AES-128-CBC)", "miss_detail": "no Java MD5 / AES-CBC transformation rule (R05 code pattern only matches hashlib.md5)"},
+  {"line": 542, "family": "MD5", "desc": "PBE SecretKeyFactory PBEWithMD5And192BitAES-CBC-OpenSSL (MD5, AES-192-CBC)", "miss_detail": "no Java MD5 / AES-CBC transformation rule"},
+  {"line": 554, "family": "MD5", "desc": "PBE SecretKeyFactory PBEWithMD5And256BitAES-CBC-OpenSSL (MD5, AES-256-CBC)", "miss_detail": "no Java MD5 / AES-CBC transformation rule"}
+ ],
+ "R038": [
+  {"line": 207, "family": "SHA-1", "desc": "OIWObjectIdentifiers.idSHA1.equals(digestAlgOid) branch selecting SHA-1 ESSCertID handling in TSP token", "miss_detail": "no OID reference rule; Java SHA-1 rule only matches MessageDigest.getInstance(\"SHA-1\")"}
+ ],
+ "R039": [
+  {"line": 94, "family": "RSA", "desc": "CMS asymmetric wrapper transformation map: rsaEncryption -> \"RSA/ECB/PKCS1Padding\"", "miss_detail": "no transformation-string map rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")"},
+  {"line": 96, "family": "RSA", "desc": "CMS asymmetric wrapper transformation map: id_RSAES_OAEP -> \"RSA/ECB/OAEPPadding\"", "miss_detail": "no map rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")"},
+  {"line": 98, "family": "RSA", "desc": "CMS asymmetric wrapper transformation map: id_kem_rsa -> \"RSA-KTS-KEM-KWS\"", "miss_detail": "no map rule"},
+  {"line": 280, "family": "RSA", "desc": "cipherName.equals(\"RSA/ECB/PKCS1Padding\") fallback check in createAsymmetricWrapper", "miss_detail": "no comparison rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")"},
+  {"line": 284, "family": "RSA", "desc": "helper.createCipher(\"RSA/NONE/PKCS1Padding\") fallback creation via JcaJceHelper", "miss_detail": "R08 only matches Cipher.getInstance(\"RSA/ECB/...\"); helper.createCipher(\"RSA/NONE/...\") not matched"}
+ ],
+ "R040": [
+  {"line": 188, "family": "SHA-1", "desc": "pycryptodome hash factory: name in (\"1.3.14.3.2.26\", \"SHA1\", \"SHA-1\") branch returning SHA1.new()", "miss_detail": "no rule for Python hash-name factory dispatch (R04 only matches hashlib.sha1(/hashes.SHA1() call sites)"}
+ ],
+ "R044": [
+  {"line": 78, "family": "RSA", "desc": "RsaCtfTool attack self-test: RSA.construct((n, e)).publickey() (RSA key construction)", "miss_detail": "no rule for Python RSA library construct/generate calls (R01 only matches key_size=2048)"}
+ ],
+ "R045": [
+  {"line": 400, "family": "SHA-1", "desc": "TOTP otpauth URI built with algorithm=SHA1 (SHA-1 HMAC for TOTP factor)", "miss_detail": "no rule for SHA-1 algorithm parameter strings in code (R04 patterns are hashlib.sha1/hashes.SHA1/MessageDigest.getInstance(\"SHA-1\"))"}
+ ],
+ "R048": [
+  {"line": 381, "family": "RSA", "desc": "PGP->JCA key conversion: implGeneratePrivate(\"RSA\", rsaPrivSpec) (KeyFactory RSA private key)", "miss_detail": "no rule for Java RSA KeyFactory/key generation (R01 pattern is key_size=2048; R08 is Cipher.getInstance(\"RSA/ECB/...\"))"},
+  {"line": 491, "family": "RSA", "desc": "PGP->JCA key conversion: implGeneratePublic(\"RSA\", rsaSpec)", "miss_detail": "no rule for Java RSA KeyFactory/key generation"}
+ ],
+ "R050": [
+  {"line": 218, "family": "RSA", "desc": "Android KeyStore RSA key generation: KeyPairGenerator.getInstance(KEY_ALGORITHM_RSA, \"AndroidKeyStore\")", "miss_detail": "no Java RSA KeyPairGenerator rule; constant-indirected algorithm name"},
+  {"line": 322, "family": "RSA", "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) RSA/ECB/PKCS1Padding encrypt", "miss_detail": "R08 requires the literal string inside Cipher.getInstance(\"...\"); here a constant field RSA_ECB_PKCS1_PADDING is passed"},
+  {"line": 327, "family": "RSA", "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) chunked encrypt", "miss_detail": "R08 literal-string requirement; constant-indirected transform name"},
+  {"line": 356, "family": "RSA", "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) decrypt", "miss_detail": "R08 literal-string requirement; constant-indirected transform name"},
+  {"line": 360, "family": "RSA", "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) chunked decrypt", "miss_detail": "R08 literal-string requirement; constant-indirected transform name"}
+ ],
+ "R052": [
+  {"line": 209, "family": "MD5", "desc": "TLS SSL3 PRF: crypto.createDigest(CryptoHashAlgorithm.md5)", "miss_detail": "no rule for BC DigestFactory/createDigest with MD5; R05 code pattern only hashlib.md5"},
+  {"line": 210, "family": "SHA-1", "desc": "TLS SSL3 PRF: crypto.createDigest(CryptoHashAlgorithm.sha1)", "miss_detail": "no rule for BC createDigest(sha1); R04 code patterns only hashlib.sha1/hashes.SHA1/MessageDigest.getInstance(\"SHA-1\")"},
+  {"line": 253, "family": "MD5", "desc": "TLS PRF: hmacHash(CryptoHashAlgorithm.md5, ...) HMAC-MD5", "miss_detail": "no rule for HMAC-MD5 usage"},
+  {"line": 256, "family": "SHA-1", "desc": "TLS PRF: hmacHash(CryptoHashAlgorithm.sha1, ...) HMAC-SHA1", "miss_detail": "no rule for HMAC-SHA1 usage"}
+ ],
+ "R054": [
+  {"line": 42, "family": "RSA", "desc": "RsaCtfTool williams_pp1 self-test: RSA.construct((p*q, 65537)).publickey()", "miss_detail": "no rule for Python RSA library construct calls"}
+ ],
+ "R057": [
+  {"line": 98, "family": "AES-CBC", "desc": "pycryptodome CMAC: ciphermod.new(key, ciphermod.MODE_CBC, zero_block) (CBC mode block-cipher init)", "miss_detail": "R03 pattern modes.CBC( only matches the cryptography-library call form; pycryptodome MODE_CBC calls not matched"},
+  {"line": 180, "family": "AES-CBC", "desc": "pycryptodome CMAC copy: self._factory.new(self._key, self._factory.MODE_CBC, ...)", "miss_detail": "R03 pattern modes.CBC( does not match MODE_CBC keyword-argument form"}
+ ],
+ "R063": [
+  {"line": 76, "family": "RSA", "desc": "RsaCtfTool partial_p self-test: RSA.construct((n, e)).publickey()", "miss_detail": "no rule for Python RSA library construct calls"}
+ ],
+ "R068": [
+  {"line": 44, "family": "ECDSA", "desc": "SignatureUtil: sigAlgId OID ecdsa_with_SHA2 branch constructs ECDSA signature algorithm name", "miss_detail": "no OID->signature-name rule for ECDSA"},
+  {"line": 64, "family": "MD5", "desc": "SignatureUtil.getDigestAlgName: PKCSObjectIdentifiers.md5 -> returns \"MD5\" JCA name", "miss_detail": "no rule for Java OID->digest-name resolution"},
+  {"line": 68, "family": "SHA-1", "desc": "SignatureUtil.getDigestAlgName: OIWObjectIdentifiers.idSHA1 -> returns \"SHA1\" JCA name", "miss_detail": "no rule for Java OID->digest-name resolution"}
+ ],
+ "R073": [
+  {"line": 75, "family": "EC", "desc": "HPKE _Curve_Config: \"NIST P-256\" curve entry for DHKEM key schedule", "miss_detail": "no rule for P-256 curve-name string config (R02 code pattern only SECP256R1 spellings)"},
+  {"line": 553, "family": "EC", "desc": "HPKE receiver key check: curve not in (\"NIST P-256\", ...) (P-256 curve support check)", "miss_detail": "no rule for P-256 curve-name check"}
+ ],
+ "R075": [
+  {"line": 63, "family": "AES-CBC", "desc": "AesCbcSpi supported transformation name \"AES/CBC/NoPadding\"", "miss_detail": "no Java AES/CBC transformation-name rule (R03 code pattern only modes.CBC()"},
+  {"line": 64, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_128/CBC/NoPadding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 65, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_192/CBC/NoPadding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 66, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_256/CBC/NoPadding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 75, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES/CBC/PKCS7Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 76, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_128/CBC/PKCS7Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 77, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_192/CBC/PKCS7Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 78, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_256/CBC/PKCS7Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 79, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES/CBC/PKCS5Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 80, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_128/CBC/PKCS5Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 81, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_192/CBC/PKCS5Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 82, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_256/CBC/PKCS5Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 88, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES/CBC/ISO10126Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 89, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_128/CBC/ISO10126Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 90, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_192/CBC/ISO10126Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 91, "family": "AES-CBC", "desc": "AesCbcSpi transformation name \"AES_256/CBC/ISO10126Padding\"", "miss_detail": "no Java AES/CBC transformation-name rule"},
+  {"line": 156, "family": "AES-CBC", "desc": "AesCbcSpi engineSetMode: only \"CBC\" mode accepted (if (!\"CBC\".equalsIgnoreCase(mode)))", "miss_detail": "no rule for CBC mode string check"}
+ ],
+ "R081": [
+  {"line": 20, "family": "SHA-1", "desc": "SHA1PGPDigestCalculator: digest = MessageDigest.getInstance(\"SHA1\")", "miss_detail": "R04 Java pattern requires exact \"SHA-1\" (with hyphen); \"SHA1\" spelling not matched"}
+ ],
+ "R084": [
+  {"line": 261, "family": "SHA-1", "desc": "SHA1withRSA DigestSignatureSpi: super(idSHA1, new SHA1Digest(), new PKCS1Encoding(new RSABlindedEngine()))", "miss_detail": "no rule for BC internal SHA1Digest/RSABlindedEngine signature SPI; R04 code pattern requires hashes.SHA1(/MessageDigest.getInstance(\"SHA-1\")"},
+  {"line": 378, "family": "MD5", "desc": "MD5withRSA DigestSignatureSpi: super(md5, new MD5Digest(), new PKCS1Encoding(new RSABlindedEngine()))", "miss_detail": "no rule for BC internal MD5Digest signature SPI; R05 code pattern only hashlib.md5"}
+ ],
+ "R095": [
+  {"line": 144, "family": "SHA-1", "desc": "PBEPBKDF2 BasePBKDF2 default PRF hash: this(name, scheme, SHA1)", "miss_detail": "no Java SHA-1 parameter/default-hash rule"},
+  {"line": 388, "family": "SHA-1", "desc": "Provider alias registration: SecretKeyFactory.PBKDF2WITHHMACSHA1 -> PBKDF2", "miss_detail": "token patterns (SHA-1) not applied to code; HMAC-SHA1 alias registration has no rule"}
+ ]
+}

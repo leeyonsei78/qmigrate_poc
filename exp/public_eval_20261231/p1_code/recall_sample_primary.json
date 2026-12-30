@@ -1,0 +1,2521 @@
+{
+ "run_tag": "primary",
+ "seed": 20261231,
+ "universe_files": 12718,
+ "pool_size": 1587,
+ "sample_size": 100,
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "random.Random(seed).sample(pool, min(100, len(pool))); pool sorted by (repo, path)",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBEKeyEncryptionMethodGenerator.java",
+   "n_lines": 241,
+   "keyword_lines": [
+    10,
+    48,
+    72,
+    145,
+    147,
+    180,
+    184,
+    214,
+    222,
+    225,
+    228
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBESecretKeyEncryptorBuilder.java",
+   "n_lines": 178,
+   "keyword_lines": [
+    9,
+    43,
+    56,
+    111,
+    121,
+    148
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "jvdsn/crypto-attacks",
+   "group": "python",
+   "file": "shared/small_roots/howgrave_graham.py",
+   "n_lines": 40,
+   "keyword_lines": [
+    11
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 4,
+   "repo": "hierynomus/sshj",
+   "group": "java",
+   "file": "src/main/java/com/hierynomus/sshj/transport/cipher/ChachaPolyCiphers.java",
+   "n_lines": 56,
+   "keyword_lines": [
+    18,
+    27,
+    42
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 5,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Cipher/_mode_eax.py",
+   "n_lines": 433,
+   "keyword_lines": [
+    18,
+    402,
+    403
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 6,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/keystore/bcfks/BcFKSKeyStoreSpi.java",
+   "n_lines": 2249,
+   "keyword_lines": [
+    41,
+    131,
+    135,
+    160,
+    454,
+    466,
+    521,
+    533,
+    579,
+    608,
+    620,
+    650,
+    653,
+    655,
+    1346,
+    1358,
+    1780,
+    1784,
+    1803,
+    1834,
+    1838
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 135,
+     "family": "SHA-1",
+     "desc": "Keystore OID map: \"HMACSHA1\" -> id_hmacWithSHA1 (algorithm-name resolution for HMAC-SHA1)",
+     "miss_detail": "no rule for HMACSHA1 name/OID maps (token patterns not applied to code)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 160,
+     "family": "RSA",
+     "desc": "Keystore public-key algorithm map: rsaEncryption OID -> \"RSA\" JCA name",
+     "miss_detail": "no rule for OID->name algorithm maps",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 1834,
+     "family": "ECDSA",
+     "desc": "AlgorithmIdentifier for ecdsa_with_SHA512 (BCFKS signature algorithm mapping)",
+     "miss_detail": "no Java ECDSA OID/AlgorithmIdentifier rule (R10 only matches Signature.getInstance(\"SHA256withECDSA\"))",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 1838,
+     "family": "ECDSA",
+     "desc": "AlgorithmIdentifier for id_ecdsa_with_sha3_512",
+     "miss_detail": "no Java ECDSA OID/AlgorithmIdentifier rule",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 7,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/bc/RFC6637KDFCalculator.java",
+   "n_lines": 132,
+   "keyword_lines": [
+    59
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 8,
+   "repo": "jvdsn/crypto-attacks",
+   "group": "python",
+   "file": "shared/small_roots/ernst.py",
+   "n_lines": 146,
+   "keyword_lines": [
+    13,
+    81
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "apache/ofbiz-framework",
+   "group": "java",
+   "file": "framework/entityext/src/main/java/org/apache/ofbiz/entityext/data/EntityDataServices.java",
+   "n_lines": 622,
+   "keyword_lines": [
+    507
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/bc/BcTlsRSAPSSSigner.java",
+   "n_lines": 59,
+   "keyword_lines": [
+    31
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cms/CMSAlgorithm.java",
+   "n_lines": 137,
+   "keyword_lines": [
+    106,
+    111
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/snova/SnovaPrivateKeyParameters.java",
+   "n_lines": 130,
+   "keyword_lines": [
+    73,
+    106,
+    124,
+    125,
+    127
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 13,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/ciphers/algorithms.py",
+   "n_lines": 140,
+   "keyword_lines": [
+    36,
+    37,
+    39,
+    51,
+    61
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/modes/CFBBlockCipher.java",
+   "n_lines": 287,
+   "keyword_lines": [
+    11
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 15,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/kems/frodo/FrodoMatrixGenerator.java",
+   "n_lines": 102,
+   "keyword_lines": [
+    12,
+    73
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 16,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Cipher/_mode_xts.py",
+   "n_lines": 265,
+   "keyword_lines": [
+    16,
+    32,
+    79,
+    81,
+    85,
+    89,
+    96,
+    239,
+    243,
+    247
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/bc/BcPublicKeyDataDecryptorFactory.java",
+   "n_lines": 502,
+   "keyword_lines": [
+    286
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/tsp/cms/TimeStampDataUtil.java",
+   "n_lines": 268,
+   "keyword_lines": [
+    246,
+    248
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 19,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/x509/X509Util.java",
+   "n_lines": 404,
+   "keyword_lines": [
+    72,
+    73,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    91,
+    92,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    115,
+    191,
+    201,
+    205
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 72,
+     "family": "SHA-1",
+     "desc": "X509Util algorithm name map: \"SHA1WITHDSA\" -> id_dsa_with_sha1",
+     "miss_detail": "token patterns (SHA-1 etc.) not applied to Java code; name-map entries have no rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 73,
+     "family": "SHA-1",
+     "desc": "X509Util algorithm name map: \"DSAWITHSHA1\" -> id_dsa_with_sha1",
+     "miss_detail": "token patterns not applied to code; name-map entry has no rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 78,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"SHA1WITHECDSA\" -> ecdsa_with_SHA1",
+     "miss_detail": "name-map entry; R10 only matches literal Signature.getInstance(\"SHA256withECDSA\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 79,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"ECDSAWITHSHA1\" -> ecdsa_with_SHA1",
+     "miss_detail": "name-map entry; no rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 80,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"SHA224WITHECDSA\" -> ecdsa_with_SHA224",
+     "miss_detail": "name-map entry; no rule for Java ECDSA P-224",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 81,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"SHA256WITHECDSA\" -> ecdsa_with_SHA256",
+     "miss_detail": "name-map entry; R10 requires Signature.getInstance(\"SHA256withECDSA\") call form",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 82,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"SHA384WITHECDSA\" -> ecdsa_with_SHA384",
+     "miss_detail": "name-map entry; no rule for P-384 ECDSA",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 83,
+     "family": "ECDSA",
+     "desc": "X509Util algorithm name map: \"SHA512WITHECDSA\" -> ecdsa_with_SHA512",
+     "miss_detail": "name-map entry; no rule for P-521 ECDSA",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 94,
+     "family": "ECDSA",
+     "desc": "noParams.add(ecdsa_with_SHA1) ASN.1 parameter rule for ECDSA-with-SHA1 OID",
+     "miss_detail": "no OID reference rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 95,
+     "family": "ECDSA",
+     "desc": "noParams.add(ecdsa_with_SHA224)",
+     "miss_detail": "no OID reference rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 96,
+     "family": "ECDSA",
+     "desc": "noParams.add(ecdsa_with_SHA256)",
+     "miss_detail": "no OID reference rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 97,
+     "family": "ECDSA",
+     "desc": "noParams.add(ecdsa_with_SHA384)",
+     "miss_detail": "no OID reference rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 98,
+     "family": "ECDSA",
+     "desc": "noParams.add(ecdsa_with_SHA512)",
+     "miss_detail": "no OID reference rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 99,
+     "family": "SHA-1",
+     "desc": "noParams.add(id_dsa_with_sha1) ASN.1 parameter rule for DSA-with-SHA1 OID",
+     "miss_detail": "no OID reference rule; token patterns not applied to code",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 100,
+     "family": "SHA-1",
+     "desc": "noParams.add(dsaWithSHA1)",
+     "miss_detail": "no OID reference rule; token patterns not applied to code",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 115,
+     "family": "SHA-1",
+     "desc": "AlgorithmIdentifier sha1AlgId = new AlgorithmIdentifier(idSHA1, DERNull) used for SHA1WITHRSAANDMGF1 PSS params",
+     "miss_detail": "no Java SHA-1 OID/AlgorithmIdentifier rule (R04 code patterns cover hashlib.sha1, hashes.SHA1, MessageDigest.getInstance(\"SHA-1\"))",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 20,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/ntru/NTRUCipherSpi.java",
+   "n_lines": 320,
+   "keyword_lines": [
+    13,
+    131,
+    143,
+    155,
+    168,
+    275
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 21,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/jcajce/JcaTlsCryptoProvider.java",
+   "n_lines": 214,
+   "keyword_lines": [
+    5,
+    104,
+    145,
+    152,
+    157
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 22,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/PGPSignature.java",
+   "n_lines": 1204,
+   "keyword_lines": [
+    528,
+    529,
+    577,
+    840
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 23,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cms/jcajce/JceCMSMacCalculatorBuilder.java",
+   "n_lines": 224,
+   "keyword_lines": [
+    28,
+    99,
+    151
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/util/DefaultJcaJceHelper.java",
+   "n_lines": 130,
+   "keyword_lines": [
+    7,
+    10,
+    21,
+    23,
+    39,
+    43,
+    52,
+    55,
+    88,
+    91,
+    94,
+    95,
+    98,
+    101,
+    104,
+    110
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 25,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/hpke/DHKEM.java",
+   "n_lines": 492,
+   "keyword_lines": [
+    7,
+    14,
+    15,
+    16,
+    39,
+    47,
+    70,
+    77,
+    90,
+    103,
+    114,
+    125,
+    142,
+    164,
+    216,
+    259
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 70,
+     "family": "EC",
+     "desc": "HPKE DHKEM(P-256): getDomainParameters(\"P-256\") selects NIST P-256 curve for ECDH KEM",
+     "miss_detail": "no Java curve-name/P-256 string rule (R02 code pattern only matches SECP256R1/secp256r1/ec.SECP256R1() spellings; \"P-256\" and ECKeyPairGenerator are not matched)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 77,
+     "family": "EC",
+     "desc": "new ECKeyPairGenerator() for P-256 branch (BC lightweight API)",
+     "miss_detail": "no rule for BC ECKeyPairGenerator / non-JCA EC keygen",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 90,
+     "family": "EC",
+     "desc": "new ECKeyPairGenerator() for P-384 branch",
+     "miss_detail": "no rule for BC ECKeyPairGenerator / P-384",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 103,
+     "family": "EC",
+     "desc": "new ECKeyPairGenerator() for P-521 branch",
+     "miss_detail": "no rule for BC ECKeyPairGenerator / P-521",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 26,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/jdk1.3/org/bouncycastle/jcajce/provider/asymmetric/mldsa/MLDSAKeyPairGeneratorSpi.java",
+   "n_lines": 264,
+   "keyword_lines": [
+    18,
+    43,
+    44,
+    48,
+    52,
+    58,
+    186,
+    196,
+    206,
+    216,
+    226,
+    236,
+    246,
+    256
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 27,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/prng/drbg/Utils.java",
+   "n_lines": 103,
+   "keyword_lines": [
+    15
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "apache/ofbiz-framework",
+   "group": "java",
+   "file": "framework/base/src/main/java/org/apache/ofbiz/base/secret/SecretProvider.java",
+   "n_lines": 113,
+   "keyword_lines": [
+    41
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 29,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/NH.java",
+   "n_lines": 32,
+   "keyword_lines": [
+    23,
+    25
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/modes/EAXBlockCipher.java",
+   "n_lines": 458,
+   "keyword_lines": [
+    153
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 31,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/signers/lms/HSSSignature.java",
+   "n_lines": 147,
+   "keyword_lines": [
+    55,
+    58
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/jdk1.3/org/bouncycastle/jce/provider/JCESecretKeyFactory.java",
+   "n_lines": 557,
+   "keyword_lines": [
+    290,
+    302,
+    314,
+    326,
+    331,
+    338,
+    343,
+    350,
+    355,
+    362,
+    367,
+    374,
+    379,
+    386,
+    398,
+    410,
+    434,
+    458,
+    470,
+    482,
+    494,
+    506,
+    518,
+    530,
+    542,
+    554
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 290,
+     "family": "MD5",
+     "desc": "PBE SecretKeyFactory PBEwithMD5andDES (MD5, DES)",
+     "miss_detail": "no Java PBE/hash-name registration rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 302,
+     "family": "MD5",
+     "desc": "PBE SecretKeyFactory PBEwithMD5andRC2 (MD5, RC2)",
+     "miss_detail": "no Java PBE/hash-name registration rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 314,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHA1andDES (SHA1)",
+     "miss_detail": "no Java SHA-1 rule (R04 Java pattern requires MessageDigest.getInstance(\"SHA-1\") exact hyphen)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 326,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHA1andRC2 (SHA1)",
+     "miss_detail": "no Java SHA-1 rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 338,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHAandDES3Key-CBC (SHA1, 3DES-CBC)",
+     "miss_detail": "no Java SHA-1 / CBC PBE rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 350,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHAandDES2Key-CBC (SHA1, 2-key 3DES-CBC)",
+     "miss_detail": "no Java SHA-1 / CBC PBE rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 362,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHAand128BitRC2-CBC (SHA1, RC2-CBC)",
+     "miss_detail": "no Java SHA-1 / CBC PBE rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 374,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHAand40BitRC2-CBC (SHA1, RC2-CBC)",
+     "miss_detail": "no Java SHA-1 / CBC PBE rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 386,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithSHAandTwofish-CBC (SHA1, Twofish-CBC)",
+     "miss_detail": "no Java SHA-1 / CBC PBE rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 398,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEWithSHAAnd128BitRC4 (SHA1, RC4)",
+     "miss_detail": "no Java SHA-1 rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 410,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEWithSHAAnd128BitRC4 (SHA1, RC4)",
+     "miss_detail": "no Java SHA-1 rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 434,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEwithHmacSHA (SHA1)",
+     "miss_detail": "no Java SHA-1 rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 458,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEWithSHA1And128BitAES-CBC-BC (SHA1, AES-128-CBC)",
+     "miss_detail": "no Java SHA-1 / AES-CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 470,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEWithSHA1And192BitAES-CBC-BC (SHA1, AES-192-CBC)",
+     "miss_detail": "no Java SHA-1 / AES-CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 482,
+     "family": "SHA-1",
+     "desc": "PBE SecretKeyFactory PBEWithSHA1And256BitAES-CBC-BC (SHA1, AES-256-CBC)",
+     "miss_detail": "no Java SHA-1 / AES-CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 494,
+     "family": "AES-CBC",
+     "desc": "PBE SecretKeyFactory PBEWithSHA256And128BitAES-CBC-BC (AES-128-CBC)",
+     "miss_detail": "no Java AES/CBC transformation rule (R03 only matches Python modes.CBC()",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 506,
+     "family": "AES-CBC",
+     "desc": "PBE SecretKeyFactory PBEWithSHA256And192BitAES-CBC-BC (AES-192-CBC)",
+     "miss_detail": "no Java AES/CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 518,
+     "family": "AES-CBC",
+     "desc": "PBE SecretKeyFactory PBEWithSHA256And256BitAES-CBC-BC (AES-256-CBC)",
+     "miss_detail": "no Java AES/CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 530,
+     "family": "MD5",
+     "desc": "PBE SecretKeyFactory PBEWithMD5And128BitAES-CBC-OpenSSL (MD5, AES-128-CBC)",
+     "miss_detail": "no Java MD5 / AES-CBC transformation rule (R05 code pattern only matches hashlib.md5)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 542,
+     "family": "MD5",
+     "desc": "PBE SecretKeyFactory PBEWithMD5And192BitAES-CBC-OpenSSL (MD5, AES-192-CBC)",
+     "miss_detail": "no Java MD5 / AES-CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 554,
+     "family": "MD5",
+     "desc": "PBE SecretKeyFactory PBEWithMD5And256BitAES-CBC-OpenSSL (MD5, AES-256-CBC)",
+     "miss_detail": "no Java MD5 / AES-CBC transformation rule",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 33,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Cipher/_mode_cbc.py",
+   "n_lines": 295,
+   "keyword_lines": [
+    5,
+    13,
+    29,
+    49,
+    62,
+    84,
+    175,
+    176,
+    249,
+    250,
+    259,
+    263,
+    267,
+    293
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/asymmetric/frodokem/FrodoKEMCipherSpi.java",
+   "n_lines": 396,
+   "keyword_lines": [
+    13,
+    130,
+    144,
+    156,
+    169,
+    282
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVPrivateKeyParameters.java",
+   "n_lines": 36,
+   "keyword_lines": [
+    7
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/jdk1.4/org/bouncycastle/crypto/threshold/Polynomial.java",
+   "n_lines": 89,
+   "keyword_lines": [
+    4
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/jdk1.3/org/bouncycastle/eac/operator/jcajce/ProviderEACHelper.java",
+   "n_lines": 23,
+   "keyword_lines": [
+    21
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 38,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/tsp/TimeStampTokenGenerator.java",
+   "n_lines": 609,
+   "keyword_lines": [
+    61,
+    145,
+    167,
+    207
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 207,
+     "family": "SHA-1",
+     "desc": "OIWObjectIdentifiers.idSHA1.equals(digestAlgOid) branch selecting SHA-1 ESSCertID handling in TSP token",
+     "miss_detail": "no OID reference rule; Java SHA-1 rule only matches MessageDigest.getInstance(\"SHA-1\")",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 39,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cms/jcajce/CMSUtils.java",
+   "n_lines": 323,
+   "keyword_lines": [
+    15,
+    87,
+    88,
+    89,
+    94,
+    96,
+    98,
+    209,
+    253,
+    274,
+    279,
+    280,
+    284
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 94,
+     "family": "RSA",
+     "desc": "CMS asymmetric wrapper transformation map: rsaEncryption -> \"RSA/ECB/PKCS1Padding\"",
+     "miss_detail": "no transformation-string map rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 96,
+     "family": "RSA",
+     "desc": "CMS asymmetric wrapper transformation map: id_RSAES_OAEP -> \"RSA/ECB/OAEPPadding\"",
+     "miss_detail": "no map rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 98,
+     "family": "RSA",
+     "desc": "CMS asymmetric wrapper transformation map: id_kem_rsa -> \"RSA-KTS-KEM-KWS\"",
+     "miss_detail": "no map rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 280,
+     "family": "RSA",
+     "desc": "cipherName.equals(\"RSA/ECB/PKCS1Padding\") fallback check in createAsymmetricWrapper",
+     "miss_detail": "no comparison rule; R08 requires literal Cipher.getInstance(\"RSA/ECB/...\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 284,
+     "family": "RSA",
+     "desc": "helper.createCipher(\"RSA/NONE/PKCS1Padding\") fallback creation via JcaJceHelper",
+     "miss_detail": "R08 only matches Cipher.getInstance(\"RSA/ECB/...\"); helper.createCipher(\"RSA/NONE/...\") not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 40,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Hash/__init__.py",
+   "n_lines": 233,
+   "keyword_lines": [
+    25,
+    39,
+    41,
+    72,
+    188,
+    189,
+    191
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 188,
+     "family": "SHA-1",
+     "desc": "pycryptodome hash factory: name in (\"1.3.14.3.2.26\", \"SHA1\", \"SHA-1\") branch returning SHA1.new()",
+     "miss_detail": "no rule for Python hash-name factory dispatch (R04 only matches hashlib.sha1(/hashes.SHA1() call sites)",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 41,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/HashAlgorithm.java",
+   "n_lines": 93,
+   "keyword_lines": [
+    9,
+    10,
+    27,
+    28,
+    29,
+    30,
+    50,
+    52,
+    81,
+    82
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cert/RelatedCertificateTool.java",
+   "n_lines": 288,
+   "keyword_lines": [
+    238
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 43,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/xwing/XWingKEMGenerator.java",
+   "n_lines": 97,
+   "keyword_lines": [
+    10,
+    57
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "RsaCtfTool/RsaCtfTool",
+   "group": "python",
+   "file": "src/RsaCtfTool/attacks/single_key/short_pad.py",
+   "n_lines": 92,
+   "keyword_lines": [
+    73,
+    78
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 78,
+     "family": "RSA",
+     "desc": "RsaCtfTool attack self-test: RSA.construct((n, e)).publickey() (RSA key construction)",
+     "miss_detail": "no rule for Python RSA library construct/generate calls (R01 only matches key_size=2048)",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 45,
+   "repo": "apache/ofbiz-framework",
+   "group": "java",
+   "file": "framework/security/src/main/java/org/apache/ofbiz/security/login/MfaServices.java",
+   "n_lines": 1544,
+   "keyword_lines": [
+    22,
+    400,
+    1373,
+    1382
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 400,
+     "family": "SHA-1",
+     "desc": "TOTP otpauth URI built with algorithm=SHA1 (SHA-1 HMAC for TOTP factor)",
+     "miss_detail": "no rule for SHA-1 algorithm parameter strings in code (R04 patterns are hashlib.sha1/hashes.SHA1/MessageDigest.getInstance(\"SHA-1\"))",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 46,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/KeyGenMLKEM.java",
+   "n_lines": 36,
+   "keyword_lines": [
+    6,
+    23,
+    28
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/jdk1.1/org/bouncycastle/cms/jcajce/JceCMSContentEncryptorBuilder.java",
+   "n_lines": 166,
+   "keyword_lines": [
+    12,
+    101,
+    128
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/jdk1.2/org/bouncycastle/openpgp/operator/jcajce/JcaPGPKeyConverter.java",
+   "n_lines": 973,
+   "keyword_lines": [
+    304,
+    381,
+    445,
+    491,
+    585,
+    673
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 381,
+     "family": "RSA",
+     "desc": "PGP->JCA key conversion: implGeneratePrivate(\"RSA\", rsaPrivSpec) (KeyFactory RSA private key)",
+     "miss_detail": "no rule for Java RSA KeyFactory/key generation (R01 pattern is key_size=2048; R08 is Cipher.getInstance(\"RSA/ECB/...\"))",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 491,
+     "family": "RSA",
+     "desc": "PGP->JCA key conversion: implGeneratePublic(\"RSA\", rsaSpec)",
+     "miss_detail": "no rule for Java RSA KeyFactory/key generation",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 49,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/jdk1.4/org/bouncycastle/openpgp/operator/jcajce/JcePGPDataEncryptorBuilder.java",
+   "n_lines": 353,
+   "keyword_lines": [
+    9,
+    86,
+    223,
+    236,
+    240,
+    278
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "martinkasa/capacitor-secure-storage-plugin",
+   "group": "java",
+   "file": "android/src/main/java/com/whitestein/securestorage/PasswordStorageHelper.java",
+   "n_lines": 381,
+   "keyword_lines": [
+    20,
+    37,
+    152,
+    155,
+    194,
+    197,
+    214,
+    216,
+    218,
+    322,
+    323,
+    327,
+    328,
+    356,
+    357,
+    360,
+    361
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 218,
+     "family": "RSA",
+     "desc": "Android KeyStore RSA key generation: KeyPairGenerator.getInstance(KEY_ALGORITHM_RSA, \"AndroidKeyStore\")",
+     "miss_detail": "no Java RSA KeyPairGenerator rule; constant-indirected algorithm name",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 322,
+     "family": "RSA",
+     "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) RSA/ECB/PKCS1Padding encrypt",
+     "miss_detail": "R08 requires the literal string inside Cipher.getInstance(\"...\"); here a constant field RSA_ECB_PKCS1_PADDING is passed",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 327,
+     "family": "RSA",
+     "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) chunked encrypt",
+     "miss_detail": "R08 literal-string requirement; constant-indirected transform name",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 356,
+     "family": "RSA",
+     "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) decrypt",
+     "miss_detail": "R08 literal-string requirement; constant-indirected transform name",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 360,
+     "family": "RSA",
+     "desc": "Cipher.getInstance(RSA_ECB_PKCS1_PADDING) chunked decrypt",
+     "miss_detail": "R08 literal-string requirement; constant-indirected transform name",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 51,
+   "repo": "jdereg/java-util",
+   "group": "java",
+   "file": "src/main/java/com/cedarsoftware/util/CompactMap.java",
+   "n_lines": 4055,
+   "keyword_lines": [
+    202,
+    485,
+    3302,
+    3490,
+    3605,
+    3617
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/bc/BcTlsSecret.java",
+   "n_lines": 279,
+   "keyword_lines": [
+    209,
+    210,
+    212,
+    213,
+    221,
+    224,
+    225,
+    226,
+    228,
+    229,
+    234,
+    240,
+    253,
+    256
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 209,
+     "family": "MD5",
+     "desc": "TLS SSL3 PRF: crypto.createDigest(CryptoHashAlgorithm.md5)",
+     "miss_detail": "no rule for BC DigestFactory/createDigest with MD5; R05 code pattern only hashlib.md5",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 210,
+     "family": "SHA-1",
+     "desc": "TLS SSL3 PRF: crypto.createDigest(CryptoHashAlgorithm.sha1)",
+     "miss_detail": "no rule for BC createDigest(sha1); R04 code patterns only hashlib.sha1/hashes.SHA1/MessageDigest.getInstance(\"SHA-1\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 253,
+     "family": "MD5",
+     "desc": "TLS PRF: hmacHash(CryptoHashAlgorithm.md5, ...) HMAC-MD5",
+     "miss_detail": "no rule for HMAC-MD5 usage",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 256,
+     "family": "SHA-1",
+     "desc": "TLS PRF: hmacHash(CryptoHashAlgorithm.sha1, ...) HMAC-SHA1",
+     "miss_detail": "no rule for HMAC-SHA1 usage",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 53,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/TlsSuiteHMac.java",
+   "n_lines": 164,
+   "keyword_lines": [
+    52
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "RsaCtfTool/RsaCtfTool",
+   "group": "python",
+   "file": "src/RsaCtfTool/attacks/single_key/williams_pp1.py",
+   "n_lines": 44,
+   "keyword_lines": [
+    37,
+    42
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 42,
+     "family": "RSA",
+     "desc": "RsaCtfTool williams_pp1 self-test: RSA.construct((p*q, 65537)).publickey()",
+     "miss_detail": "no rule for Python RSA library construct calls",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 55,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cms/CMSAuthenticatedData.java",
+   "n_lines": 462,
+   "keyword_lines": [
+    360,
+    361,
+    370,
+    375,
+    377
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/XTEA.java",
+   "n_lines": 60,
+   "keyword_lines": [
+    55
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Hash/CMAC.py",
+   "n_lines": 310,
+   "keyword_lines": [
+    97,
+    98,
+    107,
+    180,
+    270,
+    272,
+    274,
+    295
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 98,
+     "family": "AES-CBC",
+     "desc": "pycryptodome CMAC: ciphermod.new(key, ciphermod.MODE_CBC, zero_block) (CBC mode block-cipher init)",
+     "miss_detail": "R03 pattern modes.CBC( only matches the cryptography-library call form; pycryptodome MODE_CBC calls not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 180,
+     "family": "AES-CBC",
+     "desc": "pycryptodome CMAC copy: self._factory.new(self._key, self._factory.MODE_CBC, ...)",
+     "miss_detail": "R03 pattern modes.CBC( does not match MODE_CBC keyword-argument form",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 58,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/engines/DSTU7624Engine.java",
+   "n_lines": 1191,
+   "keyword_lines": [
+    19,
+    122
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVPublicKeyParameters.java",
+   "n_lines": 36,
+   "keyword_lines": [
+    7
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "kmip/src/main/java/org/bouncycastle/kmip/wire/enumeration/KMIPBlockCipherMode.java",
+   "n_lines": 71,
+   "keyword_lines": [
+    10,
+    12,
+    13,
+    16,
+    17,
+    19,
+    21,
+    23,
+    24
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/GOST28147.java",
+   "n_lines": 437,
+   "keyword_lines": [
+    76,
+    79,
+    414,
+    415,
+    416,
+    417,
+    430,
+    431
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/bcpg/ArmoredOutputStream.java",
+   "n_lines": 791,
+   "keyword_lines": [
+    312,
+    313,
+    315,
+    316
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "RsaCtfTool/RsaCtfTool",
+   "group": "python",
+   "file": "src/RsaCtfTool/attacks/single_key/partial_p.py",
+   "n_lines": 89,
+   "keyword_lines": [
+    63,
+    76
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 76,
+     "family": "RSA",
+     "desc": "RsaCtfTool partial_p self-test: RSA.construct((n, e)).publickey()",
+     "miss_detail": "no rule for Python RSA library construct calls",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 64,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Signature/DSS.py",
+   "n_lines": 465,
+   "keyword_lines": [
+    71,
+    171,
+    259,
+    281,
+    352,
+    380,
+    381
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 65,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/CAST6.java",
+   "n_lines": 101,
+   "keyword_lines": [
+    93
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/generators/HSSKeyPairGenerator.java",
+   "n_lines": 39,
+   "keyword_lines": [
+    4,
+    13,
+    14
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 67,
+   "repo": "hierynomus/sshj",
+   "group": "java",
+   "file": "src/main/java/com/hierynomus/sshj/transport/cipher/StreamCipher.java",
+   "n_lines": 33,
+   "keyword_lines": [
+    30
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 68,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/provider/asymmetric/x509/SignatureUtil.java",
+   "n_lines": 107,
+   "keyword_lines": [
+    44,
+    62,
+    64,
+    66,
+    68
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 44,
+     "family": "ECDSA",
+     "desc": "SignatureUtil: sigAlgId OID ecdsa_with_SHA2 branch constructs ECDSA signature algorithm name",
+     "miss_detail": "no OID->signature-name rule for ECDSA",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 64,
+     "family": "MD5",
+     "desc": "SignatureUtil.getDigestAlgName: PKCSObjectIdentifiers.md5 -> returns \"MD5\" JCA name",
+     "miss_detail": "no rule for Java OID->digest-name resolution",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 68,
+     "family": "SHA-1",
+     "desc": "SignatureUtil.getDigestAlgName: OIWObjectIdentifiers.idSHA1 -> returns \"SHA1\" JCA name",
+     "miss_detail": "no rule for Java OID->digest-name resolution",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 69,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/x509/certificate_transparency.py",
+   "n_lines": 35,
+   "keyword_lines": [
+    30,
+    32
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 70,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/signers/RSABlindSignatureClient.java",
+   "n_lines": 261,
+   "keyword_lines": [
+    19,
+    44,
+    47,
+    70,
+    79,
+    102,
+    137,
+    138
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 71,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/TEA.java",
+   "n_lines": 62,
+   "keyword_lines": [
+    56
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/pkix/SubjectPublicKeyInfoChecker.java",
+   "n_lines": 288,
+   "keyword_lines": [
+    86,
+    91
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Protocol/HPKE.py",
+   "n_lines": 578,
+   "keyword_lines": [
+    5,
+    17,
+    31,
+    32,
+    53,
+    56,
+    75,
+    338,
+    431,
+    480,
+    553
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 75,
+     "family": "EC",
+     "desc": "HPKE _Curve_Config: \"NIST P-256\" curve entry for DHKEM key schedule",
+     "miss_detail": "no rule for P-256 curve-name string config (R02 code pattern only SECP256R1 spellings)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 553,
+     "family": "EC",
+     "desc": "HPKE receiver key check: curve not in (\"NIST P-256\", ...) (P-256 curve support check)",
+     "miss_detail": "no rule for P-256 curve-name check",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 74,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/operator/DefaultKemEncapsulationLengthProvider.java",
+   "n_lines": 96,
+   "keyword_lines": [
+    58
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 75,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "src/com/amazon/corretto/crypto/provider/AesCbcSpi.java",
+   "n_lines": 838,
+   "keyword_lines": [
+    24,
+    63,
+    64,
+    65,
+    66,
+    68,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    88,
+    89,
+    90,
+    91,
+    111,
+    126,
+    156,
+    157,
+    188,
+    189,
+    220,
+    237,
+    300,
+    317,
+    375,
+    464,
+    596,
+    597,
+    598,
+    600,
+    651,
+    696,
+    829
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 63,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi supported transformation name \"AES/CBC/NoPadding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule (R03 code pattern only modes.CBC()",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 64,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_128/CBC/NoPadding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 65,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_192/CBC/NoPadding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 66,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_256/CBC/NoPadding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 75,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES/CBC/PKCS7Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 76,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_128/CBC/PKCS7Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 77,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_192/CBC/PKCS7Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 78,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_256/CBC/PKCS7Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 79,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES/CBC/PKCS5Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 80,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_128/CBC/PKCS5Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 81,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_192/CBC/PKCS5Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 82,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_256/CBC/PKCS5Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 88,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES/CBC/ISO10126Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 89,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_128/CBC/ISO10126Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 90,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_192/CBC/ISO10126Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 91,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi transformation name \"AES_256/CBC/ISO10126Padding\"",
+     "miss_detail": "no Java AES/CBC transformation-name rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 156,
+     "family": "AES-CBC",
+     "desc": "AesCbcSpi engineSetMode: only \"CBC\" mode accepted (if (!\"CBC\".equalsIgnoreCase(mode)))",
+     "miss_detail": "no rule for CBC mode string check",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 76,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/haetae/HAETAEKeyPairGenerator.java",
+   "n_lines": 32,
+   "keyword_lines": [
+    6,
+    9,
+    10
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/TlsRSAKeyExchange.java",
+   "n_lines": 90,
+   "keyword_lines": [
+    13,
+    22,
+    60
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/jdk1.1/org/bouncycastle/openpgp/operator/jcajce/JcePublicKeyDataDecryptorFactoryBuilder.java",
+   "n_lines": 465,
+   "keyword_lines": [
+    16,
+    351,
+    352,
+    353,
+    389,
+    413,
+    424,
+    428
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/cert/X509AttributeCertificateHolder.java",
+   "n_lines": 402,
+   "keyword_lines": [
+    357
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 80,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/TlsCryptoUtils.java",
+   "n_lines": 259,
+   "keyword_lines": [
+    31,
+    32,
+    33,
+    34,
+    53,
+    54,
+    55,
+    93,
+    94,
+    112,
+    114,
+    135,
+    136,
+    137,
+    138,
+    160,
+    161,
+    164,
+    165,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/SHA1PGPDigestCalculator.java",
+   "n_lines": 47,
+   "keyword_lines": [
+    4,
+    14,
+    20,
+    24,
+    30
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 20,
+     "family": "SHA-1",
+     "desc": "SHA1PGPDigestCalculator: digest = MessageDigest.getInstance(\"SHA1\")",
+     "miss_detail": "R04 Java pattern requires exact \"SHA-1\" (with hyphen); \"SHA1\" spelling not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 82,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/math/raw/GF256AES.java",
+   "n_lines": 163,
+   "keyword_lines": [
+    4,
+    11,
+    15,
+    16,
+    20,
+    34
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "src/com/amazon/corretto/crypto/provider/EvpKeyPairGenerator.java",
+   "n_lines": 106,
+   "keyword_lines": [
+    10,
+    18,
+    24
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/provider/asymmetric/rsa/DigestSignatureSpi.java",
+   "n_lines": 417,
+   "keyword_lines": [
+    1,
+    247,
+    256,
+    259,
+    261,
+    373,
+    376,
+    378
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 261,
+     "family": "SHA-1",
+     "desc": "SHA1withRSA DigestSignatureSpi: super(idSHA1, new SHA1Digest(), new PKCS1Encoding(new RSABlindedEngine()))",
+     "miss_detail": "no rule for BC internal SHA1Digest/RSABlindedEngine signature SPI; R04 code pattern requires hashes.SHA1(/MessageDigest.getInstance(\"SHA-1\")",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 378,
+     "family": "MD5",
+     "desc": "MD5withRSA DigestSignatureSpi: super(md5, new MD5Digest(), new PKCS1Encoding(new RSABlindedEngine()))",
+     "miss_detail": "no rule for BC internal MD5Digest signature SPI; R05 code pattern only hashlib.md5",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 85,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBESecretKeyDecryptorBuilder.java",
+   "n_lines": 83,
+   "keyword_lines": [
+    5,
+    79
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 86,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/engines/AESWrapEngine.java",
+   "n_lines": 29,
+   "keyword_lines": [
+    4
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 87,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/aimer/AIMerKeyPairGeneratorSpi.java",
+   "n_lines": 191,
+   "keyword_lines": [
+    15,
+    22,
+    23,
+    45,
+    50,
+    55,
+    139,
+    148,
+    157,
+    166,
+    175,
+    184
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 88,
+   "repo": "jvdsn/crypto-attacks",
+   "group": "python",
+   "file": "attacks/rsa/partial_key_exposure.py",
+   "n_lines": 337,
+   "keyword_lines": [
+    237,
+    238,
+    239
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 89,
+   "repo": "tlsfuzzer/python-ecdsa",
+   "group": "python",
+   "file": "src/ecdsa/eddsa.py",
+   "n_lines": 252,
+   "keyword_lines": [
+    3,
+    41
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 90,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/jcajce/JcaTlsHash.java",
+   "n_lines": 46,
+   "keyword_lines": [
+    3,
+    8,
+    13,
+    15,
+    34
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 91,
+   "repo": "nats-io/nats.java",
+   "group": "java",
+   "file": "src/main/java/io/nats/client/support/Digester.java",
+   "n_lines": 106,
+   "keyword_lines": [
+    17,
+    30,
+    48
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 92,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVEngine.java",
+   "n_lines": 1446,
+   "keyword_lines": [
+    199,
+    219,
+    221,
+    288,
+    295,
+    324,
+    325
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 93,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/pure25519/basic.py",
+   "n_lines": 368,
+   "keyword_lines": [
+    23,
+    189,
+    293
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 94,
+   "repo": "jwtk/jjwt",
+   "group": "java",
+   "file": "impl/src/main/java/io/jsonwebtoken/impl/security/AbstractJwk.java",
+   "n_lines": 290,
+   "keyword_lines": [
+    88
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 95,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/PBEPBKDF2.java",
+   "n_lines": 408,
+   "keyword_lines": [
+    144,
+    388
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 144,
+     "family": "SHA-1",
+     "desc": "PBEPBKDF2 BasePBKDF2 default PRF hash: this(name, scheme, SHA1)",
+     "miss_detail": "no Java SHA-1 parameter/default-hash rule",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 388,
+     "family": "SHA-1",
+     "desc": "Provider alias registration: SecretKeyFactory.PBKDF2WITHHMACSHA1 -> PBKDF2",
+     "miss_detail": "token patterns (SHA-1) not applied to code; HMAC-SHA1 alias registration has no rule",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 96,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/ec_single_checks.py",
+   "n_lines": 395,
+   "keyword_lines": [
+    168,
+    295,
+    301
+   ],
+   "scanner_findings": [
+    {
+     "line": 168,
+     "rule_id": "QMIG-R02",
+     "algorithm": "ECDSA-P256"
+    },
+    {
+     "line": 301,
+     "rule_id": "QMIG-R02",
+     "algorithm": "ECDSA-P256"
+    }
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 97,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Cipher/AES.py",
+   "n_lines": 419,
+   "keyword_lines": [
+    2,
+    27,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    59,
+    60,
+    64,
+    71,
+    92,
+    94,
+    95,
+    99,
+    100,
+    105,
+    107,
+    133,
+    145,
+    156,
+    161,
+    285,
+    291,
+    297,
+    298,
+    305,
+    310,
+    387,
+    388
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 98,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/pqc/crypto/snova/SnovaEngine.java",
+   "n_lines": 1018,
+   "keyword_lines": [
+    408,
+    424,
+    440,
+    448,
+    451
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 99,
+   "repo": "Legrandin/pycryptodome",
+   "group": "python",
+   "file": "lib/Crypto/Hash/SHA.py",
+   "n_lines": 23,
+   "keyword_lines": [
+    23
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 100,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/pkcs/RSAPrivateKeyStructure.java",
+   "n_lines": 192,
+   "keyword_lines": [
+    85
+   ],
+   "scanner_findings": [],
+   "usages": []
+  }
+ ]
+}

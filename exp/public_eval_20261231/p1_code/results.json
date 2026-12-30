@@ -1,0 +1,2616 @@
+{
+  "experiment": "E4-P1 — public code scanner measurement (Q-Migrate Stage-1 scanner on real GitHub repositories)",
+  "date": "2026-12-31",
+  "protocol": "qmigrate_public_eval_protocol_20261231.md (E4-P1)",
+  "seed": 20261231,
+  "scanner": "0.2.0",
+  "scanner_sha256": "b3b9477d2df65c3d6f2d352310eeff303d05ea27f9e92c578d98d52c0a29fb9c",
+  "worktree_head": "6e1a36cfb08ea7bcdb22e946881021d1a5c5dcb6",
+  "corpus": {
+    "selection_queries": {
+      "python": {
+        "protocol_query": "language:python cryptography stars:>=500 (sort:stars, license present, pushed within 1 year)",
+        "executed_args": [
+          "gh",
+          "search",
+          "repos",
+          "cryptography",
+          "language:python",
+          "stars:>=500",
+          "pushed:>=2025-12-31",
+          "--sort",
+          "stars",
+          "--order",
+          "desc",
+          "--limit",
+          "100",
+          "--json",
+          "fullName,stargazersCount,license,pushedAt,defaultBranch,isArchived,isFork,description,size,url,createdAt,updatedAt"
+        ],
+        "raw_file": "raw/search_python.json"
+      },
+      "java": {
+        "protocol_query": "language:java \"javax.crypto\" stars:>=200 (sort:stars, license present, pushed within 1 year)",
+        "executed_args": [
+          "gh",
+          "search",
+          "repos",
+          "javax.crypto in:readme",
+          "language:java",
+          "stars:>=200",
+          "pushed:>=2025-12-31",
+          "--sort",
+          "stars",
+          "--order",
+          "desc",
+          "--limit",
+          "100",
+          "--json",
+          "fullName,stargazersCount,license,pushedAt,defaultBranch,isArchived,isFork,description,size,url,createdAt,updatedAt"
+        ],
+        "raw_file": "raw/search_java_inreadme.json"
+      }
+    },
+    "filters": {
+      "license_present": "license object is non-null (gh search repo license field: key/name). 'other' (NOASSERTION) counts as present and is recorded as-is.",
+      "pushed_within_1y": "pushedAt >= 2025-12-31T00:00:00Z (also enforced by query qualifier pushed:>=2025-12-31)",
+      "archived": "isArchived == false",
+      "fork": "isFork == false",
+      "sort": "stargazersCount descending (GitHub search --sort stars --order desc)",
+      "take": "first 10 accepted candidates per language; if a selected repository yields zero eligible source files after file selection, it is recorded as rejected and the next accepted candidate is substituted (recorded in manifest.substitutions)"
+    },
+    "search_attempts": {
+      "java_literal_protocol_query": {
+        "query": "javax.crypto language:java stars:>=200 via GET /search/repositories (and pushed:>=2025-12-31 variant)",
+        "total_count": 0,
+        "note": "gh search repos searches name/description/topics(/README with in:readme), not source code; a source-code keyword yields 0 repositories.",
+        "fallback_code_search_probe": {
+          "command": "gh search code javax.crypto --language=java --limit 100",
+          "result_file": "raw/search_code_java_javaxcrypto.json",
+          "n_code_results": 100,
+          "n_distinct_repos": 61,
+          "note": "probe only — legacy code search is best-match ranked and cannot filter by stars/license, so the repository-level in:readme query was used for selection instead."
+        }
+      }
+    },
+    "selected": {
+      "python": [
+        "OpenMined/PySyft",
+        "markqvist/Reticulum",
+        "pyca/cryptography",
+        "RsaCtfTool/RsaCtfTool",
+        "crypto101/book",
+        "Legrandin/pycryptodome",
+        "MetapriseAI/OrgKernel",
+        "jvdsn/crypto-attacks",
+        "tlsfuzzer/python-ecdsa",
+        "google/paranoid_crypto"
+      ],
+      "java": [
+        "jwtk/jjwt",
+        "baomidou/dynamic-datasource",
+        "bcgit/bc-java",
+        "hierynomus/sshj",
+        "apache/ofbiz-framework",
+        "nats-io/nats.java",
+        "jdereg/java-util",
+        "ilscipio/scipio-erp",
+        "corretto/amazon-corretto-crypto-provider",
+        "martinkasa/capacitor-secure-storage-plugin"
+      ]
+    },
+    "candidates": {
+      "python": [
+        {
+          "query_group": "python",
+          "search_rank": 1,
+          "full_name": "OpenMined/PySyft",
+          "url": "https://github.com/OpenMined/PySyft",
+          "stars": 10071,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-30T00:58:35Z",
+          "created_at": "2017-07-18T20:41:16Z",
+          "default_branch": "dev",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 788729,
+          "description": "Perform data science on data that remains in someone else's server",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 2,
+          "full_name": "markqvist/Reticulum",
+          "url": "https://github.com/markqvist/Reticulum",
+          "stars": 7981,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-02T15:38:44Z",
+          "created_at": "2018-04-04T13:28:06Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 148172,
+          "description": "The cryptography-based networking stack for building unstoppable networks with LoRa, Packet Radio, WiFi and everything in between.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 3,
+          "full_name": "pyca/cryptography",
+          "url": "https://github.com/pyca/cryptography",
+          "stars": 7908,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-30T16:27:46Z",
+          "created_at": "2013-08-07T02:23:38Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 91566,
+          "description": "cryptography is a package designed to expose cryptographic primitives and recipes to Python developers.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 4,
+          "full_name": "RsaCtfTool/RsaCtfTool",
+          "url": "https://github.com/RsaCtfTool/RsaCtfTool",
+          "stars": 7275,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-28T03:08:50Z",
+          "created_at": "2015-03-07T17:29:33Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 9054,
+          "description": "RSA attack tool (mainly for ctf) - retrieve private key from weak public key and/or uncipher data",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 5,
+          "full_name": "crypto101/book",
+          "url": "https://github.com/crypto101/book",
+          "stars": 3780,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-03T19:38:21Z",
+          "created_at": "2013-12-27T11:44:49Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 20219,
+          "description": "Crypto 101, the introductory book on cryptography.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 6,
+          "full_name": "Legrandin/pycryptodome",
+          "url": "https://github.com/Legrandin/pycryptodome",
+          "stars": 3309,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-26T17:40:39Z",
+          "created_at": "2014-05-02T15:11:38Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 75273,
+          "description": "Self-contained cryptographic library for Python, classical and post-quantum",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 7,
+          "full_name": "MetapriseAI/OrgKernel",
+          "url": "https://github.com/MetapriseAI/OrgKernel",
+          "stars": 2601,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-07-06T19:46:41Z",
+          "created_at": "2026-03-25T07:21:32Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 111,
+          "description": "Open-source trust layer for AI agents — cryptographic agent identity (Ed25519), instance-scoped execution tokens, SHA-256 hash-chained audit logging, and enterprise SSO/SCIM federation. The security foundation powering every agent in the Metaprise AURA platform.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 8,
+          "full_name": "epsylon/ufonet",
+          "url": "https://github.com/epsylon/ufonet",
+          "stars": 2567,
+          "license_key": null,
+          "license_name": null,
+          "pushed_at": "2026-12-11T17:44:44Z",
+          "created_at": "2013-06-18T18:11:25Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 30700,
+          "description": "UFONet - Denial of Service Toolkit",
+          "decision": "rejected",
+          "rejection_reasons": [
+            "no license (license field empty)"
+          ]
+        },
+        {
+          "query_group": "python",
+          "search_rank": 9,
+          "full_name": "jvdsn/crypto-attacks",
+          "url": "https://github.com/jvdsn/crypto-attacks",
+          "stars": 1303,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-01-08T04:58:27Z",
+          "created_at": "2020-06-19T20:13:29Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 355,
+          "description": "Python implementations of cryptographic attacks and utilities.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 10,
+          "full_name": "tlsfuzzer/python-ecdsa",
+          "url": "https://github.com/tlsfuzzer/python-ecdsa",
+          "stars": 975,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-11-08T12:07:33Z",
+          "created_at": "2010-04-19T02:22:17Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 984,
+          "description": "pure-python ECDSA signature/verification and ECDH key agreement",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 11,
+          "full_name": "google/paranoid_crypto",
+          "url": "https://github.com/google/paranoid_crypto",
+          "stars": 947,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-11-25T14:55:54Z",
+          "created_at": "2022-05-09T13:54:17Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 20817,
+          "description": "Paranoid's library contains implementations of checks for well known weaknesses on cryptographic artifacts.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 12,
+          "full_name": "pyca/pyopenssl",
+          "url": "https://github.com/pyca/pyopenssl",
+          "stars": 943,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-30T16:25:13Z",
+          "created_at": "2014-01-09T20:10:36Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 11051,
+          "description": "A Python wrapper around the OpenSSL library",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 13,
+          "full_name": "XTraceAI/cuhepy",
+          "url": "https://github.com/XTraceAI/cuhepy",
+          "stars": 891,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-10-06T00:34:46Z",
+          "created_at": "2026-03-14T21:58:34Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 15882,
+          "description": "GPU-accelerated homomorphic encryption in Python: Paillier and BFV, with encrypted nearest-neighbour search. Experimental research code.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 14,
+          "full_name": "binref/refinery",
+          "url": "https://github.com/binref/refinery",
+          "stars": 886,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-30T22:16:59Z",
+          "created_at": "2019-12-14T12:32:06Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 49663,
+          "description": "High Octane Triage Analysis",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 15,
+          "full_name": "asdfgh1445/ctf-super-hub",
+          "url": "https://github.com/asdfgh1445/ctf-super-hub",
+          "stars": 870,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-10-02T09:35:24Z",
+          "created_at": "2026-04-23T15:24:35Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 1478,
+          "description": " 面向小白用户的 CTF / 逆向 Skills 整合包：自动分流、头脑风暴、教学模式、比赛模式、只提示模式",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 16,
+          "full_name": "blacklanternsecurity/badsecrets",
+          "url": "https://github.com/blacklanternsecurity/badsecrets",
+          "stars": 846,
+          "license_key": "agpl-3.0",
+          "license_name": "GNU Affero General Public License v3.0",
+          "pushed_at": "2026-12-30T15:33:17Z",
+          "created_at": "2022-10-12T19:11:43Z",
+          "default_branch": "stable",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 6610,
+          "description": "A library for detecting known secrets across many web frameworks",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 17,
+          "full_name": "Coldcard/firmware",
+          "url": "https://github.com/Coldcard/firmware",
+          "stars": 780,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-12-16T16:11:10Z",
+          "created_at": "2018-07-24T17:59:44Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 33579,
+          "description": "❄️ Firmware and simulator for Coldcard Hardware Wallet",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 18,
+          "full_name": "KnifeXRage/Godot-Secure",
+          "url": "https://github.com/KnifeXRage/Godot-Secure",
+          "stars": 711,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-09-06T09:15:30Z",
+          "created_at": "2025-05-30T16:52:06Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 1796,
+          "description": "Godot Secure is a Simple Python Script That modify the Godot Source Code Automatically, to integrate Camellia-256 / AES-256 encryption with a unique security token system. This solution creates a cryptographically unique engine build that prevents generic decryption tools from accessing your game assets.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 19,
+          "full_name": "nucypher/nucypher",
+          "url": "https://github.com/nucypher/nucypher",
+          "stars": 704,
+          "license_key": "agpl-3.0",
+          "license_name": "GNU Affero General Public License v3.0",
+          "pushed_at": "2026-05-24T21:24:29Z",
+          "created_at": "2017-08-16T04:07:25Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 51430,
+          "description": "Threshold Access Control (TACo) Node Runtime",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 20,
+          "full_name": "ragibson/Steganography",
+          "url": "https://github.com/ragibson/Steganography",
+          "stars": 672,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-11-15T17:50:22Z",
+          "created_at": "2015-09-25T20:48:45Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 232,
+          "description": "Least Significant Bit Steganography for bitmap images (.bmp and .png), WAV sound files, and byte sequences. Simple LSB Steganalysis (LSB extraction) for bitmap images.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 21,
+          "full_name": "JHUISI/charm",
+          "url": "https://github.com/JHUISI/charm",
+          "stars": 650,
+          "license_key": "lgpl-3.0",
+          "license_name": "GNU Lesser General Public License v3.0",
+          "pushed_at": "2026-12-13T19:07:13Z",
+          "created_at": "2011-05-15T17:59:52Z",
+          "default_branch": "dev",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 169972,
+          "description": "Charm: A Framework for Rapidly Prototyping Cryptosystems",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 22,
+          "full_name": "lycheech33/chomper",
+          "url": "https://github.com/lycheech33/chomper",
+          "stars": 648,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-23T16:02:57Z",
+          "created_at": "2022-09-07T17:36:17Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 1855,
+          "description": "A lightweight emulation framework for emulating cryptographic algorithms in iOS executables and libraries.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 23,
+          "full_name": "Nour833/StegoForge",
+          "url": "https://github.com/Nour833/StegoForge",
+          "stars": 628,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-01T06:07:07Z",
+          "created_at": "2026-04-10T22:45:12Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 12332,
+          "description": "The ultimate steganography and digital forensics toolkit. Hide and extract data across images, audio, video, documents, and network packets, or run 11 advanced detection engines to uncover hidden payloads.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 24,
+          "full_name": "crocs-muni/javacard-curated-list",
+          "url": "https://github.com/crocs-muni/javacard-curated-list",
+          "stars": 568,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-04T08:33:45Z",
+          "created_at": "2017-04-17T12:32:06Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 733,
+          "description": "Curated list of open-source Java Card applets and related applications for cryptographic smartcards ",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "python",
+          "search_rank": 25,
+          "full_name": "hdwallet-io/python-hdwallet",
+          "url": "https://github.com/hdwallet-io/python-hdwallet",
+          "stars": 559,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-29T22:48:09Z",
+          "created_at": "2020-10-09T11:42:07Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 4718,
+          "description": "Python-based library implementing a Hierarchical Deterministic (HD) Wallet generator for 200+ cryptocurrencies.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        }
+      ],
+      "java": [
+        {
+          "query_group": "java",
+          "search_rank": 1,
+          "full_name": "jwtk/jjwt",
+          "url": "https://github.com/jwtk/jjwt",
+          "stars": 11146,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-11-10T02:01:45Z",
+          "created_at": "2014-09-13T01:06:24Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 3772,
+          "description": "Java JWT: JSON Web Token for Java and Android",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 2,
+          "full_name": "baomidou/dynamic-datasource",
+          "url": "https://github.com/baomidou/dynamic-datasource",
+          "stars": 5191,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-22T13:19:44Z",
+          "created_at": "2018-04-28T02:32:16Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 1945,
+          "description": "dynamic datasource for springboot 多数据源 动态数据源 主从分离 读写分离 分布式事务 ",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 3,
+          "full_name": "bcgit/bc-java",
+          "url": "https://github.com/bcgit/bc-java",
+          "stars": 2726,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-27T22:29:52Z",
+          "created_at": "2013-06-01T02:38:42Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 672200,
+          "description": "Bouncy Castle Java Distribution (Mirror)",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 4,
+          "full_name": "hierynomus/sshj",
+          "url": "https://github.com/hierynomus/sshj",
+          "stars": 2680,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-15T13:09:54Z",
+          "created_at": "2010-02-27T14:34:40Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 9230,
+          "description": "ssh, scp and sftp for java",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 5,
+          "full_name": "apache/ofbiz-framework",
+          "url": "https://github.com/apache/ofbiz-framework",
+          "stars": 1194,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-26T13:35:18Z",
+          "created_at": "2017-02-13T08:00:07Z",
+          "default_branch": "trunk",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 783297,
+          "description": "Apache OFBiz is an open source ERP. It includes business applications for accounting, orders, purchasing, inventory and warehouse management, manufacturing and CRM, on a framework for building enterprise solutions.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 6,
+          "full_name": "nats-io/nats.java",
+          "url": "https://github.com/nats-io/nats.java",
+          "stars": 694,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-23T14:51:11Z",
+          "created_at": "2015-10-23T22:09:38Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 13829,
+          "description": "Java client for NATS",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 7,
+          "full_name": "ynsmroztas/AndroHunter",
+          "url": "https://github.com/ynsmroztas/AndroHunter",
+          "stars": 476,
+          "license_key": null,
+          "license_name": null,
+          "pushed_at": "2026-03-08T17:04:26Z",
+          "created_at": "2026-03-08T11:31:38Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 53678,
+          "description": "AndroHunter",
+          "decision": "rejected",
+          "rejection_reasons": [
+            "no license (license field empty)"
+          ]
+        },
+        {
+          "query_group": "java",
+          "search_rank": 8,
+          "full_name": "jdereg/java-util",
+          "url": "https://github.com/jdereg/java-util",
+          "stars": 446,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-28T21:14:55Z",
+          "created_at": "2013-09-07T19:52:43Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 15348,
+          "description": "Java utilities: DeepEquals, Converter, LRUCache, CompactMap/Set, CaseInsensitiveMap, UniqueIdGenerator, FastReader/Writer, and more. Zero dependencies, JDK 8+",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 9,
+          "full_name": "ilscipio/scipio-erp",
+          "url": "https://github.com/ilscipio/scipio-erp",
+          "stars": 374,
+          "license_key": "other",
+          "license_name": "Other",
+          "pushed_at": "2026-11-23T15:17:03Z",
+          "created_at": "2016-05-31T10:00:37Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 448984,
+          "description": "A scalable large-scale eCommerce framework that is made for multinational omnichannel installations and is easy to customize.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 10,
+          "full_name": "licel/jcardsim",
+          "url": "https://github.com/licel/jcardsim",
+          "stars": 280,
+          "license_key": null,
+          "license_name": null,
+          "pushed_at": "2026-12-27T08:59:40Z",
+          "created_at": "2013-10-24T14:01:47Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 6381,
+          "description": "",
+          "decision": "rejected",
+          "rejection_reasons": [
+            "no license (license field empty)"
+          ]
+        },
+        {
+          "query_group": "java",
+          "search_rank": 11,
+          "full_name": "corretto/amazon-corretto-crypto-provider",
+          "url": "https://github.com/corretto/amazon-corretto-crypto-provider",
+          "stars": 275,
+          "license_key": "apache-2.0",
+          "license_name": "Apache License 2.0",
+          "pushed_at": "2026-12-29T21:12:22Z",
+          "created_at": "2019-04-01T23:52:24Z",
+          "default_branch": "main",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 14798,
+          "description": "The Amazon Corretto Crypto Provider is a collection of high-performance cryptographic implementations exposed via standard JCA/JCE interfaces.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        },
+        {
+          "query_group": "java",
+          "search_rank": 12,
+          "full_name": "martinkasa/capacitor-secure-storage-plugin",
+          "url": "https://github.com/martinkasa/capacitor-secure-storage-plugin",
+          "stars": 217,
+          "license_key": "mit",
+          "license_name": "MIT License",
+          "pushed_at": "2026-12-02T20:54:36Z",
+          "created_at": "2019-07-17T08:44:27Z",
+          "default_branch": "master",
+          "is_archived": false,
+          "is_fork": false,
+          "size_kb": 4187,
+          "description": "Capacitor plugin for storing string values securly on iOS and Android.",
+          "decision": "accepted",
+          "rejection_reasons": []
+        }
+      ]
+    },
+    "repos": {
+      "OpenMined/PySyft": {
+        "group": "python",
+        "url": "https://github.com/OpenMined/PySyft",
+        "stars": 10071,
+        "license": "apache-2.0",
+        "default_branch": "dev",
+        "pushed_at": "2026-12-30T00:58:35Z",
+        "commit_sha": "516e3a4f5fc7d488e2ea573135fd9ad75276e035",
+        "commit_date": "2026-12-22T12:46:32+01:00"
+      },
+      "markqvist/Reticulum": {
+        "group": "python",
+        "url": "https://github.com/markqvist/Reticulum",
+        "stars": 7981,
+        "license": "other",
+        "default_branch": "master",
+        "pushed_at": "2026-12-02T15:38:44Z",
+        "commit_sha": "88bbf939a8e2a3b61f2504d011cfd685c9de290c",
+        "commit_date": "2026-12-02T16:37:01+01:00"
+      },
+      "pyca/cryptography": {
+        "group": "python",
+        "url": "https://github.com/pyca/cryptography",
+        "stars": 7908,
+        "license": "other",
+        "default_branch": "main",
+        "pushed_at": "2026-12-30T16:27:46Z",
+        "commit_sha": "9f5ed3c26ed0bb2a364be53215c22aaba8ed8d6e",
+        "commit_date": "2026-12-30T11:27:45-05:00"
+      },
+      "RsaCtfTool/RsaCtfTool": {
+        "group": "python",
+        "url": "https://github.com/RsaCtfTool/RsaCtfTool",
+        "stars": 7275,
+        "license": "mit",
+        "default_branch": "master",
+        "pushed_at": "2026-12-28T03:08:50Z",
+        "commit_sha": "0f7bb57fdde4c305334f8280ca39974eeaf3404c",
+        "commit_date": "2026-12-28T00:08:49-03:00"
+      },
+      "crypto101/book": {
+        "group": "python",
+        "url": "https://github.com/crypto101/book",
+        "stars": 3780,
+        "license": "other",
+        "default_branch": "master",
+        "pushed_at": "2026-12-03T19:38:21Z",
+        "commit_sha": "fdd5dbbb02ebf3ed316f66db2af62dbad4e39455",
+        "commit_date": "2023-08-10T04:51:57-05:00"
+      },
+      "Legrandin/pycryptodome": {
+        "group": "python",
+        "url": "https://github.com/Legrandin/pycryptodome",
+        "stars": 3309,
+        "license": "other",
+        "default_branch": "master",
+        "pushed_at": "2026-12-26T17:40:39Z",
+        "commit_sha": "1ad33f524904195a4d3849f675b76a70e375f157",
+        "commit_date": "2026-12-26T18:40:16+01:00"
+      },
+      "MetapriseAI/OrgKernel": {
+        "group": "python",
+        "url": "https://github.com/MetapriseAI/OrgKernel",
+        "stars": 2601,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-07-06T19:46:41Z",
+        "commit_sha": "b5a92dc25338a4f888cebab91db66c62c3e1f62d",
+        "commit_date": "2026-07-06T15:46:41-04:00"
+      },
+      "jvdsn/crypto-attacks": {
+        "group": "python",
+        "url": "https://github.com/jvdsn/crypto-attacks",
+        "stars": 1303,
+        "license": "mit",
+        "default_branch": "master",
+        "pushed_at": "2026-01-08T04:58:27Z",
+        "commit_sha": "d42a3df980bf029f682f218fa2893ed2d6af98d8",
+        "commit_date": "2026-01-07T22:58:17-06:00"
+      },
+      "tlsfuzzer/python-ecdsa": {
+        "group": "python",
+        "url": "https://github.com/tlsfuzzer/python-ecdsa",
+        "stars": 975,
+        "license": "other",
+        "default_branch": "master",
+        "pushed_at": "2026-11-08T12:07:33Z",
+        "commit_sha": "71e3fc7240cf31584fb0e10bd58e2830f2fc5afc",
+        "commit_date": "2026-11-08T13:07:28+01:00"
+      },
+      "google/paranoid_crypto": {
+        "group": "python",
+        "url": "https://github.com/google/paranoid_crypto",
+        "stars": 947,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-11-25T14:55:54Z",
+        "commit_sha": "d0d9a95e94693e21aabc0b57ab3a4749e5b20b4b",
+        "commit_date": "2026-11-25T06:55:46-08:00"
+      },
+      "jwtk/jjwt": {
+        "group": "java",
+        "url": "https://github.com/jwtk/jjwt",
+        "stars": 11146,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-11-10T02:01:45Z",
+        "commit_sha": "fb71496164c71442d08adec4571d9616ed5e1b8d",
+        "commit_date": "2026-09-03T18:37:49-04:00"
+      },
+      "baomidou/dynamic-datasource": {
+        "group": "java",
+        "url": "https://github.com/baomidou/dynamic-datasource",
+        "stars": 5191,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-12-22T13:19:44Z",
+        "commit_sha": "23904d5585e4279e484db8a872eca633c298792d",
+        "commit_date": "2026-10-17T23:39:00+08:00"
+      },
+      "bcgit/bc-java": {
+        "group": "java",
+        "url": "https://github.com/bcgit/bc-java",
+        "stars": 2726,
+        "license": "mit",
+        "default_branch": "main",
+        "pushed_at": "2026-12-27T22:29:52Z",
+        "commit_sha": "dbd56aeacc73fd7162c74848b4bf635c12eb8019",
+        "commit_date": "2026-12-28T08:25:07+11:00"
+      },
+      "hierynomus/sshj": {
+        "group": "java",
+        "url": "https://github.com/hierynomus/sshj",
+        "stars": 2680,
+        "license": "apache-2.0",
+        "default_branch": "master",
+        "pushed_at": "2026-12-15T13:09:54Z",
+        "commit_sha": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+        "commit_date": "2026-12-15T14:09:54+01:00"
+      },
+      "apache/ofbiz-framework": {
+        "group": "java",
+        "url": "https://github.com/apache/ofbiz-framework",
+        "stars": 1194,
+        "license": "apache-2.0",
+        "default_branch": "trunk",
+        "pushed_at": "2026-12-26T13:35:18Z",
+        "commit_sha": "a11e1dda2e9d179c5bdafd19b66db771824ffc3a",
+        "commit_date": "2026-12-24T12:21:03+01:00"
+      },
+      "nats-io/nats.java": {
+        "group": "java",
+        "url": "https://github.com/nats-io/nats.java",
+        "stars": 694,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-12-23T14:51:11Z",
+        "commit_sha": "9e0cd09c00c42fdf3c1fef9fcaf34a8e87704deb",
+        "commit_date": "2026-12-16T11:16:05-05:00"
+      },
+      "jdereg/java-util": {
+        "group": "java",
+        "url": "https://github.com/jdereg/java-util",
+        "stars": 446,
+        "license": "apache-2.0",
+        "default_branch": "master",
+        "pushed_at": "2026-12-28T21:14:55Z",
+        "commit_sha": "1ed02d27d84cfdf06b7276e473103019aa478cf6",
+        "commit_date": "2026-12-28T15:12:44-05:00"
+      },
+      "ilscipio/scipio-erp": {
+        "group": "java",
+        "url": "https://github.com/ilscipio/scipio-erp",
+        "stars": 374,
+        "license": "other",
+        "default_branch": "master",
+        "pushed_at": "2026-11-23T15:17:03Z",
+        "commit_sha": "48fe0957aff8a60403ea28f7d8772c6f48a92681",
+        "commit_date": "2026-11-23T16:16:35+01:00"
+      },
+      "corretto/amazon-corretto-crypto-provider": {
+        "group": "java",
+        "url": "https://github.com/corretto/amazon-corretto-crypto-provider",
+        "stars": 275,
+        "license": "apache-2.0",
+        "default_branch": "main",
+        "pushed_at": "2026-12-29T21:12:22Z",
+        "commit_sha": "593200d59168c00214e119427360d327324a1c10",
+        "commit_date": "2026-12-29T13:12:21-08:00"
+      },
+      "martinkasa/capacitor-secure-storage-plugin": {
+        "group": "java",
+        "url": "https://github.com/martinkasa/capacitor-secure-storage-plugin",
+        "stars": 217,
+        "license": "mit",
+        "default_branch": "master",
+        "pushed_at": "2026-12-02T20:54:36Z",
+        "commit_sha": "2a6d70dbc521172f3bcf88eb782d48a183b62160",
+        "commit_date": "2026-12-02T21:54:35+01:00"
+      }
+    }
+  },
+  "exclusion_rules": {
+    "primary": {
+      "description": "protocol test/vendor exclusion: LISTED_DIR_NAMES + EXTRA_TEST_DIR_NAMES directory components, plus standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "runA": {
+      "description": "path-component-only exclusion: directory component (case-insensitive) in LISTED_DIR_NAMES",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "test",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": [],
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "note": "primary is the protocol-faithful test/vendor exclusion (test files excluded by directory and by standard test-file names); runA is the narrower sensitivity variant that excludes only the explicitly listed directory names."
+  },
+  "primary": {
+    "totals": {
+      "repos_total": 20,
+      "repos_with_findings": 10,
+      "eligible_files": 12718,
+      "excluded_files": 4213,
+      "copied_files": 12718,
+      "copied_bytes": 116925820,
+      "files_scanned": 12718,
+      "read_failures": 0,
+      "scanner_skipped_files": 0,
+      "components_total": 74,
+      "occurrences_total": 175,
+      "quantum_vulnerable_occurrences": 152,
+      "classically_weak_occurrences": 23,
+      "copy_seconds_total": 5.814,
+      "scan_seconds_total": 25.771
+    },
+    "by_rule": {
+      "QMIG-R01": {
+        "algorithm": "RSA-2048",
+        "components": 1,
+        "occurrences": 2,
+        "repos_with_findings": 1
+      },
+      "QMIG-R02": {
+        "algorithm": "ECDSA-P256",
+        "components": 63,
+        "occurrences": 148,
+        "repos_with_findings": 7
+      },
+      "QMIG-R03": {
+        "algorithm": "AES-128-CBC",
+        "components": 1,
+        "occurrences": 8,
+        "repos_with_findings": 1
+      },
+      "QMIG-R04": {
+        "algorithm": "SHA-1",
+        "components": 8,
+        "occurrences": 15,
+        "repos_with_findings": 4
+      },
+      "QMIG-R05": {
+        "algorithm": "MD5",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R06": {
+        "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R07": {
+        "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R08": {
+        "algorithm": "RSA (legacy API)",
+        "components": 1,
+        "occurrences": 2,
+        "repos_with_findings": 1
+      },
+      "QMIG-R09": {
+        "algorithm": "EC (legacy API)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R10": {
+        "algorithm": "ECDSA (legacy API)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R11": {
+        "algorithm": "AESManaged (.NET)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      }
+    },
+    "repos": {
+      "OpenMined/PySyft": {
+        "group": "python",
+        "stars": 10071,
+        "license": "apache-2.0",
+        "commit_sha": "516e3a4f5fc7d488e2ea573135fd9ad75276e035",
+        "eligible_files": 384,
+        "copied_files": 384,
+        "copied_bytes": 2187895,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.444
+      },
+      "markqvist/Reticulum": {
+        "group": "python",
+        "stars": 7981,
+        "license": "other",
+        "commit_sha": "88bbf939a8e2a3b61f2504d011cfd685c9de290c",
+        "eligible_files": 94,
+        "copied_files": 94,
+        "copied_bytes": 2855211,
+        "components_total": 1,
+        "occurrences_total": 8,
+        "scan_seconds": 0.433
+      },
+      "pyca/cryptography": {
+        "group": "python",
+        "stars": 7908,
+        "license": "other",
+        "commit_sha": "9f5ed3c26ed0bb2a364be53215c22aaba8ed8d6e",
+        "eligible_files": 114,
+        "copied_files": 114,
+        "copied_bytes": 551427,
+        "components_total": 7,
+        "occurrences_total": 19,
+        "scan_seconds": 0.129
+      },
+      "RsaCtfTool/RsaCtfTool": {
+        "group": "python",
+        "stars": 7275,
+        "license": "mit",
+        "commit_sha": "0f7bb57fdde4c305334f8280ca39974eeaf3404c",
+        "eligible_files": 97,
+        "copied_files": 97,
+        "copied_bytes": 417905,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.084
+      },
+      "crypto101/book": {
+        "group": "python",
+        "stars": 3780,
+        "license": "other",
+        "commit_sha": "fdd5dbbb02ebf3ed316f66db2af62dbad4e39455",
+        "eligible_files": 5,
+        "copied_files": 5,
+        "copied_bytes": 26818,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.006
+      },
+      "Legrandin/pycryptodome": {
+        "group": "python",
+        "stars": 3309,
+        "license": "other",
+        "commit_sha": "1ad33f524904195a4d3849f675b76a70e375f157",
+        "eligible_files": 138,
+        "copied_files": 138,
+        "copied_bytes": 1594094,
+        "components_total": 1,
+        "occurrences_total": 1,
+        "scan_seconds": 0.311
+      },
+      "MetapriseAI/OrgKernel": {
+        "group": "python",
+        "stars": 2601,
+        "license": "apache-2.0",
+        "commit_sha": "b5a92dc25338a4f888cebab91db66c62c3e1f62d",
+        "eligible_files": 14,
+        "copied_files": 14,
+        "copied_bytes": 155257,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.031
+      },
+      "jvdsn/crypto-attacks": {
+        "group": "python",
+        "stars": 1303,
+        "license": "mit",
+        "commit_sha": "d42a3df980bf029f682f218fa2893ed2d6af98d8",
+        "eligible_files": 98,
+        "copied_files": 98,
+        "copied_bytes": 241368,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.054
+      },
+      "tlsfuzzer/python-ecdsa": {
+        "group": "python",
+        "stars": 975,
+        "license": "other",
+        "commit_sha": "71e3fc7240cf31584fb0e10bd58e2830f2fc5afc",
+        "eligible_files": 20,
+        "copied_files": 20,
+        "copied_bytes": 364522,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.078
+      },
+      "google/paranoid_crypto": {
+        "group": "python",
+        "stars": 947,
+        "license": "apache-2.0",
+        "commit_sha": "d0d9a95e94693e21aabc0b57ab3a4749e5b20b4b",
+        "eligible_files": 45,
+        "copied_files": 45,
+        "copied_bytes": 961909,
+        "components_total": 7,
+        "occurrences_total": 33,
+        "scan_seconds": 0.13
+      },
+      "jwtk/jjwt": {
+        "group": "java",
+        "stars": 11146,
+        "license": "apache-2.0",
+        "commit_sha": "fb71496164c71442d08adec4571d9616ed5e1b8d",
+        "eligible_files": 406,
+        "copied_files": 406,
+        "copied_bytes": 1772360,
+        "components_total": 3,
+        "occurrences_total": 3,
+        "scan_seconds": 0.338
+      },
+      "baomidou/dynamic-datasource": {
+        "group": "java",
+        "stars": 5191,
+        "license": "apache-2.0",
+        "commit_sha": "23904d5585e4279e484db8a872eca633c298792d",
+        "eligible_files": 131,
+        "copied_files": 131,
+        "copied_bytes": 559013,
+        "components_total": 1,
+        "occurrences_total": 2,
+        "scan_seconds": 0.117
+      },
+      "bcgit/bc-java": {
+        "group": "java",
+        "stars": 2726,
+        "license": "mit",
+        "commit_sha": "dbd56aeacc73fd7162c74848b4bf635c12eb8019",
+        "eligible_files": 6368,
+        "copied_files": 6368,
+        "copied_bytes": 36826074,
+        "components_total": 39,
+        "occurrences_total": 91,
+        "scan_seconds": 12.223
+      },
+      "hierynomus/sshj": {
+        "group": "java",
+        "stars": 2680,
+        "license": "apache-2.0",
+        "commit_sha": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+        "eligible_files": 293,
+        "copied_files": 293,
+        "copied_bytes": 1194211,
+        "components_total": 7,
+        "occurrences_total": 7,
+        "scan_seconds": 0.249
+      },
+      "apache/ofbiz-framework": {
+        "group": "java",
+        "stars": 1194,
+        "license": "apache-2.0",
+        "commit_sha": "a11e1dda2e9d179c5bdafd19b66db771824ffc3a",
+        "eligible_files": 863,
+        "copied_files": 863,
+        "copied_bytes": 9302244,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 1.619
+      },
+      "nats-io/nats.java": {
+        "group": "java",
+        "stars": 694,
+        "license": "apache-2.0",
+        "commit_sha": "9e0cd09c00c42fdf3c1fef9fcaf34a8e87704deb",
+        "eligible_files": 266,
+        "copied_files": 266,
+        "copied_bytes": 2015169,
+        "components_total": 1,
+        "occurrences_total": 1,
+        "scan_seconds": 0.398
+      },
+      "jdereg/java-util": {
+        "group": "java",
+        "stars": 446,
+        "license": "apache-2.0",
+        "commit_sha": "1ed02d27d84cfdf06b7276e473103019aa478cf6",
+        "eligible_files": 185,
+        "copied_files": 185,
+        "copied_bytes": 3540854,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.621
+      },
+      "ilscipio/scipio-erp": {
+        "group": "java",
+        "stars": 374,
+        "license": "other",
+        "commit_sha": "48fe0957aff8a60403ea28f7d8772c6f48a92681",
+        "eligible_files": 3062,
+        "copied_files": 3062,
+        "copied_bytes": 51656092,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 8.356
+      },
+      "corretto/amazon-corretto-crypto-provider": {
+        "group": "java",
+        "stars": 275,
+        "license": "apache-2.0",
+        "commit_sha": "593200d59168c00214e119427360d327324a1c10",
+        "eligible_files": 132,
+        "copied_files": 132,
+        "copied_bytes": 683329,
+        "components_total": 7,
+        "occurrences_total": 10,
+        "scan_seconds": 0.145
+      },
+      "martinkasa/capacitor-secure-storage-plugin": {
+        "group": "java",
+        "stars": 217,
+        "license": "mit",
+        "commit_sha": "2a6d70dbc521172f3bcf88eb782d48a183b62160",
+        "eligible_files": 3,
+        "copied_files": 3,
+        "copied_bytes": 20068,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.005
+      }
+    },
+    "read_failures": [],
+    "scanner_skipped": [],
+    "precision": {
+      "seed": 20261231,
+      "population_size": 175,
+      "sample_size": 100,
+      "TP": 78,
+      "FP": 22,
+      "precision": 0.78,
+      "precision_wilson95": [
+        0.6893,
+        0.85
+      ],
+      "fp_categories": {
+        "constant_data_table": 11,
+        "comment_doc": 9,
+        "rule_false_match": 2
+      },
+      "by_rule": {
+        "QMIG-R01": {
+          "TP": 0,
+          "FP": 2
+        },
+        "QMIG-R02": {
+          "TP": 62,
+          "FP": 20
+        },
+        "QMIG-R03": {
+          "TP": 5,
+          "FP": 0
+        },
+        "QMIG-R04": {
+          "TP": 11,
+          "FP": 0
+        }
+      },
+      "sample_file": "precision_sample_primary.json / .csv",
+      "review_sheet": "precision_review_sheet_primary.md"
+    },
+    "recall": {
+      "seed": 20261231,
+      "universe_files": 12718,
+      "pool_size": 1587,
+      "sample_files": 100,
+      "files_with_usages": 21,
+      "usages_total": 96,
+      "detected": 0,
+      "recall": 0.0,
+      "recall_wilson95": [
+        0.0,
+        0.0385
+      ],
+      "by_family": {
+        "SHA-1": {
+          "usages": 29,
+          "detected": 0
+        },
+        "AES-CBC": {
+          "usages": 22,
+          "detected": 0
+        },
+        "RSA": {
+          "usages": 16,
+          "detected": 0
+        },
+        "ECDSA": {
+          "usages": 14,
+          "detected": 0
+        },
+        "MD5": {
+          "usages": 9,
+          "detected": 0
+        },
+        "EC": {
+          "usages": 6,
+          "detected": 0
+        }
+      },
+      "miss_types": {
+        "rule_gap": 96,
+        "file_format": 0
+      },
+      "miss_details_top": [
+        [
+          "no Java AES/CBC transformation-name rule",
+          15
+        ],
+        [
+          "no OID reference rule",
+          5
+        ],
+        [
+          "no Java SHA-1 / CBC PBE rule",
+          5
+        ],
+        [
+          "no Java SHA-1 rule",
+          4
+        ],
+        [
+          "no Java SHA-1 / AES-CBC transformation rule",
+          3
+        ],
+        [
+          "R08 literal-string requirement; constant-indirected transform name",
+          3
+        ],
+        [
+          "no OID reference rule; token patterns not applied to code",
+          2
+        ],
+        [
+          "no Java PBE/hash-name registration rule",
+          2
+        ],
+        [
+          "no Java AES/CBC transformation rule",
+          2
+        ],
+        [
+          "no Java MD5 / AES-CBC transformation rule",
+          2
+        ],
+        [
+          "no rule for Python RSA library construct calls",
+          2
+        ],
+        [
+          "no rule for Java OID->digest-name resolution",
+          2
+        ],
+        [
+          "no rule for HMACSHA1 name/OID maps (token patterns not applied to code)",
+          1
+        ],
+        [
+          "no rule for OID->name algorithm maps",
+          1
+        ],
+        [
+          "no Java ECDSA OID/AlgorithmIdentifier rule (R10 only matches Signature.getInstance(\"SHA256withECDSA\"))",
+          1
+        ],
+        [
+          "no Java ECDSA OID/AlgorithmIdentifier rule",
+          1
+        ],
+        [
+          "token patterns (SHA-1 etc.) not applied to Java code; name-map entries have no rule",
+          1
+        ],
+        [
+          "token patterns not applied to code; name-map entry has no rule",
+          1
+        ],
+        [
+          "name-map entry; R10 only matches literal Signature.getInstance(\"SHA256withECDSA\")",
+          1
+        ],
+        [
+          "name-map entry; no rule",
+          1
+        ]
+      ],
+      "scanner_findings_on_sampled_files": 2,
+      "scanner_findings_not_matching_any_enumerated_usage": 2,
+      "files_with_scanner_findings_sampled": 1,
+      "sample_file": "recall_sample_primary.json / .csv",
+      "review_sheet": "recall_review_sheet_primary.md",
+      "per_file": [
+        {
+          "sample_no": 1,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBEKeyEncryptionMethodGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 2,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBESecretKeyEncryptorBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 3,
+          "repo": "jvdsn/crypto-attacks",
+          "file": "shared/small_roots/howgrave_graham.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 4,
+          "repo": "hierynomus/sshj",
+          "file": "src/main/java/com/hierynomus/sshj/transport/cipher/ChachaPolyCiphers.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 5,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Cipher/_mode_eax.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 6,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/keystore/bcfks/BcFKSKeyStoreSpi.java",
+          "n_usages": 4,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 7,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/bc/RFC6637KDFCalculator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 8,
+          "repo": "jvdsn/crypto-attacks",
+          "file": "shared/small_roots/ernst.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 9,
+          "repo": "apache/ofbiz-framework",
+          "file": "framework/entityext/src/main/java/org/apache/ofbiz/entityext/data/EntityDataServices.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 10,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/bc/BcTlsRSAPSSSigner.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 11,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cms/CMSAlgorithm.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 12,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/snova/SnovaPrivateKeyParameters.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 13,
+          "repo": "pyca/cryptography",
+          "file": "src/cryptography/hazmat/primitives/ciphers/algorithms.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 14,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/modes/CFBBlockCipher.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 15,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/kems/frodo/FrodoMatrixGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 16,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Cipher/_mode_xts.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 17,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/bc/BcPublicKeyDataDecryptorFactory.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 18,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/tsp/cms/TimeStampDataUtil.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 19,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/x509/X509Util.java",
+          "n_usages": 16,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 20,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/ntru/NTRUCipherSpi.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 21,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/jcajce/JcaTlsCryptoProvider.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 22,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/PGPSignature.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 23,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cms/jcajce/JceCMSMacCalculatorBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 24,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/util/DefaultJcaJceHelper.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 25,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/hpke/DHKEM.java",
+          "n_usages": 4,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 26,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/jdk1.3/org/bouncycastle/jcajce/provider/asymmetric/mldsa/MLDSAKeyPairGeneratorSpi.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 27,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/prng/drbg/Utils.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 28,
+          "repo": "apache/ofbiz-framework",
+          "file": "framework/base/src/main/java/org/apache/ofbiz/base/secret/SecretProvider.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 29,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/NH.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 30,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/modes/EAXBlockCipher.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 31,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/signers/lms/HSSSignature.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 32,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/jdk1.3/org/bouncycastle/jce/provider/JCESecretKeyFactory.java",
+          "n_usages": 21,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 33,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Cipher/_mode_cbc.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 34,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/asymmetric/frodokem/FrodoKEMCipherSpi.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 35,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVPrivateKeyParameters.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 36,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/jdk1.4/org/bouncycastle/crypto/threshold/Polynomial.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 37,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/jdk1.3/org/bouncycastle/eac/operator/jcajce/ProviderEACHelper.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 38,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/tsp/TimeStampTokenGenerator.java",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 39,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cms/jcajce/CMSUtils.java",
+          "n_usages": 5,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 40,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Hash/__init__.py",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 41,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/HashAlgorithm.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 42,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cert/RelatedCertificateTool.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 43,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/xwing/XWingKEMGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 44,
+          "repo": "RsaCtfTool/RsaCtfTool",
+          "file": "src/RsaCtfTool/attacks/single_key/short_pad.py",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 45,
+          "repo": "apache/ofbiz-framework",
+          "file": "framework/security/src/main/java/org/apache/ofbiz/security/login/MfaServices.java",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 46,
+          "repo": "corretto/amazon-corretto-crypto-provider",
+          "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/KeyGenMLKEM.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 47,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/jdk1.1/org/bouncycastle/cms/jcajce/JceCMSContentEncryptorBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 48,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/jdk1.2/org/bouncycastle/openpgp/operator/jcajce/JcaPGPKeyConverter.java",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 49,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/jdk1.4/org/bouncycastle/openpgp/operator/jcajce/JcePGPDataEncryptorBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 50,
+          "repo": "martinkasa/capacitor-secure-storage-plugin",
+          "file": "android/src/main/java/com/whitestein/securestorage/PasswordStorageHelper.java",
+          "n_usages": 5,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 51,
+          "repo": "jdereg/java-util",
+          "file": "src/main/java/com/cedarsoftware/util/CompactMap.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 52,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/bc/BcTlsSecret.java",
+          "n_usages": 4,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 53,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/TlsSuiteHMac.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 54,
+          "repo": "RsaCtfTool/RsaCtfTool",
+          "file": "src/RsaCtfTool/attacks/single_key/williams_pp1.py",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 55,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cms/CMSAuthenticatedData.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 56,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/XTEA.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 57,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Hash/CMAC.py",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 58,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/engines/DSTU7624Engine.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 59,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVPublicKeyParameters.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 60,
+          "repo": "bcgit/bc-java",
+          "file": "kmip/src/main/java/org/bouncycastle/kmip/wire/enumeration/KMIPBlockCipherMode.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 61,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/GOST28147.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 62,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/bcpg/ArmoredOutputStream.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 63,
+          "repo": "RsaCtfTool/RsaCtfTool",
+          "file": "src/RsaCtfTool/attacks/single_key/partial_p.py",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 64,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Signature/DSS.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 65,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/CAST6.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 66,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/generators/HSSKeyPairGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 67,
+          "repo": "hierynomus/sshj",
+          "file": "src/main/java/com/hierynomus/sshj/transport/cipher/StreamCipher.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 68,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/provider/asymmetric/x509/SignatureUtil.java",
+          "n_usages": 3,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 69,
+          "repo": "pyca/cryptography",
+          "file": "src/cryptography/x509/certificate_transparency.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 70,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/signers/RSABlindSignatureClient.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 71,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/TEA.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 72,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/pkix/SubjectPublicKeyInfoChecker.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 73,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Protocol/HPKE.py",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 74,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/operator/DefaultKemEncapsulationLengthProvider.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 75,
+          "repo": "corretto/amazon-corretto-crypto-provider",
+          "file": "src/com/amazon/corretto/crypto/provider/AesCbcSpi.java",
+          "n_usages": 17,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 76,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/haetae/HAETAEKeyPairGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 77,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/TlsRSAKeyExchange.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 78,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/jdk1.1/org/bouncycastle/openpgp/operator/jcajce/JcePublicKeyDataDecryptorFactoryBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 79,
+          "repo": "bcgit/bc-java",
+          "file": "pkix/src/main/java/org/bouncycastle/cert/X509AttributeCertificateHolder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 80,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/TlsCryptoUtils.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 81,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/SHA1PGPDigestCalculator.java",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 82,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/math/raw/GF256AES.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 83,
+          "repo": "corretto/amazon-corretto-crypto-provider",
+          "file": "src/com/amazon/corretto/crypto/provider/EvpKeyPairGenerator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 84,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/jdk1.1/org/bouncycastle/jcajce/provider/asymmetric/rsa/DigestSignatureSpi.java",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 85,
+          "repo": "bcgit/bc-java",
+          "file": "pg/src/main/java/org/bouncycastle/openpgp/operator/jcajce/JcePBESecretKeyDecryptorBuilder.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 86,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/crypto/engines/AESWrapEngine.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 87,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/aimer/AIMerKeyPairGeneratorSpi.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 88,
+          "repo": "jvdsn/crypto-attacks",
+          "file": "attacks/rsa/partial_key_exposure.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 89,
+          "repo": "tlsfuzzer/python-ecdsa",
+          "file": "src/ecdsa/eddsa.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 90,
+          "repo": "bcgit/bc-java",
+          "file": "tls/src/main/java/org/bouncycastle/tls/crypto/impl/jcajce/JcaTlsHash.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 91,
+          "repo": "nats-io/nats.java",
+          "file": "src/main/java/io/nats/client/support/Digester.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 92,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/qruov/QRUOVEngine.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 93,
+          "repo": "markqvist/Reticulum",
+          "file": "RNS/Cryptography/pure25519/basic.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 94,
+          "repo": "jwtk/jjwt",
+          "file": "impl/src/main/java/io/jsonwebtoken/impl/security/AbstractJwk.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 95,
+          "repo": "bcgit/bc-java",
+          "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/symmetric/PBEPBKDF2.java",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 96,
+          "repo": "google/paranoid_crypto",
+          "file": "paranoid_crypto/lib/ec_single_checks.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 97,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Cipher/AES.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 98,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/pqc/crypto/snova/SnovaEngine.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 99,
+          "repo": "Legrandin/pycryptodome",
+          "file": "lib/Crypto/Hash/SHA.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 100,
+          "repo": "bcgit/bc-java",
+          "file": "core/src/main/java/org/bouncycastle/asn1/pkcs/RSAPrivateKeyStructure.java",
+          "n_usages": 0,
+          "n_detected": 0
+        }
+      ]
+    }
+  },
+  "sensitivity_runA_pathcomponent_only": {
+    "totals": {
+      "repos_total": 20,
+      "repos_with_findings": 11,
+      "eligible_files": 12947,
+      "excluded_files": 3984,
+      "copied_files": 12947,
+      "copied_bytes": 120493646,
+      "files_scanned": 12947,
+      "read_failures": 0,
+      "scanner_skipped_files": 0,
+      "components_total": 86,
+      "occurrences_total": 383,
+      "quantum_vulnerable_occurrences": 356,
+      "classically_weak_occurrences": 27,
+      "copy_seconds_total": 7.599,
+      "scan_seconds_total": 27.599
+    },
+    "by_rule": {
+      "QMIG-R01": {
+        "algorithm": "RSA-2048",
+        "components": 1,
+        "occurrences": 2,
+        "repos_with_findings": 1
+      },
+      "QMIG-R02": {
+        "algorithm": "ECDSA-P256",
+        "components": 73,
+        "occurrences": 352,
+        "repos_with_findings": 8
+      },
+      "QMIG-R03": {
+        "algorithm": "AES-128-CBC",
+        "components": 1,
+        "occurrences": 8,
+        "repos_with_findings": 1
+      },
+      "QMIG-R04": {
+        "algorithm": "SHA-1",
+        "components": 10,
+        "occurrences": 19,
+        "repos_with_findings": 5
+      },
+      "QMIG-R05": {
+        "algorithm": "MD5",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R06": {
+        "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R07": {
+        "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R08": {
+        "algorithm": "RSA (legacy API)",
+        "components": 1,
+        "occurrences": 2,
+        "repos_with_findings": 1
+      },
+      "QMIG-R09": {
+        "algorithm": "EC (legacy API)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R10": {
+        "algorithm": "ECDSA (legacy API)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R11": {
+        "algorithm": "AESManaged (.NET)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      }
+    },
+    "repos": {
+      "OpenMined/PySyft": {
+        "group": "python",
+        "stars": 10071,
+        "license": "apache-2.0",
+        "commit_sha": "516e3a4f5fc7d488e2ea573135fd9ad75276e035",
+        "eligible_files": 384,
+        "copied_files": 384,
+        "copied_bytes": 2187895,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.442
+      },
+      "markqvist/Reticulum": {
+        "group": "python",
+        "stars": 7981,
+        "license": "other",
+        "commit_sha": "88bbf939a8e2a3b61f2504d011cfd685c9de290c",
+        "eligible_files": 94,
+        "copied_files": 94,
+        "copied_bytes": 2855211,
+        "components_total": 1,
+        "occurrences_total": 8,
+        "scan_seconds": 0.44
+      },
+      "pyca/cryptography": {
+        "group": "python",
+        "stars": 7908,
+        "license": "other",
+        "commit_sha": "9f5ed3c26ed0bb2a364be53215c22aaba8ed8d6e",
+        "eligible_files": 114,
+        "copied_files": 114,
+        "copied_bytes": 551427,
+        "components_total": 7,
+        "occurrences_total": 19,
+        "scan_seconds": 0.128
+      },
+      "RsaCtfTool/RsaCtfTool": {
+        "group": "python",
+        "stars": 7275,
+        "license": "mit",
+        "commit_sha": "0f7bb57fdde4c305334f8280ca39974eeaf3404c",
+        "eligible_files": 98,
+        "copied_files": 98,
+        "copied_bytes": 425670,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.085
+      },
+      "crypto101/book": {
+        "group": "python",
+        "stars": 3780,
+        "license": "other",
+        "commit_sha": "fdd5dbbb02ebf3ed316f66db2af62dbad4e39455",
+        "eligible_files": 5,
+        "copied_files": 5,
+        "copied_bytes": 26818,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.006
+      },
+      "Legrandin/pycryptodome": {
+        "group": "python",
+        "stars": 3309,
+        "license": "other",
+        "commit_sha": "1ad33f524904195a4d3849f675b76a70e375f157",
+        "eligible_files": 265,
+        "copied_files": 265,
+        "copied_bytes": 3603803,
+        "components_total": 5,
+        "occurrences_total": 17,
+        "scan_seconds": 0.678
+      },
+      "MetapriseAI/OrgKernel": {
+        "group": "python",
+        "stars": 2601,
+        "license": "apache-2.0",
+        "commit_sha": "b5a92dc25338a4f888cebab91db66c62c3e1f62d",
+        "eligible_files": 14,
+        "copied_files": 14,
+        "copied_bytes": 155257,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.033
+      },
+      "jvdsn/crypto-attacks": {
+        "group": "python",
+        "stars": 1303,
+        "license": "mit",
+        "commit_sha": "d42a3df980bf029f682f218fa2893ed2d6af98d8",
+        "eligible_files": 98,
+        "copied_files": 98,
+        "copied_bytes": 241368,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.056
+      },
+      "tlsfuzzer/python-ecdsa": {
+        "group": "python",
+        "stars": 975,
+        "license": "other",
+        "commit_sha": "71e3fc7240cf31584fb0e10bd58e2830f2fc5afc",
+        "eligible_files": 33,
+        "copied_files": 33,
+        "copied_bytes": 665928,
+        "components_total": 3,
+        "occurrences_total": 5,
+        "scan_seconds": 0.142
+      },
+      "google/paranoid_crypto": {
+        "group": "python",
+        "stars": 947,
+        "license": "apache-2.0",
+        "commit_sha": "d0d9a95e94693e21aabc0b57ab3a4749e5b20b4b",
+        "eligible_files": 70,
+        "copied_files": 70,
+        "copied_bytes": 1750981,
+        "components_total": 12,
+        "occurrences_total": 220,
+        "scan_seconds": 0.245
+      },
+      "jwtk/jjwt": {
+        "group": "java",
+        "stars": 11146,
+        "license": "apache-2.0",
+        "commit_sha": "fb71496164c71442d08adec4571d9616ed5e1b8d",
+        "eligible_files": 406,
+        "copied_files": 406,
+        "copied_bytes": 1772360,
+        "components_total": 3,
+        "occurrences_total": 3,
+        "scan_seconds": 0.341
+      },
+      "baomidou/dynamic-datasource": {
+        "group": "java",
+        "stars": 5191,
+        "license": "apache-2.0",
+        "commit_sha": "23904d5585e4279e484db8a872eca633c298792d",
+        "eligible_files": 138,
+        "copied_files": 138,
+        "copied_bytes": 598117,
+        "components_total": 1,
+        "occurrences_total": 2,
+        "scan_seconds": 0.12
+      },
+      "bcgit/bc-java": {
+        "group": "java",
+        "stars": 2726,
+        "license": "mit",
+        "commit_sha": "dbd56aeacc73fd7162c74848b4bf635c12eb8019",
+        "eligible_files": 6368,
+        "copied_files": 6368,
+        "copied_bytes": 36826074,
+        "components_total": 39,
+        "occurrences_total": 91,
+        "scan_seconds": 12.321
+      },
+      "hierynomus/sshj": {
+        "group": "java",
+        "stars": 2680,
+        "license": "apache-2.0",
+        "commit_sha": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+        "eligible_files": 309,
+        "copied_files": 309,
+        "copied_bytes": 1246127,
+        "components_total": 7,
+        "occurrences_total": 7,
+        "scan_seconds": 0.255
+      },
+      "apache/ofbiz-framework": {
+        "group": "java",
+        "stars": 1194,
+        "license": "apache-2.0",
+        "commit_sha": "a11e1dda2e9d179c5bdafd19b66db771824ffc3a",
+        "eligible_files": 878,
+        "copied_files": 878,
+        "copied_bytes": 9423765,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 1.609
+      },
+      "nats-io/nats.java": {
+        "group": "java",
+        "stars": 694,
+        "license": "apache-2.0",
+        "commit_sha": "9e0cd09c00c42fdf3c1fef9fcaf34a8e87704deb",
+        "eligible_files": 266,
+        "copied_files": 266,
+        "copied_bytes": 2015169,
+        "components_total": 1,
+        "occurrences_total": 1,
+        "scan_seconds": 0.393
+      },
+      "jdereg/java-util": {
+        "group": "java",
+        "stars": 446,
+        "license": "apache-2.0",
+        "commit_sha": "1ed02d27d84cfdf06b7276e473103019aa478cf6",
+        "eligible_files": 186,
+        "copied_files": 186,
+        "copied_bytes": 3546546,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.597
+      },
+      "ilscipio/scipio-erp": {
+        "group": "java",
+        "stars": 374,
+        "license": "other",
+        "commit_sha": "48fe0957aff8a60403ea28f7d8772c6f48a92681",
+        "eligible_files": 3084,
+        "copied_files": 3084,
+        "copied_bytes": 51892350,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 9.558
+      },
+      "corretto/amazon-corretto-crypto-provider": {
+        "group": "java",
+        "stars": 275,
+        "license": "apache-2.0",
+        "commit_sha": "593200d59168c00214e119427360d327324a1c10",
+        "eligible_files": 132,
+        "copied_files": 132,
+        "copied_bytes": 683329,
+        "components_total": 7,
+        "occurrences_total": 10,
+        "scan_seconds": 0.144
+      },
+      "martinkasa/capacitor-secure-storage-plugin": {
+        "group": "java",
+        "stars": 217,
+        "license": "mit",
+        "commit_sha": "2a6d70dbc521172f3bcf88eb782d48a183b62160",
+        "eligible_files": 5,
+        "copied_files": 5,
+        "copied_bytes": 25451,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.006
+      }
+    },
+    "precision": {
+      "seed": 20261231,
+      "population_size": 383,
+      "sample_size": 100,
+      "TP": 43,
+      "FP": 57,
+      "precision": 0.43,
+      "precision_wilson95": [
+        0.3373,
+        0.5278
+      ],
+      "fp_categories": {
+        "test_file": 46,
+        "constant_data_table": 6,
+        "comment_doc": 4,
+        "rule_false_match": 1
+      },
+      "by_rule": {
+        "QMIG-R01": {
+          "TP": 0,
+          "FP": 1
+        },
+        "QMIG-R02": {
+          "TP": 28,
+          "FP": 55
+        },
+        "QMIG-R03": {
+          "TP": 4,
+          "FP": 0
+        },
+        "QMIG-R04": {
+          "TP": 11,
+          "FP": 1
+        }
+      },
+      "sample_file": "precision_sample_runA.json / .csv",
+      "review_sheet": "precision_review_sheet_runA.md",
+      "secondary_excluding_test_files": {
+        "note": "exploratory: same 100-sample verdicts with test-file FP excluded (i.e. what runA would have measured had test-name files been excluded from the corpus)",
+        "TP": 43,
+        "FP": 11,
+        "n": 54,
+        "precision": 0.7963,
+        "wilson95": [
+          0.671,
+          0.8823
+        ]
+      }
+    }
+  }
+}

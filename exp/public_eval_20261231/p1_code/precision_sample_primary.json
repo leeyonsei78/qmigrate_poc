@@ -1,0 +1,5109 @@
+{
+ "run_tag": "primary",
+ "seed": 20261231,
+ "population_size": 175,
+ "sample_size": 100,
+ "draw": "random.Random(seed).sample(range(population_size), sample_size); population order = occurrences_<tag>.json order",
+ "records": [
+  {
+   "sample_no": 1,
+   "population_index": 68,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/sec/SECNamedCurves.java",
+   "line": 451,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+   "context": [
+    {
+     "lineno": 448,
+     "text": "    /*",
+     "is_match": false
+    },
+    {
+     "lineno": 449,
+     "text": "     * secp256r1",
+     "is_match": false
+    },
+    {
+     "lineno": 450,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 451,
+     "text": "    static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+     "is_match": true
+    },
+    {
+     "lineno": 452,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 453,
+     "text": "        protected ECCurve createCurve()",
+     "is_match": false
+    },
+    {
+     "lineno": 454,
+     "text": "        {",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SECNamedCurves: static P-256 curve parameter holder definition (curve implementation)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 2,
+   "population_index": 69,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/sec/SECNamedCurves.java",
+   "line": 1127,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "defineCurve(\"secp256r1\", SECObjectIdentifiers.secp256r1, secp256r1);",
+   "context": [
+    {
+     "lineno": 1124,
+     "text": "        defineCurve(\"secp224k1\", SECObjectIdentifiers.secp224k1, secp224k1);",
+     "is_match": false
+    },
+    {
+     "lineno": 1125,
+     "text": "        defineCurve(\"secp224r1\", SECObjectIdentifiers.secp224r1, secp224r1); ",
+     "is_match": false
+    },
+    {
+     "lineno": 1126,
+     "text": "        defineCurve(\"secp256k1\", SECObjectIdentifiers.secp256k1, secp256k1);",
+     "is_match": false
+    },
+    {
+     "lineno": 1127,
+     "text": "        defineCurve(\"secp256r1\", SECObjectIdentifiers.secp256r1, secp256r1); ",
+     "is_match": true
+    },
+    {
+     "lineno": 1128,
+     "text": "        defineCurve(\"secp384r1\", SECObjectIdentifiers.secp384r1, secp384r1); ",
+     "is_match": false
+    },
+    {
+     "lineno": 1129,
+     "text": "        defineCurve(\"secp521r1\", SECObjectIdentifiers.secp521r1, secp521r1); ",
+     "is_match": false
+    },
+    {
+     "lineno": 1130,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SECNamedCurves: defineCurve(\"secp256r1\", OID, holder) registry entry (functional P-256 OID mapping)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 3,
+   "population_index": 170,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/KeyGenEc.java",
+   "line": 18,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "@Param({\"secp256r1\", \"secp384r1\", \"secp521r1\", \"X25519\"})",
+   "context": [
+    {
+     "lineno": 15,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 16,
+     "text": "@State(Scope.Benchmark)",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "public class KeyGenEc {",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "  @Param({\"secp256r1\", \"secp384r1\", \"secp521r1\", \"X25519\"})",
+     "is_match": true
+    },
+    {
+     "lineno": 19,
+     "text": "  public String curve;",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "  @Param({AmazonCorrettoCryptoProvider.PROVIDER_NAME, \"BC\", \"SunEC\", BenchmarkUtils.JOSTLE_PROVIDER_NAME})",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "JMH benchmark @Param({\"secp256r1\",...}) driving EC key-generation benchmark (real P-256 keygen parameter)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 4,
+   "population_index": 2,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/AES.py",
+   "line": 70,
+   "rule_id": "QMIG-R03",
+   "algorithm": "AES-128-CBC",
+   "snippet": "cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+   "context": [
+    {
+     "lineno": 67,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "        elif cp.PROVIDER == cp.PROVIDER_PYCA:",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "            if not pu.cryptography_old_api():",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+     "is_match": true
+    },
+    {
+     "lineno": 71,
+     "text": "            else:",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable Cipher(algorithms.AES, modes.CBC) construction (Reticulum AES-CBC path)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 5,
+   "population_index": 114,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/bc/BcITSPublicVerificationKey.java",
+   "line": 87,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "params = NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 84,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "        case PublicVerificationKey.ecdsaNistP256:",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "            curveID = SECObjectIdentifiers.secp256r1;",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "            params = NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 88,
+     "text": "            break;",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "        case PublicVerificationKey.ecdsaBrainpoolP256r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "            curveID = TeleTrusTObjectIdentifiers.brainpoolP256r1;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable NISTNamedCurves.getByOID(secp256r1) in ecdsaNistP256 branch (bc-java ITS verification key)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 6,
+   "population_index": 66,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/nist/NISTNamedCurves.java",
+   "line": 41,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "defineCurve(\"P-256\", SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 38,
+     "text": "        defineCurve(\"K-163\", SECObjectIdentifiers.sect163k1);",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "        defineCurve(\"P-521\", SECObjectIdentifiers.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "        defineCurve(\"P-384\", SECObjectIdentifiers.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "        defineCurve(\"P-256\", SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 42,
+     "text": "        defineCurve(\"P-224\", SECObjectIdentifiers.secp224r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "        defineCurve(\"P-192\", SECObjectIdentifiers.secp192r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "defineCurve(\"P-256\", SECObjectIdentifiers.secp256r1) — NIST curve registry entry",
+   "fp_category": null
+  },
+  {
+   "sample_no": 7,
+   "population_index": 15,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/asymmetric/ec.py",
+   "line": 22,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1 = ObjectIdentifier(\"1.2.840.10045.3.1.7\")",
+   "context": [
+    {
+     "lineno": 19,
+     "text": "    SECP192R1 = ObjectIdentifier(\"1.2.840.10045.3.1.1\")",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    SECP224R1 = ObjectIdentifier(\"1.3.132.0.33\")",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "    SECP256K1 = ObjectIdentifier(\"1.3.132.0.10\")",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "    SECP256R1 = ObjectIdentifier(\"1.2.840.10045.3.1.7\")",
+     "is_match": true
+    },
+    {
+     "lineno": 23,
+     "text": "    SECP384R1 = ObjectIdentifier(\"1.3.132.0.34\")",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    SECP521R1 = ObjectIdentifier(\"1.3.132.0.35\")",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "    BRAINPOOLP224R1 = ObjectIdentifier(\"1.3.36.3.3.2.8.1.1.5\")",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography ec.py: SECP256R1 ObjectIdentifier constant definition (P-256 curve OID)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 8,
+   "population_index": 148,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/SignatureScheme.java",
+   "line": 168,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return \"ecdsa_secp256r1_sha256\";",
+   "context": [
+    {
+     "lineno": 165,
+     "text": "        case rsa_pkcs1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "            return \"rsa_pkcs1_sha512\";",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "            return \"ecdsa_secp256r1_sha256\";",
+     "is_match": true
+    },
+    {
+     "lineno": 169,
+     "text": "        case ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "            return \"ecdsa_secp384r1_sha384\";",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "        case ecdsa_secp521r1_sha512:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SignatureScheme: returns scheme name \"ecdsa_secp256r1_sha256\" (functional scheme mapping)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 9,
+   "population_index": 78,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/util/SSHNamedCurves.java",
+   "line": 45,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "{\"secp256r1\", \"nistp256\"},",
+   "context": [
+    {
+     "lineno": 42,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "            String[][] curves = {",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "                {\"secp256r1\", \"nistp256\"},",
+     "is_match": true
+    },
+    {
+     "lineno": 46,
+     "text": "                {\"secp384r1\", \"nistp384\"},",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "                {\"secp521r1\", \"nistp521\"},",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "                {\"sect163k1\", \"nistk163\"},",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SSHNamedCurves: {\"secp256r1\",\"nistp256\"} curve alias table (functional)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 10,
+   "population_index": 48,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 261,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 258,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "SECP256R1_GMP196: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 262,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "        LcgName.GMP,",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata for LCG constants; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 11,
+   "population_index": 33,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/ec_util.py",
+   "line": 1092,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1: EcCurve(",
+   "context": [
+    {
+     "lineno": 1089,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1090,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1091,
+     "text": "CURVE_FACTORY = {",
+     "is_match": false
+    },
+    {
+     "lineno": 1092,
+     "text": "    paranoid_pb2.CurveType.CURVE_SECP256R1: EcCurve(",
+     "is_match": true
+    },
+    {
+     "lineno": 1093,
+     "text": "        name=\"secp256r1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 1094,
+     "text": "        mod=2**256 - 2**224 + 2**192 + 2**96 - 1,",
+     "is_match": false
+    },
+    {
+     "lineno": 1095,
+     "text": "        a=-3,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "paranoid_crypto ec_util CURVE_FACTORY: EcCurve(name=\"secp256r1\", mod=..., a=-3...) — P-256 curve parameter definition",
+   "fp_category": null
+  },
+  {
+   "sample_no": 12,
+   "population_index": 31,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/ec_single_checks.py",
+   "line": 168,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "By default, DefaultStorage provides precomputed tables for secp256r1,",
+   "context": [
+    {
+     "lineno": 165,
+     "text": "  curve to filter keys in O(log M) time, then reconstructs the exact candidate",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "  scalar d via debian_openssl_generator.generate_ec_private_key and verifies",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "  d * G == P on the curve, guaranteeing zero false positives and recovering d.",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "  By default, DefaultStorage provides precomputed tables for secp256r1,",
+     "is_match": true
+    },
+    {
+     "lineno": 169,
+     "text": "  secp384r1, and secp521r1.",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "  \"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "docstring line mentioning secp256r1 (ec_single_checks.py)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 13,
+   "population_index": 3,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/AES.py",
+   "line": 72,
+   "rule_id": "QMIG-R03",
+   "algorithm": "AES-128-CBC",
+   "snippet": "cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+   "context": [
+    {
+     "lineno": 69,
+     "text": "            if not pu.cryptography_old_api():",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+     "is_match": false
+    },
+    {
+     "lineno": 71,
+     "text": "            else:",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+     "is_match": true
+    },
+    {
+     "lineno": 73,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "            decryptor = cipher.decryptor()",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "            plaintext = decryptor.update(ciphertext) + decryptor.finalize()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable Cipher(algorithms.AES, modes.CBC) construction (decrypt path, Reticulum AES.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 14,
+   "population_index": 169,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/KeyAgreementEcdh.java",
+   "line": 20,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "@Param({\"secp256r1\", \"secp384r1\", \"secp521r1\", \"X25519\"})",
+   "context": [
+    {
+     "lineno": 17,
+     "text": "@State(Scope.Benchmark)",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "public class KeyAgreementEcdh {",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "  @Param({\"secp256r1\", \"secp384r1\", \"secp521r1\", \"X25519\"})",
+     "is_match": true
+    },
+    {
+     "lineno": 21,
+     "text": "  public String curve;",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "  @Param({AmazonCorrettoCryptoProvider.PROVIDER_NAME, \"BC\", \"SunEC\", BenchmarkUtils.JOSTLE_PROVIDER_NAME})",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "JMH benchmark @Param({\"secp256r1\",...}) driving ECDH KeyAgreement benchmark (real P-256 key agreement)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 15,
+   "population_index": 92,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/bc/BcMlsSigner.java",
+   "line": 141,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 138,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "        switch (sigID)",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 142,
+     "text": "        case ecdsa_secp521r1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "        case ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "            return ((ECPrivateKeyParameters)key).getD().toByteArray();",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case ecdsa_secp256r1_sha256 in MLS signer (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 16,
+   "population_index": 132,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/SignatureSchemeInfo.java",
+   "line": 49,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "ecdsa_secp256r1_sha256(SignatureScheme.ecdsa_secp256r1_sha256, \"SHA256withECDSA\", \"EC\"),",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "        ed25519(SignatureScheme.ed25519, \"Ed25519\", true),",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "        ed448(SignatureScheme.ed448, \"Ed448\", true),",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "        ecdsa_secp256r1_sha256(SignatureScheme.ecdsa_secp256r1_sha256, \"SHA256withECDSA\", \"EC\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "        ecdsa_secp384r1_sha384(SignatureScheme.ecdsa_secp384r1_sha384, \"SHA384withECDSA\", \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "        ecdsa_secp521r1_sha512(SignatureScheme.ecdsa_secp521r1_sha512, \"SHA512withECDSA\", \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SignatureSchemeInfo enum entry ecdsa_secp256r1_sha256 -> SHA256withECDSA/EC (functional scheme registry)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 17,
+   "population_index": 129,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/NamedGroupInfo.java",
+   "line": 169,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "NamedGroup.secp256r1,",
+   "context": [
+    {
+     "lineno": 166,
+     "text": "        NamedGroup.SecP384r1MLKEM1024,",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        NamedGroup.x25519,",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "        NamedGroup.x448,",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "        NamedGroup.secp256r1,",
+     "is_match": true
+    },
+    {
+     "lineno": 170,
+     "text": "        NamedGroup.secp384r1,",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "        NamedGroup.secp521r1,",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "        NamedGroup.brainpoolP256r1tls13,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java NamedGroupInfo list entry NamedGroup.secp256r1 (TLS named-group table)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 18,
+   "population_index": 149,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/SignatureScheme.java",
+   "line": 246,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 243,
+     "text": "            return NamedGroup.brainpoolP384r1tls13;",
+     "is_match": false
+    },
+    {
+     "lineno": 244,
+     "text": "        case ecdsa_brainpoolP512r1tls13_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "            return NamedGroup.brainpoolP512r1tls13;",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 247,
+     "text": "            return NamedGroup.secp256r1;",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "        case ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "            return NamedGroup.secp384r1;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case ecdsa_secp256r1_sha256 returning NamedGroup.secp256r1 (bc-java TLS scheme->group map)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 19,
+   "population_index": 62,
+   "repo": "jwtk/jjwt",
+   "group": "java",
+   "file": "api/src/main/java/io/jsonwebtoken/security/Keys.java",
+   "line": 220,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "* <td>{@code secp256r1}</td>",
+   "context": [
+    {
+     "lineno": 217,
+     "text": "     * <td>ES256</td>",
+     "is_match": false
+    },
+    {
+     "lineno": 218,
+     "text": "     * <td>256 bits</td>",
+     "is_match": false
+    },
+    {
+     "lineno": 219,
+     "text": "     * <td>{@code P-256}</td>",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "     * <td>{@code secp256r1}</td>",
+     "is_match": true
+    },
+    {
+     "lineno": 221,
+     "text": "     * </tr>",
+     "is_match": false
+    },
+    {
+     "lineno": 222,
+     "text": "     * <tr>",
+     "is_match": false
+    },
+    {
+     "lineno": 223,
+     "text": "     * <td>ES384</td>",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "Javadoc comment table row {@code secp256r1} (jjwt Keys.java)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 20,
+   "population_index": 81,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/math/ec/custom/sec/SecP256R1Curve.java",
+   "line": 37,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "this.coord = SECP256R1_DEFAULT_COORDS;",
+   "context": [
+    {
+     "lineno": 34,
+     "text": "        this.order = new BigInteger(1, Hex.decodeStrict(\"FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "        this.cofactor = BigInteger.valueOf(1);",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "        this.coord = SECP256R1_DEFAULT_COORDS;",
+     "is_match": true
+    },
+    {
+     "lineno": 38,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "    protected ECCurve cloneCurve()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SecP256R1Curve constructor: this.coord = SECP256R1_DEFAULT_COORDS (P-256 curve implementation)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 21,
+   "population_index": 133,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/SignatureSchemeInfo.java",
+   "line": 662,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case SignatureScheme.ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 659,
+     "text": "        case SignatureScheme.ecdsa_brainpoolP256r1tls13_sha256:",
+     "is_match": false
+    },
+    {
+     "lineno": 660,
+     "text": "        case SignatureScheme.ecdsa_brainpoolP384r1tls13_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 661,
+     "text": "        case SignatureScheme.ecdsa_brainpoolP512r1tls13_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 662,
+     "text": "        case SignatureScheme.ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 663,
+     "text": "        case SignatureScheme.ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 664,
+     "text": "        case SignatureScheme.ecdsa_secp521r1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 665,
+     "text": "        case SignatureScheme.ecdsa_sha1:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case SignatureScheme.ecdsa_secp256r1_sha256 in jsse SignatureSchemeInfo (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 22,
+   "population_index": 30,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/data/debian_openssl_generator.py",
+   "line": 206,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "h = hashlib.sha1()",
+   "context": [
+    {
+     "lineno": 203,
+     "text": "        if i < j:",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "          out.append(local_md[i + 10])",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "    h = hashlib.sha1()",
+     "is_match": true
+    },
+    {
+     "lineno": 207,
+     "text": "    h.update(pack(md_c0, md_c1))",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "    h.update(local_md)",
+     "is_match": false
+    },
+    {
+     "lineno": 209,
+     "text": "    h.update(self.md)",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1() in Debian OpenSSL weak-PRNG generator module (library code)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 23,
+   "population_index": 135,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/AbstractTlsClient.java",
+   "line": 419,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "* classical share (x25519, else secp256r1) as a fallback for a server that does not; this",
+   "context": [
+    {
+     "lineno": 416,
+     "text": "         *",
+     "is_match": false
+    },
+    {
+     "lineno": 417,
+     "text": "         * A key share is sent for X25519MLKEM768 whenever it is offered, so that a server",
+     "is_match": false
+    },
+    {
+     "lineno": 418,
+     "text": "         * supporting the hybrid can settle on it without a HelloRetryRequest, together with one",
+     "is_match": false
+    },
+    {
+     "lineno": 419,
+     "text": "         * classical share (x25519, else secp256r1) as a fallback for a server that does not; this",
+     "is_match": true
+    },
+    {
+     "lineno": 420,
+     "text": "         * is the combination the major browsers send. The shares follow supported_groups order.",
+     "is_match": false
+    },
+    {
+     "lineno": 421,
+     "text": "         */",
+     "is_match": false
+    },
+    {
+     "lineno": 422,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "comment line mentioning secp256r1 (AbstractTlsClient.java javadoc-like comment)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 24,
+   "population_index": 36,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/keypair_generator.py",
+   "line": 38,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "t = hashlib.sha1(seed).digest()",
+   "context": [
+    {
+     "lineno": 35,
+     "text": "    Args:",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "      seed: the initial seed used in the PRNG.",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    \"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "    t = hashlib.sha1(seed).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 39,
+     "text": "    key = hashlib.sha1(t).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "    self.orig_key = key",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "    seed = hashlib.sha1(key).digest()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1(seed) call in library code (keypair_generator.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 25,
+   "population_index": 14,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/backends/openssl/backend.py",
+   "line": 60,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "ec.SECP256R1,",
+   "context": [
+    {
+     "lineno": 57,
+     "text": "    )",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "    _fips_ecdh_curves = (",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "        ec.SECP224R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "        ec.SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 61,
+     "text": "        ec.SECP384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "        ec.SECP521R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    )",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography backend FIPS ECDH allowed-curve tuple includes ec.SECP256R1",
+   "fp_category": null
+  },
+  {
+   "sample_no": 26,
+   "population_index": 126,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/FipsUtils.java",
+   "line": 163,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case NamedGroup.secp256r1:",
+   "context": [
+    {
+     "lineno": 160,
+     "text": "         */",
+     "is_match": false
+    },
+    {
+     "lineno": 161,
+     "text": "        switch (namedGroup)",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "        case NamedGroup.secp256r1:",
+     "is_match": true
+    },
+    {
+     "lineno": 164,
+     "text": "        case NamedGroup.secp384r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "        case NamedGroup.secp521r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "        case NamedGroup.ffdhe2048:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case NamedGroup.secp256r1 in FipsUtils (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 27,
+   "population_index": 164,
+   "repo": "nats-io/nats.java",
+   "group": "java",
+   "file": "src/main/java/io/nats/client/support/WebSocket.java",
+   "line": 133,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "sha1 = MessageDigest.getInstance(\"SHA-1\");",
+   "context": [
+    {
+     "lineno": 130,
+     "text": "        // 4. Sec-WebSocket-Accept: base64(sha1(key + \"258EAF...\"))",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "        MessageDigest sha1;",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "            sha1 = MessageDigest.getInstance(\"SHA-1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 134,
+     "text": "        } catch (NoSuchAlgorithmException ex) {",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "            throw new IllegalStateException(ex);",
+     "is_match": false
+    },
+    {
+     "lineno": 136,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable MessageDigest.getInstance(\"SHA-1\") for WebSocket accept key (nats.java)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 28,
+   "population_index": 38,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/keypair_generator.py",
+   "line": 41,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "seed = hashlib.sha1(key).digest()",
+   "context": [
+    {
+     "lineno": 38,
+     "text": "    t = hashlib.sha1(seed).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    key = hashlib.sha1(t).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "    self.orig_key = key",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "    seed = hashlib.sha1(key).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 42,
+     "text": "    self.key = key[:16]",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "    self.seed = seed[:16]",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1(key) call in keypair_generator.py",
+   "fp_category": null
+  },
+  {
+   "sample_no": 29,
+   "population_index": 137,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/AbstractTlsServer.java",
+   "line": 265,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return minimumCurveBits <= 256 ? NamedGroup.secp256r1",
+   "context": [
+    {
+     "lineno": 262,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "    protected int selectECDHDefault(int minimumCurveBits)",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "        return minimumCurveBits <= 256 ? NamedGroup.secp256r1",
+     "is_match": true
+    },
+    {
+     "lineno": 266,
+     "text": "            :  minimumCurveBits <= 384 ? NamedGroup.secp384r1",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "            :  minimumCurveBits <= 521 ? NamedGroup.secp521r1",
+     "is_match": false
+    },
+    {
+     "lineno": 268,
+     "text": "            :  -1;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java AbstractTlsServer selectECDHDefault returns NamedGroup.secp256r1 (TLS curve selection with P-256)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 30,
+   "population_index": 171,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/SignatureEc.java",
+   "line": 19,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "@Param({\"secp256r1\", \"secp384r1\", \"secp521r1\"})",
+   "context": [
+    {
+     "lineno": 16,
+     "text": "  @Param({\"SHA1\"})",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "  public String hash;",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "  @Param({\"secp256r1\", \"secp384r1\", \"secp521r1\"})",
+     "is_match": true
+    },
+    {
+     "lineno": 20,
+     "text": "  public String curve;",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "  @Param({AmazonCorrettoCryptoProvider.PROVIDER_NAME, \"BC\", \"SunEC\", BenchmarkUtils.JOSTLE_PROVIDER_NAME})",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "JMH benchmark @Param({\"secp256r1\",...}) for EC signature benchmark (real P-256 signing parameter)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 31,
+   "population_index": 105,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pgsc-test/src/main/java/org/bouncycastle/openpgp/smartcard/simulator/SimulatorOpenPGPSmartCard.java",
+   "line": 206,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "supported.add(new SupportedAlgorithms.EC(KEY_REF_DECRYPTION, ECDH, X9ObjectIdentifiers.prime256v1)); // prime256v1/secp256r1 1.2.840.10045.3.1.7",
+   "context": [
+    {
+     "lineno": 203,
+     "text": "        supported.add(new SupportedAlgorithms.RSA(KEY_REF_DECRYPTION, RSA_GENERAL, 2048));",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "        supported.add(new SupportedAlgorithms.RSA(KEY_REF_DECRYPTION, RSA_GENERAL, 3072));",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "        supported.add(new SupportedAlgorithms.RSA(KEY_REF_DECRYPTION, RSA_GENERAL, 4096));",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "        supported.add(new SupportedAlgorithms.EC(KEY_REF_DECRYPTION, ECDH, X9ObjectIdentifiers.prime256v1)); // prime256v1/secp256r1 1.2.840.10045.3.1.7",
+     "is_match": true
+    },
+    {
+     "lineno": 207,
+     "text": "        supported.add(new SupportedAlgorithms.EC(KEY_REF_DECRYPTION, ECDH, SECObjectIdentifiers.secp384r1)); // secp384r1 1.3.132.0.34",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "        supported.add(new SupportedAlgorithms.EC(KEY_REF_DECRYPTION, ECDH, SECObjectIdentifiers.secp521r1)); // secp521r1 1.3.132.0.35",
+     "is_match": false
+    },
+    {
+     "lineno": 209,
+     "text": "        supported.add(new SupportedAlgorithms.EC(KEY_REF_DECRYPTION, ECDH, SECObjectIdentifiers.secp256k1)); // secp256k1 1.3.132.0.10",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PGP smartcard simulator registers SupportedAlgorithms.EC(ECDH, prime256v1 /* secp256r1 */) — P-256 ECDH supported algorithm (match token in trailing comment on the same executable line)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 32,
+   "population_index": 47,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 259,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1_GMP196: LcgConstants = {",
+   "context": [
+    {
+     "lineno": 256,
+     "text": "    ]",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "}",
+     "is_match": false
+    },
+    {
+     "lineno": 258,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "SECP256R1_GMP196: LcgConstants = {",
+     "is_match": true
+    },
+    {
+     "lineno": 260,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "    'lcg':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data-table key SECP256R1_GMP196 (curve name in identifier; data table, no P-256 operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 33,
+   "population_index": 54,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 1447,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1_GMP40,",
+   "context": [
+    {
+     "lineno": 1444,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1445,
+     "text": "CONSTANT_FACTORY: list[LcgConstants] = [",
+     "is_match": false
+    },
+    {
+     "lineno": 1446,
+     "text": "    SECP256R1_GMP32,",
+     "is_match": false
+    },
+    {
+     "lineno": 1447,
+     "text": "    SECP256R1_GMP40,",
+     "is_match": true
+    },
+    {
+     "lineno": 1448,
+     "text": "    SECP256R1_GMP64,",
+     "is_match": false
+    },
+    {
+     "lineno": 1449,
+     "text": "    SECP256R1_GMP128,",
+     "is_match": false
+    },
+    {
+     "lineno": 1450,
+     "text": "    SECP256R1_GMP196,",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data-table identifier list entry SECP256R1_GMP40 (curve name in constant name; no P-256 operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 34,
+   "population_index": 95,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/bc/BcMlsSigner.java",
+   "line": 218,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 215,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 216,
+     "text": "        switch (sigID)",
+     "is_match": false
+    },
+    {
+     "lineno": 217,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 218,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 219,
+     "text": "            return new DSADigestSigner(new ECDSASigner(), new SHA256Digest());",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "        case ecdsa_secp521r1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 221,
+     "text": "            return new DSADigestSigner(new ECDSASigner(), new SHA512Digest());",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case ecdsa_secp256r1_sha256 constructing ECDSA signer with SHA-256 (bc-java MLS)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 35,
+   "population_index": 160,
+   "repo": "hierynomus/sshj",
+   "group": "java",
+   "file": "src/main/java/net/schmizz/sshj/transport/kex/ECDHNistP.java",
+   "line": 66,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return new ECDHNistP(\"secp256r1\", new SHA256());",
+   "context": [
+    {
+     "lineno": 63,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "        @Override",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "        public KeyExchange create() {",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "            return new ECDHNistP(\"secp256r1\", new SHA256());",
+     "is_match": true
+    },
+    {
+     "lineno": 67,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "        @Override",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable new ECDHNistP(\"secp256r1\", ...) — P-256 ECDH key exchange instantiation (sshj)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 36,
+   "population_index": 80,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/math/ec/custom/sec/SecP256R1Curve.java",
+   "line": 20,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "private static final ECFieldElement[] SECP256R1_AFFINE_ZS = new ECFieldElement[] { new SecP256R1FieldElement(ECConstants.ONE) };",
+   "context": [
+    {
+     "lineno": 17,
+     "text": "    public static final BigInteger q = SecP256R1FieldElement.Q;",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    private static final int SECP256R1_DEFAULT_COORDS = COORD_JACOBIAN;",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    private static final ECFieldElement[] SECP256R1_AFFINE_ZS = new ECFieldElement[] { new SecP256R1FieldElement(ECConstants.ONE) }; ",
+     "is_match": true
+    },
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "    protected SecP256R1Point infinity;",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SecP256R1Curve: static P-256 curve constant construction (curve implementation)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 37,
+   "population_index": 5,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/AES.py",
+   "line": 90,
+   "rule_id": "QMIG-R03",
+   "algorithm": "AES-128-CBC",
+   "snippet": "cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+   "context": [
+    {
+     "lineno": 87,
+     "text": "            if not pu.cryptography_old_api():",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "            else:",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+     "is_match": true
+    },
+    {
+     "lineno": 91,
+     "text": "            ",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "            encryptor = cipher.encryptor()",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "            ciphertext = encryptor.update(plaintext) + encryptor.finalize()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable Cipher(algorithms.AES, modes.CBC) construction (Reticulum AES.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 38,
+   "population_index": 74,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/ec/CustomNamedCurves.java",
+   "line": 838,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "defineCurveWithOID(\"secp256r1\", SECObjectIdentifiers.secp256r1, secp256r1);",
+   "context": [
+    {
+     "lineno": 835,
+     "text": "        defineCurveWithOID(\"secp224k1\", SECObjectIdentifiers.secp224k1, secp224k1);",
+     "is_match": false
+    },
+    {
+     "lineno": 836,
+     "text": "        defineCurveWithOID(\"secp224r1\", SECObjectIdentifiers.secp224r1, secp224r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 837,
+     "text": "        defineCurveWithOID(\"secp256k1\", SECObjectIdentifiers.secp256k1, secp256k1);",
+     "is_match": false
+    },
+    {
+     "lineno": 838,
+     "text": "        defineCurveWithOID(\"secp256r1\", SECObjectIdentifiers.secp256r1, secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 839,
+     "text": "        defineCurveWithOID(\"secp384r1\", SECObjectIdentifiers.secp384r1, secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 840,
+     "text": "        defineCurveWithOID(\"secp521r1\", SECObjectIdentifiers.secp521r1, secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 841,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java CustomNamedCurves: defineCurveWithOID(\"secp256r1\", OID, holder) registry entry",
+   "fp_category": null
+  },
+  {
+   "sample_no": 39,
+   "population_index": 142,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/NamedGroup.java",
+   "line": 239,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case secp256r1:",
+   "context": [
+    {
+     "lineno": 236,
+     "text": "        case GC256C:",
+     "is_match": false
+    },
+    {
+     "lineno": 237,
+     "text": "        case GC256D:",
+     "is_match": false
+    },
+    {
+     "lineno": 238,
+     "text": "        case secp256k1:",
+     "is_match": false
+    },
+    {
+     "lineno": 239,
+     "text": "        case secp256r1:",
+     "is_match": true
+    },
+    {
+     "lineno": 240,
+     "text": "            return 256;",
+     "is_match": false
+    },
+    {
+     "lineno": 241,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 242,
+     "text": "        case sect283k1:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case secp256r1 returning 256 in NamedGroup bit-size helper (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 40,
+   "population_index": 50,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 300,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 297,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 298,
+     "text": "SECP256R1_GMP200: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 299,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 300,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 301,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 302,
+     "text": "        LcgName.GMP,",
+     "is_match": false
+    },
+    {
+     "lineno": 303,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 41,
+   "population_index": 12,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/backends/openssl/backend.py",
+   "line": 64,
+   "rule_id": "QMIG-R01",
+   "algorithm": "RSA-2048",
+   "snippet": "_fips_rsa_min_key_size = 2048",
+   "context": [
+    {
+     "lineno": 61,
+     "text": "        ec.SECP384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "        ec.SECP521R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    )",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    _fips_rsa_min_key_size = 2048",
+     "is_match": true
+    },
+    {
+     "lineno": 65,
+     "text": "    _fips_rsa_min_public_exponent = 65537",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    _fips_dsa_min_modulus = 1 << 2048",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "    _fips_dh_min_key_size = 2048",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "FIPS minimum RSA key-size policy constant (_fips_rsa_min_key_size = 2048), not an RSA-2048 key generation/operation",
+   "fp_category": "rule_false_match"
+  },
+  {
+   "sample_no": 42,
+   "population_index": 168,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/EcUtilsBenchmark.java",
+   "line": 33,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));",
+   "context": [
+    {
+     "lineno": 30,
+     "text": "    accpPrivateKey = keyPair.getPrivate();",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    kpg = KeyPairGenerator.getInstance(\"EC\", new BouncyCastleProvider());",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "    kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));",
+     "is_match": true
+    },
+    {
+     "lineno": 34,
+     "text": "    keyPair = kpg.generateKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "    bcPrivateKey = keyPair.getPrivate();",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "  }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable KeyPairGenerator.initialize(new ECGenParameterSpec(\"secp256r1\")) in benchmark harness (real P-256 keygen)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 43,
+   "population_index": 93,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/bc/BcMlsSigner.java",
+   "line": 168,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 165,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "        switch (sigID)",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 169,
+     "text": "        case ecdsa_secp521r1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "        case ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "            ECPoint G = domainParams.getCurve().decodePoint(pub);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case ecdsa_secp256r1_sha256 in BcMlsSigner (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 44,
+   "population_index": 71,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/sec/SECObjectIdentifiers.java",
+   "line": 88,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "static final ASN1ObjectIdentifier secp256r1 = X9ObjectIdentifiers.prime256v1;",
+   "context": [
+    {
+     "lineno": 85,
+     "text": "    /**  secp192r1 OID: 1.3.132.0.prime192v1 */",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "    static final ASN1ObjectIdentifier secp192r1 = X9ObjectIdentifiers.prime192v1;",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "    /**  secp256r1 OID: 1.3.132.0.prime256v1 */",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "    static final ASN1ObjectIdentifier secp256r1 = X9ObjectIdentifiers.prime256v1;",
+     "is_match": true
+    },
+    {
+     "lineno": 89,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "    static final ASN1ObjectIdentifier secg_scheme = certicom.branch(\"1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SECObjectIdentifiers: secp256r1 OID constant definition (X9ObjectIdentifiers.prime256v1)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 45,
+   "population_index": 72,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/ec/CustomNamedCurves.java",
+   "line": 338,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "* secp256r1",
+   "context": [
+    {
+     "lineno": 335,
+     "text": "    };",
+     "is_match": false
+    },
+    {
+     "lineno": 336,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "    /*",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "     * secp256r1",
+     "is_match": true
+    },
+    {
+     "lineno": 339,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 340,
+     "text": "    static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+     "is_match": false
+    },
+    {
+     "lineno": 341,
+     "text": "    {",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "comment line '* secp256r1' (CustomNamedCurves.java)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 46,
+   "population_index": 165,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/AesKwp.java",
+   "line": 24,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "private static final String CURVE = \"secp256r1\";",
+   "context": [
+    {
+     "lineno": 21,
+     "text": "public class AesKwp {",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "  private static final int GENERIC_KEY_SIZE = 1024;",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "  private static final int RSA_BITS = 2048;",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "  private static final String CURVE = \"secp256r1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 25,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "  @Param({\"128\"})",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "  public int kekBits;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "corretto benchmark constant CURVE = \"secp256r1\" used for EC key wrap/gen benchmark (real P-256 use)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 47,
+   "population_index": 13,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/backends/openssl/backend.py",
+   "line": 67,
+   "rule_id": "QMIG-R01",
+   "algorithm": "RSA-2048",
+   "snippet": "_fips_dh_min_key_size = 2048",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "    _fips_rsa_min_key_size = 2048",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "    _fips_rsa_min_public_exponent = 65537",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    _fips_dsa_min_modulus = 1 << 2048",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "    _fips_dh_min_key_size = 2048",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "    _fips_dh_min_modulus = 1 << _fips_dh_min_key_size",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "    def __init__(self) -> None:",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "false rule match: _fips_dh_min_key_size = 2048 is DH min key size (FIPS policy constant), not RSA-2048",
+   "fp_category": "rule_false_match"
+  },
+  {
+   "sample_no": 48,
+   "population_index": 166,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "benchmarks/lib/src/jmh/java/com/amazon/corretto/crypto/provider/benchmarks/AesKwp.java",
+   "line": 74,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "// SunJCE seems to have somewhat spotty impls. for secp256r1. if not",
+   "context": [
+    {
+     "lineno": 71,
+     "text": "    wrapper.init(Cipher.WRAP_MODE, kek);",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "    wrappedRsaKey = wrapper.wrap(unwrappedRsaKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "    // SunJCE seems to have somewhat spotty impls. for secp256r1. if not",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "    // found, set to null so the relevant EC benchmarks are skipped without",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    // interfering with the others.",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "    try {",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "comment line mentioning secp256r1 (corretto AesKwp benchmark)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 49,
+   "population_index": 60,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/rsa_single_checks.py",
+   "line": 206,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "n_hash = hashlib.sha1(n_str.encode(\"utf-8\")).hexdigest()[20:]",
+   "context": [
+    {
+     "lineno": 203,
+     "text": "      n = gmpy.mpz(util.Bytes2Int(key.rsa_info.n))",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "      keytype = \"RSA-%d\" % gmpy.bit_length(n)",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "      n_str = \"Modulus=%X\\n\" % n",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "      n_hash = hashlib.sha1(n_str.encode(\"utf-8\")).hexdigest()[20:]",
+     "is_match": true
+    },
+    {
+     "lineno": 207,
+     "text": "      keystr = \"%s:%s\" % (keytype, n_hash)",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "      if keystr in self._weak_keylist:",
+     "is_match": false
+    },
+    {
+     "lineno": 209,
+     "text": "        logging.warning(\"OpensslDenylist check failed!\\n%s\", key.rsa_info)",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1(n_str...) to compute OpenSSL denylist key hash (rsa_single_checks.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 50,
+   "population_index": 145,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/NamedGroup.java",
+   "line": 372,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case secp256r1:",
+   "context": [
+    {
+     "lineno": 369,
+     "text": "        switch (namedGroup)",
+     "is_match": false
+    },
+    {
+     "lineno": 370,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 371,
+     "text": "        case curveSM2:",
+     "is_match": false
+    },
+    {
+     "lineno": 372,
+     "text": "        case secp256r1:",
+     "is_match": true
+    },
+    {
+     "lineno": 373,
+     "text": "            return 65;",
+     "is_match": false
+    },
+    {
+     "lineno": 374,
+     "text": "        case secp384r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 375,
+     "text": "            return 97;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case secp256r1 returning 65 in NamedGroup encoding-size helper (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 51,
+   "population_index": 11,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/_oid.py",
+   "line": 158,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SignatureAlgorithmOID.DSA_WITH_SHA1: hashes.SHA1(),",
+   "context": [
+    {
+     "lineno": 155,
+     "text": "    SignatureAlgorithmOID.ECDSA_WITH_SHA3_256: hashes.SHA3_256(),",
+     "is_match": false
+    },
+    {
+     "lineno": 156,
+     "text": "    SignatureAlgorithmOID.ECDSA_WITH_SHA3_384: hashes.SHA3_384(),",
+     "is_match": false
+    },
+    {
+     "lineno": 157,
+     "text": "    SignatureAlgorithmOID.ECDSA_WITH_SHA3_512: hashes.SHA3_512(),",
+     "is_match": false
+    },
+    {
+     "lineno": 158,
+     "text": "    SignatureAlgorithmOID.DSA_WITH_SHA1: hashes.SHA1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 159,
+     "text": "    SignatureAlgorithmOID.DSA_WITH_SHA224: hashes.SHA224(),",
+     "is_match": false
+    },
+    {
+     "lineno": 160,
+     "text": "    SignatureAlgorithmOID.DSA_WITH_SHA256: hashes.SHA256(),",
+     "is_match": false
+    },
+    {
+     "lineno": 161,
+     "text": "    SignatureAlgorithmOID.ED25519: None,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable _SIG_OIDS_TO_HASH map instantiating hashes.SHA1() for DSA_WITH_SHA1 (pyca/cryptography)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 52,
+   "population_index": 119,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/jcajce/JceITSPublicEncryptionKey.java",
+   "line": 90,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+   "context": [
+    {
+     "lineno": 87,
+     "text": "        ASN1ObjectIdentifier curveID = ASN1ObjectIdentifier.getInstance(",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "            SubjectPublicKeyInfo.getInstance(key.getEncoded()).getAlgorithm().getParameters());",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "        if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+     "is_match": true
+    },
+    {
+     "lineno": 91,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "            return new PublicEncryptionKey(",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "                SymmAlgorithm.aes128Ccm,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable curveID.equals(SECObjectIdentifiers.secp256r1) branch mapping to eciesNistP256 (bc-java ITS encryption key)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 53,
+   "population_index": 67,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/sec/SECNamedCurves.java",
+   "line": 449,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "* secp256r1",
+   "context": [
+    {
+     "lineno": 446,
+     "text": "    };",
+     "is_match": false
+    },
+    {
+     "lineno": 447,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 448,
+     "text": "    /*",
+     "is_match": false
+    },
+    {
+     "lineno": 449,
+     "text": "     * secp256r1",
+     "is_match": true
+    },
+    {
+     "lineno": 450,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 451,
+     "text": "    static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+     "is_match": false
+    },
+    {
+     "lineno": 452,
+     "text": "    {",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "comment line '* secp256r1' (SECNamedCurves.java)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 54,
+   "population_index": 107,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pgsc-yubikit/src/main/java/org/bouncycastle/openpgp/smartcard/yubikey/YubikeyOpenPGPSmartCardBackend.java",
+   "line": 259,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return OpenPgpCurve.SECP256R1;",
+   "context": [
+    {
+     "lineno": 256,
+     "text": "        // Again, since OpenPgpCurve members are private or package-private, we need to manually map known entries.",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "        if (oid.equals(X9ObjectIdentifiers.prime256v1) || oid.equals(SECObjectIdentifiers.secp256r1))",
+     "is_match": false
+    },
+    {
+     "lineno": 258,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "            return OpenPgpCurve.SECP256R1;",
+     "is_match": true
+    },
+    {
+     "lineno": 260,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "        if (oid.equals(SECObjectIdentifiers.secp384r1))",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "        {",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable return OpenPgpCurve.SECP256R1 in OID->curve mapping (bc-java Yubikey OpenPGP backend)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 55,
+   "population_index": 23,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/serialization/ssh.py",
+   "line": 1055,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "_ECDSA_NISTP256: _SSHFormatECDSA(b\"nistp256\", ec.SECP256R1()),",
+   "context": [
+    {
+     "lineno": 1052,
+     "text": "    _SSH_RSA: _SSHFormatRSA(),",
+     "is_match": false
+    },
+    {
+     "lineno": 1053,
+     "text": "    _SSH_DSA: _SSHFormatDSA(),",
+     "is_match": false
+    },
+    {
+     "lineno": 1054,
+     "text": "    _SSH_ED25519: _SSHFormatEd25519(),",
+     "is_match": false
+    },
+    {
+     "lineno": 1055,
+     "text": "    _ECDSA_NISTP256: _SSHFormatECDSA(b\"nistp256\", ec.SECP256R1()),",
+     "is_match": true
+    },
+    {
+     "lineno": 1056,
+     "text": "    _ECDSA_NISTP384: _SSHFormatECDSA(b\"nistp384\", ec.SECP384R1()),",
+     "is_match": false
+    },
+    {
+     "lineno": 1057,
+     "text": "    _ECDSA_NISTP521: _SSHFormatECDSA(b\"nistp521\", ec.SECP521R1()),",
+     "is_match": false
+    },
+    {
+     "lineno": 1058,
+     "text": "    _SSH_MLDSA44_ED25519: _SSHFormatMLDSA44Ed25519(),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography ssh.py: _SSHFormatECDSA(b\"nistp256\", ec.SECP256R1()) instantiates P-256 curve object (executable)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 56,
+   "population_index": 28,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/data/debian_openssl_generator.py",
+   "line": 104,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "h = hashlib.sha1()",
+   "context": [
+    {
+     "lineno": 101,
+     "text": "      j = num - i",
+     "is_match": false
+    },
+    {
+     "lineno": 102,
+     "text": "      if j > _MD_DIGEST_LENGTH:",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "        j = _MD_DIGEST_LENGTH",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "      h = hashlib.sha1()",
+     "is_match": true
+    },
+    {
+     "lineno": 105,
+     "text": "      h.update(local_md)",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "      k = (st_idx + j) - _STATE_SIZE",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "      if k > 0:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1() in Debian OpenSSL weak-PRNG generator module",
+   "fp_category": null
+  },
+  {
+   "sample_no": 57,
+   "population_index": 58,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 1451,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1_GMP200,",
+   "context": [
+    {
+     "lineno": 1448,
+     "text": "    SECP256R1_GMP64,",
+     "is_match": false
+    },
+    {
+     "lineno": 1449,
+     "text": "    SECP256R1_GMP128,",
+     "is_match": false
+    },
+    {
+     "lineno": 1450,
+     "text": "    SECP256R1_GMP196,",
+     "is_match": false
+    },
+    {
+     "lineno": 1451,
+     "text": "    SECP256R1_GMP200,",
+     "is_match": true
+    },
+    {
+     "lineno": 1452,
+     "text": "    SECP384R1_GMP32,",
+     "is_match": false
+    },
+    {
+     "lineno": 1453,
+     "text": "    SECP384R1_GMP40,",
+     "is_match": false
+    },
+    {
+     "lineno": 1454,
+     "text": "    SECP384R1_GMP56,",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data-table identifier list entry SECP256R1_GMP200 (curve name in constant name)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 58,
+   "population_index": 29,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/data/debian_openssl_generator.py",
+   "line": 184,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "h = hashlib.sha1()",
+   "context": [
+    {
+     "lineno": 181,
+     "text": "    while rem > 0:",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "      j = 10 if rem >= 10 else rem",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "      rem -= j",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "      h = hashlib.sha1()",
+     "is_match": true
+    },
+    {
+     "lineno": 185,
+     "text": "      if first and self.pid != 0:",
+     "is_match": false
+    },
+    {
+     "lineno": 186,
+     "text": "        h.update(self.pack_pid)",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "      first = False",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1() in Debian OpenSSL weak-PRNG generator module",
+   "fp_category": null
+  },
+  {
+   "sample_no": 59,
+   "population_index": 6,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/AES.py",
+   "line": 105,
+   "rule_id": "QMIG-R03",
+   "algorithm": "AES-128-CBC",
+   "snippet": "cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+   "context": [
+    {
+     "lineno": 102,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "        elif cp.PROVIDER == cp.PROVIDER_PYCA:",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "            if not pu.cryptography_old_api():",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+     "is_match": true
+    },
+    {
+     "lineno": 106,
+     "text": "            else:",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable Cipher(algorithms.AES, modes.CBC) construction (Reticulum AES.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 60,
+   "population_index": 162,
+   "repo": "hierynomus/sshj",
+   "group": "java",
+   "file": "src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyPairParser.java",
+   "line": 147,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "ecdsaCurve = ECDSACurve.SECP256R1;",
+   "context": [
+    {
+     "lineno": 144,
+     "text": "        final ECDSACurve ecdsaCurve;",
+     "is_match": false
+    },
+    {
+     "lineno": 145,
+     "text": "        switch (keyType) {",
+     "is_match": false
+    },
+    {
+     "lineno": 146,
+     "text": "            case ECDSA256:",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "                ecdsaCurve = ECDSACurve.SECP256R1;",
+     "is_match": true
+    },
+    {
+     "lineno": 148,
+     "text": "                break;",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "            case ECDSA384:",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "                ecdsaCurve = ECDSACurve.SECP384R1;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable ecdsaCurve = ECDSACurve.SECP256R1 in PuTTY key parser (curve selection for P-256 EC key)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 61,
+   "population_index": 118,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/jcajce/JceETSIKeyWrapper.java",
+   "line": 67,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "                .setT(Arrays.copyOfRange(wrappedKey, size + secretKey.length, wrappedKey.length))",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "                .createEciesP256EncryptedKey();",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "            if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "            {",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "                return EncryptedDataEncryptionKey.eciesNistP256(key);",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "            }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable curveID.equals(secp256r1) branch mapping to eciesNistP256 (bc-java ITS key wrapper)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 62,
+   "population_index": 128,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/NamedGroupInfo.java",
+   "line": 59,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "secp256r1(NamedGroup.secp256r1, \"EC\"),",
+   "context": [
+    {
+     "lineno": 56,
+     "text": "        secp224k1(NamedGroup.secp224k1, \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "        secp224r1(NamedGroup.secp224r1, \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "        secp256k1(NamedGroup.secp256k1, \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "        secp256r1(NamedGroup.secp256r1, \"EC\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 60,
+     "text": "        secp384r1(NamedGroup.secp384r1, \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "        secp521r1(NamedGroup.secp521r1, \"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java NamedGroupInfo enum entry secp256r1(NamedGroup.secp256r1, \"EC\") (functional named-group registry)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 63,
+   "population_index": 106,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pgsc-yubikit/src/main/java/org/bouncycastle/openpgp/smartcard/yubikey/YubikeyOpenPGPSmartCardBackend.java",
+   "line": 257,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if (oid.equals(X9ObjectIdentifiers.prime256v1) || oid.equals(SECObjectIdentifiers.secp256r1))",
+   "context": [
+    {
+     "lineno": 254,
+     "text": "    OpenPgpCurve curveFromOID(ASN1ObjectIdentifier oid)",
+     "is_match": false
+    },
+    {
+     "lineno": 255,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 256,
+     "text": "        // Again, since OpenPgpCurve members are private or package-private, we need to manually map known entries.",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "        if (oid.equals(X9ObjectIdentifiers.prime256v1) || oid.equals(SECObjectIdentifiers.secp256r1))",
+     "is_match": true
+    },
+    {
+     "lineno": 258,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "            return OpenPgpCurve.SECP256R1;",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable OID check secp256r1 in OpenPGP curve mapping (bc-java Yubikey backend)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 64,
+   "population_index": 85,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/MlsCipherSuite.java",
+   "line": 106,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final MlsCipherSuite BCMLS_128_MLKEM768P256_AES256GCM_SHA384_P256 = new MlsCipherSuite(MLS_128_MLKEM768P256_AES256GCM_SHA384_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new ",
+   "context": [
+    {
+     "lineno": 103,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 = new MlsCipherSuite(MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519, new BcMlsSigner(MlsSigner.ed25519), new BcMlsKdf(new SHA256Digest()), new BcMlsAead(HPKE.aead_AES_GCM128), new HPKE(HPKE.mode_base, HPKE.kem_MLKEM768_X25519, HPKE.kdf_HKDF_SHA256, HPKE.aead_AES_GCM128));",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519 = new MlsCipherSuite(MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519, new BcMlsSigner(MlsSigner.ed25519), new BcMlsKdf(new SHA384Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_MLKEM768_X25519, HPKE.kdf_HKDF_SHA384, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768P256_AES128GCM_SHA256_P256 = new MlsCipherSuite(MLS_128_MLKEM768P256_AES128GCM_SHA256_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new BcMlsKdf(new SHA256Digest()), new BcMlsAead(HPKE.aead_AES_GCM128), new HPKE(HPKE.mode_base, HPKE.kem_MLKEM768_P256, HPKE.kdf_HKDF_SHA256, HPKE.aead_AES_GCM128));",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768P256_AES256GCM_SHA384_P256 = new MlsCipherSuite(MLS_128_MLKEM768P256_AES256GCM_SHA384_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new BcMlsKdf(new SHA384Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_MLKEM768_P256, HPKE.kdf_HKDF_SHA384, HPKE.aead_AES_GCM256));",
+     "is_match": true
+    },
+    {
+     "lineno": 107,
+     "text": "    public static final MlsCipherSuite BCMLS_192_MLKEM1024P384_AES256GCM_SHA384_P384 = new MlsCipherSuite(MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384, new BcMlsSigner(MlsSigner.ecdsa_secp384r1_sha384), new BcMlsKdf(new SHA384Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_MLKEM1024_P384, HPKE.kdf_HKDF_SHA384, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768_AES256GCM_SHA384_Ed25519 = new MlsCipherSuite(MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519, new BcMlsSigner(MlsSigner.ed25519), new BcMlsKdf(new SHA384Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_ML_KEM_768, HPKE.kdf_HKDF_SHA384, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "    public static final MlsCipherSuite BCMLS_128_MLKEM768_AES256GCM_SHA384_P256 = new MlsCipherSuite(MLS_128_MLKEM768_AES256GCM_SHA384_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new BcMlsKdf(new SHA384Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_ML_KEM_768, HPKE.kdf_HKDF_SHA384, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "MLS cipher-suite constant constructing BcMlsSigner(ecdsa_secp256r1_sha256) (P-256 ECDSA signer)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 65,
+   "population_index": 161,
+   "repo": "hierynomus/sshj",
+   "group": "java",
+   "file": "src/main/java/net/schmizz/sshj/userauth/keyprovider/Pkcs8KeyPairParser.java",
+   "line": 409,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1(\"1.2.840.10045.3.1.7\", ECDSACurve.SECP256R1),",
+   "context": [
+    {
+     "lineno": 406,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 407,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 408,
+     "text": "    private enum ECNamedCurveObjectIdentifier {",
+     "is_match": false
+    },
+    {
+     "lineno": 409,
+     "text": "        SECP256R1(\"1.2.840.10045.3.1.7\", ECDSACurve.SECP256R1),",
+     "is_match": true
+    },
+    {
+     "lineno": 410,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 411,
+     "text": "        SECP384R1(\"1.3.132.0.34\", ECDSACurve.SECP384R1),",
+     "is_match": false
+    },
+    {
+     "lineno": 412,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PKCS#8 parser: enum entry mapping curve OID to P-256 ECDSACurve (functional curve definition in key parsing)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 66,
+   "population_index": 97,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/bc/BcMlsSigner.java",
+   "line": 278,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case ecdsa_secp256r1_sha256:",
+   "context": [
+    {
+     "lineno": 275,
+     "text": "        byte[] signContentBytes = MLSOutputStream.encode(signContent);",
+     "is_match": false
+    },
+    {
+     "lineno": 276,
+     "text": "        switch (sigID)",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "        case ecdsa_secp256r1_sha256:",
+     "is_match": true
+    },
+    {
+     "lineno": 279,
+     "text": "        case ecdsa_secp521r1_sha512:",
+     "is_match": false
+    },
+    {
+     "lineno": 280,
+     "text": "        case ecdsa_secp384r1_sha384:",
+     "is_match": false
+    },
+    {
+     "lineno": 281,
+     "text": "            ECPoint G = domainParams.getCurve().decodePoint(pub);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case ecdsa_secp256r1_sha256 in BcMlsSigner (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 67,
+   "population_index": 19,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/asymmetric/ec.py",
+   "line": 296,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"prime256v1\": SECP256R1(),",
+   "context": [
+    {
+     "lineno": 293,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 294,
+     "text": "_CURVE_TYPES: dict[str, EllipticCurve] = {",
+     "is_match": false
+    },
+    {
+     "lineno": 295,
+     "text": "    \"prime192v1\": SECP192R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 296,
+     "text": "    \"prime256v1\": SECP256R1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 297,
+     "text": "    \"secp192r1\": SECP192R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 298,
+     "text": "    \"secp224r1\": SECP224R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 299,
+     "text": "    \"secp256r1\": SECP256R1(),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography ec.py: _CURVE_TYPES map instantiates SECP256R1() for \"prime256v1\" (executable curve object)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 68,
+   "population_index": 59,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 1462,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1_JAVA_UTIL_RANDOM,",
+   "context": [
+    {
+     "lineno": 1459,
+     "text": "    SECP384R1_GMP196,",
+     "is_match": false
+    },
+    {
+     "lineno": 1460,
+     "text": "    SECP384R1_GMP200,",
+     "is_match": false
+    },
+    {
+     "lineno": 1461,
+     "text": "    SECP384R1_GMP256,",
+     "is_match": false
+    },
+    {
+     "lineno": 1462,
+     "text": "    SECP256R1_JAVA_UTIL_RANDOM,",
+     "is_match": true
+    },
+    {
+     "lineno": 1463,
+     "text": "    SECP256K1_JAVA_UTIL_RANDOM,",
+     "is_match": false
+    },
+    {
+     "lineno": 1464,
+     "text": "    SECP384R1_JAVA_UTIL_RANDOM,",
+     "is_match": false
+    },
+    {
+     "lineno": 1465,
+     "text": "]",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data-table identifier list entry SECP256R1_JAVA_UTIL_RANDOM (curve name in constant name)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 69,
+   "population_index": 46,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 222,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 219,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "SECP256R1_GMP128: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 221,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 222,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 223,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 224,
+     "text": "        LcgName.GMP,",
+     "is_match": false
+    },
+    {
+     "lineno": 225,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 70,
+   "population_index": 125,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/asymmetric/compositesignatures/KeyFactorySpi.java",
+   "line": 68,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "private static final AlgorithmIdentifier ecDsaP256 = createECAlgID(SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 65,
+     "text": "    //    private static final AlgorithmIdentifier falcon512Identifier = new AlgorithmIdentifier(BCObjectIdentifiers.falcon_512);",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    private static final AlgorithmIdentifier ed25519 = new AlgorithmIdentifier(EdECObjectIdentifiers.id_Ed25519);",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "    private static final AlgorithmIdentifier ed448 = new AlgorithmIdentifier(EdECObjectIdentifiers.id_Ed448);",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "    private static final AlgorithmIdentifier ecDsaP256 = createECAlgID(SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 69,
+     "text": "    private static final AlgorithmIdentifier ecDsaP384 = createECAlgID(SECObjectIdentifiers.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "    private static final AlgorithmIdentifier ecDsaP521 = createECAlgID(SECObjectIdentifiers.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 71,
+     "text": "    private static final AlgorithmIdentifier ecDsaBrainpoolP256r1 = createECAlgID(TeleTrusTObjectIdentifiers.brainpoolP256r1);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable createECAlgID(SECObjectIdentifiers.secp256r1) — P-256 AlgorithmIdentifier for composite signatures (bc-java)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 71,
+   "population_index": 44,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 175,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 172,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 173,
+     "text": "SECP256R1_GMP64: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 174,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 176,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 177,
+     "text": "        LcgName.GMP,",
+     "is_match": false
+    },
+    {
+     "lineno": 178,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 72,
+   "population_index": 139,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/NamedGroup.java",
+   "line": 39,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final int secp256r1 = 23;",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "    public static final int secp224k1 = 20;",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    public static final int secp224r1 = 21;",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "    public static final int secp256k1 = 22;",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    public static final int secp256r1 = 23;",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "    public static final int secp384r1 = 24;",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "    public static final int secp521r1 = 25;",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "    ",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java NamedGroup: public static final int secp256r1 = 23 (functional TLS named-group code constant)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 73,
+   "population_index": 22,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/serialization/ssh.py",
+   "line": 152,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"secp256r1\": _ECDSA_NISTP256,",
+   "context": [
+    {
+     "lineno": 149,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "# map local curve name to key type",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "_ECDSA_KEY_TYPE = {",
+     "is_match": false
+    },
+    {
+     "lineno": 152,
+     "text": "    \"secp256r1\": _ECDSA_NISTP256,",
+     "is_match": true
+    },
+    {
+     "lineno": 153,
+     "text": "    \"secp384r1\": _ECDSA_NISTP384,",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "    \"secp521r1\": _ECDSA_NISTP521,",
+     "is_match": false
+    },
+    {
+     "lineno": 155,
+     "text": "}",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography ssh.py: _ECDSA_KEY_TYPE map entry \"secp256r1\" -> _ECDSA_NISTP256 (functional key-type mapping)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 74,
+   "population_index": 130,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/jsse/provider/ProvX509KeyManager.java",
+   "line": 184,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "addECFilter13(filters, NamedGroup.secp256r1);",
+   "context": [
+    {
+     "lineno": 181,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "        addECFilter13(filters, NamedGroup.curveSM2);",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "        addECFilter13(filters, NamedGroup.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 185,
+     "text": "        addECFilter13(filters, NamedGroup.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 186,
+     "text": "        addECFilter13(filters, NamedGroup.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable addECFilter13(filters, NamedGroup.secp256r1) in X509 key manager (TLS P-256 filter)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 75,
+   "population_index": 35,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/ecdsa_sig_checks.py",
+   "line": 141,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "# Currently we have enough results only for secp256r1.",
+   "context": [
+    {
+     "lineno": 138,
+     "text": "          # truncated LCGs and large size to catch unknown bugs, biases, subset",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "          # sums etc.",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "          # TODO(bleichen): The sizes probably also depend on the curve.",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "          # Currently we have enough results only for secp256r1.",
+     "is_match": true
+    },
+    {
+     "lineno": 142,
+     "text": "          for size in (24, 48, 120):",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "            for i in range(0, len(a), size):",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "              guesses.update(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "comment line mentioning secp256r1 (ecdsa_sig_checks.py)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 76,
+   "population_index": 37,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/keypair_generator.py",
+   "line": 39,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "key = hashlib.sha1(t).digest()",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "      seed: the initial seed used in the PRNG.",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    \"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "    t = hashlib.sha1(seed).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    key = hashlib.sha1(t).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "    self.orig_key = key",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "    seed = hashlib.sha1(key).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "    self.key = key[:16]",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1(t) call in keypair_generator.py",
+   "fp_category": null
+  },
+  {
+   "sample_no": 77,
+   "population_index": 73,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/ec/CustomNamedCurves.java",
+   "line": 340,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+   "context": [
+    {
+     "lineno": 337,
+     "text": "    /*",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "     * secp256r1",
+     "is_match": false
+    },
+    {
+     "lineno": 339,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 340,
+     "text": "    static X9ECParametersHolder secp256r1 = new X9ECParametersHolder()",
+     "is_match": true
+    },
+    {
+     "lineno": 341,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 342,
+     "text": "        protected ECCurve createCurve()",
+     "is_match": false
+    },
+    {
+     "lineno": 343,
+     "text": "        {",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java CustomNamedCurves: static P-256 curve parameter holder definition (curve implementation)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 78,
+   "population_index": 34,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/ec_util.py",
+   "line": 1093,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "name=\"secp256r1\",",
+   "context": [
+    {
+     "lineno": 1090,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1091,
+     "text": "CURVE_FACTORY = {",
+     "is_match": false
+    },
+    {
+     "lineno": 1092,
+     "text": "    paranoid_pb2.CurveType.CURVE_SECP256R1: EcCurve(",
+     "is_match": false
+    },
+    {
+     "lineno": 1093,
+     "text": "        name=\"secp256r1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1094,
+     "text": "        mod=2**256 - 2**224 + 2**192 + 2**96 - 1,",
+     "is_match": false
+    },
+    {
+     "lineno": 1095,
+     "text": "        a=-3,",
+     "is_match": false
+    },
+    {
+     "lineno": 1096,
+     "text": "        b=int(",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "paranoid_crypto ec_util: EcCurve(name=\"secp256r1\", mod=..., a=-3...) — P-256 curve parameter definition",
+   "fp_category": null
+  },
+  {
+   "sample_no": 79,
+   "population_index": 21,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/asymmetric/ec.py",
+   "line": 369,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "EllipticCurveOID.SECP256R1: SECP256R1,",
+   "context": [
+    {
+     "lineno": 366,
+     "text": "    EllipticCurveOID.SECP192R1: SECP192R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 367,
+     "text": "    EllipticCurveOID.SECP224R1: SECP224R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "    EllipticCurveOID.SECP256K1: SECP256K1,",
+     "is_match": false
+    },
+    {
+     "lineno": 369,
+     "text": "    EllipticCurveOID.SECP256R1: SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 370,
+     "text": "    EllipticCurveOID.SECP384R1: SECP384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 371,
+     "text": "    EllipticCurveOID.SECP521R1: SECP521R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 372,
+     "text": "    EllipticCurveOID.BRAINPOOLP224R1: BrainpoolP224R1,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "pyca/cryptography ec.py: EllipticCurveOID.SECP256R1 -> SECP256R1 class map (functional curve registry)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 80,
+   "population_index": 155,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "util/src/main/java/org/bouncycastle/cbor/c509/C509PublicKeyAlgorithm.java",
+   "line": 30,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final int EC_SECP256R1 = 1;",
+   "context": [
+    {
+     "lineno": 27,
+     "text": "    /** rsaEncryption (1.2.840.113549.1.1.1); subjectPublicKey encoded as in Section 3.2.1. */",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    public static final int RSA = 0;",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    /** id-ecPublicKey (1.2.840.10045.2.1) on secp256r1; subjectPublicKey encoded as in Section 3.2.1. */",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    public static final int EC_SECP256R1 = 1;",
+     "is_match": true
+    },
+    {
+     "lineno": 31,
+     "text": "    /** id-ecPublicKey (1.2.840.10045.2.1) on secp384r1. */",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    public static final int EC_SECP384R1 = 2;",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "    /** id-ecPublicKey (1.2.840.10045.2.1) on secp521r1. */",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java C509PublicKeyAlgorithm: public static final int EC_SECP256R1 = 1 (functional algorithm identifier constant)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 81,
+   "population_index": 110,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/bc/BcITSPublicEncryptionKey.java",
+   "line": 81,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "curveID = SECObjectIdentifiers.secp256r1;",
+   "context": [
+    {
+     "lineno": 78,
+     "text": "        switch (baseKey.getChoice())",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "        case BasePublicEncryptionKey.eciesNistP256:",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "            curveID = SECObjectIdentifiers.secp256r1;",
+     "is_match": true
+    },
+    {
+     "lineno": 82,
+     "text": "            params = NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "            break;",
+     "is_match": false
+    },
+    {
+     "lineno": 84,
+     "text": "        case BasePublicEncryptionKey.eciesBrainpoolP256r1:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable curveID = SECObjectIdentifiers.secp256r1 in eciesNistP256 branch (bc-java ITS)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 82,
+   "population_index": 109,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/bc/BcITSPublicEncryptionKey.java",
+   "line": 36,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+   "context": [
+    {
+     "lineno": 33,
+     "text": "        ASN1ObjectIdentifier curveID = ((ECNamedDomainParameters)pubKey.getParameters()).getName();",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "        ECPoint q = pubKey.getQ();",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "        if (curveID.equals(SECObjectIdentifiers.secp256r1))",
+     "is_match": true
+    },
+    {
+     "lineno": 37,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "            return new PublicEncryptionKey(",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "                SymmAlgorithm.aes128Ccm,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable curveID.equals(SECObjectIdentifiers.secp256r1) branch (bc-java ITS public encryption key)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 83,
+   "population_index": 124,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "prov/src/main/java/org/bouncycastle/jcajce/provider/asymmetric/compositekem/KeyFactorySpi.java",
+   "line": 74,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "private static final AlgorithmIdentifier ecDHP256 = createECDHAlgID(SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 71,
+     "text": "    private static final AlgorithmIdentifier x448KEM = new AlgorithmIdentifier(EdECObjectIdentifiers.id_X448);",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "    // ECDH with specific curve parameters (we'll create these as needed)",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "    private static final AlgorithmIdentifier ecDHP256 = createECDHAlgID(SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "    private static final AlgorithmIdentifier ecDHP384 = createECDHAlgID(SECObjectIdentifiers.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    private static final AlgorithmIdentifier ecDHP521 = createECDHAlgID(SECObjectIdentifiers.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "    private static final AlgorithmIdentifier ecDHBrainpoolP256r1 = createECDHAlgID(TeleTrusTObjectIdentifiers.brainpoolP256r1);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable createECDHAlgID(SECObjectIdentifiers.secp256r1) — P-256 ECDH AlgorithmIdentifier for composite KEM (bc-java)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 84,
+   "population_index": 63,
+   "repo": "jwtk/jjwt",
+   "group": "java",
+   "file": "impl/src/main/java/io/jsonwebtoken/impl/security/ECCurve.java",
+   "line": 46,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final ECCurve P256 = new ECCurve(\"P-256\", \"secp256r1\"); // JDK standard",
+   "context": [
+    {
+     "lineno": 43,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "    static final String KEY_PAIR_GENERATOR_JCA_NAME = \"EC\";",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "    public static final ECCurve P256 = new ECCurve(\"P-256\", \"secp256r1\"); // JDK standard",
+     "is_match": true
+    },
+    {
+     "lineno": 47,
+     "text": "    public static final ECCurve P384 = new ECCurve(\"P-384\", \"secp384r1\"); // JDK standard",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "    public static final ECCurve P521 = new ECCurve(\"P-521\", \"secp521r1\"); // JDK standard",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jjwt ECCurve: public static final ECCurve P256 = new ECCurve(\"P-256\", \"secp256r1\") (functional curve constant)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 85,
+   "population_index": 75,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/ec/CustomNamedCurves.java",
+   "line": 877,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "defineCurveAlias(\"P-256\", SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 874,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 875,
+     "text": "        defineCurveAlias(\"P-192\", SECObjectIdentifiers.secp192r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 876,
+     "text": "        defineCurveAlias(\"P-224\", SECObjectIdentifiers.secp224r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 877,
+     "text": "        defineCurveAlias(\"P-256\", SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 878,
+     "text": "        defineCurveAlias(\"P-384\", SECObjectIdentifiers.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 879,
+     "text": "        defineCurveAlias(\"P-521\", SECObjectIdentifiers.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 880,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java CustomNamedCurves: defineCurveAlias(\"P-256\", SECObjectIdentifiers.secp256r1) registry entry",
+   "fp_category": null
+  },
+  {
+   "sample_no": 86,
+   "population_index": 120,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/jcajce/JceITSPublicEncryptionKey.java",
+   "line": 130,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "params = NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 127,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "        case BasePublicEncryptionKey.eciesNistP256:",
+     "is_match": false
+    },
+    {
+     "lineno": 129,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "            params = NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 131,
+     "text": "            break;",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "        case BasePublicEncryptionKey.eciesBrainpoolP256r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "            params = TeleTrusTNamedCurves.getByOID(TeleTrusTObjectIdentifiers.brainpoolP256r1);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable NISTNamedCurves.getByOID(SECObjectIdentifiers.secp256r1) in eciesNistP256 branch (bc-java ITS)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 87,
+   "population_index": 121,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "pkix/src/main/java/org/bouncycastle/its/operator/ECDSAEncoder.java",
+   "line": 144,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "curveID = SECObjectIdentifiers.secp256r1;",
+   "context": [
+    {
+     "lineno": 141,
+     "text": "        switch (sigChoice)",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "        case Signature.ecdsaNistP256Signature:",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "            curveID = SECObjectIdentifiers.secp256r1;",
+     "is_match": true
+    },
+    {
+     "lineno": 145,
+     "text": "            break;",
+     "is_match": false
+    },
+    {
+     "lineno": 146,
+     "text": "        case Signature.ecdsaBrainpoolP256r1Signature:",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "            curveID = TeleTrusTObjectIdentifiers.brainpoolP256r1;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable curveID = SECObjectIdentifiers.secp256r1 in ecdsaNistP256Signature branch (bc-java ITS ECDSA encoder)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 88,
+   "population_index": 83,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "mls/src/main/java/org/bouncycastle/mls/crypto/MlsCipherSuite.java",
+   "line": 76,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final MlsCipherSuite BCMLS_128_DHKEMP256_AES128GCM_SHA256_P256 = new MlsCipherSuite(MLS_128_DHKEMP256_AES128GCM_SHA256_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new BcMlsK",
+   "context": [
+    {
+     "lineno": 73,
+     "text": "    public static final short MLS_256_DHKEMP384_AES256GCM_SHA384_P384 = 0x0007;",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "    public static final MlsCipherSuite BCMLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519 = new MlsCipherSuite(MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519, new BcMlsSigner(MlsSigner.ed25519), new BcMlsKdf(new SHA256Digest()), new BcMlsAead(HPKE.aead_AES_GCM128), new HPKE(HPKE.mode_base, HPKE.kem_X25519_SHA256, HPKE.kdf_HKDF_SHA256, HPKE.aead_AES_GCM128));",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    public static final MlsCipherSuite BCMLS_128_DHKEMP256_AES128GCM_SHA256_P256 = new MlsCipherSuite(MLS_128_DHKEMP256_AES128GCM_SHA256_P256, new BcMlsSigner(MlsSigner.ecdsa_secp256r1_sha256), new BcMlsKdf(new SHA256Digest()), new BcMlsAead(HPKE.aead_AES_GCM128), new HPKE(HPKE.mode_base, HPKE.kem_P256_SHA256, HPKE.kdf_HKDF_SHA256, HPKE.aead_AES_GCM128));",
+     "is_match": true
+    },
+    {
+     "lineno": 77,
+     "text": "    public static final MlsCipherSuite BCMLS_128_DHKEMX25519_CHACHA20POLY1305_SHA256_Ed25519 = new MlsCipherSuite(MLS_128_DHKEMX25519_CHACHA20POLY1305_SHA256_Ed25519, new BcMlsSigner(MlsSigner.ed25519), new BcMlsKdf(new SHA256Digest()), new BcMlsAead(HPKE.aead_CHACHA20_POLY1305), new HPKE(HPKE.mode_base, HPKE.kem_X25519_SHA256, HPKE.kdf_HKDF_SHA256, HPKE.aead_CHACHA20_POLY1305));",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "    public static final MlsCipherSuite BCMLS_256_DHKEMX448_AES256GCM_SHA512_Ed448 = new MlsCipherSuite(MLS_256_DHKEMX448_AES256GCM_SHA512_Ed448, new BcMlsSigner(MlsSigner.ed448), new BcMlsKdf(new SHA512Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_X448_SHA512, HPKE.kdf_HKDF_SHA512, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "    public static final MlsCipherSuite BCMLS_256_DHKEMP521_AES256GCM_SHA512_P521 = new MlsCipherSuite(MLS_256_DHKEMP521_AES256GCM_SHA512_P521, new BcMlsSigner(MlsSigner.ecdsa_secp521r1_sha512), new BcMlsKdf(new SHA512Digest()), new BcMlsAead(HPKE.aead_AES_GCM256), new HPKE(HPKE.mode_base, HPKE.kem_P521_SHA512, HPKE.kdf_HKDF_SHA512, HPKE.aead_AES_GCM256));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "MLS cipher-suite constant constructing BcMlsSigner(ecdsa_secp256r1_sha256) (P-256 ECDSA signer)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 89,
+   "population_index": 0,
+   "repo": "markqvist/Reticulum",
+   "group": "python",
+   "file": "RNS/Cryptography/AES.py",
+   "line": 53,
+   "rule_id": "QMIG-R03",
+   "algorithm": "AES-128-CBC",
+   "snippet": "cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+   "context": [
+    {
+     "lineno": 50,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "        elif cp.PROVIDER == cp.PROVIDER_PYCA:",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "            if not pu.cryptography_old_api():",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv))",
+     "is_match": true
+    },
+    {
+     "lineno": 54,
+     "text": "            else:",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "                cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())",
+     "is_match": false
+    },
+    {
+     "lineno": 56,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable Cipher(algorithms.AES, modes.CBC) construction (Reticulum AES.py)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 90,
+   "population_index": 24,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/primitives/serialization/ssh.py",
+   "line": 1444,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if isinstance(curve, ec.SECP256R1):",
+   "context": [
+    {
+     "lineno": 1441,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1442,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1443,
+     "text": "def _get_ec_hash_alg(curve: ec.EllipticCurve) -> hashes.HashAlgorithm:",
+     "is_match": false
+    },
+    {
+     "lineno": 1444,
+     "text": "    if isinstance(curve, ec.SECP256R1):",
+     "is_match": true
+    },
+    {
+     "lineno": 1445,
+     "text": "        return hashes.SHA256()",
+     "is_match": false
+    },
+    {
+     "lineno": 1446,
+     "text": "    elif isinstance(curve, ec.SECP384R1):",
+     "is_match": false
+    },
+    {
+     "lineno": 1447,
+     "text": "        return hashes.SHA384()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable isinstance(curve, ec.SECP256R1) branch choosing SHA-256 for ECDSA SSH signatures (pyca/cryptography)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 91,
+   "population_index": 144,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "tls/src/main/java/org/bouncycastle/tls/NamedGroup.java",
+   "line": 356,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "case secp256r1:",
+   "context": [
+    {
+     "lineno": 353,
+     "text": "        switch (namedGroup)",
+     "is_match": false
+    },
+    {
+     "lineno": 354,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 355,
+     "text": "        case curveSM2:",
+     "is_match": false
+    },
+    {
+     "lineno": 356,
+     "text": "        case secp256r1:",
+     "is_match": true
+    },
+    {
+     "lineno": 357,
+     "text": "            return 65;",
+     "is_match": false
+    },
+    {
+     "lineno": 358,
+     "text": "        case secp384r1:",
+     "is_match": false
+    },
+    {
+     "lineno": 359,
+     "text": "            return 97;",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "switch case secp256r1 returning 65 in NamedGroup encoding-size helper (functional P-256 branch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 92,
+   "population_index": 8,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/hazmat/_oid.py",
+   "line": 139,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SignatureAlgorithmOID.RSA_WITH_SHA1: hashes.SHA1(),",
+   "context": [
+    {
+     "lineno": 136,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "_SIG_OIDS_TO_HASH: dict[ObjectIdentifier, hashes.HashAlgorithm | None] = {",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "    SignatureAlgorithmOID.RSA_WITH_MD5: hashes.MD5(),",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "    SignatureAlgorithmOID.RSA_WITH_SHA1: hashes.SHA1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 140,
+     "text": "    SignatureAlgorithmOID._RSA_WITH_SHA1: hashes.SHA1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "    SignatureAlgorithmOID.RSA_WITH_SHA224: hashes.SHA224(),",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "    SignatureAlgorithmOID.RSA_WITH_SHA256: hashes.SHA256(),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable _SIG_OIDS_TO_HASH map instantiating hashes.SHA1() for RSA_WITH_SHA1 (pyca/cryptography)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 93,
+   "population_index": 42,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 124,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 121,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "SECP256R1_GMP40: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 125,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "        LcgName.GMP,",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 94,
+   "population_index": 57,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 1450,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "SECP256R1_GMP196,",
+   "context": [
+    {
+     "lineno": 1447,
+     "text": "    SECP256R1_GMP40,",
+     "is_match": false
+    },
+    {
+     "lineno": 1448,
+     "text": "    SECP256R1_GMP64,",
+     "is_match": false
+    },
+    {
+     "lineno": 1449,
+     "text": "    SECP256R1_GMP128,",
+     "is_match": false
+    },
+    {
+     "lineno": 1450,
+     "text": "    SECP256R1_GMP196,",
+     "is_match": true
+    },
+    {
+     "lineno": 1451,
+     "text": "    SECP256R1_GMP200,",
+     "is_match": false
+    },
+    {
+     "lineno": 1452,
+     "text": "    SECP384R1_GMP32,",
+     "is_match": false
+    },
+    {
+     "lineno": 1453,
+     "text": "    SECP384R1_GMP40,",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data-table identifier list entry SECP256R1_GMP196 (curve name in constant name)",
+   "fp_category": "constant_data_table"
+  },
+  {
+   "sample_no": 95,
+   "population_index": 70,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/asn1/sec/SECObjectIdentifiers.java",
+   "line": 87,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "/**  secp256r1 OID: 1.3.132.0.prime256v1 */",
+   "context": [
+    {
+     "lineno": 84,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "    /**  secp192r1 OID: 1.3.132.0.prime192v1 */",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "    static final ASN1ObjectIdentifier secp192r1 = X9ObjectIdentifiers.prime192v1;",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "    /**  secp256r1 OID: 1.3.132.0.prime256v1 */",
+     "is_match": true
+    },
+    {
+     "lineno": 88,
+     "text": "    static final ASN1ObjectIdentifier secp256r1 = X9ObjectIdentifiers.prime256v1;",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "    static final ASN1ObjectIdentifier secg_scheme = certicom.branch(\"1\");",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "Javadoc comment line /** secp256r1 OID ... */ (SECObjectIdentifiers.java); the constant itself is on the next line",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 96,
+   "population_index": 77,
+   "repo": "bcgit/bc-java",
+   "group": "java",
+   "file": "core/src/main/java/org/bouncycastle/crypto/util/SSHNamedCurves.java",
+   "line": 26,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "put(\"nistp256\", SECObjectIdentifiers.secp256r1);",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "        Collections.unmodifiableMap(new HashMap<String, ASN1ObjectIdentifier>()",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "            {",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "                put(\"nistp256\", SECObjectIdentifiers.secp256r1);",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "                put(\"nistp384\", SECObjectIdentifiers.secp384r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "                put(\"nistp521\", SECObjectIdentifiers.secp521r1);",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "                put(\"nistk163\", SECObjectIdentifiers.sect163k1);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "bc-java SSHNamedCurves: put(\"nistp256\", SECObjectIdentifiers.secp256r1) alias map entry (functional)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 97,
+   "population_index": 172,
+   "repo": "corretto/amazon-corretto-crypto-provider",
+   "group": "java",
+   "file": "src/com/amazon/corretto/crypto/provider/EcGen.java",
+   "line": 137,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "curveName = \"secp256r1\"; // NIST P-256",
+   "context": [
+    {
+     "lineno": 134,
+     "text": "          curveName = \"secp224r1\"; // NIST P-224",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "          break;",
+     "is_match": false
+    },
+    {
+     "lineno": 136,
+     "text": "        case 256:",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "          curveName = \"secp256r1\"; // NIST P-256",
+     "is_match": true
+    },
+    {
+     "lineno": 138,
+     "text": "          break;",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "        case 384:",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "          curveName = \"secp384r1\"; // NIST P-384",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "corretto EcGen: executable curveName = \"secp256r1\" in EC key-size switch (functional P-256 keygen selection)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 98,
+   "population_index": 61,
+   "repo": "jwtk/jjwt",
+   "group": "java",
+   "file": "api/src/main/java/io/jsonwebtoken/security/Jwks.java",
+   "line": 182,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "* using the native Java JCA {@code secp256r1} algorithm.",
+   "context": [
+    {
+     "lineno": 179,
+     "text": "        /**",
+     "is_match": false
+    },
+    {
+     "lineno": 180,
+     "text": "         * {@code P-256} Elliptic Curve defined by",
+     "is_match": false
+    },
+    {
+     "lineno": 181,
+     "text": "         * <a href=\"https://datatracker.ietf.org/doc/html/rfc7518#section-6.2.1.1\">RFC 7518, Section 6.2.1.1</a>",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "         * using the native Java JCA {@code secp256r1} algorithm.",
+     "is_match": true
+    },
+    {
+     "lineno": 183,
+     "text": "         *",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "         * @see <a href=\"https://docs.oracle.com/en/java/javase/17/docs/specs/security/standard-names.html\">Java Security Standard Algorithm Names</a>",
+     "is_match": false
+    },
+    {
+     "lineno": 185,
+     "text": "         */",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "Javadoc comment mentioning {@code secp256r1} (jjwt Jwks.java)",
+   "fp_category": "comment_doc"
+  },
+  {
+   "sample_no": 99,
+   "population_index": 26,
+   "repo": "pyca/cryptography",
+   "group": "python",
+   "file": "src/cryptography/x509/extensions.py",
+   "line": 78,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "return hashlib.sha1(data).digest()",
+   "context": [
+    {
+     "lineno": 75,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "        data = asn1.parse_spki_for_data(serialized)",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "    return hashlib.sha1(data).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 79,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "def _make_sequence_methods(field_name: str):",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "executable hashlib.sha1(data).digest() in x509 extensions key identifier (pyca/cryptography)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 100,
+   "population_index": 52,
+   "repo": "google/paranoid_crypto",
+   "group": "python",
+   "file": "paranoid_crypto/lib/lcg_constants.py",
+   "line": 339,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "paranoid_pb2.CurveType.CURVE_SECP256R1,",
+   "context": [
+    {
+     "lineno": 336,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "SECP256R1_JAVA_UTIL_RANDOM: LcgConstants = {",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "    'curve':",
+     "is_match": false
+    },
+    {
+     "lineno": 339,
+     "text": "        paranoid_pb2.CurveType.CURVE_SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 340,
+     "text": "    'lcg':",
+     "is_match": false
+    },
+    {
+     "lineno": 341,
+     "text": "        LcgName.JAVA_UTIL_RANDOM,",
+     "is_match": false
+    },
+    {
+     "lineno": 342,
+     "text": "    'lcg_size':",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "lcg_constants data table: 'curve': CURVE_SECP256R1 field (curve metadata; no P-256 crypto operation)",
+   "fp_category": "constant_data_table"
+  }
+ ]
+}
