@@ -1,0 +1,375 @@
+{
+  "experiment": "E4-P2 (supplementary cross-check)",
+  "oracle": "OpenSSL CLI `openssl x509 -noout -text` (OpenSSL OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026))",
+  "executed_at_utc": "2026-12-30T23:06:19Z",
+  "N": 4759,
+  "openssl_parsed": 4757,
+  "openssl_parse_failed": 2,
+  "openssl_parse_failed_rows": [
+    {
+      "row": 0,
+      "fingerprint": "1BC400808AB07B775C811C631D75AB38FE7BE7DF6967F5B384BFE8DC9EF807C6",
+      "error": "40E7A2161C7F0000:error:1608010C:STORE routines:ossl_store_handle_load_result:unsupported:../crypto/store/store_result.c:160:provider=default"
+    },
+    {
+      "row": 763,
+      "fingerprint": "7BDA50131EA7E55C8FDDA63563D12314A7159D5621333BA8BCDAD0B8A3A50E6C",
+      "error": "402787F8887F0000:error:1608010C:STORE routines:ossl_store_handle_load_result:unsupported:../crypto/store/store_result.c:160:provider=default"
+    }
+  ],
+  "scanner_errors": 11,
+  "scanner_errors_with_openssl_profile": [
+    {
+      "row": 3639,
+      "fingerprint": "3B8812E6F851B6F933DC23ED764082FB5F50DE3C2DDDEBCC9CA240B7ACACE4D1",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3658,
+      "fingerprint": "D8D7627D0F5D0AD09155B2C9347307925EF3E7F6364F231969C0D2E4C71962F0",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3672,
+      "fingerprint": "DB89314466DE24D66551105FC1D381D66D6D9139E820531C298954654C3DC978",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3920,
+      "fingerprint": "0A552A65F22FF820E7EC3D43BBF88B02ABC34BD247E0C3505891B6342F16A5F2",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3921,
+      "fingerprint": "26FD4C4367E463D39C71796AE4010E53380DC93BC132FB019D6718A6873E81F4",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3922,
+      "fingerprint": "C7E976AA77E92491C269840B2F1461E65147A2BB181EE59AB63BCD86704FE456",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3923,
+      "fingerprint": "86EE4A2F93137CA8887674078B394070F189B3049DD2D24053AE92924254C668",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3924,
+      "fingerprint": "4FD6FA527157EEA463689D7A4C2B934EF222279725413893D9847242C85CA9DF",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    },
+    {
+      "row": 3925,
+      "fingerprint": "D404FAFA4BA2F426B66CD219C6DA84F91C0FB7CB58429EC8077E2A764314D55D",
+      "openssl_key": "RSA-2048",
+      "openssl_sigalg": "sha256WithRSAEncryption",
+      "openssl_rules": [
+        "QMIG-R01"
+      ]
+    }
+  ],
+  "tbs_signature_disagreements": 3,
+  "tbs_signature_disagreement_examples": [
+    {
+      "row": 1113,
+      "fingerprint": "37154708E5109A915877C35C086777500DA5A223B18192009BD2F40810F7E789",
+      "tbs_signature_algorithm": "sha384WithRSAEncryption",
+      "outer_signature_algorithm": "sha1WithRSAEncryption"
+    },
+    {
+      "row": 1172,
+      "fingerprint": "7857E2DDB36187BFEA3CA223DEE260EFE8B30A761188B88A979E5B0A6FC71FCA",
+      "tbs_signature_algorithm": "sha384WithRSAEncryption",
+      "outer_signature_algorithm": "sha1WithRSAEncryption"
+    },
+    {
+      "row": 1234,
+      "fingerprint": "C286E1F74B1FA06054B1F7C2EE242452B67E7D10A93CDDC402C94E2A72B85EE0",
+      "tbs_signature_algorithm": "sha384WithRSAEncryption",
+      "outer_signature_algorithm": "sha1WithRSAEncryption"
+    }
+  ],
+  "comparison": {
+    "comparable_certs": 4757,
+    "exact_match": 4748,
+    "exact_match_pct": 99.8108,
+    "mismatch_count": 9,
+    "mismatch_examples": [
+      {
+        "row": 3639,
+        "fingerprint": "3B8812E6F851B6F933DC23ED764082FB5F50DE3C2DDDEBCC9CA240B7ACACE4D1",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3658,
+        "fingerprint": "D8D7627D0F5D0AD09155B2C9347307925EF3E7F6364F231969C0D2E4C71962F0",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3672,
+        "fingerprint": "DB89314466DE24D66551105FC1D381D66D6D9139E820531C298954654C3DC978",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3920,
+        "fingerprint": "0A552A65F22FF820E7EC3D43BBF88B02ABC34BD247E0C3505891B6342F16A5F2",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3921,
+        "fingerprint": "26FD4C4367E463D39C71796AE4010E53380DC93BC132FB019D6718A6873E81F4",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3922,
+        "fingerprint": "C7E976AA77E92491C269840B2F1461E65147A2BB181EE59AB63BCD86704FE456",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3923,
+        "fingerprint": "86EE4A2F93137CA8887674078B394070F189B3049DD2D24053AE92924254C668",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3924,
+        "fingerprint": "4FD6FA527157EEA463689D7A4C2B934EF222279725413893D9847242C85CA9DF",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      },
+      {
+        "row": 3925,
+        "fingerprint": "D404FAFA4BA2F426B66CD219C6DA84F91C0FB7CB58429EC8077E2A764314D55D",
+        "openssl": {
+          "ok": true,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm": "sha256WithRSAEncryption",
+          "tbs_signature_algorithm_consistent": true,
+          "public_key_algorithm": "rsaEncryption",
+          "key": "RSA-2048",
+          "rules": [
+            "QMIG-R01"
+          ]
+        },
+        "scanner": [],
+        "missed_by_scanner": [
+          "QMIG-R01"
+        ],
+        "extra_in_scanner": []
+      }
+    ],
+    "mismatch_types": {
+      "QMIG-R01 / -": 9
+    }
+  },
+  "per_rule_confusion": {
+    "QMIG-R01": {
+      "scanner_hits": 3208,
+      "openssl_hits": 3217,
+      "tp": 3208,
+      "fp": 0,
+      "fn": 9,
+      "tn": 1540,
+      "precision": 1.0,
+      "recall": 0.997202
+    },
+    "QMIG-R02": {
+      "scanner_hits": 223,
+      "openssl_hits": 223,
+      "tp": 223,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4534,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "QMIG-R04": {
+      "scanner_hits": 994,
+      "openssl_hits": 994,
+      "tp": 994,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3763,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "openssl_distribution": {
+    "key_parameter": {
+      "RSA-2048": 3217,
+      "RSA-4096": 1099,
+      "EC-P-256": 223,
+      "EC-P-384": 205,
+      "RSA-3072": 7,
+      "EC-P-521": 3,
+      "RSA-1024": 2,
+      "RSA-2045": 1
+    },
+    "signature_algorithm": {
+      "sha256WithRSAEncryption": 2974,
+      "sha1WithRSAEncryption": 994,
+      "sha384WithRSAEncryption": 349,
+      "ecdsa-with-SHA384": 284,
+      "ecdsa-with-SHA256": 86,
+      "sha512WithRSAEncryption": 67,
+      "ecdsa-with-SHA512": 3
+    }
+  },
+  "timing": {
+    "openssl_wall_s": 11.657,
+    "openssl_workers": 8,
+    "openssl_throughput_certs_per_s": 408.25,
+    "scanner_scan_s": 0.1704
+  }
+}

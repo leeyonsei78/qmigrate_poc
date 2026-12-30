@@ -1,0 +1,363 @@
+{
+  "experiment": "E4-P2",
+  "title": "Q-Migrate certificate scan path on the public CCADB certificate corpus",
+  "protocol": "documents/qmigrate_public_eval_protocol_20261231.md (E4-P2)",
+  "executed_at_utc": "2026-12-30T23:06:07Z",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "cryptography": "50.0.2",
+    "scanner_version": "0.2.0",
+    "scanner_entry": "poc/src/scanner.py::_scan_cert"
+  },
+  "data": {
+    "csv_path": "/workspace/tmp/e4p2_certs/ccadb_AllCertificatePEMs_2010s.csv",
+    "csv_bytes": 9882790,
+    "csv_sha256": "30f6c8db28e7df5bc32dcce30cbec87d4e560b1822da2990622b29f6a6a5f095",
+    "csv_header": [
+      "SHA-256 Fingerprint",
+      "X.509 Certificate (PEM)"
+    ],
+    "rows_parsed": 4759,
+    "malformed_rows": 0,
+    "fingerprint_column_matches_pem_der": {
+      "matched": 4748,
+      "mismatched": 0,
+      "not_verifiable_parse_error": 11,
+      "examples": [],
+      "parse_error_examples": [
+        {
+          "row": 0,
+          "fingerprint": "1BC400808AB07B775C811C631D75AB38FE7BE7DF6967F5B384BFE8DC9EF807C6",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [\"Certificate::tbs_cert\", \"TbsCertificate::validity\", \"Validity::not_before\", \"Time::UtcTime\"] }"
+        },
+        {
+          "row": 763,
+          "fingerprint": "7BDA50131EA7E55C8FDDA63563D12314A7159D5621333BA8BCDAD0B8A3A50E6C",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [\"Certificate::tbs_cert\", \"TbsCertificate::validity\", \"Validity::not_before\", \"Time::UtcTime\"] }"
+        },
+        {
+          "row": 3639,
+          "fingerprint": "3B8812E6F851B6F933DC23ED764082FB5F50DE3C2DDDEBCC9CA240B7ACACE4D1",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+        },
+        {
+          "row": 3658,
+          "fingerprint": "D8D7627D0F5D0AD09155B2C9347307925EF3E7F6364F231969C0D2E4C71962F0",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+        },
+        {
+          "row": 3672,
+          "fingerprint": "DB89314466DE24D66551105FC1D381D66D6D9139E820531C298954654C3DC978",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+        },
+        {
+          "row": 3920,
+          "fingerprint": "0A552A65F22FF820E7EC3D43BBF88B02ABC34BD247E0C3505891B6342F16A5F2",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+        },
+        {
+          "row": 3921,
+          "fingerprint": "26FD4C4367E463D39C71796AE4010E53380DC93BC132FB019D6718A6873E81F4",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+        },
+        {
+          "row": 3922,
+          "fingerprint": "C7E976AA77E92491C269840B2F1461E65147A2BB181EE59AB63BCD86704FE456",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+        },
+        {
+          "row": 3923,
+          "fingerprint": "86EE4A2F93137CA8887674078B394070F189B3049DD2D24053AE92924254C668",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+        },
+        {
+          "row": 3924,
+          "fingerprint": "4FD6FA527157EEA463689D7A4C2B934EF222279725413893D9847242C85CA9DF",
+          "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+        }
+      ]
+    }
+  },
+  "N": 4759,
+  "scanner": {
+    "errors": 11,
+    "error_type_counts": {
+      "ValueError @ [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"]": 6,
+      "ValueError @ [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"]": 3,
+      "ValueError @ [\"Certificate::tbs_cert\", \"TbsCertificate::validity\", \"Validity::not_before\", \"Time::UtcTime\"]": 2
+    },
+    "error_examples": [
+      {
+        "row": 0,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [\"Certificate::tbs_cert\", \"TbsCertificate::validity\", \"Validity::not_before\", \"Time::UtcTime\"] }"
+      },
+      {
+        "row": 763,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [\"Certificate::tbs_cert\", \"TbsCertificate::validity\", \"Validity::not_before\", \"Time::UtcTime\"] }"
+      },
+      {
+        "row": 3639,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+      },
+      {
+        "row": 3658,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+      },
+      {
+        "row": 3672,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: InvalidValue, location: [1, 0, \"AttributeTypeValue::value\", \"AttributeValue::PrintableString\"] }"
+      },
+      {
+        "row": 3920,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      },
+      {
+        "row": 3921,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      },
+      {
+        "row": 3922,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      },
+      {
+        "row": 3923,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      },
+      {
+        "row": 3924,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      },
+      {
+        "row": 3925,
+        "error": "ValueError: error parsing asn1 value: ParseError { kind: EncodedDefault, location: [\"Certificate::tbs_cert\", \"TbsCertificate::raw_extensions\", 6, \"Extension::critical\"] }"
+      }
+    ],
+    "rule_detections": {
+      "QMIG-R01": 3208,
+      "QMIG-R02": 223,
+      "QMIG-R04": 994
+    },
+    "rule_detection_rate_pct": {
+      "QMIG-R01": 67.4091,
+      "QMIG-R02": 4.6859,
+      "QMIG-R04": 20.8867
+    },
+    "certs_with_at_least_one_rule": 3546,
+    "certs_with_at_least_one_rule_pct": 74.5115,
+    "rules_per_cert_histogram": {
+      "0": 1213,
+      "1": 2667,
+      "2": 879
+    },
+    "rule_set_combinations": {
+      "QMIG-R01": 2329,
+      "none": 1213,
+      "QMIG-R01+QMIG-R04": 879,
+      "QMIG-R02": 223,
+      "QMIG-R04": 115
+    },
+    "no_rule_breakdown_key_x_sigalg": {
+      "RSA-4096 | sha256WithRSAEncryption": 813,
+      "EC-secp384r1 | ecdsa-with-SHA384": 154,
+      "RSA-4096 | sha384WithRSAEncryption": 114,
+      "RSA-4096 | sha512WithRSAEncryption": 59,
+      "EC-secp384r1 | ecdsa-with-SHA256": 22,
+      "EC-secp384r1 | sha384WithRSAEncryption": 18,
+      "unparsed | unparsed": 11,
+      "EC-secp384r1 | sha256WithRSAEncryption": 11,
+      "RSA-3072 | sha256WithRSAEncryption": 6,
+      "EC-secp521r1 | ecdsa-with-SHA512": 3,
+      "RSA-2045 | sha256WithRSAEncryption": 1,
+      "RSA-3072 | sha384WithRSAEncryption": 1
+    }
+  },
+  "oracle": {
+    "description": "cryptography x509 re-derivation: QMIG-R01 = RSA key_size==2048; QMIG-R02 = EC curve secp256r1; QMIG-R04 = signature_hash_algorithm == sha1",
+    "errors": 11,
+    "rule_hits": {
+      "QMIG-R01": 3208,
+      "QMIG-R02": 223,
+      "QMIG-R04": 994
+    },
+    "certs_with_at_least_one_rule": 3546,
+    "certs_with_at_least_one_rule_pct": 74.5115,
+    "rules_per_cert_histogram": {
+      "0": 1213,
+      "1": 2667,
+      "2": 879
+    }
+  },
+  "agreement": {
+    "per_certificate_exact_match": 4759,
+    "per_certificate_exact_match_pct": 100.0,
+    "mismatch_count": 0,
+    "per_rule_binary_decisions": {
+      "total_cells": 14277,
+      "correct_cells": 14277,
+      "accuracy_pct": 100.0,
+      "tp": 4425,
+      "fp": 0,
+      "fn": 0,
+      "tn": 9852,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0
+    },
+    "mismatch_examples": [],
+    "mismatch_types": {}
+  },
+  "per_rule_confusion": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "scanner_hits": 3208,
+      "oracle_hits": 3208,
+      "tp": 3208,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1551,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "scanner_hits": 223,
+      "oracle_hits": 223,
+      "tp": 223,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4536,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "scanner_hits": 994,
+      "oracle_hits": 994,
+      "tp": 994,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3765,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "distribution": {
+    "key_algorithm": {
+      "RSA": 4317,
+      "EC": 431
+    },
+    "key_parameter": {
+      "RSA-2048": 3208,
+      "RSA-4096": 1099,
+      "EC-secp256r1": 223,
+      "EC-secp384r1": 205,
+      "RSA-3072": 7,
+      "EC-secp521r1": 3,
+      "RSA-1024": 2,
+      "RSA-2045": 1
+    },
+    "signature_hash": {
+      "sha256": 3051,
+      "sha1": 994,
+      "sha384": 633,
+      "sha512": 70
+    },
+    "signature_algorithm_oid": {
+      "sha256WithRSAEncryption": 2965,
+      "sha1WithRSAEncryption": 994,
+      "sha384WithRSAEncryption": 349,
+      "ecdsa-with-SHA384": 284,
+      "ecdsa-with-SHA256": 86,
+      "sha512WithRSAEncryption": 67,
+      "ecdsa-with-SHA512": 3
+    },
+    "key_x_signature_combo_top30": {
+      "RSA-2048 | sha256WithRSAEncryption": 2099,
+      "RSA-2048 | sha1WithRSAEncryption": 879,
+      "RSA-4096 | sha256WithRSAEncryption": 813,
+      "RSA-2048 | sha384WithRSAEncryption": 216,
+      "EC-secp384r1 | ecdsa-with-SHA384": 154,
+      "EC-secp256r1 | ecdsa-with-SHA384": 126,
+      "RSA-4096 | sha384WithRSAEncryption": 114,
+      "RSA-4096 | sha1WithRSAEncryption": 113,
+      "EC-secp256r1 | ecdsa-with-SHA256": 62,
+      "RSA-4096 | sha512WithRSAEncryption": 59,
+      "EC-secp256r1 | sha256WithRSAEncryption": 35,
+      "EC-secp384r1 | ecdsa-with-SHA256": 22,
+      "EC-secp384r1 | sha384WithRSAEncryption": 18,
+      "EC-secp384r1 | sha256WithRSAEncryption": 11,
+      "RSA-2048 | sha512WithRSAEncryption": 8,
+      "RSA-3072 | sha256WithRSAEncryption": 6,
+      "RSA-2048 | ecdsa-with-SHA384": 4,
+      "EC-secp521r1 | ecdsa-with-SHA512": 3,
+      "RSA-1024 | sha1WithRSAEncryption": 2,
+      "RSA-2048 | ecdsa-with-SHA256": 2,
+      "RSA-2045 | sha256WithRSAEncryption": 1,
+      "RSA-3072 | sha384WithRSAEncryption": 1
+    },
+    "not_before_year": {
+      "2010": 369,
+      "2011": 367,
+      "2012": 321,
+      "2013": 327,
+      "2014": 956,
+      "2015": 559,
+      "2016": 424,
+      "2017": 430,
+      "2018": 429,
+      "2019": 566
+    },
+    "not_after_year": {
+      "2010": 1,
+      "2015": 1,
+      "2016": 31,
+      "2017": 109,
+      "2018": 117,
+      "2019": 664,
+      "2020": 432,
+      "2021": 216,
+      "2022": 250,
+      "2023": 219,
+      "2024": 351,
+      "2025": 274,
+      "2026": 163,
+      "2027": 287,
+      "2028": 314,
+      "2029": 404,
+      "2030": 205,
+      "2031": 101,
+      "2032": 71,
+      "2033": 97,
+      "2034": 95,
+      "2035": 17,
+      "2036": 36,
+      "2037": 56,
+      "2038": 47,
+      "2039": 22,
+      "2040": 57,
+      "2041": 10,
+      "2042": 56,
+      "2043": 27,
+      "2044": 9,
+      "2045": 1,
+      "2046": 5,
+      "2047": 2,
+      "2049": 1
+    }
+  },
+  "timing": {
+    "materialise_pem_files_s": 0.1976,
+    "scanner_scan_s": 0.167,
+    "oracle_parse_s": 0.1657,
+    "scanner_throughput_certs_per_s": 28489.31,
+    "oracle_throughput_certs_per_s": 28722.88,
+    "scanner_ms_per_cert": 0.0351
+  },
+  "notes": [
+    "Scanner rules only flag RSA keys of exactly 2048 bits (QMIG-R01), EC keys on secp256r1 (QMIG-R02), and SHA-1 certificate signatures (QMIG-R04); larger RSA keys, other EC curves and SHA-1-free legacy algorithms are outside the rule set.",
+    "The oracle is a re-derivation of the rule definitions using the same cryptography library, not an independent cryptographic implementation."
+  ]
+}

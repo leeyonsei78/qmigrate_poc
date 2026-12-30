@@ -1,0 +1,75 @@
+{
+  "experiment": "E4-P2 (supplementary cross-check, CCADB V5 metadata join)",
+  "executed_at_utc": "2026-12-30T23:06:19Z",
+  "sources": {
+    "pem_csv": {
+      "url": "https://ccadb.my.salesforce-sites.com/ccadb/AllCertificatePEMsCSVFormat?NotBeforeDecade=2010",
+      "bytes": 9882790,
+      "sha256": "30f6c8db28e7df5bc32dcce30cbec87d4e560b1822da2990622b29f6a6a5f095",
+      "rows": 4759
+    },
+    "v5_csv": {
+      "url": "https://ccadb.my.salesforce-sites.com/ccadb/AllCertificateRecordsCSVFormatV5",
+      "bytes": 11637177,
+      "sha256": "127f8807191164411ca34fab8fc61e3465dd4015668f9d742d60061533bf8f4b",
+      "rows_all": 10507,
+      "rows_valid_from_2010_2019": 4774,
+      "unique_fingerprints_2010_2019": 4769
+    }
+  },
+  "join": {
+    "pem_rows": 4759,
+    "pem_unique_fingerprints": 4754,
+    "pem_duplicate_fingerprint_rows": 5,
+    "pem_duplicate_fingerprints": [
+      {
+        "fingerprint": "9F8B05137F20ACDE9B996410F4D0BF7971A1006DC99E094C346D279B93CFF7AE",
+        "count": 2
+      },
+      {
+        "fingerprint": "01FD614879394B3AE149252FC15698674159CE5550669FF912892E19835A1E4C",
+        "count": 3
+      },
+      {
+        "fingerprint": "BEBCE57DCB85F60A93BFA5019EDB1A294BF6D81F82D9B4E71F502F0B15A1FC08",
+        "count": 2
+      },
+      {
+        "fingerprint": "242B69742FCB1E5B2ABF98898B94572187544E5B4D9911786573621F6A74B82C",
+        "count": 2
+      }
+    ],
+    "pem_rows_found_in_v5_2010s": 4759,
+    "pem_rows_not_found_in_v5": 0,
+    "v5_2010s_unique_fps_absent_from_pem": 15,
+    "v5_2010s_absent_examples": [
+      "01F8971121F4103D30BE4235CD7DC0EEE6C6AE12FCA7750848EA0E2E13FC2428",
+      "0AB115DE9D126A3D4EA10DDF0863CC9D8956744EB7B4CCDAB7E57D6A06E58518",
+      "0F751035C18E1D392E9CC557C57E94A55D12FBB086F26A4529E2613625BFD13C",
+      "3BF1E41503C7F023D0D4CAFFBE8E51262C2C7310BC6D96E8CC8D143A600AEE80",
+      "43DB658DD4E4020F8B5C6BD7107E15E233459A226CD0D77EF8F72B2B1CC29AFE",
+      "4874758D6563E0433B1EDCEE7CCC5D9C2AAD8EBA12BCB0704454BB4EF8EAF799",
+      "7160A0D841B1C5C120A08C92DE2326483D90D9BFCE1984BDD6FF4AB6B7D273C3",
+      "805A7B80601A6FFB4ABDE635EF47705EAE17620DEF9CFAF61462B62D7C4B886A",
+      "806A2AA77EDBD3C76D8FD066DFB5CC3310F359B0102CE92C0FAEC16AA43FFF0A",
+      "8E6930D78A139F3827146A5946EF9FE3A77399B2FD0CEBB0B2ED08EE18A1D758",
+      "9C009CA2F97EA2CBF28173600DEF6F7A54C5664599B8AB500EE1885A56E4F270",
+      "A90F97D6B5C7612E020CBBCF0746200C9676E1828C5A850BE6BC888C345FA4B5",
+      "D852DE5D098086DFE9A6F3D728D5261865587C489DE675753D272374A5D6E9FC",
+      "F878B3DF213B0817BFF1E5EF4E8CD7C9B57C80FFC9F8A7309EA46AAF540BAE18",
+      "FF1DD21F1A5D0B452CD969CF4AA553835CABE0293C6C7B009F145AA202C02C8B"
+    ],
+    "record_type_of_joined": {
+      "Intermediate Certificate": 4477,
+      "Root Certificate": 282
+    }
+  },
+  "date_agreement": {
+    "not_before_date_equals_v5_valid_from": 4748,
+    "not_before_date_mismatch": 0,
+    "not_parseable_by_cryptography": 11,
+    "mismatch_examples": [],
+    "not_after_date_equals_v5_valid_to": 4748,
+    "not_after_date_mismatch": 0
+  }
+}
