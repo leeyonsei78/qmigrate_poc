@@ -1,0 +1,474 @@
+{
+  "schema": "qmigrate.e4-p3-repeats/1",
+  "experiment": "E4-P3 public-dataset record migration — repeat runs (3x, same data / same seed)",
+  "purpose": "Reviewer point 2026-12-31: each experiment was run once (no confidence interval). These repeats add median / IQR / CV% to E4-P3; conclusions (invariant 100%) are unchanged.",
+  "generated_at_utc": "2026-12-30T23:31:11Z",
+  "method": {
+    "repeat_rule": "Each repeat is a separate OS process (fresh Python interpreter) running the unmodified run_p3_records.py with the default --count 10000 and default seed 20261231; only the scratch out-dir and the results path differ. Repeats were run back-to-back on the same sandbox host.",
+    "dataset_recheck": "The xlsx was downloaded again from the manifest URL for these repeats and its SHA-256 matched manifest.json (zip f5385cbb...8b, xlsx 43465a06...6d), so the repeats use exactly the same input file as the original run.",
+    "statistics": "n=3 repeats. median = middle value; Q1/Q3 = linear interpolation at (n-1)*0.25 / (n-1)*0.75 (numpy 'linear' / statistics.quantiles(method='inclusive')), i.e. for n=3 Q1=(x1+x2)/2, Q3=(x2+x3)/2; IQR = Q3-Q1; CV% = sample sd (ddof=1) / mean * 100.",
+    "excluded_from_statistics": "The original single run (results.json) is shown for reference only and is not part of the 3-repeat statistics.",
+    "aggregator": {
+      "path": "exp/public_eval_20261231/p3_records/aggregate_repeats.py",
+      "sha256": "d0a0f63839612a16fb58b152b73e671080e9aa44bde029cf95a2c54678c4feb1"
+    },
+    "script": {
+      "path": "exp/public_eval_20261231/p3_records/run_p3_records.py",
+      "sha256": "2727ebadaa8905805841b19060f9271992f4d2695619d57029131755dd350785"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "system": "Linux",
+    "release": "6.12.123-guest-1.2",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9R45 96-Core Processor",
+    "cpu_count": 4,
+    "mem_total_mb": 3929.484375,
+    "cryptography": "50.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "dataset": {
+    "name": "UCI Machine Learning Repository — Online Retail (id=352)",
+    "doi": "10.24432/C5BW33",
+    "license": "CC BY 4.0",
+    "file": "Online Retail.xlsx",
+    "data_rows": 541909
+  },
+  "configuration": {
+    "count": 10000,
+    "seed": 20261231,
+    "sample_method": "sorted(random.Random(seed).sample(range(data_rows), count)) -> dataset row order",
+    "source_rows": [
+      33,
+      541893
+    ],
+    "suite_counts": {
+      "ML-KEM-768": 5000,
+      "X25519+ML-KEM-768": 5000
+    },
+    "record_bytes": {
+      "count": 10000,
+      "mean": 193.2978,
+      "min": 161,
+      "p50": 194,
+      "p95": 202,
+      "p99": 204,
+      "max": 209,
+      "total": 1932978
+    },
+    "command": "python exp/public_eval_20261231/p3_records/run_p3_records.py --xlsx <Online Retail.xlsx> --out-dir <fresh scratch dir> --results <tmp results path>"
+  },
+  "deterministic_fields_identical_across_repeats": {
+    "sample_source_rows": true,
+    "sample_record_bytes_total": true,
+    "suite_counts": true,
+    "legacy_input_bytes": true,
+    "pqc_output_bytes": true,
+    "note": "same data and seed -> same sample and same byte sizes; legacy/PQC JSONL SHA-256 differ per run because DEK, nonce and RSA-OAEP padding are random (recorded per run)."
+  },
+  "per_run": [
+    {
+      "repeat": 1,
+      "run_id": "e4p3-20261230T232905Z",
+      "started_at_utc": "2026-12-30T23:29:05Z",
+      "finished_at_utc": "2026-12-30T23:29:28Z",
+      "total_pipeline_seconds": 4.796080324,
+      "records_per_second_pipeline": 2085.0359719705143,
+      "ms_per_record_total": 0.47960803240000005,
+      "latency_ms": {
+        "mean": 0.42305406009999996,
+        "p50": 0.44156,
+        "p95": 0.49011,
+        "p99": 0.56483,
+        "min": 0.3435,
+        "max": 28.223648
+      },
+      "per_record_ms_migrate_only_mean": 0.2960688697,
+      "per_record_ms_decrypt_plus_sha256_mean": 0.1269851904,
+      "per_record_ms_legacy_envelope_generation_mean": 0.0233319687,
+      "load_xlsx_and_profile_seconds": 16.753851771,
+      "peak_rss_mb": 363.3203125,
+      "rss_start_mb": 29.4296875,
+      "legacy_input_bytes": 11416978,
+      "pqc_output_bytes": 25624056,
+      "increase_bytes": 14207078,
+      "increase_percent": 124.43816568622626,
+      "integrity": {
+        "total": 10000,
+        "passed": 10000,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "suite_counts": {
+        "ML-KEM-768": 5000,
+        "X25519+ML-KEM-768": 5000
+      },
+      "network_attempts_blocked": 0,
+      "legacy_input_sha256": "971629b52e059c67e7a2ac42dc12e1672977d52094c6b059960d9a1abcd7563f",
+      "pqc_output_sha256": "01882ef0696a113bd4f2a1a35fde6a26124d817a18b505e821bbab7a8587341d"
+    },
+    {
+      "repeat": 2,
+      "run_id": "e4p3-20261230T232931Z",
+      "started_at_utc": "2026-12-30T23:29:31Z",
+      "finished_at_utc": "2026-12-30T23:29:54Z",
+      "total_pipeline_seconds": 4.787777214,
+      "records_per_second_pipeline": 2088.651905263861,
+      "ms_per_record_total": 0.47877772139999997,
+      "latency_ms": {
+        "mean": 0.4220872679,
+        "p50": 0.44125,
+        "p95": 0.49118,
+        "p99": 0.5652,
+        "min": 0.34597,
+        "max": 27.340878
+      },
+      "per_record_ms_migrate_only_mean": 0.29547082869999997,
+      "per_record_ms_decrypt_plus_sha256_mean": 0.12661643919999999,
+      "per_record_ms_legacy_envelope_generation_mean": 0.0226231429,
+      "load_xlsx_and_profile_seconds": 17.006460177,
+      "peak_rss_mb": 363.83203125,
+      "rss_start_mb": 29.58984375,
+      "legacy_input_bytes": 11416978,
+      "pqc_output_bytes": 25624056,
+      "increase_bytes": 14207078,
+      "increase_percent": 124.43816568622626,
+      "integrity": {
+        "total": 10000,
+        "passed": 10000,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "suite_counts": {
+        "ML-KEM-768": 5000,
+        "X25519+ML-KEM-768": 5000
+      },
+      "network_attempts_blocked": 0,
+      "legacy_input_sha256": "7d4bf91ee68188090772d45a62c37002c11b74ce171b07423385fa946b6959d3",
+      "pqc_output_sha256": "136d17ffd74f2de4ea577c07c62e98ddab6cbd9e0f48c872a62cf34db36bdd6f"
+    },
+    {
+      "repeat": 3,
+      "run_id": "e4p3-20261230T232955Z",
+      "started_at_utc": "2026-12-30T23:29:55Z",
+      "finished_at_utc": "2026-12-30T23:30:18Z",
+      "total_pipeline_seconds": 4.739415988,
+      "records_per_second_pipeline": 2109.964608576157,
+      "ms_per_record_total": 0.4739415988,
+      "latency_ms": {
+        "mean": 0.4174069082,
+        "p50": 0.43933,
+        "p95": 0.48074,
+        "p99": 0.55778,
+        "min": 0.34629,
+        "max": 27.988089
+      },
+      "per_record_ms_migrate_only_mean": 0.292078312,
+      "per_record_ms_decrypt_plus_sha256_mean": 0.1253285962,
+      "per_record_ms_legacy_envelope_generation_mean": 0.0224958117,
+      "load_xlsx_and_profile_seconds": 16.893843113,
+      "peak_rss_mb": 362.75,
+      "rss_start_mb": 29.0078125,
+      "legacy_input_bytes": 11416978,
+      "pqc_output_bytes": 25624056,
+      "increase_bytes": 14207078,
+      "increase_percent": 124.43816568622626,
+      "integrity": {
+        "total": 10000,
+        "passed": 10000,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "suite_counts": {
+        "ML-KEM-768": 5000,
+        "X25519+ML-KEM-768": 5000
+      },
+      "network_attempts_blocked": 0,
+      "legacy_input_sha256": "0e08c5dc430490a7f268f71ceba79e21019e39f8c2b242545ad6f8bf911d73d6",
+      "pqc_output_sha256": "f4fefa39153820818b7bd7d135af8c01c5fa193323723623b8b734af1e0c8beb"
+    }
+  ],
+  "statistics": {
+    "total_pipeline_seconds": {
+      "n": 3,
+      "values": [
+        4.796080324,
+        4.787777214,
+        4.739415988
+      ],
+      "median": 4.787777214,
+      "q1": 4.763596601,
+      "q3": 4.791928769,
+      "iqr": 0.02833216800000038,
+      "min": 4.739415988,
+      "max": 4.796080324,
+      "range": 0.05666433599999987,
+      "mean": 4.774424508666667,
+      "sd_sample": 0.030601189492719748,
+      "cv_percent": 0.6409398543671939
+    },
+    "records_per_second_pipeline": {
+      "n": 3,
+      "values": [
+        2085.0359719705143,
+        2088.651905263861,
+        2109.964608576157
+      ],
+      "median": 2088.651905263861,
+      "q1": 2086.8439386171876,
+      "q3": 2099.3082569200087,
+      "iqr": 12.464318302821084,
+      "min": 2085.0359719705143,
+      "max": 2109.964608576157,
+      "range": 24.928636605642623,
+      "mean": 2094.5508286035106,
+      "sd_sample": 13.470605152677626,
+      "cv_percent": 0.6431262000769309
+    },
+    "ms_per_record_total": {
+      "n": 3,
+      "values": [
+        0.47960803240000005,
+        0.47877772139999997,
+        0.4739415988
+      ],
+      "median": 0.47877772139999997,
+      "q1": 0.47635966009999997,
+      "q3": 0.4791928769,
+      "iqr": 0.002833216800000038,
+      "min": 0.4739415988,
+      "max": 0.47960803240000005,
+      "range": 0.005666433600000076,
+      "mean": 0.47744245086666665,
+      "sd_sample": 0.003060118949272006,
+      "cv_percent": 0.6409398543672005
+    },
+    "latency_mean_ms": {
+      "n": 3,
+      "values": [
+        0.42305406009999996,
+        0.4220872679,
+        0.4174069082
+      ],
+      "median": 0.4220872679,
+      "q1": 0.41974708805,
+      "q3": 0.422570664,
+      "iqr": 0.00282357594999999,
+      "min": 0.4174069082,
+      "max": 0.42305406009999996,
+      "range": 0.00564715189999998,
+      "mean": 0.42084941206666665,
+      "sd_sample": 0.0030202311904068556,
+      "cv_percent": 0.7176512794862646
+    },
+    "latency_p50_ms": {
+      "n": 3,
+      "values": [
+        0.44156,
+        0.44125,
+        0.43933
+      ],
+      "median": 0.44125,
+      "q1": 0.44028999999999996,
+      "q3": 0.441405,
+      "iqr": 0.0011150000000000326,
+      "min": 0.43933,
+      "max": 0.44156,
+      "range": 0.0022300000000000098,
+      "mean": 0.44071333333333335,
+      "sd_sample": 0.0012079873067765777,
+      "cv_percent": 0.2740981984003005
+    },
+    "latency_p95_ms": {
+      "n": 3,
+      "values": [
+        0.49011,
+        0.49118,
+        0.48074
+      ],
+      "median": 0.49011,
+      "q1": 0.485425,
+      "q3": 0.490645,
+      "iqr": 0.005220000000000002,
+      "min": 0.48074,
+      "max": 0.49118,
+      "range": 0.010440000000000005,
+      "mean": 0.4873433333333333,
+      "sd_sample": 0.005743625452041013,
+      "cv_percent": 1.1785583302752365
+    },
+    "latency_p99_ms": {
+      "n": 3,
+      "values": [
+        0.56483,
+        0.5652,
+        0.55778
+      ],
+      "median": 0.56483,
+      "q1": 0.561305,
+      "q3": 0.565015,
+      "iqr": 0.003709999999999991,
+      "min": 0.55778,
+      "max": 0.5652,
+      "range": 0.007419999999999982,
+      "mean": 0.5626033333333335,
+      "sd_sample": 0.00418122390375513,
+      "cv_percent": 0.7431921668472985
+    },
+    "load_xlsx_and_profile_seconds": {
+      "n": 3,
+      "values": [
+        16.753851771,
+        17.006460177,
+        16.893843113
+      ],
+      "median": 16.893843113,
+      "q1": 16.823847442,
+      "q3": 16.950151645,
+      "iqr": 0.12630420299999656,
+      "min": 16.753851771,
+      "max": 17.006460177,
+      "range": 0.25260840600000023,
+      "mean": 16.884718353666667,
+      "sd_sample": 0.12655116601649177,
+      "cv_percent": 0.7495011960860458
+    },
+    "peak_rss_mb": {
+      "n": 3,
+      "values": [
+        363.3203125,
+        363.83203125,
+        362.75
+      ],
+      "median": 363.3203125,
+      "q1": 363.03515625,
+      "q3": 363.576171875,
+      "iqr": 0.541015625,
+      "min": 362.75,
+      "max": 363.83203125,
+      "range": 1.08203125,
+      "mean": 363.30078125,
+      "sd_sample": 0.5412799726473007,
+      "cv_percent": 0.1489894876594903
+    },
+    "legacy_input_bytes": {
+      "n": 3,
+      "values": [
+        11416978,
+        11416978,
+        11416978
+      ],
+      "median": 11416978,
+      "q1": 11416978.0,
+      "q3": 11416978.0,
+      "iqr": 0.0,
+      "min": 11416978,
+      "max": 11416978,
+      "range": 0,
+      "mean": 11416978.0,
+      "sd_sample": 0.0,
+      "cv_percent": 0.0
+    },
+    "pqc_output_bytes": {
+      "n": 3,
+      "values": [
+        25624056,
+        25624056,
+        25624056
+      ],
+      "median": 25624056,
+      "q1": 25624056.0,
+      "q3": 25624056.0,
+      "iqr": 0.0,
+      "min": 25624056,
+      "max": 25624056,
+      "range": 0,
+      "mean": 25624056.0,
+      "sd_sample": 0.0,
+      "cv_percent": 0.0
+    },
+    "increase_bytes": {
+      "n": 3,
+      "values": [
+        14207078,
+        14207078,
+        14207078
+      ],
+      "median": 14207078,
+      "q1": 14207078.0,
+      "q3": 14207078.0,
+      "iqr": 0.0,
+      "min": 14207078,
+      "max": 14207078,
+      "range": 0,
+      "mean": 14207078.0,
+      "sd_sample": 0.0,
+      "cv_percent": 0.0
+    },
+    "increase_percent": {
+      "n": 3,
+      "values": [
+        124.43816568622626,
+        124.43816568622626,
+        124.43816568622626
+      ],
+      "median": 124.43816568622626,
+      "q1": 124.43816568622626,
+      "q3": 124.43816568622626,
+      "iqr": 0.0,
+      "min": 124.43816568622626,
+      "max": 124.43816568622626,
+      "range": 0.0,
+      "mean": 124.43816568622624,
+      "sd_sample": 1.7404671430534633e-14,
+      "cv_percent": 1.3986602369582432e-14
+    }
+  },
+  "constant_over_repeats": [
+    "legacy_input_bytes",
+    "pqc_output_bytes",
+    "increase_bytes",
+    "increase_percent"
+  ],
+  "original_single_run": {
+    "run_id": "e4p3-20261230T230056Z",
+    "started_at_utc": "2026-12-30T23:00:56Z",
+    "finished_at_utc": "2026-12-30T23:01:20Z",
+    "total_pipeline_seconds": 4.883303029,
+    "records_per_second_pipeline": 2047.794277892231,
+    "ms_per_record_total": 0.48833030290000007,
+    "latency_ms": {
+      "mean": 0.4291788367,
+      "p50": 0.44612,
+      "p95": 0.5029,
+      "p99": 0.57609,
+      "min": 0.34685,
+      "max": 27.031859
+    },
+    "per_record_ms_migrate_only_mean": 0.3005901813,
+    "per_record_ms_decrypt_plus_sha256_mean": 0.1285886554,
+    "per_record_ms_legacy_envelope_generation_mean": 0.0232086691,
+    "load_xlsx_and_profile_seconds": 17.520775016,
+    "peak_rss_mb": 363.56640625,
+    "rss_start_mb": 29.2734375,
+    "legacy_input_bytes": 11416978,
+    "pqc_output_bytes": 25624056,
+    "increase_bytes": 14207078,
+    "increase_percent": 124.43816568622626,
+    "integrity": {
+      "total": 10000,
+      "passed": 10000,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "suite_counts": {
+      "ML-KEM-768": 5000,
+      "X25519+ML-KEM-768": 5000
+    },
+    "network_attempts_blocked": 0,
+    "legacy_input_sha256": "4f142e61d1e99aa324926f995f3b6fde3d01b3c40c19504b4e1658b4e16b171a",
+    "pqc_output_sha256": "b99c4e923726a06a7efc2d1f0f011aa4a7c8b9bbaa8375302f6a0fbcfd72c457"
+  }
+}

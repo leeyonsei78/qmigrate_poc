@@ -1,0 +1,835 @@
+{
+  "schema": "qmigrate.e4-p4-repeats/1",
+  "experiment": "E4-P4 scale curve — repeat runs (3x for count=1000 and count=10000; 100000 kept at 1 run)",
+  "purpose": "Reviewer point 2026-12-31: each experiment was run once (no confidence interval). These repeats add median / IQR / CV% to the E4-P4 scale curve; conclusions are unchanged.",
+  "generated_at_utc": "2026-12-30T23:30:52Z",
+  "method": {
+    "repeat_rule": "Each repeat is a separate OS process (fresh Python interpreter) running the unmodified bench_scale.py with the same --count and the same seed (SEED=20261219); only the scratch work dir and the results path differ. Repeats were run back-to-back on the same sandbox host.",
+    "statistics": "n=3 repeats. median = middle value; Q1/Q3 = linear interpolation at (n-1)*0.25 / (n-1)*0.75 (numpy 'linear' / statistics.quantiles(method='inclusive')), i.e. for n=3 Q1=(x1+x2)/2, Q3=(x2+x3)/2; IQR = Q3-Q1; CV% = sample sd (ddof=1) / mean * 100.",
+    "excluded_from_statistics": "The original single run (results_<count>.json) is shown for reference only and is not part of the 3-repeat statistics.",
+    "aggregator": {
+      "path": "exp/public_eval_20261231/p4_scale/aggregate_repeats.py",
+      "sha256": "84787594aa5e862e3f81069b2f58b1c18d8828347c88b5256e200ca468099673"
+    },
+    "benchmark_script": {
+      "path": "exp/public_eval_20261231/p4_scale/bench_scale.py",
+      "sha256": "335a7e2c7fd805cf23b389e2b91da53d18402270c7971640441d01fd9221e225"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "system": "Linux",
+    "release": "6.12.123-guest-1.2",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9R45 96-Core Processor",
+    "cpu_count": 4,
+    "mem_total_mb": 3929.484375,
+    "cryptography": "50.0.2"
+  },
+  "runs": {
+    "1000": {
+      "count": 1000,
+      "repeats": 3,
+      "configuration": {
+        "seed": 20261219,
+        "mode_split_rule": "Mode A = round(count * 0.7) (7:3 proportion), Mode B = remainder",
+        "mode_a": 700,
+        "mode_b": 300,
+        "suite_counts": {
+          "ML-KEM-768": 500,
+          "X25519+ML-KEM-768": 500
+        },
+        "plaintext_min_bytes": 76,
+        "plaintext_max_bytes": 16369,
+        "command": "python exp/public_eval_20261231/p4_scale/bench_scale.py --count 1000 --work-dir <fresh scratch dir> --results <tmp results path>"
+      },
+      "deterministic_fields_identical_across_repeats": {
+        "plaintext_min_bytes": true,
+        "plaintext_max_bytes": true,
+        "mode_counts": true,
+        "suite_counts": true,
+        "legacy_input_bytes": true,
+        "pqc_output_bytes": true,
+        "note": "same seed and same generator call order -> same record sequence and byte sizes; legacy/PQC SHA-256 differ per run because DEK/nonce/RSA-OAEP padding are random"
+      },
+      "per_run": [
+        {
+          "repeat": 1,
+          "run_id": "e4p4-scale-1000-20261230T232639Z",
+          "started_at_utc": "2026-12-30T23:26:39Z",
+          "finished_at_utc": "2026-12-30T23:26:43Z",
+          "total_seconds": 4.043008759,
+          "records_per_second": 247.34054750040673,
+          "ms_per_record_total": 4.043008759,
+          "latency_ms": {
+            "mean": 3.487494388,
+            "p50": 0.49044,
+            "p95": 16.503579,
+            "p99": 18.303209,
+            "min": 0.35884,
+            "max": 34.056268
+          },
+          "peak_rss_mb": 47.04296875,
+          "rss_start_mb": 29.09765625,
+          "legacy_input_bytes": 13255312,
+          "pqc_output_bytes": 13498416,
+          "increase_bytes": 243104,
+          "increase_percent": 1.8340119040577845,
+          "integrity": {
+            "total": 1000,
+            "sha256_matches": 1000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "e4008bd1662810006baedcf9dfab17cae12f786d935af9ac9f3cf54ba95324ab",
+          "pqc_output_sha256": "810316ec7fb9579fbf95ca1e50a87c171e159e4d79022a26879e3d3b7032d216"
+        },
+        {
+          "repeat": 2,
+          "run_id": "e4p4-scale-1000-20261230T232646Z",
+          "started_at_utc": "2026-12-30T23:26:46Z",
+          "finished_at_utc": "2026-12-30T23:26:50Z",
+          "total_seconds": 3.950776495,
+          "records_per_second": 253.1147993984408,
+          "ms_per_record_total": 3.950776495,
+          "latency_ms": {
+            "mean": 3.4284874100000002,
+            "p50": 0.48598,
+            "p95": 16.247509,
+            "p99": 18.096039,
+            "min": 0.35565,
+            "max": 33.649498
+          },
+          "peak_rss_mb": 47.4765625,
+          "rss_start_mb": 29.53515625,
+          "legacy_input_bytes": 13255312,
+          "pqc_output_bytes": 13498416,
+          "increase_bytes": 243104,
+          "increase_percent": 1.8340119040577845,
+          "integrity": {
+            "total": 1000,
+            "sha256_matches": 1000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "22a422abe2b12d66fe7bf655017bdbdfd9816540aab0c6394bbbca5f1b15614f",
+          "pqc_output_sha256": "0645824774c8a182d6d8a42159afbec4e01b4d88c8261a45b18ba18608aeff17"
+        },
+        {
+          "repeat": 3,
+          "run_id": "e4p4-scale-1000-20261230T232650Z",
+          "started_at_utc": "2026-12-30T23:26:50Z",
+          "finished_at_utc": "2026-12-30T23:26:54Z",
+          "total_seconds": 3.967247144,
+          "records_per_second": 252.06395359371137,
+          "ms_per_record_total": 3.967247144,
+          "latency_ms": {
+            "mean": 3.425726804,
+            "p50": 0.485029,
+            "p95": 16.165129,
+            "p99": 18.072429,
+            "min": 0.351,
+            "max": 33.414738
+          },
+          "peak_rss_mb": 47.38671875,
+          "rss_start_mb": 29.35546875,
+          "legacy_input_bytes": 13255312,
+          "pqc_output_bytes": 13498416,
+          "increase_bytes": 243104,
+          "increase_percent": 1.8340119040577845,
+          "integrity": {
+            "total": 1000,
+            "sha256_matches": 1000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "aa677c6790710a025ffddb1a56ebc44223d750f00cbb7430bb8827367d1ecfc3",
+          "pqc_output_sha256": "f7c173163862b6fafff8ea023a251bb94fd31bec99c2f2e76af18be997065734"
+        }
+      ],
+      "statistics": {
+        "total_seconds": {
+          "n": 3,
+          "values": [
+            4.043008759,
+            3.950776495,
+            3.967247144
+          ],
+          "median": 3.967247144,
+          "q1": 3.9590118194999997,
+          "q3": 4.0051279515000004,
+          "iqr": 0.046116132000000754,
+          "min": 3.950776495,
+          "max": 4.043008759,
+          "range": 0.09223226400000017,
+          "mean": 3.9870107993333335,
+          "sd_sample": 0.049189929708656134,
+          "cv_percent": 1.2337546142809837
+        },
+        "records_per_second": {
+          "n": 3,
+          "values": [
+            247.34054750040673,
+            253.1147993984408,
+            252.06395359371137
+          ],
+          "median": 252.06395359371137,
+          "q1": 249.70225054705907,
+          "q3": 252.58937649607608,
+          "iqr": 2.887125949017019,
+          "min": 247.34054750040673,
+          "max": 253.1147993984408,
+          "range": 5.774251898034066,
+          "mean": 250.83976683085294,
+          "sd_sample": 3.0756253296290526,
+          "cv_percent": 1.2261314736841618
+        },
+        "ms_per_record_total": {
+          "n": 3,
+          "values": [
+            4.043008759,
+            3.950776495,
+            3.967247144
+          ],
+          "median": 3.967247144,
+          "q1": 3.9590118194999997,
+          "q3": 4.0051279515000004,
+          "iqr": 0.046116132000000754,
+          "min": 3.950776495,
+          "max": 4.043008759,
+          "range": 0.09223226400000017,
+          "mean": 3.9870107993333335,
+          "sd_sample": 0.049189929708656134,
+          "cv_percent": 1.2337546142809837
+        },
+        "latency_mean_ms": {
+          "n": 3,
+          "values": [
+            3.487494388,
+            3.4284874100000002,
+            3.425726804
+          ],
+          "median": 3.4284874100000002,
+          "q1": 3.4271071070000003,
+          "q3": 3.4579908990000003,
+          "iqr": 0.03088379200000002,
+          "min": 3.425726804,
+          "max": 3.487494388,
+          "range": 0.06176758400000004,
+          "mean": 3.447236200666667,
+          "sd_sample": 0.03489192559742334,
+          "cv_percent": 1.0121710137145672
+        },
+        "latency_p50_ms": {
+          "n": 3,
+          "values": [
+            0.49044,
+            0.48598,
+            0.485029
+          ],
+          "median": 0.48598,
+          "q1": 0.4855045,
+          "q3": 0.48821000000000003,
+          "iqr": 0.0027055000000000273,
+          "min": 0.485029,
+          "max": 0.49044,
+          "range": 0.005410999999999999,
+          "mean": 0.48714966666666665,
+          "sd_sample": 0.0028889133481870464,
+          "cv_percent": 0.5930237760305792
+        },
+        "latency_p95_ms": {
+          "n": 3,
+          "values": [
+            16.503579,
+            16.247509,
+            16.165129
+          ],
+          "median": 16.247509,
+          "q1": 16.206319,
+          "q3": 16.375543999999998,
+          "iqr": 0.1692249999999973,
+          "min": 16.165129,
+          "max": 16.503579,
+          "range": 0.33844999999999814,
+          "mean": 16.30540566666667,
+          "sd_sample": 0.1764967949661776,
+          "cv_percent": 1.082443445899614
+        },
+        "latency_p99_ms": {
+          "n": 3,
+          "values": [
+            18.303209,
+            18.096039,
+            18.072429
+          ],
+          "median": 18.096039,
+          "q1": 18.084234000000002,
+          "q3": 18.199624,
+          "iqr": 0.11538999999999788,
+          "min": 18.072429,
+          "max": 18.303209,
+          "range": 0.23077999999999932,
+          "mean": 18.157225666666665,
+          "sd_sample": 0.1269752268489139,
+          "cv_percent": 0.6993096257101498
+        },
+        "peak_rss_mb": {
+          "n": 3,
+          "values": [
+            47.04296875,
+            47.4765625,
+            47.38671875
+          ],
+          "median": 47.38671875,
+          "q1": 47.21484375,
+          "q3": 47.431640625,
+          "iqr": 0.216796875,
+          "min": 47.04296875,
+          "max": 47.4765625,
+          "range": 0.43359375,
+          "mean": 47.302083333333336,
+          "sd_sample": 0.22885202713876238,
+          "cv_percent": 0.48380961473951084
+        },
+        "legacy_input_bytes": {
+          "n": 3,
+          "values": [
+            13255312,
+            13255312,
+            13255312
+          ],
+          "median": 13255312,
+          "q1": 13255312.0,
+          "q3": 13255312.0,
+          "iqr": 0.0,
+          "min": 13255312,
+          "max": 13255312,
+          "range": 0,
+          "mean": 13255312.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "pqc_output_bytes": {
+          "n": 3,
+          "values": [
+            13498416,
+            13498416,
+            13498416
+          ],
+          "median": 13498416,
+          "q1": 13498416.0,
+          "q3": 13498416.0,
+          "iqr": 0.0,
+          "min": 13498416,
+          "max": 13498416,
+          "range": 0,
+          "mean": 13498416.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "increase_bytes": {
+          "n": 3,
+          "values": [
+            243104,
+            243104,
+            243104
+          ],
+          "median": 243104,
+          "q1": 243104.0,
+          "q3": 243104.0,
+          "iqr": 0.0,
+          "min": 243104,
+          "max": 243104,
+          "range": 0,
+          "mean": 243104.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "increase_percent": {
+          "n": 3,
+          "values": [
+            1.8340119040577845,
+            1.8340119040577845,
+            1.8340119040577845
+          ],
+          "median": 1.8340119040577845,
+          "q1": 1.8340119040577845,
+          "q3": 1.8340119040577845,
+          "iqr": 0.0,
+          "min": 1.8340119040577845,
+          "max": 1.8340119040577845,
+          "range": 0.0,
+          "mean": 1.8340119040577845,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        }
+      },
+      "constant_over_repeats": [
+        "legacy_input_bytes",
+        "pqc_output_bytes",
+        "increase_bytes",
+        "increase_percent"
+      ],
+      "original_single_run": {
+        "run_id": "e4p4-scale-1000-20261230T230516Z",
+        "started_at_utc": "2026-12-30T23:05:16Z",
+        "finished_at_utc": "2026-12-30T23:05:21Z",
+        "total_seconds": 4.077426187,
+        "records_per_second": 245.25275360919733,
+        "ms_per_record_total": 4.077426187,
+        "latency_ms": {
+          "mean": 3.518375222,
+          "p50": 0.5148,
+          "p95": 16.438769,
+          "p99": 18.660889,
+          "min": 0.37136,
+          "max": 34.878948
+        },
+        "peak_rss_mb": 47.38671875,
+        "rss_start_mb": 29.453125,
+        "legacy_input_bytes": 13255312,
+        "pqc_output_bytes": 13498416,
+        "increase_bytes": 243104,
+        "increase_percent": 1.8340119040577845,
+        "integrity": {
+          "total": 1000,
+          "sha256_matches": 1000,
+          "sha256_mismatches": 0,
+          "sha256_match_rate": 1.0
+        },
+        "invocations": 1,
+        "network_attempts_blocked": 0,
+        "legacy_input_sha256": "a5b51f35a333e9e85218887bde291b113ffc2bc167e38aed618196b00e8b597d",
+        "pqc_output_sha256": "8d02a82e992fe078534283aa8e22371e326863e2716d3f179da9792f9c96b33d"
+      }
+    },
+    "10000": {
+      "count": 10000,
+      "repeats": 3,
+      "configuration": {
+        "seed": 20261219,
+        "mode_split_rule": "Mode A = round(count * 0.7) (7:3 proportion), Mode B = remainder",
+        "mode_a": 7000,
+        "mode_b": 3000,
+        "suite_counts": {
+          "ML-KEM-768": 5000,
+          "X25519+ML-KEM-768": 5000
+        },
+        "plaintext_min_bytes": 64,
+        "plaintext_max_bytes": 16383,
+        "command": "python exp/public_eval_20261231/p4_scale/bench_scale.py --count 10000 --work-dir <fresh scratch dir> --results <tmp results path>"
+      },
+      "deterministic_fields_identical_across_repeats": {
+        "plaintext_min_bytes": true,
+        "plaintext_max_bytes": true,
+        "mode_counts": true,
+        "suite_counts": true,
+        "legacy_input_bytes": true,
+        "pqc_output_bytes": true,
+        "note": "same seed and same generator call order -> same record sequence and byte sizes; legacy/PQC SHA-256 differ per run because DEK/nonce/RSA-OAEP padding are random"
+      },
+      "per_run": [
+        {
+          "repeat": 1,
+          "run_id": "e4p4-scale-10000-20261230T232659Z",
+          "started_at_utc": "2026-12-30T23:26:59Z",
+          "finished_at_utc": "2026-12-30T23:27:38Z",
+          "total_seconds": 36.124756037,
+          "records_per_second": 276.81847843505756,
+          "ms_per_record_total": 3.6124756037,
+          "latency_ms": {
+            "mean": 3.1228857282,
+            "p50": 0.48698,
+            "p95": 15.392759,
+            "p99": 17.882759,
+            "min": 0.35042,
+            "max": 38.000528
+          },
+          "peak_rss_mb": 47.58984375,
+          "rss_start_mb": 29.9609375,
+          "legacy_input_bytes": 128207002,
+          "pqc_output_bytes": 131831237,
+          "increase_bytes": 3624235,
+          "increase_percent": 2.826861983715991,
+          "integrity": {
+            "total": 10000,
+            "sha256_matches": 10000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "4f49558a9bd73ba064a5981d348a3ca678b69bbf06db61c8f39a6af2b1625cba",
+          "pqc_output_sha256": "e226b81df3f42d770fd6d622ccffc836e4d0bf41708efb4feafcd722008181d6"
+        },
+        {
+          "repeat": 2,
+          "run_id": "e4p4-scale-10000-20261230T232738Z",
+          "started_at_utc": "2026-12-30T23:27:38Z",
+          "finished_at_utc": "2026-12-30T23:28:17Z",
+          "total_seconds": 36.323346725,
+          "records_per_second": 275.3050283529456,
+          "ms_per_record_total": 3.6323346725000003,
+          "latency_ms": {
+            "mean": 3.1539490794000002,
+            "p50": 0.486749,
+            "p95": 15.568939,
+            "p99": 18.138229,
+            "min": 0.35479,
+            "max": 36.819898
+          },
+          "peak_rss_mb": 46.8671875,
+          "rss_start_mb": 29.0078125,
+          "legacy_input_bytes": 128207002,
+          "pqc_output_bytes": 131831237,
+          "increase_bytes": 3624235,
+          "increase_percent": 2.826861983715991,
+          "integrity": {
+            "total": 10000,
+            "sha256_matches": 10000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "6c16db0cd7b70a75b78acb0525be38679ab76072f0fb67f45e32fb477f2e8a9d",
+          "pqc_output_sha256": "b3be3ff90fbb5ac655718ec6a998fab08564755751405cd3001a544829c1ec5b"
+        },
+        {
+          "repeat": 3,
+          "run_id": "e4p4-scale-10000-20261230T232820Z",
+          "started_at_utc": "2026-12-30T23:28:20Z",
+          "finished_at_utc": "2026-12-30T23:29:00Z",
+          "total_seconds": 36.325175155,
+          "records_per_second": 275.2911708568471,
+          "ms_per_record_total": 3.6325175154999996,
+          "latency_ms": {
+            "mean": 3.14835374,
+            "p50": 0.49394,
+            "p95": 15.544669,
+            "p99": 18.035369,
+            "min": 0.35295,
+            "max": 36.299748
+          },
+          "peak_rss_mb": 47.10546875,
+          "rss_start_mb": 29.19140625,
+          "legacy_input_bytes": 128207002,
+          "pqc_output_bytes": 131831237,
+          "increase_bytes": 3624235,
+          "increase_percent": 2.826861983715991,
+          "integrity": {
+            "total": 10000,
+            "sha256_matches": 10000,
+            "sha256_mismatches": 0,
+            "sha256_match_rate": 1.0
+          },
+          "invocations": 1,
+          "network_attempts_blocked": 0,
+          "legacy_input_sha256": "474eac9d3e749ef0cb4a647bf048500426000b1d246b14e0ddc8d1f7185bfe9c",
+          "pqc_output_sha256": "f6a07de4b7cb808637e77817a16ed5d99aedd5509af7cf9302842c0f14a58453"
+        }
+      ],
+      "statistics": {
+        "total_seconds": {
+          "n": 3,
+          "values": [
+            36.124756037,
+            36.323346725,
+            36.325175155
+          ],
+          "median": 36.323346725,
+          "q1": 36.224051380999995,
+          "q3": 36.32426094,
+          "iqr": 0.10020955900000672,
+          "min": 36.124756037,
+          "max": 36.325175155,
+          "range": 0.20041911799999923,
+          "mean": 36.25775930566667,
+          "sd_sample": 0.11518783744857575,
+          "cv_percent": 0.31769154976593716
+        },
+        "records_per_second": {
+          "n": 3,
+          "values": [
+            276.81847843505756,
+            275.3050283529456,
+            275.2911708568471
+          ],
+          "median": 275.3050283529456,
+          "q1": 275.2980996048964,
+          "q3": 276.0617533940016,
+          "iqr": 0.7636537891052058,
+          "min": 275.2911708568471,
+          "max": 276.81847843505756,
+          "range": 1.5273075782104684,
+          "mean": 275.8048925482834,
+          "sd_sample": 0.8778184720944965,
+          "cv_percent": 0.3182751632808045
+        },
+        "ms_per_record_total": {
+          "n": 3,
+          "values": [
+            3.6124756037,
+            3.6323346725000003,
+            3.6325175154999996
+          ],
+          "median": 3.6323346725000003,
+          "q1": 3.6224051381000004,
+          "q3": 3.632426094,
+          "iqr": 0.010020955899999517,
+          "min": 3.6124756037,
+          "max": 3.6325175154999996,
+          "range": 0.02004191179999948,
+          "mean": 3.625775930566667,
+          "sd_sample": 0.011518783744857418,
+          "cv_percent": 0.3176915497659329
+        },
+        "latency_mean_ms": {
+          "n": 3,
+          "values": [
+            3.1228857282,
+            3.1539490794000002,
+            3.14835374
+          ],
+          "median": 3.14835374,
+          "q1": 3.1356197341,
+          "q3": 3.1511514097,
+          "iqr": 0.015531675600000128,
+          "min": 3.1228857282,
+          "max": 3.1539490794000002,
+          "range": 0.031063351200000255,
+          "mean": 3.141729515866667,
+          "sd_sample": 0.016557270486711153,
+          "cv_percent": 0.5270113293678537
+        },
+        "latency_p50_ms": {
+          "n": 3,
+          "values": [
+            0.48698,
+            0.486749,
+            0.49394
+          ],
+          "median": 0.48698,
+          "q1": 0.48686450000000003,
+          "q3": 0.49046,
+          "iqr": 0.0035954999999999737,
+          "min": 0.486749,
+          "max": 0.49394,
+          "range": 0.007191000000000003,
+          "mean": 0.48922299999999996,
+          "sd_sample": 0.0040866743202755875,
+          "cv_percent": 0.8353397776219817
+        },
+        "latency_p95_ms": {
+          "n": 3,
+          "values": [
+            15.392759,
+            15.568939,
+            15.544669
+          ],
+          "median": 15.544669,
+          "q1": 15.468714,
+          "q3": 15.556804,
+          "iqr": 0.08808999999999934,
+          "min": 15.392759,
+          "max": 15.568939,
+          "range": 0.17618000000000045,
+          "mean": 15.502122333333332,
+          "sd_sample": 0.09548566506724138,
+          "cv_percent": 0.6159522097301734
+        },
+        "latency_p99_ms": {
+          "n": 3,
+          "values": [
+            17.882759,
+            18.138229,
+            18.035369
+          ],
+          "median": 18.035369,
+          "q1": 17.959063999999998,
+          "q3": 18.086799,
+          "iqr": 0.12773500000000126,
+          "min": 17.882759,
+          "max": 18.138229,
+          "range": 0.255469999999999,
+          "mean": 18.018785666666666,
+          "sd_sample": 0.12853982041893944,
+          "cv_percent": 0.7133656107399512
+        },
+        "peak_rss_mb": {
+          "n": 3,
+          "values": [
+            47.58984375,
+            46.8671875,
+            47.10546875
+          ],
+          "median": 47.10546875,
+          "q1": 46.986328125,
+          "q3": 47.34765625,
+          "iqr": 0.361328125,
+          "min": 46.8671875,
+          "max": 47.58984375,
+          "range": 0.72265625,
+          "mean": 47.1875,
+          "sd_sample": 0.36824564953090416,
+          "cv_percent": 0.7803881314562208
+        },
+        "legacy_input_bytes": {
+          "n": 3,
+          "values": [
+            128207002,
+            128207002,
+            128207002
+          ],
+          "median": 128207002,
+          "q1": 128207002.0,
+          "q3": 128207002.0,
+          "iqr": 0.0,
+          "min": 128207002,
+          "max": 128207002,
+          "range": 0,
+          "mean": 128207002.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "pqc_output_bytes": {
+          "n": 3,
+          "values": [
+            131831237,
+            131831237,
+            131831237
+          ],
+          "median": 131831237,
+          "q1": 131831237.0,
+          "q3": 131831237.0,
+          "iqr": 0.0,
+          "min": 131831237,
+          "max": 131831237,
+          "range": 0,
+          "mean": 131831237.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "increase_bytes": {
+          "n": 3,
+          "values": [
+            3624235,
+            3624235,
+            3624235
+          ],
+          "median": 3624235,
+          "q1": 3624235.0,
+          "q3": 3624235.0,
+          "iqr": 0.0,
+          "min": 3624235,
+          "max": 3624235,
+          "range": 0,
+          "mean": 3624235.0,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        },
+        "increase_percent": {
+          "n": 3,
+          "values": [
+            2.826861983715991,
+            2.826861983715991,
+            2.826861983715991
+          ],
+          "median": 2.826861983715991,
+          "q1": 2.826861983715991,
+          "q3": 2.826861983715991,
+          "iqr": 0.0,
+          "min": 2.826861983715991,
+          "max": 2.826861983715991,
+          "range": 0.0,
+          "mean": 2.826861983715991,
+          "sd_sample": 0.0,
+          "cv_percent": 0.0
+        }
+      },
+      "constant_over_repeats": [
+        "legacy_input_bytes",
+        "pqc_output_bytes",
+        "increase_bytes",
+        "increase_percent"
+      ],
+      "original_single_run": {
+        "run_id": "e4p4-scale-10000-20261230T230521Z",
+        "started_at_utc": "2026-12-30T23:05:21Z",
+        "finished_at_utc": "2026-12-30T23:06:00Z",
+        "total_seconds": 36.631939616,
+        "records_per_second": 272.98581797269145,
+        "ms_per_record_total": 3.6631939615999998,
+        "latency_ms": {
+          "mean": 3.1776979251,
+          "p50": 0.4901,
+          "p95": 15.65793,
+          "p99": 18.272019,
+          "min": 0.3525,
+          "max": 37.461558
+        },
+        "peak_rss_mb": 48.10546875,
+        "rss_start_mb": 30.296875,
+        "legacy_input_bytes": 128207002,
+        "pqc_output_bytes": 131831237,
+        "increase_bytes": 3624235,
+        "increase_percent": 2.826861983715991,
+        "integrity": {
+          "total": 10000,
+          "sha256_matches": 10000,
+          "sha256_mismatches": 0,
+          "sha256_match_rate": 1.0
+        },
+        "invocations": 1,
+        "network_attempts_blocked": 0,
+        "legacy_input_sha256": "0b8a8157771f8b111b39996ff409460a73bf84670ee4939535493656565193e2",
+        "pqc_output_sha256": "488511e5c8815e0fc2f8c7426efcae1c13795c8179394e39b231eaefb796fc31"
+      }
+    },
+    "100000": {
+      "count": 100000,
+      "repeats": 0,
+      "note": "not repeated: kept at the single original run (see README '한계')",
+      "original_single_run": {
+        "run_id": "e4p4-scale-100000-20261230T230603Z",
+        "started_at_utc": "2026-12-30T23:06:03Z",
+        "finished_at_utc": "2026-12-30T23:13:01Z",
+        "total_seconds": 375.3191197,
+        "records_per_second": 266.4399300518769,
+        "ms_per_record_total": 3.7531911969999996,
+        "latency_ms": {
+          "mean": 3.24831555987,
+          "p50": 0.4945,
+          "p95": 15.880579,
+          "p99": 18.362279,
+          "min": 0.34941,
+          "max": 77.908695
+        },
+        "peak_rss_mb": 50.45703125,
+        "rss_start_mb": 29.46875,
+        "legacy_input_bytes": 1295861328,
+        "pqc_output_bytes": 1329962524,
+        "increase_bytes": 34101196,
+        "increase_percent": 2.6315466989535783,
+        "integrity": {
+          "total": 100000,
+          "sha256_matches": 100000,
+          "sha256_mismatches": 0,
+          "sha256_match_rate": 1.0
+        },
+        "invocations": 2,
+        "network_attempts_blocked": 0,
+        "legacy_input_sha256": "a41c9e4073de6869a4eb247bea64e3729569108263aaa3ea24ad09c8964a88fd",
+        "pqc_output_sha256": "e5be503c6094d9c2e50dd4b483f65686e628e4ab7ec734efb242b827e23bb8c4"
+      }
+    }
+  }
+}
