@@ -1,0 +1,67 @@
+{
+  "schema": "qmigrate.e4-p3-manifest/1",
+  "experiment": "E4-P3 public dataset record migration (protocol 2026-12-31)",
+  "dataset": {
+    "name": "Online Retail",
+    "repository": "UCI Machine Learning Repository",
+    "dataset_id": 352,
+    "doi": "10.24432/C5BW33",
+    "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.",
+    "creator": "Daqing Chen (School of Engineering, London South Bank University)",
+    "donated": "2015-11-05",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "license_statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.",
+    "license_verified_from": "https://archive.ics.uci.edu/dataset/352/online+retail (landing page, read 2026-12-31 KST)",
+    "landing_page": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "downloaded_at_local": "2026-12-31T07:59:20+09:00",
+    "downloaded_at_utc": "2026-12-30T22:59:20Z",
+    "download_http_status": "200 OK",
+    "files": [
+      {
+        "name": "online+retail.zip",
+        "bytes": 23715478,
+        "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+      },
+      {
+        "name": "Online Retail.xlsx",
+        "bytes": 23715344,
+        "sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+        "archive_member": "Online Retail.xlsx",
+        "archive_member_crc32": "0x911c7ee5",
+        "archive_member_mtime": "2023-05-22T15:20:26"
+      }
+    ],
+    "format": "xlsx, single sheet 'Online Retail', header row + 541,909 data rows",
+    "columns": ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"],
+    "data_rows": 541909,
+    "date_range": "2010-12-01T08:26:00 ~ 2011-12-09T12:50:00",
+    "observed_missing_cells_full_dataset": {
+      "Description": 1454,
+      "CustomerID": 135080
+    },
+    "missing_values_note": "The UCI landing page says 'Has Missing Values? No', but the file contains blank Description (1,454 rows) and CustomerID (135,080 rows) cells. Blanks are kept as JSON null in the serialised records (25 and 2,517 in the 10,000-row sample).",
+    "raw_data_committed": false,
+    "raw_data_handling": "The downloaded zip/xlsx were kept only in a scratch directory (/workspace/tmp/qmig_p3) outside the git repository and deleted after the run. Only URL, version, license and hashes are recorded here."
+  },
+  "sample": {
+    "count": 10000,
+    "seed": 20261231,
+    "method": "sorted(random.Random(20261231).sample(range(541909), 10000)) -> records kept in dataset row order",
+    "source_rows_range": [33, 541893],
+    "record_serialization": "json.dumps(row_dict, ensure_ascii=False, separators=(',',':')).encode('utf-8'); InvoiceDate datetime -> ISO-8601 'YYYY-MM-DDTHH:MM:SS'; missing cell -> null; numbers unchanged"
+  },
+  "artifacts": {
+    "script": {
+      "path": "exp/public_eval_20261231/p3_records/run_p3_records.py",
+      "sha256": "2727ebadaa8905805841b19060f9271992f4d2695619d57029131755dd350785"
+    },
+    "results": {
+      "path": "exp/public_eval_20261231/p3_records/results.json",
+      "sha256": "5a4b6d6a990537c991b10ccbeca6cc45842a589642d5d3d883d09bb2f43c5139"
+    },
+    "raw_outputs_committed": false,
+    "raw_outputs_note": "out/p3_raw/legacy_input.jsonl (11,416,978 B) and pqc_output.jsonl (25,624,056 B) were written to a scratch directory, hashed into results.json (legacy_input_sha256 / pqc_output_sha256) and deleted."
+  }
+}
