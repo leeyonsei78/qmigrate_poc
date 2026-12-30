@@ -103,7 +103,7 @@
 - 봉투 스위트: ML-KEM-768 5,000건 / X25519+ML-KEM-768 5,000건
 - 외부 네트워크 시도: 0건 (`OfflineGuard`), 허용 0건
 - peak RSS: 363.57 MB (rss_start 29.27 MB) — 541,909행 워크북을 통째로 메모리에 올린 **적재 단계** 때문이며 마이그레이션 파이프라인 자체의 메모리는 아니다. 마이그레이션은 스트리밍(레코드 단위)이다.
-- 실행 환경: Linux 6.12.123-guest-1.2 x86_64, AMD EPYC 9R45 96-Core(4 vCPU), 메모리 3,929 MB, Python 3.12.16, cryptography 50.0.2, openpyxl 3.1.5. 실행 시각 2026-12-31 08:01 KST.
+- 실행 환경: Linux 6.12.123-guest-1.2 x86_64, AMD EPYC 9R45 96-Core(4 vCPU), 메모리 3,929 MB, Python 3.12.16, cryptography 50.0.2, openpyxl 3.1.5. 실행 시각 2026-12-31 08:00:56~08:01:20 KST (2026-12-30T23:00:56Z~23:01:20Z).
 - 원시 JSONL(레거시 11,416,978 B, PQC 25,624,056 B)은 임시 폴더에 쓰고 해시를 `results.json`에 남긴 뒤 삭제했다. 레거시/PQC 레코드 예시 4쌍은 `results.json`의 `samples`에 있다.
 
 ## 재현
