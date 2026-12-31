@@ -1,0 +1,3920 @@
+{
+  "meta": {
+    "schema": "qmigrate-is-rebuttal-extras/1",
+    "started_at_kst": "2026-12-31T13:33:48+09:00",
+    "profile": "full",
+    "backend": "postgresql",
+    "dsn_hint": "postgresql://***@localhost:5432/qmigrate",
+    "git_commit": "fc3c18defa7db63631d3d60621ad9563723ae3d1",
+    "git_branch": "exp/is-rebuttal-extras",
+    "git_dirty": false,
+    "python": "3.13.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu_count": 16,
+    "cryptography": "51.0.1",
+    "kem_backend": {
+      "backend": "cryptography-native",
+      "cryptography_version": "51.0.1",
+      "mlkem_native_available": true,
+      "kyber_py_available": true
+    },
+    "seeds_requested": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "seeds_used": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "experiments_requested": [
+      "control",
+      "batch",
+      "scale",
+      "large_record"
+    ],
+    "scale_rows": [
+      2000,
+      10000,
+      50000
+    ],
+    "scale_seed": 42,
+    "large_bytes": 1048576,
+    "control_seconds": 20.0,
+    "psutil": null,
+    "rss_source": "win32-psapi",
+    "script": "poc/scripts/run_is_rebuttal_extras.py",
+    "command": "poc\\scripts\\run_is_rebuttal_extras.py --dsn postgresql://qmigrate:qmigrate_local_demo@localhost:5432/qmigrate --profile full --out paper\\zero_downtime_q1\\extra_results\\is_rebuttal_full",
+    "finished_at_kst": "2026-12-31T14:05:33+09:00"
+  },
+  "experiments": {
+    "control": {
+      "experiment": "control",
+      "config": {
+        "records": 2000,
+        "read_threads": 4,
+        "write_threads": 4,
+        "control_seconds": 20.0,
+        "workload_new_record_every": 7,
+        "description": "E1 mixed reader/writer workload in S0 with no migration or backfill"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "runs": [
+        {
+          "experiment": "control",
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "control_seconds": 20.0,
+            "workload_new_record_every": 7,
+            "note": "identical ConcurrentWorkload loop to E1 (same record pool/threads/seed offset) with no migration, transition or backfill"
+          },
+          "init_ms": 2677.623,
+          "workload": {
+            "window_s": 20.0095,
+            "total_ops": 63960,
+            "reads": 34549,
+            "writes": 29411,
+            "ok_ops": 63960,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 3196.49,
+            "read_tps": 1726.63,
+            "write_tps": 1469.85,
+            "committed_writes": 29411,
+            "latency_ms": {
+              "n": 63960,
+              "mean_ms": 2.4673,
+              "p50_ms": 2.4209,
+              "p95_ms": 3.287,
+              "p99_ms": 3.816,
+              "max_ms": 82.1851
+            },
+            "read_latency_ms": {
+              "n": 34549,
+              "mean_ms": 2.2785,
+              "p50_ms": 2.2112,
+              "p95_ms": 3.0722,
+              "p99_ms": 3.6024,
+              "max_ms": 82.1851
+            },
+            "write_latency_ms": {
+              "n": 29411,
+              "mean_ms": 2.689,
+              "p50_ms": 2.628,
+              "p95_ms": 3.4294,
+              "p99_ms": 3.9854,
+              "max_ms": 81.8891
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 63960,
+                "ok": 63960,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 63960,
+                  "mean_ms": 2.4673,
+                  "p50_ms": 2.4209,
+                  "p95_ms": 3.287,
+                  "p99_ms": 3.816,
+                  "max_ms": 82.1851
+                },
+                "window_s": 19.9892,
+                "approx_tps": 3199.72,
+                "reads": 34549,
+                "writes": 29411
+              }
+            },
+            "error_samples": []
+          },
+          "final_verify": {
+            "state": "S0",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 6200,
+            "verified": 6200,
+            "sha256_match": 6200,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 6877.378
+          },
+          "epoch": {
+            "epoch_id": "epoch-9702e2d32e72",
+            "state": "S0",
+            "sealed": false,
+            "legacy_shredded": false,
+            "transition_count": 0
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (4 entries, head=e2f7927e23be4d79...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "control",
+          "seed": 43,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "control_seconds": 20.0,
+            "workload_new_record_every": 7,
+            "note": "identical ConcurrentWorkload loop to E1 (same record pool/threads/seed offset) with no migration, transition or backfill"
+          },
+          "init_ms": 2693.951,
+          "workload": {
+            "window_s": 20.0087,
+            "total_ops": 63027,
+            "reads": 39015,
+            "writes": 24012,
+            "ok_ops": 63027,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 3149.98,
+            "read_tps": 1949.9,
+            "write_tps": 1200.08,
+            "committed_writes": 24012,
+            "latency_ms": {
+              "n": 63027,
+              "mean_ms": 2.5072,
+              "p50_ms": 2.2914,
+              "p95_ms": 4.5345,
+              "p99_ms": 6.2717,
+              "max_ms": 85.5872
+            },
+            "read_latency_ms": {
+              "n": 39015,
+              "mean_ms": 2.0193,
+              "p50_ms": 1.9509,
+              "p95_ms": 2.8708,
+              "p99_ms": 3.3493,
+              "max_ms": 85.5872
+            },
+            "write_latency_ms": {
+              "n": 24012,
+              "mean_ms": 3.2999,
+              "p50_ms": 2.8864,
+              "p95_ms": 5.8244,
+              "p99_ms": 6.8479,
+              "max_ms": 71.4794
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 63027,
+                "ok": 63027,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 63027,
+                  "mean_ms": 2.5072,
+                  "p50_ms": 2.2914,
+                  "p95_ms": 4.5345,
+                  "p99_ms": 6.2717,
+                  "max_ms": 85.5872
+                },
+                "window_s": 19.9896,
+                "approx_tps": 3152.99,
+                "reads": 39015,
+                "writes": 24012
+              }
+            },
+            "error_samples": []
+          },
+          "final_verify": {
+            "state": "S0",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 5428,
+            "verified": 5428,
+            "sha256_match": 5428,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 5943.874
+          },
+          "epoch": {
+            "epoch_id": "epoch-aa7a61f22172",
+            "state": "S0",
+            "sealed": false,
+            "legacy_shredded": false,
+            "transition_count": 0
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (4 entries, head=56ad24b0430d48fc...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "control",
+          "seed": 44,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "control_seconds": 20.0,
+            "workload_new_record_every": 7,
+            "note": "identical ConcurrentWorkload loop to E1 (same record pool/threads/seed offset) with no migration, transition or backfill"
+          },
+          "init_ms": 5712.313,
+          "workload": {
+            "window_s": 20.014,
+            "total_ops": 61551,
+            "reads": 43048,
+            "writes": 18503,
+            "ok_ops": 61551,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 3075.39,
+            "read_tps": 2150.89,
+            "write_tps": 924.5,
+            "committed_writes": 18503,
+            "latency_ms": {
+              "n": 61551,
+              "mean_ms": 2.5712,
+              "p50_ms": 1.9935,
+              "p95_ms": 5.5215,
+              "p99_ms": 6.607,
+              "max_ms": 73.9751
+            },
+            "read_latency_ms": {
+              "n": 43048,
+              "mean_ms": 1.8312,
+              "p50_ms": 1.7461,
+              "p95_ms": 2.5773,
+              "p99_ms": 3.0012,
+              "max_ms": 54.5672
+            },
+            "write_latency_ms": {
+              "n": 18503,
+              "mean_ms": 4.2928,
+              "p50_ms": 4.0148,
+              "p95_ms": 6.3573,
+              "p99_ms": 7.3747,
+              "max_ms": 73.9751
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 61551,
+                "ok": 61551,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 61551,
+                  "mean_ms": 2.5712,
+                  "p50_ms": 1.9935,
+                  "p95_ms": 5.5215,
+                  "p99_ms": 6.607,
+                  "max_ms": 73.9751
+                },
+                "window_s": 19.993,
+                "approx_tps": 3078.64,
+                "reads": 43048,
+                "writes": 18503
+              }
+            },
+            "error_samples": []
+          },
+          "final_verify": {
+            "state": "S0",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 4642,
+            "verified": 4642,
+            "sha256_match": 4642,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 5207.145
+          },
+          "epoch": {
+            "epoch_id": "epoch-3d9e718039a9",
+            "state": "S0",
+            "sealed": false,
+            "legacy_shredded": false,
+            "transition_count": 0
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (4 entries, head=973c6e07ad4c605c...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "control",
+          "seed": 45,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "control_seconds": 20.0,
+            "workload_new_record_every": 7,
+            "note": "identical ConcurrentWorkload loop to E1 (same record pool/threads/seed offset) with no migration, transition or backfill"
+          },
+          "init_ms": 5904.655,
+          "workload": {
+            "window_s": 20.0091,
+            "total_ops": 61891,
+            "reads": 43289,
+            "writes": 18602,
+            "ok_ops": 61891,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 3093.14,
+            "read_tps": 2163.46,
+            "write_tps": 929.68,
+            "committed_writes": 18602,
+            "latency_ms": {
+              "n": 61891,
+              "mean_ms": 2.5566,
+              "p50_ms": 1.9776,
+              "p95_ms": 5.48,
+              "p99_ms": 6.526,
+              "max_ms": 71.8109
+            },
+            "read_latency_ms": {
+              "n": 43289,
+              "mean_ms": 1.8211,
+              "p50_ms": 1.7414,
+              "p95_ms": 2.5514,
+              "p99_ms": 2.9868,
+              "max_ms": 51.3369
+            },
+            "write_latency_ms": {
+              "n": 18602,
+              "mean_ms": 4.2681,
+              "p50_ms": 4.0216,
+              "p95_ms": 6.3146,
+              "p99_ms": 7.1156,
+              "max_ms": 71.8109
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 61891,
+                "ok": 61891,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 61891,
+                  "mean_ms": 2.5566,
+                  "p50_ms": 1.9776,
+                  "p95_ms": 5.48,
+                  "p99_ms": 6.526,
+                  "max_ms": 71.8109
+                },
+                "window_s": 19.9886,
+                "approx_tps": 3096.31,
+                "reads": 43289,
+                "writes": 18602
+              }
+            },
+            "error_samples": []
+          },
+          "final_verify": {
+            "state": "S0",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 4654,
+            "verified": 4654,
+            "sha256_match": 4654,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 5125.99
+          },
+          "epoch": {
+            "epoch_id": "epoch-637031794f65",
+            "state": "S0",
+            "sealed": false,
+            "legacy_shredded": false,
+            "transition_count": 0
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (4 entries, head=cbce90c999b9f8f3...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "control",
+          "seed": 46,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "control_seconds": 20.0,
+            "workload_new_record_every": 7,
+            "note": "identical ConcurrentWorkload loop to E1 (same record pool/threads/seed offset) with no migration, transition or backfill"
+          },
+          "init_ms": 5684.398,
+          "workload": {
+            "window_s": 20.0096,
+            "total_ops": 63370,
+            "reads": 35227,
+            "writes": 28143,
+            "ok_ops": 63370,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 3166.99,
+            "read_tps": 1760.51,
+            "write_tps": 1406.48,
+            "committed_writes": 28143,
+            "latency_ms": {
+              "n": 63370,
+              "mean_ms": 2.492,
+              "p50_ms": 2.4244,
+              "p95_ms": 3.4218,
+              "p99_ms": 4.7544,
+              "max_ms": 71.3654
+            },
+            "read_latency_ms": {
+              "n": 35227,
+              "mean_ms": 2.2366,
+              "p50_ms": 2.1835,
+              "p95_ms": 3.0623,
+              "p99_ms": 3.5555,
+              "max_ms": 49.8918
+            },
+            "write_latency_ms": {
+              "n": 28143,
+              "mean_ms": 2.8117,
+              "p50_ms": 2.6809,
+              "p95_ms": 3.8439,
+              "p99_ms": 5.6786,
+              "max_ms": 71.3654
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 63370,
+                "ok": 63370,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 63370,
+                  "mean_ms": 2.492,
+                  "p50_ms": 2.4244,
+                  "p95_ms": 3.4218,
+                  "p99_ms": 4.7544,
+                  "max_ms": 71.3654
+                },
+                "window_s": 19.988,
+                "approx_tps": 3170.41,
+                "reads": 35227,
+                "writes": 28143
+              }
+            },
+            "error_samples": []
+          },
+          "final_verify": {
+            "state": "S0",
+            "sealed": false,
+            "read_mode": "legacy_primary",
+            "total": 6018,
+            "verified": 6018,
+            "sha256_match": 6018,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 6660.849
+          },
+          "epoch": {
+            "epoch_id": "epoch-fb8dab8e2204",
+            "state": "S0",
+            "sealed": false,
+            "legacy_shredded": false,
+            "transition_count": 0
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": null,
+            "seal_digest": null
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (4 entries, head=0cf4438dcec3c0dd...)"
+          },
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "aggregate": {
+        "tps": {
+          "n": 5,
+          "median": 3149.98,
+          "q1": 3093.14,
+          "q3": 3166.99,
+          "min": 3075.39,
+          "max": 3196.49
+        },
+        "read_tps": {
+          "n": 5,
+          "median": 1949.9,
+          "q1": 1760.51,
+          "q3": 2150.89,
+          "min": 1726.63,
+          "max": 2163.46
+        },
+        "write_tps": {
+          "n": 5,
+          "median": 1200.08,
+          "q1": 929.68,
+          "q3": 1406.48,
+          "min": 924.5,
+          "max": 1469.85
+        },
+        "p50_ms": {
+          "n": 5,
+          "median": 2.2914,
+          "q1": 1.9935,
+          "q3": 2.4209,
+          "min": 1.9776,
+          "max": 2.4244
+        },
+        "p95_ms": {
+          "n": 5,
+          "median": 4.5345,
+          "q1": 3.4218,
+          "q3": 5.48,
+          "min": 3.287,
+          "max": 5.5215
+        },
+        "p99_ms": {
+          "n": 5,
+          "median": 6.2717,
+          "q1": 4.7544,
+          "q3": 6.526,
+          "min": 3.816,
+          "max": 6.607
+        },
+        "error_rate": {
+          "n": 5,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "all_passed": true
+    },
+    "batch": {
+      "experiment": "batch",
+      "config": {
+        "records": 2000,
+        "read_threads": 4,
+        "write_threads": 4,
+        "warm_s": 0.5,
+        "post_s": 0.5,
+        "workload_new_record_every": 7,
+        "lock_mode": "PostgreSQL: BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE (blocks reads and writes) | SQLite: in-process exclusive workload gate",
+        "description": "stop-the-world alternative baseline: traffic blocked for the whole S0->S4 migration (re-encrypt all rows in batch), then released"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "runs": [
+        {
+          "experiment": "batch",
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.5,
+            "post_s": 0.5,
+            "workload_new_record_every": 7
+          },
+          "init_ms": 2668.216,
+          "lock_info": {
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE",
+            "acquired": true,
+            "released": true,
+            "error": null,
+            "tx_open": true
+          },
+          "downtime_ms": 10114.743,
+          "lock_window_ms": 10113.04,
+          "downtime_breakdown_ms": {
+            "drain_inflight_ms": 1.699,
+            "lock_acquire_ms": 1.128,
+            "S1_transition_ms": 12.845,
+            "S2_transition_ms": 11.692,
+            "S2_backfill_ms": 4917.94,
+            "verify_S2_ms": 3226.685,
+            "S3_transition_ms": 13.144,
+            "S3_seal_ms": 12.914,
+            "S4_transition_ms": 40.353,
+            "verify_S4_ms": 1858.839,
+            "lock_release_ms": 17.453
+          },
+          "reencrypt_records_per_sec": 424.57,
+          "reencrypt_records_per_sec_wall": 206.43,
+          "workload_observed_tps": 216.28,
+          "workload_available_time_tps": 2382.75,
+          "blocked_ops": 8,
+          "blocked_wait_ms": {
+            "n": 8,
+            "mean_ms": 10115.091,
+            "p50_ms": 10115.2576,
+            "p95_ms": 10116.2726,
+            "p99_ms": 10116.489,
+            "max_ms": 10116.5431
+          },
+          "backfill": {
+            "processed_this_run": 2088,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 2088,
+            "backfill_total": 2088,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000154",
+            "elapsed_ms": 4917.913,
+            "records_per_sec": 424.57
+          },
+          "verify_S2_dual": {
+            "state": "S2",
+            "sealed": false,
+            "read_mode": "dual_verify",
+            "total": 2088,
+            "verified": 2088,
+            "sha256_match": 2088,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 3225.1
+          },
+          "verify_S4_locked": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2088,
+            "verified": 2088,
+            "sha256_match": 2088,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1857.273
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2156,
+            "verified": 2156,
+            "sha256_match": 2156,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1964.616
+          },
+          "workload": {
+            "window_s": 11.1245,
+            "total_ops": 2406,
+            "reads": 1299,
+            "writes": 1107,
+            "ok_ops": 2406,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 216.28,
+            "read_tps": 116.77,
+            "write_tps": 99.51,
+            "committed_writes": 1107,
+            "latency_ms": {
+              "n": 2406,
+              "mean_ms": 36.9219,
+              "p50_ms": 2.7395,
+              "p95_ms": 5.5673,
+              "p99_ms": 8.8562,
+              "max_ms": 10121.6469
+            },
+            "read_latency_ms": {
+              "n": 1299,
+              "mean_ms": 34.2018,
+              "p50_ms": 2.5101,
+              "p95_ms": 5.0161,
+              "p99_ms": 7.4287,
+              "max_ms": 10118.3114
+            },
+            "write_latency_ms": {
+              "n": 1107,
+              "mean_ms": 40.1137,
+              "p50_ms": 2.9094,
+              "p95_ms": 5.8861,
+              "p99_ms": 18.8266,
+              "max_ms": 10121.6469
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 1378,
+                "ok": 1378,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1378,
+                  "mean_ms": 61.6222,
+                  "p50_ms": 2.456,
+                  "p95_ms": 3.4204,
+                  "p99_ms": 39.9025,
+                  "max_ms": 10121.6469
+                },
+                "window_s": 10.6105,
+                "approx_tps": 129.87,
+                "reads": 740,
+                "writes": 638
+              },
+              "S4": {
+                "ops": 1028,
+                "ok": 1028,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1028,
+                  "mean_ms": 3.8119,
+                  "p50_ms": 3.6728,
+                  "p95_ms": 6.2913,
+                  "p99_ms": 8.0781,
+                  "max_ms": 10.1978
+                },
+                "window_s": 0.4976,
+                "approx_tps": 2065.74,
+                "reads": 559,
+                "writes": 469
+              }
+            },
+            "error_samples": []
+          },
+          "epoch": {
+            "epoch_id": "epoch-1c9373b3ace2",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "617a6f372a9b7950868edd6ce87451f5a154fd6f7799e65ebbc590753eb11d03"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=b43d5415d37e39da...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "batch",
+          "seed": 43,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.5,
+            "post_s": 0.5,
+            "workload_new_record_every": 7
+          },
+          "init_ms": 2698.824,
+          "lock_info": {
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE",
+            "acquired": true,
+            "released": true,
+            "error": null,
+            "tx_open": true
+          },
+          "downtime_ms": 10167.077,
+          "lock_window_ms": 10165.456,
+          "downtime_breakdown_ms": {
+            "drain_inflight_ms": 1.617,
+            "lock_acquire_ms": 1.146,
+            "S1_transition_ms": 12.284,
+            "S2_transition_ms": 12.776,
+            "S2_backfill_ms": 4964.622,
+            "verify_S2_ms": 3232.242,
+            "S3_transition_ms": 13.3,
+            "S3_seal_ms": 12.709,
+            "S4_transition_ms": 27.57,
+            "verify_S4_ms": 1870.634,
+            "lock_release_ms": 18.127
+          },
+          "reencrypt_records_per_sec": 422.39,
+          "reencrypt_records_per_sec_wall": 206.25,
+          "workload_observed_tps": 227.86,
+          "workload_available_time_tps": 2519.98,
+          "blocked_ops": 8,
+          "blocked_wait_ms": {
+            "n": 8,
+            "mean_ms": 10167.3013,
+            "p50_ms": 10167.5511,
+            "p95_ms": 10168.0812,
+            "p99_ms": 10168.089,
+            "max_ms": 10168.0909
+          },
+          "backfill": {
+            "processed_this_run": 2097,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 2097,
+            "backfill_total": 2097,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000168",
+            "elapsed_ms": 4964.597,
+            "records_per_sec": 422.39
+          },
+          "verify_S2_dual": {
+            "state": "S2",
+            "sealed": false,
+            "read_mode": "dual_verify",
+            "total": 2097,
+            "verified": 2097,
+            "sha256_match": 2097,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 3230.842
+          },
+          "verify_S4_locked": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2097,
+            "verified": 2097,
+            "sha256_match": 2097,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1869.252
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2164,
+            "verified": 2164,
+            "sha256_match": 2164,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1909.962
+          },
+          "workload": {
+            "window_s": 11.1778,
+            "total_ops": 2547,
+            "reads": 1383,
+            "writes": 1164,
+            "ok_ops": 2547,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 227.86,
+            "read_tps": 123.73,
+            "write_tps": 104.14,
+            "committed_writes": 1164,
+            "latency_ms": {
+              "n": 2547,
+              "mean_ms": 35.055,
+              "p50_ms": 2.6441,
+              "p95_ms": 5.4838,
+              "p99_ms": 7.8098,
+              "max_ms": 10173.9269
+            },
+            "read_latency_ms": {
+              "n": 1383,
+              "mean_ms": 32.2719,
+              "p50_ms": 2.4102,
+              "p95_ms": 4.9857,
+              "p99_ms": 6.8899,
+              "max_ms": 10170.8508
+            },
+            "write_latency_ms": {
+              "n": 1164,
+              "mean_ms": 38.3616,
+              "p50_ms": 2.8398,
+              "p95_ms": 5.9611,
+              "p99_ms": 8.506,
+              "max_ms": 10173.9269
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 1510,
+                "ok": 1510,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1510,
+                  "mean_ms": 56.533,
+                  "p50_ms": 2.3901,
+                  "p95_ms": 3.1942,
+                  "p99_ms": 31.7996,
+                  "max_ms": 10173.9269
+                },
+                "window_s": 10.6596,
+                "approx_tps": 141.66,
+                "reads": 814,
+                "writes": 696
+              },
+              "S4": {
+                "ops": 1037,
+                "ok": 1037,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1037,
+                  "mean_ms": 3.7803,
+                  "p50_ms": 3.608,
+                  "p95_ms": 6.2598,
+                  "p99_ms": 7.555,
+                  "max_ms": 9.3018
+                },
+                "window_s": 0.4977,
+                "approx_tps": 2083.68,
+                "reads": 569,
+                "writes": 468
+              }
+            },
+            "error_samples": []
+          },
+          "epoch": {
+            "epoch_id": "epoch-3803982edb1d",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "2459a16b1148b85d237a098e55095ff2058c8e4733c7a16a8b5aadc6178b3c61"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=a6458eb742abd34a...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "batch",
+          "seed": 44,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.5,
+            "post_s": 0.5,
+            "workload_new_record_every": 7
+          },
+          "init_ms": 2674.306,
+          "lock_info": {
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE",
+            "acquired": true,
+            "released": true,
+            "error": null,
+            "tx_open": true
+          },
+          "downtime_ms": 10155.207,
+          "lock_window_ms": 10153.407,
+          "downtime_breakdown_ms": {
+            "drain_inflight_ms": 1.799,
+            "lock_acquire_ms": 0.965,
+            "S1_transition_ms": 12.78,
+            "S2_transition_ms": 11.222,
+            "S2_backfill_ms": 4968.302,
+            "verify_S2_ms": 3182.812,
+            "S3_transition_ms": 12.99,
+            "S3_seal_ms": 12.811,
+            "S4_transition_ms": 21.972,
+            "verify_S4_ms": 1926.127,
+            "lock_release_ms": 3.376
+          },
+          "reencrypt_records_per_sec": 422.08,
+          "reencrypt_records_per_sec_wall": 206.5,
+          "workload_observed_tps": 227.76,
+          "workload_available_time_tps": 2517.84,
+          "blocked_ops": 8,
+          "blocked_wait_ms": {
+            "n": 8,
+            "mean_ms": 10156.442,
+            "p50_ms": 10156.049,
+            "p95_ms": 10158.5544,
+            "p99_ms": 10158.5584,
+            "max_ms": 10158.5594
+          },
+          "backfill": {
+            "processed_this_run": 2097,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 2097,
+            "backfill_total": 2097,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000168",
+            "elapsed_ms": 4968.283,
+            "records_per_sec": 422.08
+          },
+          "verify_S2_dual": {
+            "state": "S2",
+            "sealed": false,
+            "read_mode": "dual_verify",
+            "total": 2097,
+            "verified": 2097,
+            "sha256_match": 2097,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 3181.221
+          },
+          "verify_S4_locked": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2097,
+            "verified": 2097,
+            "sha256_match": 2097,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1924.534
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2165,
+            "verified": 2165,
+            "sha256_match": 2165,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1931.94
+          },
+          "workload": {
+            "window_s": 11.1652,
+            "total_ops": 2543,
+            "reads": 1374,
+            "writes": 1169,
+            "ok_ops": 2543,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 227.76,
+            "read_tps": 123.06,
+            "write_tps": 104.7,
+            "committed_writes": 1169,
+            "latency_ms": {
+              "n": 2543,
+              "mean_ms": 35.0729,
+              "p50_ms": 2.6405,
+              "p95_ms": 5.3972,
+              "p99_ms": 7.9366,
+              "max_ms": 10165.1808
+            },
+            "read_latency_ms": {
+              "n": 1374,
+              "mean_ms": 32.4452,
+              "p50_ms": 2.4337,
+              "p95_ms": 4.9172,
+              "p99_ms": 6.3863,
+              "max_ms": 10165.1808
+            },
+            "write_latency_ms": {
+              "n": 1169,
+              "mean_ms": 38.1613,
+              "p50_ms": 2.8347,
+              "p95_ms": 5.8901,
+              "p99_ms": 9.229,
+              "max_ms": 10164.0544
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 1505,
+                "ok": 1505,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1505,
+                  "mean_ms": 56.6706,
+                  "p50_ms": 2.3945,
+                  "p95_ms": 3.2038,
+                  "p99_ms": 32.0808,
+                  "max_ms": 10165.1808
+                },
+                "window_s": 10.654,
+                "approx_tps": 141.26,
+                "reads": 805,
+                "writes": 700
+              },
+              "S4": {
+                "ops": 1038,
+                "ok": 1038,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1038,
+                  "mean_ms": 3.7582,
+                  "p50_ms": 3.6247,
+                  "p95_ms": 6.0824,
+                  "p99_ms": 7.4794,
+                  "max_ms": 9.8656
+                },
+                "window_s": 0.4958,
+                "approx_tps": 2093.4,
+                "reads": 569,
+                "writes": 469
+              }
+            },
+            "error_samples": []
+          },
+          "epoch": {
+            "epoch_id": "epoch-48c19996de67",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "11f6e4542154dfd43d8f6fc01bbe892a88517feea77902d672d6ce6c6b688726"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=d2bb67b848e1ddd6...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "batch",
+          "seed": 45,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.5,
+            "post_s": 0.5,
+            "workload_new_record_every": 7
+          },
+          "init_ms": 2651.079,
+          "lock_info": {
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE",
+            "acquired": true,
+            "released": true,
+            "error": null,
+            "tx_open": true
+          },
+          "downtime_ms": 10250.071,
+          "lock_window_ms": 10248.417,
+          "downtime_breakdown_ms": {
+            "drain_inflight_ms": 1.652,
+            "lock_acquire_ms": 1.225,
+            "S1_transition_ms": 11.731,
+            "S2_transition_ms": 11.888,
+            "S2_backfill_ms": 4947.795,
+            "verify_S2_ms": 3256.002,
+            "S3_transition_ms": 13.015,
+            "S3_seal_ms": 12.111,
+            "S4_transition_ms": 25.624,
+            "verify_S4_ms": 1874.004,
+            "lock_release_ms": 94.972
+          },
+          "reencrypt_records_per_sec": 423.62,
+          "reencrypt_records_per_sec_wall": 204.49,
+          "workload_observed_tps": 228.16,
+          "workload_available_time_tps": 2545.26,
+          "blocked_ops": 8,
+          "blocked_wait_ms": {
+            "n": 8,
+            "mean_ms": 10250.5016,
+            "p50_ms": 10250.5868,
+            "p95_ms": 10251.39,
+            "p99_ms": 10251.461,
+            "max_ms": 10251.4787
+          },
+          "backfill": {
+            "processed_this_run": 2096,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 2096,
+            "backfill_total": 2096,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000168",
+            "elapsed_ms": 4947.776,
+            "records_per_sec": 423.62
+          },
+          "verify_S2_dual": {
+            "state": "S2",
+            "sealed": false,
+            "read_mode": "dual_verify",
+            "total": 2096,
+            "verified": 2096,
+            "sha256_match": 2096,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 3254.329
+          },
+          "verify_S4_locked": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2096,
+            "verified": 2096,
+            "sha256_match": 2096,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1872.306
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2156,
+            "verified": 2156,
+            "sha256_match": 2156,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1905.328
+          },
+          "workload": {
+            "window_s": 11.2594,
+            "total_ops": 2569,
+            "reads": 1461,
+            "writes": 1108,
+            "ok_ops": 2569,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 228.16,
+            "read_tps": 129.76,
+            "write_tps": 98.41,
+            "committed_writes": 1108,
+            "latency_ms": {
+              "n": 2569,
+              "mean_ms": 35.0153,
+              "p50_ms": 2.5549,
+              "p95_ms": 5.3174,
+              "p99_ms": 7.8231,
+              "max_ms": 10331.5626
+            },
+            "read_latency_ms": {
+              "n": 1461,
+              "mean_ms": 30.7772,
+              "p50_ms": 2.3242,
+              "p95_ms": 4.8419,
+              "p99_ms": 6.897,
+              "max_ms": 10253.8269
+            },
+            "write_latency_ms": {
+              "n": 1108,
+              "mean_ms": 40.6036,
+              "p50_ms": 2.7789,
+              "p95_ms": 5.7068,
+              "p99_ms": 8.9226,
+              "max_ms": 10331.5626
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 1503,
+                "ok": 1503,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1503,
+                  "mean_ms": 57.4044,
+                  "p50_ms": 2.385,
+                  "p95_ms": 3.1844,
+                  "p99_ms": 31.9187,
+                  "max_ms": 10331.5626
+                },
+                "window_s": 10.8183,
+                "approx_tps": 138.93,
+                "reads": 808,
+                "writes": 695
+              },
+              "S4": {
+                "ops": 1066,
+                "ok": 1066,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1066,
+                  "mean_ms": 3.4479,
+                  "p50_ms": 3.2352,
+                  "p95_ms": 6.0475,
+                  "p99_ms": 7.7442,
+                  "max_ms": 44.3521
+                },
+                "window_s": 0.4979,
+                "approx_tps": 2140.83,
+                "reads": 653,
+                "writes": 413
+              }
+            },
+            "error_samples": []
+          },
+          "epoch": {
+            "epoch_id": "epoch-6de23d2a85d9",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "350f5330c322475aaaa8a58f0ca889ca307b211ba9e6af54ae75f6f64a621d50"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=0c0c0f83350f0933...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "batch",
+          "seed": 46,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.5,
+            "post_s": 0.5,
+            "workload_new_record_every": 7
+          },
+          "init_ms": 2709.252,
+          "lock_info": {
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE",
+            "acquired": true,
+            "released": true,
+            "error": null,
+            "tx_open": true
+          },
+          "downtime_ms": 10232.811,
+          "lock_window_ms": 10230.887,
+          "downtime_breakdown_ms": {
+            "drain_inflight_ms": 1.923,
+            "lock_acquire_ms": 1.232,
+            "S1_transition_ms": 13.621,
+            "S2_transition_ms": 12.087,
+            "S2_backfill_ms": 4891.388,
+            "verify_S2_ms": 3266.037,
+            "S3_transition_ms": 17.469,
+            "S3_seal_ms": 13.39,
+            "S4_transition_ms": 25.515,
+            "verify_S4_ms": 1988.773,
+            "lock_release_ms": 1.33
+          },
+          "reencrypt_records_per_sec": 426.26,
+          "reencrypt_records_per_sec_wall": 203.76,
+          "workload_observed_tps": 212.92,
+          "workload_available_time_tps": 2368.45,
+          "blocked_ops": 8,
+          "blocked_wait_ms": {
+            "n": 8,
+            "mean_ms": 10232.6744,
+            "p50_ms": 10232.5259,
+            "p95_ms": 10233.5221,
+            "p99_ms": 10233.5263,
+            "max_ms": 10233.5274
+          },
+          "backfill": {
+            "processed_this_run": 2085,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 2085,
+            "backfill_total": 2085,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000147",
+            "elapsed_ms": 4891.364,
+            "records_per_sec": 426.26
+          },
+          "verify_S2_dual": {
+            "state": "S2",
+            "sealed": false,
+            "read_mode": "dual_verify",
+            "total": 2085,
+            "verified": 2085,
+            "sha256_match": 2085,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 3264.57
+          },
+          "verify_S4_locked": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2085,
+            "verified": 2085,
+            "sha256_match": 2085,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1987.316
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 2155,
+            "verified": 2155,
+            "sha256_match": 2155,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1921.269
+          },
+          "workload": {
+            "window_s": 11.2436,
+            "total_ops": 2394,
+            "reads": 1295,
+            "writes": 1099,
+            "ok_ops": 2394,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 212.92,
+            "read_tps": 115.18,
+            "write_tps": 97.74,
+            "committed_writes": 1099,
+            "latency_ms": {
+              "n": 2394,
+              "mean_ms": 37.5199,
+              "p50_ms": 2.7815,
+              "p95_ms": 5.623,
+              "p99_ms": 8.3378,
+              "max_ms": 10239.9092
+            },
+            "read_latency_ms": {
+              "n": 1295,
+              "mean_ms": 34.6754,
+              "p50_ms": 2.5357,
+              "p95_ms": 5.1887,
+              "p99_ms": 7.3612,
+              "max_ms": 10235.8177
+            },
+            "write_latency_ms": {
+              "n": 1099,
+              "mean_ms": 40.8718,
+              "p50_ms": 3.0028,
+              "p95_ms": 5.9649,
+              "p99_ms": 9.5238,
+              "max_ms": 10239.9092
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 1347,
+                "ok": 1347,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1347,
+                  "mean_ms": 63.7623,
+                  "p50_ms": 2.4667,
+                  "p95_ms": 3.6485,
+                  "p99_ms": 62.074,
+                  "max_ms": 10239.9092
+                },
+                "window_s": 10.7301,
+                "approx_tps": 125.54,
+                "reads": 732,
+                "writes": 615
+              },
+              "S4": {
+                "ops": 1047,
+                "ok": 1047,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1047,
+                  "mean_ms": 3.7583,
+                  "p50_ms": 3.5818,
+                  "p95_ms": 6.1134,
+                  "p99_ms": 7.6436,
+                  "max_ms": 9.3767
+                },
+                "window_s": 0.4988,
+                "approx_tps": 2099.11,
+                "reads": 563,
+                "writes": 484
+              }
+            },
+            "error_samples": []
+          },
+          "epoch": {
+            "epoch_id": "epoch-3a22426e993e",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "3ac32850eaf4d3caeed88680227bd67445f5e0c23c62a3a54de96250f1eafdb6"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=96199d3de32c8632...)"
+          },
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "aggregate": {
+        "downtime_ms": {
+          "n": 5,
+          "median": 10167.077,
+          "q1": 10155.207,
+          "q3": 10232.811,
+          "min": 10114.743,
+          "max": 10250.071
+        },
+        "lock_window_ms": {
+          "n": 5,
+          "median": 10165.456,
+          "q1": 10153.407,
+          "q3": 10230.887,
+          "min": 10113.04,
+          "max": 10248.417
+        },
+        "blocked_wait_p95_ms": {
+          "n": 5,
+          "median": 10168.0812,
+          "q1": 10158.5544,
+          "q3": 10233.5221,
+          "min": 10116.2726,
+          "max": 10251.39
+        },
+        "blocked_wait_p99_ms": {
+          "n": 5,
+          "median": 10168.089,
+          "q1": 10158.5584,
+          "q3": 10233.5263,
+          "min": 10116.489,
+          "max": 10251.461
+        },
+        "reencrypt_records_per_sec": {
+          "n": 5,
+          "median": 423.62,
+          "q1": 422.39,
+          "q3": 424.57,
+          "min": 422.08,
+          "max": 426.26
+        },
+        "workload_observed_tps": {
+          "n": 5,
+          "median": 227.76,
+          "q1": 216.28,
+          "q3": 227.86,
+          "min": 212.92,
+          "max": 228.16
+        },
+        "workload_available_time_tps": {
+          "n": 5,
+          "median": 2517.84,
+          "q1": 2382.75,
+          "q3": 2519.98,
+          "min": 2368.45,
+          "max": 2545.26
+        },
+        "workload_error_rate": {
+          "n": 5,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "all_passed": true
+    },
+    "scale": {
+      "experiment": "scale",
+      "config": {
+        "scale_rows": [
+          2000,
+          10000,
+          50000
+        ],
+        "seed": 42,
+        "read_threads": 4,
+        "write_threads": 4,
+        "warm_s": 0.3,
+        "dwell_s": 0.2,
+        "workload_new_record_every": 7,
+        "description": "online S0->S4 migration at larger row counts with live mixed workload"
+      },
+      "cases": [
+        {
+          "experiment": "scale",
+          "rows": 2000,
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 2000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_new_record_every": 7,
+            "intermediate_verify": "skipped (final S4 verification only, to keep large-row runs bounded)"
+          },
+          "init_ms": 2675.457,
+          "migration_duration_ms": 34408.838,
+          "phase_timings_ms": {
+            "S1_transition_ms": 14.503,
+            "S2_transition_ms": 15.098,
+            "S2_backfill_ms": 33694.61,
+            "S3_transition_ms": 26.601,
+            "S3_seal_ms": 20.354,
+            "S4_transition_ms": 34.846
+          },
+          "backfill": {
+            "processed_this_run": 4208,
+            "skipped_concurrent_updates": 2355,
+            "backfill_done": 1877,
+            "backfill_total": 1877,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000154",
+            "elapsed_ms": 33694.577,
+            "records_per_sec": 124.89
+          },
+          "workload": {
+            "window_s": 34.9191,
+            "total_ops": 49557,
+            "reads": 25604,
+            "writes": 23953,
+            "ok_ops": 49557,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 1419.2,
+            "read_tps": 733.24,
+            "write_tps": 685.96,
+            "committed_writes": 23953,
+            "latency_ms": {
+              "n": 49557,
+              "mean_ms": 5.5806,
+              "p50_ms": 5.303,
+              "p95_ms": 8.8696,
+              "p99_ms": 11.0789,
+              "max_ms": 326.3463
+            },
+            "read_latency_ms": {
+              "n": 25604,
+              "mean_ms": 5.4237,
+              "p50_ms": 5.2484,
+              "p95_ms": 8.7613,
+              "p99_ms": 10.901,
+              "max_ms": 51.3568
+            },
+            "write_latency_ms": {
+              "n": 23953,
+              "mean_ms": 5.7483,
+              "p50_ms": 5.3618,
+              "p95_ms": 8.967,
+              "p99_ms": 11.2714,
+              "max_ms": 326.3463
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 847,
+                "ok": 847,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 847,
+                  "mean_ms": 3.018,
+                  "p50_ms": 2.386,
+                  "p95_ms": 3.3652,
+                  "p99_ms": 20.8685,
+                  "max_ms": 51.6524
+                },
+                "window_s": 0.3086,
+                "approx_tps": 2744.35,
+                "reads": 453,
+                "writes": 394
+              },
+              "S1": {
+                "ops": 475,
+                "ok": 475,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 475,
+                  "mean_ms": 3.6081,
+                  "p50_ms": 3.2968,
+                  "p95_ms": 4.9241,
+                  "p99_ms": 19.8343,
+                  "max_ms": 21.7976
+                },
+                "window_s": 0.2182,
+                "approx_tps": 2176.57,
+                "reads": 242,
+                "writes": 233
+              },
+              "S2": {
+                "ops": 47051,
+                "ok": 47051,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 47051,
+                  "mean_ms": 5.6775,
+                  "p50_ms": 5.3911,
+                  "p95_ms": 8.8966,
+                  "p99_ms": 11.0009,
+                  "max_ms": 326.3463
+                },
+                "window_s": 33.7261,
+                "approx_tps": 1395.09,
+                "reads": 24092,
+                "writes": 22959
+              },
+              "S3-sealed": {
+                "ops": 403,
+                "ok": 403,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 403,
+                  "mean_ms": 4.6352,
+                  "p50_ms": 3.6616,
+                  "p95_ms": 8.4804,
+                  "p99_ms": 36.933,
+                  "max_ms": 42.6145
+                },
+                "window_s": 0.2392,
+                "approx_tps": 1684.67,
+                "reads": 265,
+                "writes": 138
+              },
+              "S3-unsealed": {
+                "ops": 372,
+                "ok": 372,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 372,
+                  "mean_ms": 4.6648,
+                  "p50_ms": 3.0254,
+                  "p95_ms": 9.4075,
+                  "p99_ms": 34.8964,
+                  "max_ms": 54.0728
+                },
+                "window_s": 0.2255,
+                "approx_tps": 1649.69,
+                "reads": 283,
+                "writes": 89
+              },
+              "S4": {
+                "ops": 409,
+                "ok": 409,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 409,
+                  "mean_ms": 3.7965,
+                  "p50_ms": 3.3578,
+                  "p95_ms": 7.0452,
+                  "p99_ms": 8.6583,
+                  "max_ms": 10.5663
+                },
+                "window_s": 0.1993,
+                "approx_tps": 2052.41,
+                "reads": 269,
+                "writes": 140
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 3.3652,
+            "baseline_S0_p99_ms": 20.8685,
+            "backfill_S2_p95_ms": 8.8966,
+            "backfill_S2_p99_ms": 11.0009,
+            "ratio_S2_over_S0_p95": 2.644,
+            "ratio_S2_over_S0_p99": 0.527,
+            "e1_h1_limit_p95_ms": 8.3652,
+            "e1_h1_limit_p99_ms": 41.737,
+            "e1_h1_accepted": false
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 5419,
+            "verified": 5419,
+            "sha256_match": 5419,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 4964.519
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 71.668,
+            "peak_mb": 89.625,
+            "end_mb": 71.449,
+            "peak_delta_mb": 17.957,
+            "samples": 554
+          },
+          "epoch": {
+            "epoch_id": "epoch-ea56e3cff1de",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "dfa8404abd17bc5e588145a6528d7e3175d776b3eaedb3cb0c2fad490d1939a9"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=644046e104f9daee...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "scale",
+          "rows": 10000,
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 10000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_new_record_every": 7,
+            "intermediate_verify": "skipped (final S4 verification only, to keep large-row runs bounded)"
+          },
+          "init_ms": 28666.246,
+          "migration_duration_ms": 211057.434,
+          "phase_timings_ms": {
+            "S1_transition_ms": 25.487,
+            "S2_transition_ms": 24.668,
+            "S2_backfill_ms": 210292.176,
+            "S3_transition_ms": 37.193,
+            "S3_seal_ms": 32.818,
+            "S4_transition_ms": 42.245
+          },
+          "backfill": {
+            "processed_this_run": 21231,
+            "skipped_concurrent_updates": 11400,
+            "backfill_done": 9891,
+            "backfill_total": 9891,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000091",
+            "elapsed_ms": 210292.132,
+            "records_per_sec": 100.96
+          },
+          "workload": {
+            "window_s": 211.5787,
+            "total_ops": 305197,
+            "reads": 185261,
+            "writes": 119936,
+            "ok_ops": 305197,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 1442.48,
+            "read_tps": 875.61,
+            "write_tps": 566.86,
+            "committed_writes": 119936,
+            "latency_ms": {
+              "n": 305197,
+              "mean_ms": 5.5052,
+              "p50_ms": 5.1642,
+              "p95_ms": 8.9829,
+              "p99_ms": 11.1272,
+              "max_ms": 625.518
+            },
+            "read_latency_ms": {
+              "n": 185261,
+              "mean_ms": 4.5447,
+              "p50_ms": 4.3642,
+              "p95_ms": 7.3215,
+              "p99_ms": 8.9464,
+              "max_ms": 82.9834
+            },
+            "write_latency_ms": {
+              "n": 119936,
+              "mean_ms": 6.9888,
+              "p50_ms": 6.531,
+              "p95_ms": 10.1054,
+              "p99_ms": 12.5781,
+              "max_ms": 625.518
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 717,
+                "ok": 717,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 717,
+                  "mean_ms": 3.7015,
+                  "p50_ms": 1.8989,
+                  "p95_ms": 6.3846,
+                  "p99_ms": 57.2178,
+                  "max_ms": 83.9532
+                },
+                "window_s": 0.3211,
+                "approx_tps": 2233.01,
+                "reads": 509,
+                "writes": 208
+              },
+              "S1": {
+                "ops": 525,
+                "ok": 525,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 525,
+                  "mean_ms": 3.4051,
+                  "p50_ms": 2.4643,
+                  "p95_ms": 6.6673,
+                  "p99_ms": 27.9422,
+                  "max_ms": 34.7635
+                },
+                "window_s": 0.2315,
+                "approx_tps": 2267.67,
+                "reads": 367,
+                "writes": 158
+              },
+              "S2": {
+                "ops": 302771,
+                "ok": 302771,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 302771,
+                  "mean_ms": 5.5168,
+                  "p50_ms": 5.1782,
+                  "p95_ms": 8.9887,
+                  "p99_ms": 11.1181,
+                  "max_ms": 625.518
+                },
+                "window_s": 210.3293,
+                "approx_tps": 1439.51,
+                "reads": 183731,
+                "writes": 119040
+              },
+              "S3-sealed": {
+                "ops": 416,
+                "ok": 416,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 416,
+                  "mean_ms": 4.6287,
+                  "p50_ms": 3.737,
+                  "p95_ms": 6.4802,
+                  "p99_ms": 45.3725,
+                  "max_ms": 47.0913
+                },
+                "window_s": 0.2437,
+                "approx_tps": 1707.15,
+                "reads": 229,
+                "writes": 187
+              },
+              "S3-unsealed": {
+                "ops": 365,
+                "ok": 365,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 365,
+                  "mean_ms": 5.0688,
+                  "p50_ms": 4.3263,
+                  "p95_ms": 8.2354,
+                  "p99_ms": 35.2173,
+                  "max_ms": 37.3148
+                },
+                "window_s": 0.236,
+                "approx_tps": 1546.6,
+                "reads": 211,
+                "writes": 154
+              },
+              "S4": {
+                "ops": 403,
+                "ok": 403,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 403,
+                  "mean_ms": 3.9884,
+                  "p50_ms": 3.793,
+                  "p95_ms": 6.3329,
+                  "p99_ms": 8.1702,
+                  "max_ms": 13.9521
+                },
+                "window_s": 0.2081,
+                "approx_tps": 1936.76,
+                "reads": 214,
+                "writes": 189
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 6.3846,
+            "baseline_S0_p99_ms": 57.2178,
+            "backfill_S2_p95_ms": 8.9887,
+            "backfill_S2_p99_ms": 11.1181,
+            "ratio_S2_over_S0_p95": 1.408,
+            "ratio_S2_over_S0_p99": 0.194,
+            "e1_h1_limit_p95_ms": 12.7692,
+            "e1_h1_limit_p99_ms": 114.4356,
+            "e1_h1_accepted": true
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 27131,
+            "verified": 27131,
+            "sha256_match": 27131,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 25033.217
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 70.348,
+            "peak_mb": 212.48,
+            "end_mb": 110.211,
+            "peak_delta_mb": 142.133,
+            "samples": 3714
+          },
+          "epoch": {
+            "epoch_id": "epoch-1671ee23765c",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "dda24a554bf2ae5b70a3bb1d0cce8ed61e4e8230ae859048c0ee43fbffde5338"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=b12927f186acdb2f...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "scale",
+          "rows": 50000,
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 50000,
+            "read_threads": 4,
+            "write_threads": 4,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_new_record_every": 7,
+            "intermediate_verify": "skipped (final S4 verification only, to keep large-row runs bounded)"
+          },
+          "init_ms": 72708.131,
+          "migration_duration_ms": 1080781.272,
+          "phase_timings_ms": {
+            "S1_transition_ms": 51.803,
+            "S2_transition_ms": 85.25,
+            "S2_backfill_ms": 1079589.139,
+            "S3_transition_ms": 156.951,
+            "S3_seal_ms": 142.987,
+            "S4_transition_ms": 148.741
+          },
+          "backfill": {
+            "processed_this_run": 106856,
+            "skipped_concurrent_updates": 57020,
+            "backfill_done": 49890,
+            "backfill_total": 49890,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "wl-3-000098",
+            "elapsed_ms": 1079589.102,
+            "records_per_sec": 98.98
+          },
+          "workload": {
+            "window_s": 1081.3478,
+            "total_ops": 1542034,
+            "reads": 936443,
+            "writes": 605591,
+            "ok_ops": 1542034,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 1426.03,
+            "read_tps": 866.0,
+            "write_tps": 560.03,
+            "committed_writes": 605591,
+            "latency_ms": {
+              "n": 1542034,
+              "mean_ms": 5.5698,
+              "p50_ms": 5.2442,
+              "p95_ms": 9.0074,
+              "p99_ms": 10.9932,
+              "max_ms": 1300.9141
+            },
+            "read_latency_ms": {
+              "n": 936443,
+              "mean_ms": 4.5955,
+              "p50_ms": 4.4225,
+              "p95_ms": 7.3238,
+              "p99_ms": 8.8588,
+              "max_ms": 443.109
+            },
+            "write_latency_ms": {
+              "n": 605591,
+              "mean_ms": 7.0764,
+              "p50_ms": 6.6566,
+              "p95_ms": 10.0587,
+              "p99_ms": 12.1659,
+              "max_ms": 1300.9141
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 823,
+                "ok": 823,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 823,
+                  "mean_ms": 3.4952,
+                  "p50_ms": 1.9443,
+                  "p95_ms": 5.6985,
+                  "p99_ms": 53.4929,
+                  "max_ms": 60.3106
+                },
+                "window_s": 0.3486,
+                "approx_tps": 2360.94,
+                "reads": 571,
+                "writes": 252
+              },
+              "S1": {
+                "ops": 521,
+                "ok": 521,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 521,
+                  "mean_ms": 4.3583,
+                  "p50_ms": 2.5223,
+                  "p95_ms": 6.3299,
+                  "p99_ms": 88.8505,
+                  "max_ms": 93.813
+                },
+                "window_s": 0.2913,
+                "approx_tps": 1788.41,
+                "reads": 355,
+                "writes": 166
+              },
+              "S2": {
+                "ops": 1539495,
+                "ok": 1539495,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 1539495,
+                  "mean_ms": 5.5709,
+                  "p50_ms": 5.247,
+                  "p95_ms": 9.0082,
+                  "p99_ms": 10.9909,
+                  "max_ms": 1300.9141
+                },
+                "window_s": 1079.7484,
+                "approx_tps": 1425.79,
+                "reads": 934726,
+                "writes": 604769
+              },
+              "S3-sealed": {
+                "ops": 425,
+                "ok": 425,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 425,
+                  "mean_ms": 6.6117,
+                  "p50_ms": 3.4451,
+                  "p95_ms": 7.4998,
+                  "p99_ms": 150.2472,
+                  "max_ms": 156.3459
+                },
+                "window_s": 0.3565,
+                "approx_tps": 1191.99,
+                "reads": 279,
+                "writes": 146
+              },
+              "S3-unsealed": {
+                "ops": 381,
+                "ok": 381,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 381,
+                  "mean_ms": 7.1688,
+                  "p50_ms": 3.81,
+                  "p95_ms": 9.2002,
+                  "p99_ms": 144.5848,
+                  "max_ms": 149.5001
+                },
+                "window_s": 0.3466,
+                "approx_tps": 1099.41,
+                "reads": 254,
+                "writes": 127
+              },
+              "S4": {
+                "ops": 389,
+                "ok": 389,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 389,
+                  "mean_ms": 4.5309,
+                  "p50_ms": 3.719,
+                  "p95_ms": 8.4696,
+                  "p99_ms": 23.6453,
+                  "max_ms": 48.9696
+                },
+                "window_s": 0.2474,
+                "approx_tps": 1572.14,
+                "reads": 258,
+                "writes": 131
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 5.6985,
+            "baseline_S0_p99_ms": 53.4929,
+            "backfill_S2_p95_ms": 9.0082,
+            "backfill_S2_p99_ms": 10.9909,
+            "ratio_S2_over_S0_p95": 1.581,
+            "ratio_S2_over_S0_p99": 0.205,
+            "e1_h1_limit_p95_ms": 11.397,
+            "e1_h1_limit_p99_ms": 106.9858,
+            "e1_h1_accepted": true
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 136510,
+            "verified": 136510,
+            "sha256_match": 136510,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 127506.216
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 88.531,
+            "peak_mb": 831.027,
+            "end_mb": 306.434,
+            "peak_delta_mb": 742.496,
+            "samples": 17691
+          },
+          "epoch": {
+            "epoch_id": "epoch-29910892190f",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "28814877a2f629b9cccbd9ce828cc2e0517be44be7fb1acd239390e9f0c2835c"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=7e2f9bc85e87006c...)"
+          },
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "all_passed": true
+    },
+    "large_record": {
+      "experiment": "large_record",
+      "config": {
+        "records": 50,
+        "large_bytes": 1048576,
+        "read_threads": 4,
+        "write_threads": 0,
+        "warm_s": 0.3,
+        "dwell_s": 0.2,
+        "workload_note": "read-only workload so every record keeps its full large payload"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "runs": [
+        {
+          "experiment": "large_record",
+          "seed": 42,
+          "backend": "postgresql",
+          "config": {
+            "records": 50,
+            "large_bytes": 1048576,
+            "read_threads": 4,
+            "write_threads": 0,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_note": "read-only workload so every record keeps its full large payload"
+          },
+          "init_ms": 463.803,
+          "large_write_ms": 3530.245,
+          "migration_duration_ms": 8460.531,
+          "phase_timings_ms": {
+            "S1_transition_ms": 47.396,
+            "S2_transition_ms": 34.072,
+            "S2_backfill_ms": 7606.339,
+            "S3_transition_ms": 53.503,
+            "S3_seal_ms": 54.172,
+            "S4_transition_ms": 56.702
+          },
+          "backfill": {
+            "processed_this_run": 50,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 50,
+            "backfill_total": 50,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "rec-000050",
+            "elapsed_ms": 7606.051,
+            "records_per_sec": 6.57
+          },
+          "workload": {
+            "window_s": 8.9965,
+            "total_ops": 782,
+            "reads": 782,
+            "writes": 0,
+            "ok_ops": 782,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 86.92,
+            "read_tps": 86.92,
+            "write_tps": 0.0,
+            "committed_writes": 0,
+            "latency_ms": {
+              "n": 782,
+              "mean_ms": 45.8701,
+              "p50_ms": 39.0565,
+              "p95_ms": 80.5947,
+              "p99_ms": 92.3458,
+              "max_ms": 102.4058
+            },
+            "read_latency_ms": {
+              "n": 782,
+              "mean_ms": 45.8701,
+              "p50_ms": 39.0565,
+              "p95_ms": 80.5947,
+              "p99_ms": 92.3458,
+              "max_ms": 102.4058
+            },
+            "write_latency_ms": {
+              "n": 0,
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "p99_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 42,
+                "ok": 42,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 42,
+                  "mean_ms": 36.5847,
+                  "p50_ms": 27.5825,
+                  "p95_ms": 78.396,
+                  "p99_ms": 79.2351,
+                  "max_ms": 79.6584
+                },
+                "window_s": 0.3251,
+                "approx_tps": 129.19,
+                "reads": 42,
+                "writes": 0
+              },
+              "S1": {
+                "ops": 32,
+                "ok": 32,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 32,
+                  "mean_ms": 30.1625,
+                  "p50_ms": 26.3731,
+                  "p95_ms": 54.2127,
+                  "p99_ms": 62.2974,
+                  "max_ms": 64.9595
+                },
+                "window_s": 0.2294,
+                "approx_tps": 139.49,
+                "reads": 32,
+                "writes": 0
+              },
+              "S2": {
+                "ops": 645,
+                "ok": 645,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 645,
+                  "mean_ms": 47.409,
+                  "p50_ms": 41.4931,
+                  "p95_ms": 81.5964,
+                  "p99_ms": 92.1678,
+                  "max_ms": 102.4058
+                },
+                "window_s": 7.6408,
+                "approx_tps": 84.41,
+                "reads": 645,
+                "writes": 0
+              },
+              "S3-sealed": {
+                "ops": 23,
+                "ok": 23,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 23,
+                  "mean_ms": 45.8099,
+                  "p50_ms": 39.7572,
+                  "p95_ms": 96.1485,
+                  "p99_ms": 97.0876,
+                  "max_ms": 97.0986
+                },
+                "window_s": 0.2513,
+                "approx_tps": 91.51,
+                "reads": 23,
+                "writes": 0
+              },
+              "S3-unsealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 43.36,
+                  "p50_ms": 38.4714,
+                  "p95_ms": 75.25,
+                  "p99_ms": 81.4954,
+                  "max_ms": 83.2966
+                },
+                "window_s": 0.241,
+                "approx_tps": 99.57,
+                "reads": 24,
+                "writes": 0
+              },
+              "S4": {
+                "ops": 16,
+                "ok": 16,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 16,
+                  "mean_ms": 43.4724,
+                  "p50_ms": 44.2325,
+                  "p95_ms": 46.7013,
+                  "p99_ms": 49.49,
+                  "max_ms": 50.1872
+                },
+                "window_s": 0.1623,
+                "approx_tps": 98.57,
+                "reads": 16,
+                "writes": 0
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 78.396,
+            "baseline_S0_p99_ms": 79.2351,
+            "backfill_S2_p95_ms": 81.5964,
+            "backfill_S2_p99_ms": 92.1678,
+            "ratio_S2_over_S0_p95": 1.041,
+            "ratio_S2_over_S0_p99": 1.163,
+            "e1_h1_limit_p95_ms": 156.792,
+            "e1_h1_limit_p99_ms": 158.4702,
+            "e1_h1_accepted": true
+          },
+          "envelope": {
+            "plaintext_bytes": 1048576,
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "pqc_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "max_bytes": 1400116
+            },
+            "legacy_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "max_bytes": 1398870
+            },
+            "pqc_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "max_pct": 33.5255
+            },
+            "legacy_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "max_pct": 33.4066
+            },
+            "pqc_over_legacy_size_ratio": 1.0009
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 50,
+            "verified": 50,
+            "sha256_match": 50,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1239.25
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 151.656,
+            "peak_mb": 298.199,
+            "end_mb": 160.906,
+            "peak_delta_mb": 146.543,
+            "samples": 204
+          },
+          "epoch": {
+            "epoch_id": "epoch-04dbce22a7f5",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "3303be00ee323cdcfc9215d3f9bd2d9199c8114e4266fb0762d7908985c6e787"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=78af79056b00d4ce...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "large_record",
+          "seed": 43,
+          "backend": "postgresql",
+          "config": {
+            "records": 50,
+            "large_bytes": 1048576,
+            "read_threads": 4,
+            "write_threads": 0,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_note": "read-only workload so every record keeps its full large payload"
+          },
+          "init_ms": 320.498,
+          "large_write_ms": 3657.352,
+          "migration_duration_ms": 8452.54,
+          "phase_timings_ms": {
+            "S1_transition_ms": 36.762,
+            "S2_transition_ms": 57.443,
+            "S2_backfill_ms": 7596.431,
+            "S3_transition_ms": 29.18,
+            "S3_seal_ms": 57.68,
+            "S4_transition_ms": 65.913
+          },
+          "backfill": {
+            "processed_this_run": 50,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 50,
+            "backfill_total": 50,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "rec-000050",
+            "elapsed_ms": 7595.694,
+            "records_per_sec": 6.58
+          },
+          "workload": {
+            "window_s": 8.9962,
+            "total_ops": 782,
+            "reads": 782,
+            "writes": 0,
+            "ok_ops": 782,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 86.93,
+            "read_tps": 86.93,
+            "write_tps": 0.0,
+            "committed_writes": 0,
+            "latency_ms": {
+              "n": 782,
+              "mean_ms": 45.8293,
+              "p50_ms": 37.9461,
+              "p95_ms": 82.1025,
+              "p99_ms": 99.0769,
+              "max_ms": 133.5364
+            },
+            "read_latency_ms": {
+              "n": 782,
+              "mean_ms": 45.8293,
+              "p50_ms": 37.9461,
+              "p95_ms": 82.1025,
+              "p99_ms": 99.0769,
+              "max_ms": 133.5364
+            },
+            "write_latency_ms": {
+              "n": 0,
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "p99_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 32,
+                "ok": 32,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 32,
+                  "mean_ms": 46.5226,
+                  "p50_ms": 33.2976,
+                  "p95_ms": 132.5761,
+                  "p99_ms": 133.2785,
+                  "max_ms": 133.5364
+                },
+                "window_s": 0.2454,
+                "approx_tps": 130.39,
+                "reads": 32,
+                "writes": 0
+              },
+              "S1": {
+                "ops": 32,
+                "ok": 32,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 32,
+                  "mean_ms": 32.5996,
+                  "p50_ms": 27.7309,
+                  "p95_ms": 69.87,
+                  "p99_ms": 79.7775,
+                  "max_ms": 81.8506
+                },
+                "window_s": 0.2482,
+                "approx_tps": 128.94,
+                "reads": 32,
+                "writes": 0
+              },
+              "S2": {
+                "ops": 650,
+                "ok": 650,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 650,
+                  "mean_ms": 46.8488,
+                  "p50_ms": 40.6679,
+                  "p95_ms": 80.4636,
+                  "p99_ms": 90.8245,
+                  "max_ms": 108.9595
+                },
+                "window_s": 7.6168,
+                "approx_tps": 85.34,
+                "reads": 650,
+                "writes": 0
+              },
+              "S3-sealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 44.3719,
+                  "p50_ms": 35.7611,
+                  "p95_ms": 97.8496,
+                  "p99_ms": 100.0537,
+                  "max_ms": 100.3616
+                },
+                "window_s": 0.2444,
+                "approx_tps": 98.2,
+                "reads": 24,
+                "writes": 0
+              },
+              "S3-unsealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 44.3523,
+                  "p50_ms": 37.1125,
+                  "p95_ms": 89.5296,
+                  "p99_ms": 91.3673,
+                  "max_ms": 91.5476
+                },
+                "window_s": 0.2481,
+                "approx_tps": 96.75,
+                "reads": 24,
+                "writes": 0
+              },
+              "S4": {
+                "ops": 20,
+                "ok": 20,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 20,
+                  "mean_ms": 36.2773,
+                  "p50_ms": 37.9683,
+                  "p95_ms": 42.8668,
+                  "p99_ms": 45.16,
+                  "max_ms": 45.7333
+                },
+                "window_s": 0.1819,
+                "approx_tps": 109.95,
+                "reads": 20,
+                "writes": 0
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 132.5761,
+            "baseline_S0_p99_ms": 133.2785,
+            "backfill_S2_p95_ms": 80.4636,
+            "backfill_S2_p99_ms": 90.8245,
+            "ratio_S2_over_S0_p95": 0.607,
+            "ratio_S2_over_S0_p99": 0.681,
+            "e1_h1_limit_p95_ms": 265.1522,
+            "e1_h1_limit_p99_ms": 266.557,
+            "e1_h1_accepted": true
+          },
+          "envelope": {
+            "plaintext_bytes": 1048576,
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "pqc_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "max_bytes": 1400116
+            },
+            "legacy_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "max_bytes": 1398870
+            },
+            "pqc_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "max_pct": 33.5255
+            },
+            "legacy_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "max_pct": 33.4066
+            },
+            "pqc_over_legacy_size_ratio": 1.0009
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 50,
+            "verified": 50,
+            "sha256_match": 50,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1233.796
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 146.02,
+            "peak_mb": 297.402,
+            "end_mb": 160.109,
+            "peak_delta_mb": 151.383,
+            "samples": 204
+          },
+          "epoch": {
+            "epoch_id": "epoch-29a0042a6b5c",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "892887f143d79977503e00b8832762da7e41868ddf9ea3299daedfb96e4703af"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=3ae2dc64859ebbbd...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "large_record",
+          "seed": 44,
+          "backend": "postgresql",
+          "config": {
+            "records": 50,
+            "large_bytes": 1048576,
+            "read_threads": 4,
+            "write_threads": 0,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_note": "read-only workload so every record keeps its full large payload"
+          },
+          "init_ms": 328.199,
+          "large_write_ms": 3199.072,
+          "migration_duration_ms": 8801.932,
+          "phase_timings_ms": {
+            "S1_transition_ms": 30.992,
+            "S2_transition_ms": 41.874,
+            "S2_backfill_ms": 7947.742,
+            "S3_transition_ms": 48.617,
+            "S3_seal_ms": 54.43,
+            "S4_transition_ms": 71.939
+          },
+          "backfill": {
+            "processed_this_run": 50,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 50,
+            "backfill_total": 50,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "rec-000050",
+            "elapsed_ms": 7947.449,
+            "records_per_sec": 6.29
+          },
+          "workload": {
+            "window_s": 9.3448,
+            "total_ops": 801,
+            "reads": 801,
+            "writes": 0,
+            "ok_ops": 801,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 85.72,
+            "read_tps": 85.72,
+            "write_tps": 0.0,
+            "committed_writes": 0,
+            "latency_ms": {
+              "n": 801,
+              "mean_ms": 46.5197,
+              "p50_ms": 39.6117,
+              "p95_ms": 85.7931,
+              "p99_ms": 98.9952,
+              "max_ms": 116.0335
+            },
+            "read_latency_ms": {
+              "n": 801,
+              "mean_ms": 46.5197,
+              "p50_ms": 39.6117,
+              "p95_ms": 85.7931,
+              "p99_ms": 98.9952,
+              "max_ms": 116.0335
+            },
+            "write_latency_ms": {
+              "n": 0,
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "p99_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 40,
+                "ok": 40,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 40,
+                  "mean_ms": 36.6946,
+                  "p50_ms": 28.0595,
+                  "p95_ms": 99.0164,
+                  "p99_ms": 103.9986,
+                  "max_ms": 106.9266
+                },
+                "window_s": 0.2707,
+                "approx_tps": 147.75,
+                "reads": 40,
+                "writes": 0
+              },
+              "S1": {
+                "ops": 30,
+                "ok": 30,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 30,
+                  "mean_ms": 33.222,
+                  "p50_ms": 28.6358,
+                  "p95_ms": 65.7356,
+                  "p99_ms": 74.2812,
+                  "max_ms": 77.5397
+                },
+                "window_s": 0.2419,
+                "approx_tps": 124.03,
+                "reads": 30,
+                "writes": 0
+              },
+              "S2": {
+                "ops": 670,
+                "ok": 670,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 670,
+                  "mean_ms": 47.6853,
+                  "p50_ms": 41.8612,
+                  "p95_ms": 84.0883,
+                  "p99_ms": 92.6362,
+                  "max_ms": 102.5791
+                },
+                "window_s": 7.9955,
+                "approx_tps": 83.8,
+                "reads": 670,
+                "writes": 0
+              },
+              "S3-sealed": {
+                "ops": 21,
+                "ok": 21,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 21,
+                  "mean_ms": 52.4096,
+                  "p50_ms": 43.012,
+                  "p95_ms": 101.1242,
+                  "p99_ms": 113.0516,
+                  "max_ms": 116.0335
+                },
+                "window_s": 0.2491,
+                "approx_tps": 84.29,
+                "reads": 21,
+                "writes": 0
+              },
+              "S3-unsealed": {
+                "ops": 22,
+                "ok": 22,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 22,
+                  "mean_ms": 47.1017,
+                  "p50_ms": 40.7048,
+                  "p95_ms": 88.9778,
+                  "p99_ms": 97.897,
+                  "max_ms": 99.9538
+                },
+                "window_s": 0.2356,
+                "approx_tps": 93.4,
+                "reads": 22,
+                "writes": 0
+              },
+              "S4": {
+                "ops": 18,
+                "ok": 18,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 18,
+                  "mean_ms": 39.5494,
+                  "p50_ms": 40.1797,
+                  "p95_ms": 48.0734,
+                  "p99_ms": 49.2861,
+                  "max_ms": 49.5893
+                },
+                "window_s": 0.1572,
+                "approx_tps": 114.54,
+                "reads": 18,
+                "writes": 0
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 99.0164,
+            "baseline_S0_p99_ms": 103.9986,
+            "backfill_S2_p95_ms": 84.0883,
+            "backfill_S2_p99_ms": 92.6362,
+            "ratio_S2_over_S0_p95": 0.849,
+            "ratio_S2_over_S0_p99": 0.891,
+            "e1_h1_limit_p95_ms": 198.0328,
+            "e1_h1_limit_p99_ms": 207.9972,
+            "e1_h1_accepted": true
+          },
+          "envelope": {
+            "plaintext_bytes": 1048576,
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "pqc_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "max_bytes": 1400116
+            },
+            "legacy_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "max_bytes": 1398870
+            },
+            "pqc_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "max_pct": 33.5255
+            },
+            "legacy_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "max_pct": 33.4066
+            },
+            "pqc_over_legacy_size_ratio": 1.0009
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 50,
+            "verified": 50,
+            "sha256_match": 50,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1335.734
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 145.137,
+            "peak_mb": 298.484,
+            "end_mb": 159.105,
+            "peak_delta_mb": 153.348,
+            "samples": 200
+          },
+          "epoch": {
+            "epoch_id": "epoch-83267f963b6c",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "2e57a6a3d5f5dba1fa9e40c9a2445726792d8f7d15193c4d458c2e01f56409eb"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=03da1969fe9c2181...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "large_record",
+          "seed": 45,
+          "backend": "postgresql",
+          "config": {
+            "records": 50,
+            "large_bytes": 1048576,
+            "read_threads": 4,
+            "write_threads": 0,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_note": "read-only workload so every record keeps its full large payload"
+          },
+          "init_ms": 344.17,
+          "large_write_ms": 3868.4,
+          "migration_duration_ms": 8867.371,
+          "phase_timings_ms": {
+            "S1_transition_ms": 54.723,
+            "S2_transition_ms": 63.548,
+            "S2_backfill_ms": 7962.694,
+            "S3_transition_ms": 48.835,
+            "S3_seal_ms": 52.91,
+            "S4_transition_ms": 71.308
+          },
+          "backfill": {
+            "processed_this_run": 50,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 50,
+            "backfill_total": 50,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "rec-000050",
+            "elapsed_ms": 7962.427,
+            "records_per_sec": 6.28
+          },
+          "workload": {
+            "window_s": 9.4042,
+            "total_ops": 807,
+            "reads": 807,
+            "writes": 0,
+            "ok_ops": 807,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 85.81,
+            "read_tps": 85.81,
+            "write_tps": 0.0,
+            "committed_writes": 0,
+            "latency_ms": {
+              "n": 807,
+              "mean_ms": 46.451,
+              "p50_ms": 39.5688,
+              "p95_ms": 79.4807,
+              "p99_ms": 92.9242,
+              "max_ms": 108.0438
+            },
+            "read_latency_ms": {
+              "n": 807,
+              "mean_ms": 46.451,
+              "p50_ms": 39.5688,
+              "p95_ms": 79.4807,
+              "p99_ms": 92.9242,
+              "max_ms": 108.0438
+            },
+            "write_latency_ms": {
+              "n": 0,
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "p99_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 42,
+                "ok": 42,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 42,
+                  "mean_ms": 37.5157,
+                  "p50_ms": 30.6852,
+                  "p95_ms": 78.9004,
+                  "p99_ms": 80.3068,
+                  "max_ms": 80.4066
+                },
+                "window_s": 0.332,
+                "approx_tps": 126.5,
+                "reads": 42,
+                "writes": 0
+              },
+              "S1": {
+                "ops": 30,
+                "ok": 30,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 30,
+                  "mean_ms": 35.437,
+                  "p50_ms": 29.9476,
+                  "p95_ms": 79.9955,
+                  "p99_ms": 85.6621,
+                  "max_ms": 86.3658
+                },
+                "window_s": 0.2513,
+                "approx_tps": 119.4,
+                "reads": 30,
+                "writes": 0
+              },
+              "S2": {
+                "ops": 667,
+                "ok": 667,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 667,
+                  "mean_ms": 47.9771,
+                  "p50_ms": 42.9614,
+                  "p95_ms": 79.0477,
+                  "p99_ms": 92.8237,
+                  "max_ms": 108.0438
+                },
+                "window_s": 7.9985,
+                "approx_tps": 83.39,
+                "reads": 667,
+                "writes": 0
+              },
+              "S3-sealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 45.7159,
+                  "p50_ms": 37.0498,
+                  "p95_ms": 96.1015,
+                  "p99_ms": 103.8642,
+                  "max_ms": 105.8444
+                },
+                "window_s": 0.2526,
+                "approx_tps": 95.01,
+                "reads": 24,
+                "writes": 0
+              },
+              "S3-unsealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 43.1121,
+                  "p50_ms": 38.1074,
+                  "p95_ms": 80.4956,
+                  "p99_ms": 90.1035,
+                  "max_ms": 92.4625
+                },
+                "window_s": 0.2438,
+                "approx_tps": 98.42,
+                "reads": 24,
+                "writes": 0
+              },
+              "S4": {
+                "ops": 20,
+                "ok": 20,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 20,
+                  "mean_ms": 35.7283,
+                  "p50_ms": 35.4288,
+                  "p95_ms": 48.3306,
+                  "p99_ms": 50.962,
+                  "max_ms": 51.6199
+                },
+                "window_s": 0.1708,
+                "approx_tps": 117.08,
+                "reads": 20,
+                "writes": 0
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 78.9004,
+            "baseline_S0_p99_ms": 80.3068,
+            "backfill_S2_p95_ms": 79.0477,
+            "backfill_S2_p99_ms": 92.8237,
+            "ratio_S2_over_S0_p95": 1.002,
+            "ratio_S2_over_S0_p99": 1.156,
+            "e1_h1_limit_p95_ms": 157.8008,
+            "e1_h1_limit_p99_ms": 160.6136,
+            "e1_h1_accepted": true
+          },
+          "envelope": {
+            "plaintext_bytes": 1048576,
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "pqc_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "max_bytes": 1400116
+            },
+            "legacy_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "max_bytes": 1398870
+            },
+            "pqc_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "max_pct": 33.5255
+            },
+            "legacy_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "max_pct": 33.4066
+            },
+            "pqc_over_legacy_size_ratio": 1.0009
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 50,
+            "verified": 50,
+            "sha256_match": 50,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1237.083
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 144.219,
+            "peak_mb": 296.469,
+            "end_mb": 159.176,
+            "peak_delta_mb": 152.25,
+            "samples": 217
+          },
+          "epoch": {
+            "epoch_id": "epoch-712be8217da9",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "bb8ea762b2c3b3f43a3c9d471fa701b59da4fbf9fc7002e8721fb158b843c7ff"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=40b14d9b0d60330c...)"
+          },
+          "errors": [],
+          "passed": true
+        },
+        {
+          "experiment": "large_record",
+          "seed": 46,
+          "backend": "postgresql",
+          "config": {
+            "records": 50,
+            "large_bytes": 1048576,
+            "read_threads": 4,
+            "write_threads": 0,
+            "warm_s": 0.3,
+            "dwell_s": 0.2,
+            "workload_note": "read-only workload so every record keeps its full large payload"
+          },
+          "init_ms": 330.892,
+          "large_write_ms": 3572.621,
+          "migration_duration_ms": 8617.797,
+          "phase_timings_ms": {
+            "S1_transition_ms": 46.152,
+            "S2_transition_ms": 51.338,
+            "S2_backfill_ms": 7708.189,
+            "S3_transition_ms": 62.587,
+            "S3_seal_ms": 64.516,
+            "S4_transition_ms": 63.181
+          },
+          "backfill": {
+            "processed_this_run": 50,
+            "skipped_concurrent_updates": 0,
+            "backfill_done": 50,
+            "backfill_total": 50,
+            "backfill_pending": 0,
+            "verify_fail": 0,
+            "checkpoint_record_id": "rec-000050",
+            "elapsed_ms": 7707.801,
+            "records_per_sec": 6.49
+          },
+          "workload": {
+            "window_s": 9.1584,
+            "total_ops": 767,
+            "reads": 767,
+            "writes": 0,
+            "ok_ops": 767,
+            "errors": 0,
+            "error_rate": 0.0,
+            "tps": 83.75,
+            "read_tps": 83.75,
+            "write_tps": 0.0,
+            "committed_writes": 0,
+            "latency_ms": {
+              "n": 767,
+              "mean_ms": 47.6249,
+              "p50_ms": 39.86,
+              "p95_ms": 84.5129,
+              "p99_ms": 98.1549,
+              "max_ms": 106.4858
+            },
+            "read_latency_ms": {
+              "n": 767,
+              "mean_ms": 47.6249,
+              "p50_ms": 39.86,
+              "p95_ms": 84.5129,
+              "p99_ms": 98.1549,
+              "max_ms": 106.4858
+            },
+            "write_latency_ms": {
+              "n": 0,
+              "mean_ms": 0.0,
+              "p50_ms": 0.0,
+              "p95_ms": 0.0,
+              "p99_ms": 0.0,
+              "max_ms": 0.0
+            },
+            "per_phase": {
+              "S0": {
+                "ops": 39,
+                "ok": 39,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 39,
+                  "mean_ms": 38.9999,
+                  "p50_ms": 27.5364,
+                  "p95_ms": 98.6178,
+                  "p99_ms": 103.4026,
+                  "max_ms": 104.6913
+                },
+                "window_s": 0.2893,
+                "approx_tps": 134.83,
+                "reads": 39,
+                "writes": 0
+              },
+              "S1": {
+                "ops": 32,
+                "ok": 32,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 32,
+                  "mean_ms": 32.2452,
+                  "p50_ms": 27.877,
+                  "p95_ms": 70.5113,
+                  "p99_ms": 76.5067,
+                  "max_ms": 77.0178
+                },
+                "window_s": 0.2385,
+                "approx_tps": 134.15,
+                "reads": 32,
+                "writes": 0
+              },
+              "S2": {
+                "ops": 631,
+                "ok": 631,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 631,
+                  "mean_ms": 49.2598,
+                  "p50_ms": 43.0657,
+                  "p95_ms": 84.4766,
+                  "p99_ms": 95.5135,
+                  "max_ms": 106.4858
+                },
+                "window_s": 7.7693,
+                "approx_tps": 81.22,
+                "reads": 631,
+                "writes": 0
+              },
+              "S3-sealed": {
+                "ops": 22,
+                "ok": 22,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 22,
+                  "mean_ms": 48.1362,
+                  "p50_ms": 39.5838,
+                  "p95_ms": 90.987,
+                  "p99_ms": 103.1323,
+                  "max_ms": 106.2417
+                },
+                "window_s": 0.2396,
+                "approx_tps": 91.82,
+                "reads": 22,
+                "writes": 0
+              },
+              "S3-unsealed": {
+                "ops": 24,
+                "ok": 24,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 24,
+                  "mean_ms": 46.2347,
+                  "p50_ms": 39.5661,
+                  "p95_ms": 83.2245,
+                  "p99_ms": 91.0336,
+                  "max_ms": 93.2964
+                },
+                "window_s": 0.2658,
+                "approx_tps": 90.28,
+                "reads": 24,
+                "writes": 0
+              },
+              "S4": {
+                "ops": 19,
+                "ok": 19,
+                "errors": 0,
+                "error_rate": 0.0,
+                "latency_ms": {
+                  "n": 19,
+                  "mean_ms": 38.0987,
+                  "p50_ms": 39.1114,
+                  "p95_ms": 49.1339,
+                  "p99_ms": 54.3307,
+                  "max_ms": 55.6299
+                },
+                "window_s": 0.1678,
+                "approx_tps": 113.24,
+                "reads": 19,
+                "writes": 0
+              }
+            },
+            "error_samples": []
+          },
+          "latency_ratio_s2_over_s0": {
+            "available": true,
+            "baseline_S0_p95_ms": 98.6178,
+            "baseline_S0_p99_ms": 103.4026,
+            "backfill_S2_p95_ms": 84.4766,
+            "backfill_S2_p99_ms": 95.5135,
+            "ratio_S2_over_S0_p95": 0.857,
+            "ratio_S2_over_S0_p99": 0.924,
+            "e1_h1_limit_p95_ms": 197.2356,
+            "e1_h1_limit_p99_ms": 206.8052,
+            "e1_h1_accepted": true
+          },
+          "envelope": {
+            "plaintext_bytes": 1048576,
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "pqc_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "max_bytes": 1400116
+            },
+            "legacy_envelope_bytes": {
+              "n": 50,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "max_bytes": 1398870
+            },
+            "pqc_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "max_pct": 33.5255
+            },
+            "legacy_overhead_pct": {
+              "n": 50,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "max_pct": 33.4066
+            },
+            "pqc_over_legacy_size_ratio": 1.0009
+          },
+          "final_verify_S4": {
+            "state": "S4",
+            "sealed": true,
+            "read_mode": "pqc_only",
+            "total": 50,
+            "verified": 50,
+            "sha256_match": 50,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "error_count": 0,
+            "errors": [],
+            "external_mismatch_count": 0,
+            "external_mismatches": [],
+            "elapsed_ms": 1228.292
+          },
+          "memory": {
+            "available": true,
+            "source": "win32-psapi",
+            "start_mb": 144.285,
+            "peak_mb": 296.547,
+            "end_mb": 159.254,
+            "peak_delta_mb": 152.262,
+            "samples": 199
+          },
+          "epoch": {
+            "epoch_id": "epoch-9b60dd25cf62",
+            "state": "S4",
+            "sealed": true,
+            "legacy_shredded": true,
+            "transition_count": 5
+          },
+          "invariants": {
+            "result": "PASS",
+            "violations": [],
+            "seal_ok": true,
+            "seal_digest": "191adb780d55c0f405c2a0b553c5bb3ed4da1be9b31310b081265d7f1719571e"
+          },
+          "audit_chain": {
+            "ok": true,
+            "message": "ok (10 entries, head=a208adf704b5df7d...)"
+          },
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "aggregate": {
+        "migration_duration_ms": {
+          "n": 5,
+          "median": 8617.797,
+          "q1": 8460.531,
+          "q3": 8801.932,
+          "min": 8452.54,
+          "max": 8867.371
+        },
+        "backfill_records_per_sec": {
+          "n": 5,
+          "median": 6.49,
+          "q1": 6.29,
+          "q3": 6.57,
+          "min": 6.28,
+          "max": 6.58
+        },
+        "p50_ms": {
+          "n": 5,
+          "median": 39.5688,
+          "q1": 39.0565,
+          "q3": 39.6117,
+          "min": 37.9461,
+          "max": 39.86
+        },
+        "p95_ms": {
+          "n": 5,
+          "median": 82.1025,
+          "q1": 80.5947,
+          "q3": 84.5129,
+          "min": 79.4807,
+          "max": 85.7931
+        },
+        "p99_ms": {
+          "n": 5,
+          "median": 98.1549,
+          "q1": 92.9242,
+          "q3": 98.9952,
+          "min": 92.3458,
+          "max": 99.0769
+        },
+        "pqc_overhead_pct_mean": {
+          "n": 5,
+          "median": 33.5255,
+          "q1": 33.5255,
+          "q3": 33.5255,
+          "min": 33.5255,
+          "max": 33.5255
+        }
+      },
+      "all_passed": true
+    }
+  }
+}

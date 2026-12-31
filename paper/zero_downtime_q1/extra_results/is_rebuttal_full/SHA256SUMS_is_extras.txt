@@ -1,0 +1,5 @@
+# Q-Migrate IS reviewer-defense extras - deterministic SHA-256 manifest
+# hashed file : is_extras_deterministic.json (deterministic fields only; wall-clock/timing/throughput/RSS fields excluded)
+# raw output  : is_extras_raw.json (raw measured output, includes wall-clock timings; intentionally NOT hashed here)
+# profile=full backend=postgresql seeds_used=[42, 43, 44, 45, 46] commit=fc3c18defa7db63631d3d60621ad9563723ae3d1
+507b4af1e813dd79654d58236c8217153f7b89a5900b3967fe3a18b1fed96044  is_extras_deterministic.json

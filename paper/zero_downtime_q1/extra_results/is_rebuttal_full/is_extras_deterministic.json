@@ -1,0 +1,926 @@
+{
+  "backend": "postgresql",
+  "cpu_count": 16,
+  "cryptography": "51.0.1",
+  "experiments": {
+    "batch": {
+      "all_passed": true,
+      "config": {
+        "lock_mode": "PostgreSQL: BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE (blocks reads and writes) | SQLite: in-process exclusive workload gate",
+        "read_threads": 4,
+        "records": 2000,
+        "write_threads": 4
+      },
+      "runs": [
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "lock_info": {
+            "acquired": true,
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "released": true,
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE"
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 42,
+          "verify_S2": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "dual_verify",
+            "sealed": false,
+            "state": "S2"
+          },
+          "verify_S4_locked": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "lock_info": {
+            "acquired": true,
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "released": true,
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE"
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 43,
+          "verify_S2": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "dual_verify",
+            "sealed": false,
+            "state": "S2"
+          },
+          "verify_S4_locked": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "lock_info": {
+            "acquired": true,
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "released": true,
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE"
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 44,
+          "verify_S2": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "dual_verify",
+            "sealed": false,
+            "state": "S2"
+          },
+          "verify_S4_locked": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "lock_info": {
+            "acquired": true,
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "released": true,
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE"
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 45,
+          "verify_S2": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "dual_verify",
+            "sealed": false,
+            "state": "S2"
+          },
+          "verify_S4_locked": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "lock_info": {
+            "acquired": true,
+            "backend": "postgresql",
+            "kind": "postgresql-table-lock",
+            "mode": "ACCESS EXCLUSIVE",
+            "released": true,
+            "sql": "BEGIN; LOCK TABLE qm_records IN ACCESS EXCLUSIVE MODE"
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 46,
+          "verify_S2": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "dual_verify",
+            "sealed": false,
+            "state": "S2"
+          },
+          "verify_S4_locked": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "write_threads": 4
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "control": {
+      "all_passed": true,
+      "config": {
+        "control_seconds": 20.0,
+        "read_threads": 4,
+        "records": 2000,
+        "workload_new_record_every": 7,
+        "write_threads": 4
+      },
+      "runs": [
+        {
+          "audit_ok": true,
+          "control_seconds_target": 20.0,
+          "epoch": {
+            "legacy_shredded": false,
+            "sealed": false,
+            "state": "S0",
+            "transition_count": 0
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "legacy_primary",
+            "sealed": false,
+            "state": "S0"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": null,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 42,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "control_seconds_target": 20.0,
+          "epoch": {
+            "legacy_shredded": false,
+            "sealed": false,
+            "state": "S0",
+            "transition_count": 0
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "legacy_primary",
+            "sealed": false,
+            "state": "S0"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": null,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 43,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "control_seconds_target": 20.0,
+          "epoch": {
+            "legacy_shredded": false,
+            "sealed": false,
+            "state": "S0",
+            "transition_count": 0
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "legacy_primary",
+            "sealed": false,
+            "state": "S0"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": null,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 44,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "control_seconds_target": 20.0,
+          "epoch": {
+            "legacy_shredded": false,
+            "sealed": false,
+            "state": "S0",
+            "transition_count": 0
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "legacy_primary",
+            "sealed": false,
+            "state": "S0"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": null,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 45,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "control_seconds_target": 20.0,
+          "epoch": {
+            "legacy_shredded": false,
+            "sealed": false,
+            "state": "S0",
+            "transition_count": 0
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "legacy_primary",
+            "sealed": false,
+            "state": "S0"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": null,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "records": 2000,
+          "seed": 46,
+          "write_threads": 4
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "large_record": {
+      "all_passed": true,
+      "config": {
+        "large_bytes": 1048576,
+        "read_threads": 4,
+        "records": 50,
+        "write_threads": 0
+      },
+      "runs": [
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "envelope": {
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "legacy_envelope_bytes": {
+              "max_bytes": 1398870,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "n": 50
+            },
+            "legacy_overhead_pct": {
+              "max_pct": 33.4066,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "n": 50
+            },
+            "plaintext_bytes": 1048576,
+            "pqc_envelope_bytes": {
+              "max_bytes": 1400116,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "n": 50
+            },
+            "pqc_over_legacy_size_ratio": 1.0009,
+            "pqc_overhead_pct": {
+              "max_pct": 33.5255,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "n": 50
+            }
+          },
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "large_bytes": 1048576,
+          "passed": true,
+          "read_threads": 4,
+          "records": 50,
+          "seed": 42
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "envelope": {
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "legacy_envelope_bytes": {
+              "max_bytes": 1398870,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "n": 50
+            },
+            "legacy_overhead_pct": {
+              "max_pct": 33.4066,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "n": 50
+            },
+            "plaintext_bytes": 1048576,
+            "pqc_envelope_bytes": {
+              "max_bytes": 1400116,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "n": 50
+            },
+            "pqc_over_legacy_size_ratio": 1.0009,
+            "pqc_overhead_pct": {
+              "max_pct": 33.5255,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "n": 50
+            }
+          },
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "large_bytes": 1048576,
+          "passed": true,
+          "read_threads": 4,
+          "records": 50,
+          "seed": 43
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "envelope": {
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "legacy_envelope_bytes": {
+              "max_bytes": 1398870,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "n": 50
+            },
+            "legacy_overhead_pct": {
+              "max_pct": 33.4066,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "n": 50
+            },
+            "plaintext_bytes": 1048576,
+            "pqc_envelope_bytes": {
+              "max_bytes": 1400116,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "n": 50
+            },
+            "pqc_over_legacy_size_ratio": 1.0009,
+            "pqc_overhead_pct": {
+              "max_pct": 33.5255,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "n": 50
+            }
+          },
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "large_bytes": 1048576,
+          "passed": true,
+          "read_threads": 4,
+          "records": 50,
+          "seed": 44
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "envelope": {
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "legacy_envelope_bytes": {
+              "max_bytes": 1398870,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "n": 50
+            },
+            "legacy_overhead_pct": {
+              "max_pct": 33.4066,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "n": 50
+            },
+            "plaintext_bytes": 1048576,
+            "pqc_envelope_bytes": {
+              "max_bytes": 1400116,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "n": 50
+            },
+            "pqc_over_legacy_size_ratio": 1.0009,
+            "pqc_overhead_pct": {
+              "max_pct": 33.5255,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "n": 50
+            }
+          },
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "large_bytes": 1048576,
+          "passed": true,
+          "read_threads": 4,
+          "records": 50,
+          "seed": 45
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "envelope": {
+            "formula": "(len(envelope_json_utf8_bytes) - plaintext_bytes) / plaintext_bytes * 100",
+            "legacy_envelope_bytes": {
+              "max_bytes": 1398870,
+              "mean_bytes": 1398870.0,
+              "min_bytes": 1398870,
+              "n": 50
+            },
+            "legacy_overhead_pct": {
+              "max_pct": 33.4066,
+              "mean_pct": 33.4066,
+              "min_pct": 33.4066,
+              "n": 50
+            },
+            "plaintext_bytes": 1048576,
+            "pqc_envelope_bytes": {
+              "max_bytes": 1400116,
+              "mean_bytes": 1400116.0,
+              "min_bytes": 1400116,
+              "n": 50
+            },
+            "pqc_over_legacy_size_ratio": 1.0009,
+            "pqc_overhead_pct": {
+              "max_pct": 33.5255,
+              "mean_pct": 33.5255,
+              "min_pct": 33.5255,
+              "n": 50
+            }
+          },
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "large_bytes": 1048576,
+          "passed": true,
+          "read_threads": 4,
+          "records": 50,
+          "seed": 46
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "scale": {
+      "all_passed": true,
+      "cases": [
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "rows": 2000,
+          "seed": 42,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "rows": 10000,
+          "seed": 42,
+          "write_threads": 4
+        },
+        {
+          "audit_ok": true,
+          "backfill_pending": 0,
+          "backfill_verify_fail": 0,
+          "epoch": {
+            "legacy_shredded": true,
+            "sealed": true,
+            "state": "S4",
+            "transition_count": 5
+          },
+          "final_verify": {
+            "all_verified": true,
+            "error_count": 0,
+            "external_mismatch_count": 0,
+            "mismatch_count": 0,
+            "read_mode": "pqc_only",
+            "sealed": true,
+            "state": "S4"
+          },
+          "invariants": {
+            "result": "PASS",
+            "seal_ok": true,
+            "violations": []
+          },
+          "passed": true,
+          "read_threads": 4,
+          "rows": 50000,
+          "seed": 42,
+          "write_threads": 4
+        }
+      ],
+      "config": {
+        "read_threads": 4,
+        "scale_rows": [
+          2000,
+          10000,
+          50000
+        ],
+        "seed": 42,
+        "write_threads": 4
+      }
+    }
+  },
+  "experiments_requested": [
+    "control",
+    "batch",
+    "scale",
+    "large_record"
+  ],
+  "git_commit": "fc3c18defa7db63631d3d60621ad9563723ae3d1",
+  "kem_backend": {
+    "backend": "cryptography-native",
+    "cryptography_version": "51.0.1",
+    "kyber_py_available": true,
+    "mlkem_native_available": true
+  },
+  "large_bytes": 1048576,
+  "machine": "AMD64",
+  "note": "Deterministic projection of the IS rebuttal extras run: wall-clock, duration, latency, throughput, RSS and other timing-dependent fields are intentionally excluded. Raw measured output (including those fields) is is_extras_raw.json and is NOT hashed in SHA256SUMS_is_extras.txt.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "profile": "full",
+  "python": "3.13.4",
+  "scale_rows": [
+    2000,
+    10000,
+    50000
+  ],
+  "schema": "qmigrate-is-rebuttal-extras/deterministic/1",
+  "seeds_requested": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seeds_used": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}
