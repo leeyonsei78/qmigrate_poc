@@ -11,8 +11,8 @@
   "occurrences_total": 0,
   "by_rule": {},
   "copied_bytes": 67840,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.094
+  "copy_seconds": 0.008,
+  "scan_seconds": 0.219
  },
  {
   "repo": "hdwallet-io/python-hdwallet",
@@ -29,8 +29,8 @@
    "QMIG-R10": 1
   },
   "copied_bytes": 7689,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.01
+  "copy_seconds": 0.005,
+  "scan_seconds": 0.023
  },
  {
   "repo": "badkeys/badkeys",
@@ -48,8 +48,8 @@
    "QMIG-R09": 1
   },
   "copied_bytes": 22146,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.038
+  "copy_seconds": 0.007,
+  "scan_seconds": 0.072
  },
  {
   "repo": "latchset/jwcrypto",
@@ -72,8 +72,8 @@
    "QMIG-R10": 2
   },
   "copied_bytes": 293379,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.177
+  "copy_seconds": 0.006,
+  "scan_seconds": 0.328
  },
  {
   "repo": "mhostetter/galois",
@@ -87,8 +87,8 @@
   "occurrences_total": 0,
   "by_rule": {},
   "copied_bytes": 3047,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.004
+  "copy_seconds": 0.003,
+  "scan_seconds": 0.009
  },
  {
   "repo": "lschoe/mpyc",
@@ -105,8 +105,8 @@
    "QMIG-R08": 1
   },
   "copied_bytes": 8923,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.012
+  "copy_seconds": 0.005,
+  "scan_seconds": 0.024
  },
  {
   "repo": "wbond/asn1crypto",
@@ -128,8 +128,8 @@
    "QMIG-R12": 12
   },
   "copied_bytes": 118352,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.174
+  "copy_seconds": 0.007,
+  "scan_seconds": 0.361
  },
  {
   "repo": "besu-eth/besu",
@@ -150,8 +150,8 @@
    "QMIG-R09": 9
   },
   "copied_bytes": 621581,
-  "copy_seconds": 0.001,
-  "scan_seconds": 0.725
+  "copy_seconds": 0.034,
+  "scan_seconds": 1.432
  },
  {
   "repo": "chillzhuang/blade-tool",
@@ -168,8 +168,8 @@
    "QMIG-R05": 13
   },
   "copied_bytes": 17298,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.022
+  "copy_seconds": 0.007,
+  "scan_seconds": 0.055
  },
  {
   "repo": "qi4L/JYso",
@@ -185,8 +185,8 @@
    "QMIG-R12": 2
   },
   "copied_bytes": 1644,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.002
+  "copy_seconds": 0.005,
+  "scan_seconds": 0.008
  },
  {
   "repo": "eclipse-milo/milo",
@@ -206,8 +206,8 @@
    "QMIG-R10": 35
   },
   "copied_bytes": 206209,
-  "copy_seconds": 0.001,
-  "scan_seconds": 0.232
+  "copy_seconds": 0.024,
+  "scan_seconds": 0.523
  },
  {
   "repo": "scholay-xsime/xsime",
@@ -223,8 +223,8 @@
   "occurrences_total": 0,
   "by_rule": {},
   "copied_bytes": 13982,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.009
+  "copy_seconds": 0.009,
+  "scan_seconds": 0.029
  },
  {
   "repo": "mateaix/mateclaw",
@@ -240,8 +240,8 @@
    "QMIG-R08": 1
   },
   "copied_bytes": 151948,
-  "copy_seconds": 0.001,
-  "scan_seconds": 0.155
+  "copy_seconds": 0.016,
+  "scan_seconds": 0.372
  },
  {
   "repo": "apache/accumulo",
@@ -255,8 +255,8 @@
   "occurrences_total": 0,
   "by_rule": {},
   "copied_bytes": 28837,
-  "copy_seconds": 0.0,
-  "scan_seconds": 0.029
+  "copy_seconds": 0.006,
+  "scan_seconds": 0.067
  },
  {
   "repo": "mirkosertic/Bytecoder",
@@ -278,8 +278,8 @@
    "QMIG-R12": 87
   },
   "copied_bytes": 1215360,
-  "copy_seconds": 0.005,
-  "scan_seconds": 1.393
+  "copy_seconds": 0.084,
+  "scan_seconds": 3.199
  },
  {
   "repo": "Consensys-Incorporated/teku",
@@ -296,7 +296,7 @@
    "QMIG-R10": 3
   },
   "copied_bytes": 29106,
-  "copy_seconds": 0.001,
-  "scan_seconds": 0.033
+  "copy_seconds": 0.014,
+  "scan_seconds": 0.084
  }
 ]

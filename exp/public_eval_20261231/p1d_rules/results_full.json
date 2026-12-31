@@ -19,11 +19,172 @@
       "recall_min": 0.7
     },
     "fetch": {
-      "fetched_repos": [],
+      "fetched_repos": [
+        {
+          "repo": "lycheech33/chomper",
+          "commit_sha": "9b3e8f15b5b3e76c926f38bdbbef8eb83d17552a",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\lycheech33__chomper",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 1.8
+        },
+        {
+          "repo": "crocs-muni/javacard-curated-list",
+          "commit_sha": "b694be514b3dd2aaf6b4e931ddbd5bb007681a4c",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\crocs-muni__javacard-curated-list",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 2.03
+        },
+        {
+          "repo": "Nour833/StegoForge",
+          "commit_sha": "dc070ce1a582c49b6931f2bdd7060a8de9bf8b8b",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\Nour833__StegoForge",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 2.89
+        },
+        {
+          "repo": "badkeys/badkeys",
+          "commit_sha": "268ec5251e273297a7f873a69ffb33dc21c777e2",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\badkeys__badkeys",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 1.79
+        },
+        {
+          "repo": "latchset/jwcrypto",
+          "commit_sha": "8fa9e88b82eb65a0a30a36cb794c7332b676fcc2",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\latchset__jwcrypto",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 1.45
+        },
+        {
+          "repo": "hdwallet-io/python-hdwallet",
+          "commit_sha": "e922c6ec0bab4170bdd4b726cf48c3ce0f2d4b62",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\hdwallet-io__python-hdwallet",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 2.87
+        },
+        {
+          "repo": "opentimestamps/opentimestamps-client",
+          "commit_sha": "f3a9e92e4dcb89ed93396d71ec808b3290a438c4",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\opentimestamps__opentimestamps-client",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 1.45
+        },
+        {
+          "repo": "wbond/asn1crypto",
+          "commit_sha": "a767d2daa8ef4549d497b67a0304561c2eb4b858",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\wbond__asn1crypto",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 1.71
+        },
+        {
+          "repo": "mhostetter/galois",
+          "commit_sha": "2bea0b06752168fcb11dad9b0ee15a25948a4a2d",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\mhostetter__galois",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 4.47
+        },
+        {
+          "repo": "lschoe/mpyc",
+          "commit_sha": "926406f6de9753692047999e0bf57d803ea7fbde",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\lschoe__mpyc",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 3.78
+        },
+        {
+          "repo": "chillzhuang/blade-tool",
+          "commit_sha": "b2334bc7d5e6ce9334d088746d0123cec65107b6",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\chillzhuang__blade-tool",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 2.2
+        },
+        {
+          "repo": "qi4L/JYso",
+          "commit_sha": "d6b60a2cb99f5d265f25ab31e9bd76d9165bf397",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\qi4L__JYso",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 7.31
+        },
+        {
+          "repo": "eclipse-milo/milo",
+          "commit_sha": "fb9ef07fe492fb14c00d4bf7385af01d21cd4125",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\eclipse-milo__milo",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 10.07
+        },
+        {
+          "repo": "besu-eth/besu",
+          "commit_sha": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\besu-eth__besu",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 19.11
+        },
+        {
+          "repo": "scholay-xsime/xsime",
+          "commit_sha": "60b7eee97161245b6eae4855dc5b49ab5352f258",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\scholay-xsime__xsime",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 12.32
+        },
+        {
+          "repo": "mateaix/mateclaw",
+          "commit_sha": "e745cb189049c548d651353b7be6590a83fb4216",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\mateaix__mateclaw",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 10.71
+        },
+        {
+          "repo": "yahoo/elide",
+          "commit_sha": "90d4f353f508e6a7ee77a7b1f68411aeaeecf959",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\yahoo__elide",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 5.02
+        },
+        {
+          "repo": "apache/accumulo",
+          "commit_sha": "938a460d3a1aab66b2768de742b787e30bcc7511",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\apache__accumulo",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 6.92
+        },
+        {
+          "repo": "mirkosertic/Bytecoder",
+          "commit_sha": "226cc46863467c8a032d566daae55a2c44f5c43d",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\mirkosertic__Bytecoder",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 50.53
+        },
+        {
+          "repo": "Consensys-Incorporated/teku",
+          "commit_sha": "92c457ef9cc8d7b69fe86fa72267c4504f981769",
+          "dest": "C:\\work\\qmigrate_poc\\.e4p1d_cache\\repos\\Consensys-Incorporated__teku",
+          "method": "git fetch --depth 1 origin <sha>",
+          "ok": true,
+          "seconds": 53.25
+        }
+      ],
       "fetched_raw_files": 0,
       "missing_files": []
     },
-    "total_seconds": 232.096
+    "total_seconds": 953.14
   },
   "precision_same_label_sample": {
     "population_p1c": 1380,
@@ -8316,9 +8477,8 @@
       "occurrences_total": 0,
       "by_rule": {},
       "copied_bytes": 516429,
-      "copy_seconds": 0.037,
-      "scan_seconds": 0.767,
-      "cached": true
+      "copy_seconds": 0.49,
+      "scan_seconds": 1.517
     },
     {
       "repo": "Nour833/StegoForge",
@@ -8332,9 +8492,8 @@
       "occurrences_total": 0,
       "by_rule": {},
       "copied_bytes": 556168,
-      "copy_seconds": 0.059,
-      "scan_seconds": 0.732,
-      "cached": true
+      "copy_seconds": 0.844,
+      "scan_seconds": 1.645
     },
     {
       "repo": "crocs-muni/javacard-curated-list",
@@ -8348,9 +8507,8 @@
       "occurrences_total": 0,
       "by_rule": {},
       "copied_bytes": 30567,
-      "copy_seconds": 0.001,
-      "scan_seconds": 0.044,
-      "cached": true
+      "copy_seconds": 0.012,
+      "scan_seconds": 0.086
     },
     {
       "repo": "hdwallet-io/python-hdwallet",
@@ -8367,9 +8525,8 @@
         "QMIG-R10": 5
       },
       "copied_bytes": 1435770,
-      "copy_seconds": 0.281,
-      "scan_seconds": 1.907,
-      "cached": true
+      "copy_seconds": 4.315,
+      "scan_seconds": 4.325
     },
     {
       "repo": "badkeys/badkeys",
@@ -8388,9 +8545,8 @@
         "QMIG-R10": 1
       },
       "copied_bytes": 59318,
-      "copy_seconds": 0.019,
-      "scan_seconds": 0.095,
-      "cached": true
+      "copy_seconds": 0.266,
+      "scan_seconds": 0.203
     },
     {
       "repo": "latchset/jwcrypto",
@@ -8415,9 +8571,8 @@
         "QMIG-R10": 2
       },
       "copied_bytes": 461487,
-      "copy_seconds": 0.008,
-      "scan_seconds": 0.278,
-      "cached": true
+      "copy_seconds": 0.127,
+      "scan_seconds": 0.577
     },
     {
       "repo": "mhostetter/galois",
@@ -8431,9 +8586,8 @@
       "occurrences_total": 0,
       "by_rule": {},
       "copied_bytes": 902781,
-      "copy_seconds": 0.043,
-      "scan_seconds": 1.145,
-      "cached": true
+      "copy_seconds": 0.67,
+      "scan_seconds": 2.451
     },
     {
       "repo": "opentimestamps/opentimestamps-client",
@@ -8447,9 +8601,8 @@
       "occurrences_total": 0,
       "by_rule": {},
       "copied_bytes": 63869,
-      "copy_seconds": 0.005,
-      "scan_seconds": 0.084,
-      "cached": true
+      "copy_seconds": 0.085,
+      "scan_seconds": 0.162
     },
     {
       "repo": "lschoe/mpyc",
@@ -8468,9 +8621,8 @@
         "QMIG-R09": 3
       },
       "copied_bytes": 799751,
-      "copy_seconds": 0.039,
-      "scan_seconds": 1.147,
-      "cached": true
+      "copy_seconds": 0.536,
+      "scan_seconds": 2.174
     },
     {
       "repo": "wbond/asn1crypto",
@@ -8494,9 +8646,8 @@
         "QMIG-R12": 12
       },
       "copied_bytes": 588147,
-      "copy_seconds": 0.028,
-      "scan_seconds": 0.89,
-      "cached": true
+      "copy_seconds": 0.408,
+      "scan_seconds": 1.621
     },
     {
       "repo": "besu-eth/besu",
@@ -8612,9 +8763,8 @@
         "QMIG-R10": 4
       },
       "copied_bytes": 16279439,
-      "copy_seconds": 2.482,
-      "scan_seconds": 18.342,
-      "cached": true
+      "copy_seconds": 39.267,
+      "scan_seconds": 53.742
     },
     {
       "repo": "chillzhuang/blade-tool",
@@ -8633,9 +8783,8 @@
         "QMIG-R12": 1
       },
       "copied_bytes": 1427055,
-      "copy_seconds": 0.315,
-      "scan_seconds": 1.795,
-      "cached": true
+      "copy_seconds": 5.423,
+      "scan_seconds": 4.348
     },
     {
       "repo": "qi4L/JYso",
@@ -8651,9 +8800,8 @@
         "QMIG-R12": 2
       },
       "copied_bytes": 620149,
-      "copy_seconds": 0.131,
-      "scan_seconds": 0.687,
-      "cached": true
+      "copy_seconds": 2.12,
+      "scan_seconds": 1.649
     },
     {
       "repo": "eclipse-milo/milo",
@@ -8674,8 +8822,8 @@
         "QMIG-R12": 2
       },
       "copied_bytes": 30566723,
-      "copy_seconds": 2.016,
-      "scan_seconds": 38.419
+      "copy_seconds": 33.441,
+      "scan_seconds": 84.283
     },
     {
       "repo": "scholay-xsime/xsime",
@@ -8731,8 +8879,8 @@
         "QMIG-R10": 2
       },
       "copied_bytes": 1499243,
-      "copy_seconds": 0.097,
-      "scan_seconds": 0.81
+      "copy_seconds": 1.49,
+      "scan_seconds": 1.866
     },
     {
       "repo": "mateaix/mateclaw",
@@ -8750,8 +8898,8 @@
         "QMIG-R12": 1
       },
       "copied_bytes": 12126865,
-      "copy_seconds": 1.303,
-      "scan_seconds": 13.332
+      "copy_seconds": 18.624,
+      "scan_seconds": 33.485
     },
     {
       "repo": "apache/accumulo",
@@ -8783,8 +8931,8 @@
         "QMIG-R12": 1
       },
       "copied_bytes": 17063141,
-      "copy_seconds": 1.282,
-      "scan_seconds": 20.764
+      "copy_seconds": 19.479,
+      "scan_seconds": 44.522
     },
     {
       "repo": "yahoo/elide",
@@ -8802,8 +8950,8 @@
         "QMIG-R08": 1
       },
       "copied_bytes": 2877698,
-      "copy_seconds": 0.522,
-      "scan_seconds": 3.557
+      "copy_seconds": 8.663,
+      "scan_seconds": 8.506
     },
     {
       "repo": "mirkosertic/Bytecoder",
@@ -8829,8 +8977,8 @@
         "QMIG-R12": 92
       },
       "copied_bytes": 101621314,
-      "copy_seconds": 6.173,
-      "scan_seconds": 120.761
+      "copy_seconds": 90.819,
+      "scan_seconds": 282.084
     },
     {
       "repo": "Consensys-Incorporated/teku",
@@ -9235,8 +9383,8 @@
         "QMIG-R10": 4
       },
       "copied_bytes": 18423372,
-      "copy_seconds": 3.452,
-      "scan_seconds": 17.259
+      "copy_seconds": 45.927,
+      "scan_seconds": 54.485
     }
   ],
   "deterministic_summary": {
