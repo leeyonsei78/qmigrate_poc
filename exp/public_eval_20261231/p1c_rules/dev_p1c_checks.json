@@ -1,0 +1,1087 @@
+{
+ "p1b_missed_30": [
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 34,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHHMACSHA1 (PBE with HMAC-SHA1)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 49,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND128BITAES-CBC-OPENSSL (PBE with MD5)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 50,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND192BITAES-CBC-OPENSSL (PBE with MD5)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 51,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND256BITAES-CBC-OPENSSL (PBE with MD5)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 55,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAAND2-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 56,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAAND3-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 57,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND128BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 58,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND192BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 59,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND256BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 62,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAANDIDEA-CBC (PBEWithSHA = SHA-1 PBE)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 69,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAANDTWOFISH-CBC (PBEWithSHA = SHA-1 PBE)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 70,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND128BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 71,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND192BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R003",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+   "line": 72,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND256BITAES-CBC-BC (AES-CBC PBE name)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R006",
+   "repo": "apache/camel",
+   "file": "components/camel-crypto/src/main/java/org/apache/camel/converter/crypto/CryptoDataFormat.java",
+   "line": 105,
+   "family": "SHA-1",
+   "desc": "CryptoDataFormat macAlgorithm default \"HmacSHA1\" (SHA-1 MAC algorithm)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R008",
+   "repo": "binref/refinery",
+   "file": "refinery/units/crypto/keyderive/mspdb.py",
+   "line": 12,
+   "family": "SHA-1",
+   "desc": "MSPDB __init__ default hash='SHA1' (SHA-1 key-derivation parameter)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R010",
+   "repo": "Taku-OS/taku-os",
+   "file": "system/memory/src/org/agentos/memory/Delta.java",
+   "line": 68,
+   "family": "SHA-1",
+   "desc": "MessageDigest.getInstance(\"SHA-1\")",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 40,
+   "family": "RSA",
+   "desc": "this.ALGORITHM = \"RSA\" (JCA transformation component)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 81,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", this.ANDROID_KEYSTORE)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 104,
+   "family": "RSA",
+   "desc": "Cipher.getInstance(this.TRANSFORMATION) where TRANSFORMATION is built as ALGORITHM+'/'+BLOCK_MODE+'/'+PADDING = RSA/ECB/PKCS1Padding",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 120,
+   "family": "RSA",
+   "desc": "Cipher.getInstance(this.TRANSFORMATION) (RSA/ECB/PKCS1Padding decrypt path)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 136,
+   "family": "RSA",
+   "desc": "Signature.getInstance(\"SHA256withRSA\")",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R011",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+   "line": 147,
+   "family": "RSA",
+   "desc": "Signature.getInstance(\"SHA256withRSA\")",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R015",
+   "repo": "apache/camel",
+   "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/dataformat/xmlsecurity/XMLSecurityDataFormat.java",
+   "line": 120,
+   "family": "SHA-1",
+   "desc": "Map.entry(\"SHA1\", XMLCipher.SHA1) algorithm-name/URI map",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R015",
+   "repo": "apache/camel",
+   "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/dataformat/xmlsecurity/XMLSecurityDataFormat.java",
+   "line": 124,
+   "family": "SHA-1",
+   "desc": "Map.entry(\"MGF1_SHA1\", EncryptionConstants.MGF1_SHA1) algorithm-name/URI map",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R018",
+   "repo": "binref/refinery",
+   "file": "refinery/units/formats/archive/xtzpaq.py",
+   "line": 1348,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1()",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R018",
+   "repo": "binref/refinery",
+   "file": "refinery/units/formats/archive/xtzpaq.py",
+   "line": 1420,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1(fragment).digest()",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R023",
+   "repo": "binref/refinery",
+   "file": "refinery/lib/asn1/cms.py",
+   "line": 93,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1(item.view[...]).hexdigest() certificate fingerprint",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R025",
+   "repo": "JHUISI/charm",
+   "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+   "line": 33,
+   "family": "SHA-1",
+   "desc": "hashlib.new('sha1')",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R025",
+   "repo": "JHUISI/charm",
+   "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+   "line": 63,
+   "family": "SHA-1",
+   "desc": "hmac.new(serialize(k), b'', hashlib.sha1) (SHA-1 digestmod reference)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R025",
+   "repo": "JHUISI/charm",
+   "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+   "line": 65,
+   "family": "SHA-1",
+   "desc": "hmac.new(..., hashlib.sha1) (SHA-1 digestmod reference)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R027",
+   "repo": "OWASP/mastg",
+   "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0075/MastgTest_reversed.java",
+   "line": 85,
+   "family": "AES-CBC",
+   "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\", \"CustomProvider\")",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R034",
+   "repo": "apache/camel",
+   "file": "core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java",
+   "line": 60,
+   "family": "SHA-1",
+   "desc": "@Metadata(defaultValue = \"HmacSHA1\") MAC algorithm default",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R034",
+   "repo": "apache/camel",
+   "file": "core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java",
+   "line": 62,
+   "family": "SHA-1",
+   "desc": "macAlgorithm = \"HmacSHA1\" default",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R034",
+   "repo": "apache/camel",
+   "file": "core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java",
+   "line": 191,
+   "family": "SHA-1",
+   "desc": "macAlgorithm = \"HmacSHA1\" default (builder)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R040",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/DViewCsr.java",
+   "line": 455,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R043",
+   "repo": "nucypher/nucypher",
+   "file": "nucypher/policy/conditions/lingo.py",
+   "line": 225,
+   "family": "MD5",
+   "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R043",
+   "repo": "nucypher/nucypher",
+   "file": "nucypher/policy/conditions/lingo.py",
+   "line": 703,
+   "family": "MD5",
+   "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R055",
+   "repo": "KnifeXRage/Godot-Secure",
+   "file": "Godot Secure Scripts/universal/Godot Secure AES-256 Universal v6.py",
+   "line": 148,
+   "family": "MD5",
+   "desc": "hashlib.md5(buffer_seed.encode()).hexdigest()",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R056",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java",
+   "line": 376,
+   "family": "RSA",
+   "desc": "KeyPairUtil.generateKeyPair(KeyPairType.RSA, 1024, KSE.BC) (RSA key generation)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R056",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java",
+   "line": 377,
+   "family": "RSA",
+   "desc": "new DSignCrl(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R057",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/DViewPem.java",
+   "line": 348,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R059",
+   "repo": "apache/hadoop",
+   "file": "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapreduce/lib/input/SequenceFileInputFilter.java",
+   "line": 211,
+   "family": "MD5",
+   "desc": "MessageDigest.getInstance(\"MD5\")",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R063",
+   "repo": "apache/hadoop",
+   "file": "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-common/src/main/java/org/apache/hadoop/mapred/LocalJobRunner.java",
+   "line": 93,
+   "family": "SHA-1",
+   "desc": "INTERMEDIATE_DATA_ENCRYPTION_ALGO = \"HmacSHA1\" (MapReduce intermediate data MAC algorithm)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 63,
+   "family": "AES-CBC",
+   "desc": "CipherMode enum CBC(\"CBC\", ..., \"AES/CBC/PKCS5Padding\", ...)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 93,
+   "family": "AES-CBC",
+   "desc": "modeName.equalsIgnoreCase(CBC.name) branch selecting the CBC mode",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 94,
+   "family": "AES-CBC",
+   "desc": "return CBC (CBC mode selection)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 258,
+   "family": "SHA-1",
+   "desc": "case \"SHA-1\", \"SHA1\" -> \"HmacSHA1\" (HMAC-SHA1 mapping)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 259,
+   "family": "MD5",
+   "desc": "case \"MD5\" -> \"HmacMD5\" (HMAC-MD5 mapping)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R065",
+   "repo": "apache/spark",
+   "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+   "line": 290,
+   "family": "AES-CBC",
+   "desc": "case CBC -> new IvParameterSpec(...) (CBC mode IV parameter)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R068",
+   "repo": "apache/camel",
+   "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java",
+   "line": 177,
+   "family": "SHA-1",
+   "desc": "private static final String SHA1 = \"sha1\" (SHA-1 algorithm name constant)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R068",
+   "repo": "apache/camel",
+   "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java",
+   "line": 844,
+   "family": "SHA-1",
+   "desc": "if (signatureAlgorithm.contains(SHA1)) branch selecting SHA-1 digest method",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R068",
+   "repo": "apache/camel",
+   "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java",
+   "line": 845,
+   "family": "SHA-1",
+   "desc": "result = DigestMethod.SHA1 (SHA-1 digest method selection)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R071",
+   "repo": "dbeaver/dbeaver",
+   "file": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java",
+   "line": 43,
+   "family": "AES-CBC",
+   "desc": "CIPHER_NAME = \"AES/CBC/PKCS5Padding\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R071",
+   "repo": "dbeaver/dbeaver",
+   "file": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java",
+   "line": 52,
+   "family": "AES-CBC",
+   "desc": "Cipher.getInstance(CIPHER_NAME) (transformation constant = AES/CBC/PKCS5Padding)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R075",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java",
+   "line": 498,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R075",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java",
+   "line": 503,
+   "family": "RSA",
+   "desc": "new DGenerateKeyPairCert(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R080",
+   "repo": "apache/spark",
+   "file": "common/utils-java/src/main/java/org/apache/spark/network/util/JavaUtils.java",
+   "line": 805,
+   "family": "MD5",
+   "desc": "digestToHexString(\"MD5\", input)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R080",
+   "repo": "apache/spark",
+   "file": "common/utils-java/src/main/java/org/apache/spark/network/util/JavaUtils.java",
+   "line": 813,
+   "family": "MD5",
+   "desc": "digestToHexString(\"MD5\", input)",
+   "detected": true,
+   "rules": [
+    "QMIG-R05"
+   ]
+  },
+  {
+   "id": "R083",
+   "repo": "apache/shiro",
+   "file": "crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java",
+   "line": 180,
+   "family": "AES-CBC",
+   "desc": "this.modeName = OperationMode.CBC.name() (default CBC mode for block cipher services)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R083",
+   "repo": "apache/shiro",
+   "file": "crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java",
+   "line": 185,
+   "family": "AES-CBC",
+   "desc": "this.streamingModeName = OperationMode.CBC.name() (default CBC mode for streaming)",
+   "detected": true,
+   "rules": [
+    "QMIG-R12"
+   ]
+  },
+  {
+   "id": "R086",
+   "repo": "apache/hadoop",
+   "file": "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3ABlockOutputStream.java",
+   "line": 1095,
+   "family": "SHA-1",
+   "desc": ".checksumSHA1(response.checksumSHA1()) (S3 SHA-1 checksum algorithm selection)",
+   "detected": true,
+   "rules": [
+    "QMIG-R04"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 381,
+   "family": "RSA",
+   "desc": "rsa = _lib.RSA_new() (OpenSSL RSA key object creation)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 383,
+   "family": "RSA",
+   "desc": "_lib.RSA_generate_key_ex(rsa, bits, exponent, _ffi.NULL) (RSA key generation)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 386,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_assign_RSA(self._pkey, rsa) (assign RSA key to EVP_PKEY)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 429,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_get1_RSA(self._pkey) (extract RSA key)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 431,
+   "family": "RSA",
+   "desc": "_lib.RSA_check_key(rsa) (RSA key consistency check)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R092",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/crypto.py",
+   "line": 1792,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_get1_RSA(pkey._pkey) (extract RSA key for print)",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 18,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha256\": \"RS256\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 19,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha384\": \"RS384\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 20,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha512\": \"RS512\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 21,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha256\": \"ES256\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R10"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 22,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha384\": \"ES384\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R10"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 23,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha512\": \"ES512\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R10"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 24,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha256-rsa-MGF1\": \"PS256\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 25,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha384-rsa-MGF1\": \"PS384\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  },
+  {
+   "id": "R094",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/generic_jwt.py",
+   "line": 26,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha512-rsa-MGF1\": \"PS512\"",
+   "detected": true,
+   "rules": [
+    "QMIG-R08"
+   ]
+  }
+ ],
+ "p1_96": {
+  "total": 96,
+  "detected": 96
+ },
+ "p1b_fp_17": [
+  {
+   "sample_no": 6,
+   "rule_id": "QMIG-R12",
+   "repo": "blacklanternsecurity/badsecrets",
+   "file": "badsecrets/modules/passive/aspnet_viewstate.py",
+   "line": 294,
+   "reason": "rule_false_match: DES.new(..., DES.MODE_CBC, iv) is DES-CBC, not AES-CBC (rule R12 targets AES-CBC)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 11,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/hadoop",
+   "file": "hadoop-tools/hadoop-azure/src/main/java/org/apache/hadoop/fs/azurebfs/constants/HttpHeaderConfigurations.java",
+   "line": 84,
+   "reason": "HTTP header name string \"x-ms-range-get-content-md5\" (string constant, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 12,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/camel",
+   "file": "components/camel-google/camel-google-storage/src/main/java/org/apache/camel/component/google/storage/GoogleCloudStorageProducer.java",
+   "line": 130,
+   "reason": "GCS object metadata key \"Content-Md5\" (header key string, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 21,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/camel",
+   "file": "components/camel-telemetry/src/main/java/org/apache/camel/telemetry/decorators/AwsSqsSpanDecorator.java",
+   "line": 25,
+   "reason": "AWS SQS attribute name \"md5OfBody\" (protocol field string, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 27,
+   "rule_id": "QMIG-R05",
+   "repo": "M66B/FairEmail",
+   "file": "app/src/main/java/com/sun/mail/imap/IMAPBodyPart.java",
+   "line": 453,
+   "reason": "HTTP header name string \"Content-MD5\" (header key, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 38,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/hadoop",
+   "file": "hadoop-tools/hadoop-fs2img/src/main/java/org/apache/hadoop/hdfs/server/namenode/ImageWriter.java",
+   "line": 325,
+   "reason": "\".md5\" file extension string (Path imagename + \".md5\"), no MD5 algorithm operation",
+   "still_fires": false
+  },
+  {
+   "sample_no": 41,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/hadoop",
+   "file": "hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/NNStorage.java",
+   "line": 72,
+   "reason": "property name string \"imageMD5Digest\" (config property key, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 43,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/camel",
+   "file": "components/camel-ibm/camel-ibm-cos/src/main/java/org/apache/camel/component/ibm/cos/IBMCOSConstants.java",
+   "line": 70,
+   "reason": "Camel header constant \"CamelIBMCOSContentMD5\" (header name string, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 45,
+   "rule_id": "QMIG-R08",
+   "repo": "pyca/pyopenssl",
+   "file": "src/OpenSSL/SSL.py",
+   "line": 77,
+   "reason": "OpenSSL option name string \"OP_EPHEMERAL_RSA\" in module attribute list (name string, no RSA operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 55,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/hadoop",
+   "file": "hadoop-tools/hadoop-azure/src/main/java/org/apache/hadoop/fs/azurebfs/constants/HttpHeaderConfigurations.java",
+   "line": 108,
+   "reason": "HTTP header name string \"x-ms-blob-content-md5\" (header key, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 64,
+   "rule_id": "QMIG-R09",
+   "repo": "JHUISI/charm",
+   "file": "charm/toolbox/threshold_sharing.py",
+   "line": 32,
+   "reason": "import statement `from charm.toolbox.eccurve import secp256k1` (import, no algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 65,
+   "rule_id": "QMIG-R09",
+   "repo": "JHUISI/charm",
+   "file": "charm/schemes/threshold/__init__.py",
+   "line": 42,
+   "reason": "import list entry `get_secp256k1_generator` inside from-import (import, no algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 75,
+   "rule_id": "QMIG-R08",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/table/TableUtil.java",
+   "line": 97,
+   "reason": "sample UI table row data with \"RSA\" string (hardcoded sample data, no algorithm operation)",
+   "still_fires": true
+  },
+  {
+   "sample_no": 77,
+   "rule_id": "QMIG-R04",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/crypto/signing/MidletSigner.java",
+   "line": 63,
+   "reason": "manifest attribute name string \"MIDlet-Jar-RSA-SHA1\" (protocol attribute name, no algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 87,
+   "rule_id": "QMIG-R08",
+   "repo": "dbeaver/dbeaver",
+   "file": "tools/maven/babel-patcher/src/main/java/org/jkiss/dbeaver/tools/babel/BabelPatcher.java",
+   "line": 253,
+   "reason": "JAR signature file extension \".RSA\" check (file extension, no RSA algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 93,
+   "rule_id": "QMIG-R05",
+   "repo": "apache/camel",
+   "file": "components/camel-google/camel-google-storage/src/main/java/org/apache/camel/component/google/storage/GoogleCloudStorageConstants.java",
+   "line": 126,
+   "reason": "Camel header constant \"CamelGoogleCloudStorageContentMd5\" (header name string, no MD5 algorithm operation)",
+   "still_fires": false
+  },
+  {
+   "sample_no": 99,
+   "rule_id": "QMIG-R08",
+   "repo": "kaikramer/keystore-explorer",
+   "file": "kse/src/main/java/org/kse/gui/dialogs/DProperties.java",
+   "line": 387,
+   "reason": "resource bundle key \"DProperties.properties.public.rsa.Modulus\" (resource key string, no algorithm operation)",
+   "still_fires": false
+  }
+ ]
+}

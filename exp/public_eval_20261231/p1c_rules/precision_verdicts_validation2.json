@@ -1,0 +1,402 @@
+{
+ "S001": [
+  "TP",
+  "code registers allowed EC curve \"secp256r1\" (addEcCurve) for certificate validation"
+ ],
+ "S002": [
+  "TP",
+  "AlgorithmParameters.getInstance(\"EC\") EC parameter API in certificate-chain validation"
+ ],
+ "S003": [
+  "FP",
+  "error message text listing algorithm names ('algorithm must be one of \"rsa\", \"dsa\", \"ec\"'); not an algorithm operation"
+ ],
+ "S004": [
+  "TP",
+  "badkeys check registry entry \"type\": \"rsa\" - RSA-key check dispatch (key-type registry)"
+ ],
+ "S005": [
+  "TP",
+  "SHA1 digest-name alias branch in RSAPSSSignature (givenAlg.equalsIgnoreCase(\"SHA1\"))"
+ ],
+ "S006": [
+  "TP",
+  "constant SA_SHA1_RSA = \"SHA1withRSA\" signature algorithm name for self-signed cert builder"
+ ],
+ "S007": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\" in benchmark test-case table (file/resource name, test data)"
+ ],
+ "S008": [
+  "TP",
+  "provider algorithm-name alias registration \"SHA-1/DSA\", \"SHA1/DSA\", \"DSAWithSHA1\" ..."
+ ],
+ "S009": [
+  "FP",
+  "test code jwcrypto/tests.py: test JWK data curve \"secp256k1\""
+ ],
+ "S010": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test120.json\" (file name, test data)"
+ ],
+ "S011": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\" (file name, test data)"
+ ],
+ "S012": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\" (file name, test data)"
+ ],
+ "S013": [
+  "TP",
+  "VALIDCURVES registry of JWK curve names [\"P-256\", ..., \"secp256k1\"] used to validate JWK"
+ ],
+ "S014": [
+  "TP",
+  "MessageDigest.getInstance(\"SHA1\") in milo DigestUtil"
+ ],
+ "S015": [
+  "TP",
+  "PBEKeyFactory validTypes registration \"PBEWithMD5AndTripleDES\""
+ ],
+ "S016": [
+  "TP",
+  "NamedGroup enum SECP384_R1(0x0018, \"secp384r1\", ...) TLS named-group registration"
+ ],
+ "S017": [
+  "TP",
+  "KeyPairGenerator.getInstance(\"EC\") in ECDHKeyExchange"
+ ],
+ "S018": [
+  "TP",
+  "sigalg.equalsIgnoreCase(\"RSASSA-PSS\") RSA signature algorithm branch in SignatureUtil"
+ ],
+ "S019": [
+  "TP",
+  "\"NIST P-384\" EC curve name in EccPublicKeyCodec curve enum"
+ ],
+ "S020": [
+  "FP",
+  "test code jwcrypto/tests.py: test key data 'crv': 'P-256'"
+ ],
+ "S021": [
+  "TP",
+  "Cipher.getInstance(JsseJce.CIPHER_RSA_PKCS1) constant-indirected RSA transformation in RSAKeyExchange"
+ ],
+ "S022": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\" (file name, test data)"
+ ],
+ "S023": [
+  "TP",
+  "SSLAlgorithmDecomposer adds \"RSA\" component for K_DH_RSA key exchange"
+ ],
+ "S024": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test23.json\" (file name, test data)"
+ ],
+ "S025": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\" (file name, test data)"
+ ],
+ "S026": [
+  "TP",
+  "TLS CipherSuite enum CS_003F(\"TLS_DH_RSA_WITH_AES_128_CBC_SHA256\", 0x003f) cipher-suite registry"
+ ],
+ "S027": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\" (file name, test data)"
+ ],
+ "S028": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test40.json\" (file name, test data)"
+ ],
+ "S029": [
+  "TP",
+  "T12KeyAgreement enum RSA(\"rsa\", ..., RSAKeyExchange.kaGenerator) key-agreement selection"
+ ],
+ "S030": [
+  "TP",
+  "badkeys check registry \"type\": \"rsa\" (RSA key check dispatch)"
+ ],
+ "S031": [
+  "TP",
+  "SunJCE provider registration \"PBEWithHmacSHA1AndAES_256\" secret-key factory class"
+ ],
+ "S032": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test109.json\" (file name, test data)"
+ ],
+ "S033": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test162.json\" (file name, test data)"
+ ],
+ "S034": [
+  "TP",
+  "PBES2Parameters switch case \"HmacSHA1\" KDF selection"
+ ],
+ "S035": [
+  "TP",
+  "PBEKeyFactory validTypes.add(\"PBEWithSHA1AndRC4_128\")"
+ ],
+ "S036": [
+  "FP",
+  "test code jwcrypto/tests.py: ec.generate_private_key(ec.SECP256R1()) inside unit test"
+ ],
+ "S037": [
+  "TP",
+  "besu NativeRequirement calls secp256k1.maybeEnableNative() (native secp256k1 library enable)"
+ ],
+ "S038": [
+  "TP",
+  "DECOMPOSED_DIGEST_NAMES Map.of(\"SHA-1\", \"SHA1\", ...) algorithm-name map"
+ ],
+ "S039": [
+  "TP",
+  "jwcrypto jwk.py curve selection return ec.SECP256R1() for P-256"
+ ],
+ "S040": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test131.json\" (file name, test data)"
+ ],
+ "S041": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\" (file name, test data)"
+ ],
+ "S042": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\" (file name, test data)"
+ ],
+ "S043": [
+  "TP",
+  "asn1crypto algos.py name map 'sha1_ecdsa_plain': 'ecdsa'"
+ ],
+ "S044": [
+  "TP",
+  "PBEWithSHA1AndRC2_40 constructor super(\"PBEWithSHA1AndRC2_40\") algorithm name registration"
+ ],
+ "S045": [
+  "TP",
+  "jwcrypto _Rsa15 algorithm description \"RSAES-PKCS1-v1_5\""
+ ],
+ "S046": [
+  "TP",
+  "jwcrypto default_allowed_algs list 'RSA-OAEP', 'RSA-OAEP-256'"
+ ],
+ "S047": [
+  "TP",
+  "SecurityProviderConstants store(\"PKCS1\", KnownOIDs.PKCS1, KnownOIDs.RSA.value()) OID/name mapping"
+ ],
+ "S048": [
+  "TP",
+  "KnownOIDs enum secp256k1(\"1.3.132.0.10\") OID registration"
+ ],
+ "S049": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\" (file name, test data)"
+ ],
+ "S050": [
+  "FP",
+  "test code jwcrypto/tests.py: ECPublicJWK test data \"crv\": \"P-256\""
+ ],
+ "S051": [
+  "TP",
+  "CertificateVerify switch case \"RSA\": Signature.getInstance(JsseJce.SIGNATURE_RAWRSA)"
+ ],
+ "S052": [
+  "TP",
+  "badkeys jwk.py parsed-key classification r[\"type\"] = \"rsa\" for JWK kty RSA"
+ ],
+ "S053": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\" (file name, test data)"
+ ],
+ "S054": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test110.json\" (file name, test data)"
+ ],
+ "S055": [
+  "FP",
+  "type declaration only: private final SECP256K1.PublicKey pubKey; no algorithm operation on the line"
+ ],
+ "S056": [
+  "TP",
+  "SunRsaSignEntries provider registration add(p, \"KeyPairGenerator\", \"RSA\", ...)"
+ ],
+ "S057": [
+  "TP",
+  "SECNamedCurves.getByName(\"secp256r1\") curve parameter fetch in p256verify fuzz target"
+ ],
+ "S058": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\" (file name, test data)"
+ ],
+ "S059": [
+  "FP",
+  "test-support helper code (src/test-support SelfSignedP12Certificate): KeyPairGenerator.getInstance(\"RSA\") creates test certificates"
+ ],
+ "S060": [
+  "TP",
+  "RSAUtil.KeyType enum RSA(\"RSA\", AlgorithmId.RSAEncryption_oid, null)"
+ ],
+ "S061": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\" (file name, test data)"
+ ],
+ "S062": [
+  "TP",
+  "asn1crypto keys.py OID map '1.2.840.113549.1.1.1': 'rsa'"
+ ],
+ "S063": [
+  "TP",
+  "RSAClientKeyExchange checks privateKey.getAlgorithm().equals(\"RSA\")"
+ ],
+ "S064": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test34.json\" (file name, test data)"
+ ],
+ "S065": [
+  "TP",
+  "CertificateRequest enum ClientCertificateType RSA_SIGN((byte)0x01, \"rsa_sign\", List.of(\"RSA\"), true)"
+ ],
+ "S066": [
+  "TP",
+  "PBEKeyFactory validTypes.add(\"PBEWithSHA1AndRC2_40\")"
+ ],
+ "S067": [
+  "FP",
+  "CLI option name string \"--Xsecp256k1-native-enabled\" (option name, no algorithm operation)"
+ ],
+ "S068": [
+  "TP",
+  "KeyFactory.getInstance(\"RSA\") for RS256 signing key"
+ ],
+ "S069": [
+  "TP",
+  "asn1crypto algos.py OID map '2.16.840.1.101.3.4.1.42': 'aes256_cbc'"
+ ],
+ "S070": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test86.json\" (file name, test data)"
+ ],
+ "S071": [
+  "TP",
+  "KnownOIDs enum PKCS1(\"1.2.840.113549.1.1\", \"RSA\") OID registration"
+ ],
+ "S072": [
+  "TP",
+  "jwcrypto _ES384 __init__('P-384', hashes.SHA384()) curve selection for ES384"
+ ],
+ "S073": [
+  "TP",
+  "jwcrypto jwk.py curve branch cname == 'P-384' -> ec.SECP384R1()"
+ ],
+ "S074": [
+  "TP",
+  "KnownOIDs enum SHA1withDSA(\"1.2.840.10040.4.3\", \"SHA1withDSA\", \"DSS\")"
+ ],
+ "S075": [
+  "TP",
+  "SigningKey.from_string(key_bytes, curve=curves.SECP256k1)"
+ ],
+ "S076": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test66.json\" (file name, test data)"
+ ],
+ "S077": [
+  "TP",
+  "asn1crypto algos.py name map 'pbes1_sha1_rc2': Pbes1Params"
+ ],
+ "S078": [
+  "TP",
+  "NamedGroup enum SECP521_R1(0x0019, \"secp521r1\", ...)"
+ ],
+ "S079": [
+  "TP",
+  "addEcCurve(curves, \"secp521r1\", null) curve registration for validation"
+ ],
+ "S080": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\" (file name, test data)"
+ ],
+ "S081": [
+  "TP",
+  "TLS CipherSuite enum CS_C021(\"TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA\", 0xc021)"
+ ],
+ "S082": [
+  "TP",
+  "SignatureUtil switch case \"RSA\" -> ... + \"withRSA\""
+ ],
+ "S083": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test106.json\" (file name, test data)"
+ ],
+ "S084": [
+  "TP",
+  "SunRsaSignEntries provider registration addA(p, \"Signature\", \"SHA512withRSA\", ...)"
+ ],
+ "S085": [
+  "TP",
+  "asn1crypto algos.py map 'pkcs12_sha1_tripledes_2key': 8"
+ ],
+ "S086": [
+  "TP",
+  "teku PrivateKeySource.Type.SECP256K1 enum passed for key source type"
+ ],
+ "S087": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test117.json\" (file name, test data)"
+ ],
+ "S088": [
+  "TP",
+  "besu NativeRequirement calls secp256k1.maybeEnableNative() (native secp256k1 library enable)"
+ ],
+ "S089": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\" (file name, test data)"
+ ],
+ "S090": [
+  "FP",
+  "test code jwcrypto/tests.py: test key data \"crv\": \"P-521\""
+ ],
+ "S091": [
+  "TP",
+  "AlgorithmParameters.getInstance(\"RSASSA-PSS\") in RSAPSSSignature"
+ ],
+ "S092": [
+  "TP",
+  "SignatureScheme enum ECDSA_SHA1(0x0203, \"ecdsa_sha1\", \"SHA1withECDSA\", \"EC\", ...)"
+ ],
+ "S093": [
+  "TP",
+  "asn1crypto algos.py OID map '1.2.840.10040.4.3': 'sha1_dsa'"
+ ],
+ "S094": [
+  "TP",
+  "SunRsaSignEntries provider registration addA(p, \"Signature\", \"SHA256withRSA\", ...)"
+ ],
+ "S095": [
+  "TP",
+  "CipherSuite enum TLS_RSA_WITH_AES_128_CBC_SHA256(0x003C, true, \"TLS_RSA_WITH_AES_128_CBC_SHA256\", ...)"
+ ],
+ "S096": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test157.json\" (file name, test data)"
+ ],
+ "S097": [
+  "TP",
+  "SunJCE provider registration psA(\"SecretKeyFactory\", \"PBEWithSHA1AndRC2_128\", ...)"
+ ],
+ "S098": [
+  "FP",
+  "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\" (file name, test data)"
+ ],
+ "S099": [
+  "TP",
+  "constant SA_SHA256_RSA = \"SHA256withRSA\" for self-signed HTTPS certificate builder"
+ ],
+ "S100": [
+  "TP",
+  "asn1crypto algos.py name map 'md5_rsa': '1.2.840.113549.1.1.4'"
+ ]
+}

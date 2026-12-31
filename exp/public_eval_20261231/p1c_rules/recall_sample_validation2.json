@@ -1,0 +1,5238 @@
+{
+ "run_tag": "validation2",
+ "seed": 20261231,
+ "universe_files": 22348,
+ "pool_size": 564,
+ "sample_size": 100,
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "random.Random(seed).sample(pool, min(100, len(pool))); pool sorted by (repo, path)",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/DESKey.java",
+   "n_lines": 163,
+   "keyword_lines": [
+    29,
+    131
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/DESedeKey.java",
+   "n_lines": 163,
+   "keyword_lines": [
+    29,
+    131
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "Consensys-Incorporated/teku",
+   "group": "java",
+   "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/PrivateKeySource.java",
+   "n_lines": 30,
+   "keyword_lines": [
+    28
+   ],
+   "scanner_findings": [
+    {
+     "line": 27,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 28,
+     "family": "ECDSA",
+     "desc": "enum Type { SECP256K1, ECDSA } private-key source type",
+     "miss_detail": "bare enum constant ECDSA (no class prefix) not matched; R09 matched SECP256K1 on line 27",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 4,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+   "n_lines": 969,
+   "keyword_lines": [
+    64,
+    75,
+    79,
+    751,
+    753
+   ],
+   "scanner_findings": [
+    {
+     "line": 64,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 66,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 70,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 78,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 753,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 754,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 64,
+     "family": "RSA",
+     "desc": "ClientCertificateType RSA_SIGN enum with \"RSA\" algorithm list",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 64,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 75,
+     "family": "ECDSA",
+     "desc": "ClientCertificateType ECDSA_SIGN enum with \"ecdsa_sign\"",
+     "miss_detail": "ECDSA enum constant + lowercase ecdsa_sign string not matched (R10 has no enum form)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 79,
+     "family": "ECDSA",
+     "desc": "ClientCertificateType ECDSA_FIXED_ECDH enum",
+     "miss_detail": "ECDSA enum constant not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 753,
+     "family": "RSA",
+     "desc": "TLS cert key type check crKeyTypes.contains(\"RSA\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 753,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 5,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/CipherCore.java",
+   "n_lines": 1078,
+   "keyword_lines": [
+    39,
+    167,
+    193,
+    432,
+    433,
+    1045,
+    1046
+   ],
+   "scanner_findings": [
+    {
+     "line": 167,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 167,
+     "family": "AES-CBC",
+     "desc": "CipherCore mode branch modeUpperCase.equals(\"CBC\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 167,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 6,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java",
+   "n_lines": 142,
+   "keyword_lines": [
+    63
+   ],
+   "scanner_findings": [
+    {
+     "line": 24,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 7,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/SslMacCore.java",
+   "n_lines": 264,
+   "keyword_lines": [
+    38,
+    48,
+    56,
+    60,
+    202,
+    232,
+    234
+   ],
+   "scanner_findings": [
+    {
+     "line": 202,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    }
+   ],
+   "usages": [
+    {
+     "line": 202,
+     "family": "MD5",
+     "desc": "SslMacMD5 constructor new SslMacCore(\"MD5\", ...)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 202,
+       "rule_id": "QMIG-R05",
+       "algorithm": "MD5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 8,
+   "repo": "lschoe/mpyc",
+   "group": "python",
+   "file": "demos/np_onewayhashchains.py",
+   "n_lines": 171,
+   "keyword_lines": [
+    6,
+    21
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "n_lines": 1223,
+   "keyword_lines": [
+    30,
+    57,
+    63,
+    92,
+    776,
+    780,
+    792,
+    801,
+    805,
+    824,
+    1067
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/AeadCipherUtil.java",
+   "n_lines": 115,
+   "keyword_lines": [
+    16,
+    28,
+    39,
+    42,
+    43,
+    50,
+    56,
+    57,
+    68,
+    69,
+    76,
+    90,
+    101,
+    104,
+    105
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "Nour833/StegoForge",
+   "group": "python",
+   "file": "core/binary/_slack.py",
+   "n_lines": 144,
+   "keyword_lines": [
+    16,
+    72
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/CipherBlockChaining.java",
+   "n_lines": 222,
+   "keyword_lines": [
+    37,
+    72,
+    75,
+    102
+   ],
+   "scanner_findings": [
+    {
+     "line": 75,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 75,
+     "family": "AES-CBC",
+     "desc": "CipherBlockChaining.getFeedback returns \"CBC\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 75,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 13,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/KeyAgreement.java",
+   "n_lines": 684,
+   "keyword_lines": [
+    43,
+    60,
+    66,
+    78,
+    81,
+    108,
+    114,
+    122,
+    130,
+    134,
+    136,
+    143,
+    148,
+    165,
+    170,
+    180,
+    184,
+    192,
+    199,
+    202,
+    212,
+    219,
+    235,
+    240,
+    241,
+    246,
+    249,
+    256,
+    263,
+    276,
+    280,
+    281,
+    304,
+    421,
+    423,
+    489,
+    555,
+    589,
+    619,
+    653
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+   "n_lines": 554,
+   "keyword_lines": [
+    36,
+    117,
+    119,
+    149,
+    153,
+    154,
+    267,
+    299,
+    347,
+    348,
+    362,
+    363,
+    433,
+    466,
+    488,
+    539
+   ],
+   "scanner_findings": [
+    {
+     "line": 117,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 149,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 247,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 314,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 431,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 432,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 433,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 466,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 488,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 493,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 117,
+     "family": "RSA",
+     "desc": "sigName.contains(\"RSA\") branch in SignatureUtil",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 117,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 119,
+     "family": "ECDSA",
+     "desc": "sigName.contains(\"ECDSA\") branch in SignatureUtil",
+     "miss_detail": "\"ECDSA\" string dispatch not matched (R10 needs SHAwithECDSA/ecdsa_with forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 149,
+     "family": "RSA",
+     "desc": "sigName.contains(\"RSA\") branch",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 149,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 153,
+     "family": "ECDSA",
+     "desc": "sigName.contains(\"ECDSA\") branch",
+     "miss_detail": "\"ECDSA\" string dispatch not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 299,
+     "family": "ECDSA",
+     "desc": "keyAlgorithm.equalsIgnoreCase(\"ECDSA\") -> \"EC\" normalization",
+     "miss_detail": "\"ECDSA\" string normalization not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 433,
+     "family": "RSA",
+     "desc": "kAlg.equals(\"RSA\") check in RSASSA-PSS signature branch",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 433,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 466,
+     "family": "RSA",
+     "desc": "sAlg.endsWith(\"WITHRSA\") && !kAlg.equals(\"RSA\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 466,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 488,
+     "family": "RSA",
+     "desc": "case \"RSA\" -> ... + \"withRSA\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 488,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 15,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/CurveDB.java",
+   "n_lines": 716,
+   "keyword_lines": [
+    258
+   ],
+   "scanner_findings": [
+    {
+     "line": 249,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    },
+    {
+     "line": 258,
+     "rule_id": "QMIG-R02",
+     "algorithm": "ECDSA-P256"
+    },
+    {
+     "line": 267,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    },
+    {
+     "line": 276,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 258,
+     "family": "ECDSA",
+     "desc": "CurveDB.add(KnownOIDs.secp256r1, ...) curve registration",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 258,
+       "rule_id": "QMIG-R02",
+       "algorithm": "ECDSA-P256"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 16,
+   "repo": "mhostetter/galois",
+   "group": "python",
+   "file": "scripts/create_conway_polys_database.py",
+   "n_lines": 112,
+   "keyword_lines": [
+    7,
+    24
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/java/security/Key.java",
+   "n_lines": 158,
+   "keyword_lines": [
+    39,
+    40,
+    92,
+    122
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/x509/KeyIdentifier.java",
+   "n_lines": 154,
+   "keyword_lines": [
+    30,
+    69,
+    75,
+    93,
+    95,
+    97
+   ],
+   "scanner_findings": [
+    {
+     "line": 95,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 95,
+     "family": "SHA-1",
+     "desc": "MessageDigest.getInstance(\"SHA1\") in KeyIdentifier",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 95,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 19,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/channel/SecurityKeyset.java",
+   "n_lines": 83,
+   "keyword_lines": [
+    22,
+    24,
+    26
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 20,
+   "repo": "qi4L/JYso",
+   "group": "java",
+   "file": "src/main/java/com/qi4l/JYso/controllers/utils/JNDIUtils.java",
+   "n_lines": 39,
+   "keyword_lines": [
+    3,
+    10,
+    11,
+    26,
+    27
+   ],
+   "scanner_findings": [
+    {
+     "line": 11,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 26,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 11,
+     "family": "AES-CBC",
+     "desc": "TRANSFORMATION = \"AES/CBC/PKCS5Padding\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 11,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 26,
+     "family": "AES-CBC",
+     "desc": "Cipher.getInstance(TRANSFORMATION) constant-indirected AES/CBC",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 26,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 21,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "n_lines": 652,
+   "keyword_lines": [
+    21,
+    117,
+    143,
+    240,
+    291,
+    343,
+    492,
+    543
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 117,
+     "family": "RSA",
+     "desc": "profile(... Basic128Rsa15, RSA_PKCS1_SHA1, ...) enum constant (RSA PKCS1 + SHA-1)",
+     "miss_detail": "unquoted enum constant RSA_PKCS1_SHA1 not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 143,
+     "family": "RSA",
+     "desc": "profile(... Basic256, RSA_PKCS1_SHA1, ...) enum constant",
+     "miss_detail": "unquoted enum constant RSA_PKCS1_SHA1 not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 22,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java",
+   "n_lines": 3499,
+   "keyword_lines": [
+    103,
+    106,
+    1624,
+    1627,
+    1636,
+    1637,
+    1639
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 1636,
+     "family": "EC",
+     "desc": "SECP256R1.isNativeAvailable() native secp256r1 implementation selection",
+     "miss_detail": "SECP256R1 static call/identifier not matched (R09 patterns need secp256k1/384/521 or getInstance)",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 23,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/tools/keytool/Resources_es.java",
+   "n_lines": 484,
+   "keyword_lines": [
+    460
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccKeyAgreementUtil.java",
+   "n_lines": 520,
+   "keyword_lines": [
+    18,
+    22,
+    24,
+    36,
+    46,
+    60,
+    63,
+    69,
+    124,
+    127,
+    128,
+    147,
+    150,
+    151,
+    160,
+    286,
+    306,
+    390,
+    393,
+    394,
+    412,
+    414,
+    416
+   ],
+   "scanner_findings": [
+    {
+     "line": 69,
+     "rule_id": "QMIG-R02",
+     "algorithm": "ECDSA-P256"
+    },
+    {
+     "line": 82,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    },
+    {
+     "line": 414,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 69,
+     "family": "ECDSA",
+     "desc": "generateEcKeyPair(providerProfile, \"secp256r1\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 69,
+       "rule_id": "QMIG-R02",
+       "algorithm": "ECDSA-P256"
+      }
+     ]
+    },
+    {
+     "line": 414,
+     "family": "EC",
+     "desc": "KeyPairGenerator.getInstance(\"EC\", p)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 414,
+       "rule_id": "QMIG-R09",
+       "algorithm": "EC (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 25,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/PShaUtil.java",
+   "n_lines": 86,
+   "keyword_lines": [
+    22,
+    23,
+    24,
+    25,
+    30,
+    36
+   ],
+   "scanner_findings": [
+    {
+     "line": 36,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 36,
+     "family": "SHA-1",
+     "desc": "createKey(\"HmacSHA1\", ...) P_SHA1",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 36,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 26,
+   "repo": "Consensys-Incorporated/teku",
+   "group": "java",
+   "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/libp2p/LibP2PPrivateKeyLoader.java",
+   "n_lines": 75,
+   "keyword_lines": [
+    54
+   ],
+   "scanner_findings": [
+    {
+     "line": 55,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    },
+    {
+     "line": 65,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 54,
+     "family": "ECDSA",
+     "desc": "switch case ECDSA -> unmarshalEcdsaPrivateKey",
+     "miss_detail": "bare enum constant ECDSA in switch case not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 27,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/DigestBase.java",
+   "n_lines": 245,
+   "keyword_lines": [
+    28,
+    53,
+    67,
+    235
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "lschoe/mpyc",
+   "group": "python",
+   "file": "demos/.config/generate-certificates.py",
+   "n_lines": 106,
+   "keyword_lines": [
+    12,
+    19
+   ],
+   "scanner_findings": [
+    {
+     "line": 19,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 89,
+     "rule_id": "QMIG-R01",
+     "algorithm": "RSA-2048"
+    }
+   ],
+   "usages": [
+    {
+     "line": 19,
+     "family": "RSA",
+     "desc": "rsa.generate_private_key(65537, bits)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 19,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 29,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/common/security/SecretEquals.java",
+   "n_lines": 45,
+   "keyword_lines": [
+    4,
+    12,
+    36,
+    43
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/spec/OAEPParameterSpec.java",
+   "n_lines": 183,
+   "keyword_lines": [
+    39,
+    40,
+    55,
+    90,
+    92,
+    108
+   ],
+   "scanner_findings": [
+    {
+     "line": 108,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 108,
+     "family": "SHA-1",
+     "desc": "OAEPParameterSpec.DEFAULT uses \"SHA-1\" digest / MGF1ParameterSpec.SHA1",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 108,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 31,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/JceSecurityManager.java",
+   "n_lines": 273,
+   "keyword_lines": [
+    227
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/java/security/DigestInputStream.java",
+   "n_lines": 196,
+   "keyword_lines": [
+    49,
+    64,
+    82,
+    92,
+    94,
+    101,
+    103,
+    111,
+    113,
+    129,
+    166
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 33,
+   "repo": "Nour833/StegoForge",
+   "group": "python",
+   "file": "core/document/linguistic.py",
+   "n_lines": 232,
+   "keyword_lines": [
+    9,
+    175
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/OutputFeedback.java",
+   "n_lines": 224,
+   "keyword_lines": [
+    108
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/x509/KeyUsageExtension.java",
+   "n_lines": 299,
+   "keyword_lines": [
+    38
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/agent/graph/guard/ToolLoopGuard.java",
+   "n_lines": 252,
+   "keyword_lines": [
+    9,
+    240
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/jwk.py",
+   "n_lines": 69,
+   "keyword_lines": [
+    7,
+    28,
+    32
+   ],
+   "scanner_findings": [
+    {
+     "line": 7,
+     "rule_id": "QMIG-R02",
+     "algorithm": "ECDSA-P256"
+    },
+    {
+     "line": 7,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    },
+    {
+     "line": 28,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 32,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 7,
+     "family": "ECDSA",
+     "desc": "VALIDCURVES list with \"P-256\"/\"secp256k1\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 7,
+       "rule_id": "QMIG-R02",
+       "algorithm": "ECDSA-P256"
+      },
+      {
+       "line": 7,
+       "rule_id": "QMIG-R09",
+       "algorithm": "EC (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 28,
+     "family": "RSA",
+     "desc": "if key[\"kty\"] == \"RSA\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 28,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 32,
+     "family": "RSA",
+     "desc": "r[\"type\"] = \"rsa\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 32,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 38,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/crl.py",
+   "n_lines": 535,
+   "keyword_lines": [
+    14,
+    304,
+    516,
+    519,
+    522,
+    523,
+    524,
+    534
+   ],
+   "scanner_findings": [
+    {
+     "line": 523,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 523,
+     "family": "SHA-1",
+     "desc": "hashlib.sha1(self.dump())",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 523,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 39,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/Mac.java",
+   "n_lines": 691,
+   "keyword_lines": [
+    59
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 40,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/FeedbackCipher.java",
+   "n_lines": 205,
+   "keyword_lines": [
+    117,
+    130,
+    171
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 41,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacMD5KeyGenerator.java",
+   "n_lines": 119,
+   "keyword_lines": [
+    38,
+    79,
+    101,
+    103
+   ],
+   "scanner_findings": [
+    {
+     "line": 114,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    }
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "n_lines": 1341,
+   "keyword_lines": [
+    62,
+    67,
+    110,
+    134,
+    135,
+    199,
+    209,
+    253,
+    254,
+    255,
+    256,
+    257,
+    263,
+    264,
+    265,
+    266,
+    274,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    292,
+    298,
+    301,
+    304,
+    307,
+    310,
+    317,
+    318,
+    319,
+    320,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    352,
+    353,
+    358,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    396,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    461,
+    495,
+    535,
+    662,
+    672,
+    757,
+    890,
+    1138,
+    1249
+   ],
+   "scanner_findings": [
+    {
+     "line": 110,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 134,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 135,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 199,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 209,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 234,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 235,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 235,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 238,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 239,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 239,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 240,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 241,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 242,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 243,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 244,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 245,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 246,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 247,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 253,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 272,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 279,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 294,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 295,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 296,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 297,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 298,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 299,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 299,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 302,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 305,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 308,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 311,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 327,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 347,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 352,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 352,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 353,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 353,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 354,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 355,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 356,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 357,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 358,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 363,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 364,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 402,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 403,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 404,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 404,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 405,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 406,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 407,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 408,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 409,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 410,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 411,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 412,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 413,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 414,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 415,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 425,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 434,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 470,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 505,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 535,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 662,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 672,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 759,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 767,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 775,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 788,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 789,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 791,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 792,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 793,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 794,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 795,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 796,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 798,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 799,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 815,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 816,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 817,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 830,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 831,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 833,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 834,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 835,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 836,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 837,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 838,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 840,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 1082,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1083,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1084,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1085,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1086,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1087,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1088,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1089,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1115,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 1118,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 1121,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 1165,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1166,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1167,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1168,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1169,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1170,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1171,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1172,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1216,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1217,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1218,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1219,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1220,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1221,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1222,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1223,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 1253,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 1254,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 1255,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 110,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 110,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 134,
+     "family": "MD5",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 134,
+       "rule_id": "QMIG-R05",
+       "algorithm": "MD5"
+      }
+     ]
+    },
+    {
+     "line": 135,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 135,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 199,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 199,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 209,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 209,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 253,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 253,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 279,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 279,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 298,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 298,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 327,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 327,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 352,
+     "family": "MD5",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 352,
+       "rule_id": "QMIG-R05",
+       "algorithm": "MD5"
+      }
+     ]
+    },
+    {
+     "line": 353,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 353,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 358,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 358,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 363,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 363,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 364,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 364,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 425,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 425,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 434,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 434,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 535,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 535,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 662,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 662,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 672,
+     "family": "SHA-1",
+     "desc": "algos.py OID/name map entry for legacy digest/algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 672,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 254,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 255,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 256,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 257,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 263,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 264,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 265,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 266,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 274,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 280,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 281,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 282,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 283,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 284,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 285,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 286,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 287,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 292,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 301,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 304,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 307,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 310,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 317,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 318,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 319,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 320,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 328,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 329,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 330,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 331,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 332,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 333,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 334,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 335,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 365,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 366,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 367,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 368,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 369,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 370,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 371,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 372,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 377,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 378,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 379,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 380,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 381,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 382,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 383,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 384,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 426,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 427,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 428,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 429,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 430,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 431,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 432,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 433,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 435,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 436,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 437,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 438,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 439,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 440,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 441,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 442,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 443,
+     "family": "ECDSA",
+     "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+     "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 62,
+     "family": "RSA",
+     "desc": "_null_algos OID '1.2.840.113549.1.1.1' (rsaEncryption/rsassa_pkcs1v15)",
+     "miss_detail": "OID string without algorithm-name token not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 67,
+     "family": "SHA-1",
+     "desc": "_null_algos OID '1.3.14.3.2.26' (id-sha1)",
+     "miss_detail": "OID string without algorithm-name token not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 43,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/rsakeys/rsapoly.py",
+   "n_lines": 63,
+   "keyword_lines": [
+    47
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/SunJCE.java",
+   "n_lines": 734,
+   "keyword_lines": [
+    49,
+    55,
+    65,
+    66,
+    68,
+    75,
+    85,
+    160,
+    164,
+    176,
+    178,
+    180,
+    183,
+    190,
+    195,
+    198,
+    201,
+    205,
+    208,
+    211,
+    214,
+    217,
+    220,
+    223,
+    227,
+    230,
+    233,
+    236,
+    239,
+    242,
+    245,
+    249,
+    252,
+    255,
+    258,
+    261,
+    264,
+    267,
+    275,
+    278,
+    281,
+    284,
+    289,
+    292,
+    299,
+    304,
+    307,
+    312,
+    315,
+    317,
+    320,
+    323,
+    326,
+    330,
+    335,
+    338,
+    341,
+    344,
+    347,
+    350,
+    353,
+    356,
+    359,
+    362,
+    375,
+    388,
+    422,
+    423,
+    439,
+    519,
+    614,
+    615,
+    632,
+    655,
+    656,
+    679,
+    680,
+    691,
+    692
+   ],
+   "scanner_findings": [
+    {
+     "line": 149,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 150,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 160,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 208,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 209,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 230,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 231,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 252,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 253,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 289,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 312,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 315,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 317,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 318,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 320,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 321,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 323,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 324,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 326,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 327,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 330,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 331,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 335,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 336,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 350,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 351,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 385,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 388,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 389,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 455,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 459,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 462,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 466,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 470,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 474,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 478,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 486,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 487,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 501,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 502,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 550,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 560,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 563,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 564,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 567,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 568,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 571,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 572,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 575,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 576,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 579,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 580,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 583,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 584,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 598,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 599,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 614,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 615,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 631,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 632,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 655,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 656,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 679,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 680,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 691,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 692,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 160,
+     "family": "RSA",
+     "desc": "SunJCE provider ps(\"Cipher\", \"RSA\", ...) registration",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 160,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 208,
+     "family": "AES-CBC",
+     "desc": "SunJCE provider registration AES_xxx/CBC/NoPadding",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 208,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 230,
+     "family": "AES-CBC",
+     "desc": "SunJCE provider registration AES_xxx/CBC/NoPadding",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 230,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 252,
+     "family": "AES-CBC",
+     "desc": "SunJCE provider registration AES_xxx/CBC/NoPadding",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 252,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 289,
+     "family": "AES-CBC",
+     "desc": "attrs.put(\"SupportedModes\", \"CBC\") Cipher attr",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 289,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 312,
+     "family": "MD5",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 312,
+       "rule_id": "QMIG-R05",
+       "algorithm": "MD5"
+      }
+     ]
+    },
+    {
+     "line": 315,
+     "family": "MD5",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 315,
+       "rule_id": "QMIG-R05",
+       "algorithm": "MD5"
+      }
+     ]
+    },
+    {
+     "line": 317,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 317,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 320,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 320,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 323,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 323,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 326,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 326,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 330,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 330,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 335,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 335,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 350,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 350,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 388,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 388,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 614,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 614,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 615,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 615,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 632,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 632,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 655,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 655,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 656,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 656,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 679,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 679,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 680,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 680,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 691,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 691,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 692,
+     "family": "SHA-1",
+     "desc": "SunJCE provider ps/psA registration for legacy PBE/MAC/SHA-1 algorithm",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 692,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 45,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/Record.java",
+   "n_lines": 196,
+   "keyword_lines": [
+    51
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 46,
+   "repo": "Nour833/StegoForge",
+   "group": "python",
+   "file": "core/crypto/decoy.py",
+   "n_lines": 122,
+   "keyword_lines": [
+    8
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "util/src/main/java/org/hyperledger/besu/util/ssz/Merkleizer.java",
+   "n_lines": 113,
+   "keyword_lines": [
+    18,
+    29
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/x509/X509CRLImpl.java",
+   "n_lines": 1339,
+   "keyword_lines": [
+    489,
+    491,
+    539,
+    541,
+    905
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 49,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/skill/runtime/SkillPackageResolver.java",
+   "n_lines": 1008,
+   "keyword_lines": [
+    24,
+    821
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/ECDHServerKeyExchange.java",
+   "n_lines": 542,
+   "keyword_lines": [
+    439,
+    442,
+    444,
+    445,
+    449
+   ],
+   "scanner_findings": [
+    {
+     "line": 444,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 439,
+     "family": "ECDSA",
+     "desc": "Signature.getInstance(JsseJce.SIGNATURE_ECDSA) where constant = \"SHA1withECDSA\"",
+     "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_ECDSA) not matched (constant defined in another class)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 444,
+     "family": "RSA",
+     "desc": "case \"RSA\": RSA signer selection",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 444,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 51,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/tool/guard/service/ToolGuardRuleSeedService.java",
+   "n_lines": 418,
+   "keyword_lines": [
+    334
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/dkim.py",
+   "n_lines": 76,
+   "keyword_lines": [
+    6,
+    42,
+    44,
+    65
+   ],
+   "scanner_findings": [
+    {
+     "line": 42,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 44,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 42,
+     "family": "RSA",
+     "desc": "dkim[\"k\"] = \"rsa\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 42,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 44,
+     "family": "RSA",
+     "desc": "if dkim[\"k\"] == \"rsa\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 44,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 53,
+   "repo": "Nour833/StegoForge",
+   "group": "python",
+   "file": "scripts/build_deb.py",
+   "n_lines": 223,
+   "keyword_lines": [
+    60
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/skill/service/SkillEvolutionSuggestionService.java",
+   "n_lines": 138,
+   "keyword_lines": [
+    22,
+    57
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 55,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/rsakeys/xzbackdoor.py",
+   "n_lines": 18,
+   "keyword_lines": [
+    3
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/HashDrbg.java",
+   "n_lines": 286,
+   "keyword_lines": [
+    30,
+    44,
+    64,
+    68,
+    88,
+    89,
+    94
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/java/security/interfaces/RSAKey.java",
+   "n_lines": 68,
+   "keyword_lines": [
+    34
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 58,
+   "repo": "scholay-xsime/xsime",
+   "group": "java",
+   "file": "platforms/android/app/src/main/java/org/scholay/rimes/android/OpenAiSettings.java",
+   "n_lines": 144,
+   "keyword_lines": [
+    11,
+    106,
+    107,
+    127,
+    128
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/net/ssl/SSLServerSocketFactory.java",
+   "n_lines": 216,
+   "keyword_lines": [
+    90,
+    111
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/MGF1.java",
+   "n_lines": 94,
+   "keyword_lines": [
+    25,
+    41,
+    47
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/ECRecoverBenchmark.java",
+   "n_lines": 481,
+   "keyword_lines": [
+    31
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/tool/image/vision/ImageVisionService.java",
+   "n_lines": 185,
+   "keyword_lines": [
+    14,
+    171
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+   "n_lines": 1184,
+   "keyword_lines": [
+    109,
+    201,
+    202,
+    205,
+    208,
+    363,
+    454,
+    455,
+    458,
+    461,
+    464
+   ],
+   "scanner_findings": [
+    {
+     "line": 201,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 202,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 454,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 455,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 201,
+     "family": "RSA",
+     "desc": "case \"RSA\": raw RSA signer",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 201,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 202,
+     "family": "RSA",
+     "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWRSA)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 202,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 208,
+     "family": "ECDSA",
+     "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA) where constant = \"NONEwithECDSA\"",
+     "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_RAWECDSA) not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 454,
+     "family": "RSA",
+     "desc": "case \"RSA\": raw RSA signer",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 454,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 455,
+     "family": "RSA",
+     "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWRSA)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 455,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 461,
+     "family": "ECDSA",
+     "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA)",
+     "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_RAWECDSA) not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 64,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwe.py",
+   "n_lines": 626,
+   "keyword_lines": [
+    33,
+    45
+   ],
+   "scanner_findings": [
+    {
+     "line": 45,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 45,
+     "family": "RSA",
+     "desc": "default_allowed_algs list 'RSA-OAEP', 'RSA-OAEP-256'",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 45,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 65,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "dev/coverage.py",
+   "n_lines": 685,
+   "keyword_lines": [
+    197
+   ],
+   "scanner_findings": [
+    {
+     "line": 197,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "hdwallet-io/python-hdwallet",
+   "group": "python",
+   "file": "hdwallet/eccs/slip10/secp256k1/private_key.py",
+   "n_lines": 210,
+   "keyword_lines": [
+    8,
+    9,
+    205,
+    209
+   ],
+   "scanner_findings": [
+    {
+     "line": 154,
+     "rule_id": "QMIG-R09",
+     "algorithm": "EC (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 205,
+     "family": "ECDSA",
+     "desc": "SLIP10_SECP256K1_CONST.USE == \"ecdsa\" backend selection",
+     "miss_detail": "\"ecdsa\" string config branch not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 67,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/validator/EndEntityChecker.java",
+   "n_lines": 383,
+   "keyword_lines": [
+    119
+   ],
+   "scanner_findings": [
+    {
+     "line": 115,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    },
+    {
+     "line": 119,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 119,
+     "family": "RSA",
+     "desc": "List.of(\"RSA\") key type list",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 119,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 68,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "testfuzz/src/main/java/org/hyperledger/besu/testfuzz/javafuzz/Corpus.java",
+   "n_lines": 451,
+   "keyword_lines": [
+    17,
+    24,
+    161
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 69,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacSHA1.java",
+   "n_lines": 47,
+   "keyword_lines": [
+    36,
+    40,
+    42,
+    44,
+    45
+   ],
+   "scanner_findings": [
+    {
+     "line": 45,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 45,
+     "family": "SHA-1",
+     "desc": "HmacSHA1 super(\"SHA1\", 64)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 45,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 70,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/DHServerKeyExchange.java",
+   "n_lines": 558,
+   "keyword_lines": [
+    425,
+    427,
+    428,
+    432
+   ],
+   "scanner_findings": [
+    {
+     "line": 427,
+     "rule_id": "QMIG-R08",
+     "algorithm": "RSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 427,
+     "family": "RSA",
+     "desc": "case \"RSA\": RSA signer selection",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 427,
+       "rule_id": "QMIG-R08",
+       "algorithm": "RSA (legacy API)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 71,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FiniteFieldDhKeyAgreementUtil.java",
+   "n_lines": 278,
+   "keyword_lines": [
+    19,
+    26,
+    39,
+    41,
+    43,
+    56,
+    79,
+    82,
+    83,
+    178,
+    181,
+    253,
+    257,
+    259,
+    271,
+    273,
+    275
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/UserTokenSecurityPolicyRules.java",
+   "n_lines": 167,
+   "keyword_lines": [
+    29,
+    36,
+    47,
+    50,
+    67,
+    83,
+    95,
+    96
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacSHA1KeyGenerator.java",
+   "n_lines": 118,
+   "keyword_lines": [
+    38,
+    79,
+    101,
+    103,
+    113
+   ],
+   "scanner_findings": [
+    {
+     "line": 113,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 113,
+     "family": "SHA-1",
+     "desc": "new SecretKeySpec(keyBytes, \"HmacSHA1\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 113,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 74,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/pkcs12/PKCS12KeyStore.java",
+   "n_lines": 2739,
+   "keyword_lines": [
+    30,
+    63,
+    113,
+    363,
+    366,
+    409,
+    906,
+    909,
+    917,
+    1876,
+    1879,
+    1893,
+    2086,
+    2089,
+    2129,
+    2155
+   ],
+   "scanner_findings": [
+    {
+     "line": 110,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 112,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 113,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 814,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    }
+   ],
+   "usages": [
+    {
+     "line": 113,
+     "family": "SHA-1",
+     "desc": "LEGACY_MAC_ALGORITHM = \"HmacPBESHA1\"",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 113,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 75,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java",
+   "n_lines": 426,
+   "keyword_lines": [
+    13,
+    44,
+    140,
+    210
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 140,
+     "family": "SHA-1",
+     "desc": "DigestUtil.sha1(certificate.getEncoded()) via static import",
+     "miss_detail": "static-imported bare sha1() call not matched (only hashlib.sha1)",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 210,
+     "family": "SHA-1",
+     "desc": "sha1(encoded) thumbprint",
+     "miss_detail": "static-imported bare sha1() call not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 76,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "evm/src/main/java/org/hyperledger/besu/evm/precompile/ECRECPrecompiledContract.java",
+   "n_lines": 183,
+   "keyword_lines": [
+    62
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/java/security/KeyFactory.java",
+   "n_lines": 493,
+   "keyword_lines": [
+    64,
+    75
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/ChaCha20Cipher.java",
+   "n_lines": 1443,
+   "keyword_lines": [
+    264,
+    273,
+    277,
+    278,
+    284,
+    298,
+    306,
+    310,
+    311,
+    373,
+    381,
+    385,
+    386,
+    454,
+    458,
+    461,
+    489,
+    493,
+    496,
+    527,
+    532,
+    535,
+    540,
+    542,
+    563,
+    565,
+    599,
+    600,
+    609,
+    753,
+    771
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "n_lines": 433,
+   "keyword_lines": [
+    29,
+    38,
+    40,
+    138,
+    144,
+    154,
+    159,
+    166,
+    171,
+    185,
+    193,
+    209,
+    214,
+    221,
+    240,
+    357,
+    393,
+    407,
+    409
+   ],
+   "scanner_findings": [
+    {
+     "line": 38,
+     "rule_id": "QMIG-R10",
+     "algorithm": "ECDSA (legacy API)"
+    },
+    {
+     "line": 40,
+     "rule_id": "QMIG-R10",
+     "algorithm": "ECDSA (legacy API)"
+    }
+   ],
+   "usages": [
+    {
+     "line": 38,
+     "family": "ECDSA",
+     "desc": "XMLDSIG URI http://...#ecdsa-sha256 for ECDSA signature",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 38,
+       "rule_id": "QMIG-R10",
+       "algorithm": "ECDSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "family": "ECDSA",
+     "desc": "XMLDSIG URI http://...#ecdsa-sha384",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 40,
+       "rule_id": "QMIG-R10",
+       "algorithm": "ECDSA (legacy API)"
+      }
+     ]
+    },
+    {
+     "line": 409,
+     "family": "ECDSA",
+     "desc": "ecdsaTransformation: digestName + \"WITHPLAIN-ECDSA\"",
+     "miss_detail": "\"WITHPLAIN-ECDSA\" transformation suffix not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 80,
+   "repo": "apache/accumulo",
+   "group": "java",
+   "file": "server/base/src/main/java/org/apache/accumulo/server/rpc/TServerUtils.java",
+   "n_lines": 626,
+   "keyword_lines": [
+    476
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/AESCipher.java",
+   "n_lines": 565,
+   "keyword_lines": [
+    45,
+    46,
+    96,
+    101,
+    106,
+    166,
+    173,
+    274,
+    508,
+    544,
+    545
+   ],
+   "scanner_findings": [
+    {
+     "line": 96,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 101,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 106,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 96,
+     "family": "AES-CBC",
+     "desc": "AESCipher super(16, \"CBC\", \"NOPADDING\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 96,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 101,
+     "family": "AES-CBC",
+     "desc": "AESCipher super(24, \"CBC\", \"NOPADDING\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 101,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 106,
+     "family": "AES-CBC",
+     "desc": "AESCipher super(32, \"CBC\", \"NOPADDING\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 106,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 82,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/CipherOutputStream.java",
+   "n_lines": 257,
+   "keyword_lines": [
+    32,
+    34,
+    37,
+    54,
+    67,
+    76,
+    106,
+    112,
+    114,
+    122,
+    201,
+    204,
+    206,
+    225,
+    226,
+    229
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/net/ssl/X509ExtendedTrustManager.java",
+   "n_lines": 240,
+   "keyword_lines": [
+    69,
+    111,
+    115,
+    116,
+    160,
+    200,
+    204,
+    205
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Core.java",
+   "n_lines": 407,
+   "keyword_lines": [
+    37,
+    43,
+    72,
+    77,
+    78,
+    94,
+    97,
+    100,
+    105,
+    209,
+    210,
+    341,
+    348,
+    355,
+    362,
+    369,
+    376,
+    383,
+    390,
+    397,
+    404
+   ],
+   "scanner_findings": [
+    {
+     "line": 77,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 100,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 105,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 341,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 376,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 77,
+     "family": "SHA-1",
+     "desc": "case \"HmacSHA1\": kdf = PBKDF2",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 77,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 78,
+     "family": "SHA-1",
+     "desc": "kdf = new PBKDF2Core.HmacSHA1()",
+     "miss_detail": "class reference new PBKDF2Core.HmacSHA1() not matched",
+     "detected": false,
+     "matched_findings": []
+    },
+    {
+     "line": 100,
+     "family": "AES-CBC",
+     "desc": "cipher.setMode(\"CBC\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 100,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 105,
+     "family": "AES-CBC",
+     "desc": "mode.equalsIgnoreCase(\"CBC\") check",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 105,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 341,
+     "family": "SHA-1",
+     "desc": "super(\"HmacSHA1\", \"AES\", 16) PBES2 HmacSHA1+128",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 341,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 376,
+     "family": "SHA-1",
+     "desc": "super(\"HmacSHA1\", \"AES\", 32) PBES2 HmacSHA1+256",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 376,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sample_no": 85,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/spec/RC5ParameterSpec.java",
+   "n_lines": 207,
+   "keyword_lines": [
+    38,
+    40,
+    41
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 86,
+   "repo": "chillzhuang/blade-tool",
+   "group": "java",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "n_lines": 473,
+   "keyword_lines": [
+    25,
+    36,
+    39,
+    46,
+    57,
+    58,
+    91,
+    162,
+    425,
+    464,
+    470
+   ],
+   "scanner_findings": [
+    {
+     "line": 58,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 118,
+     "rule_id": "QMIG-R05",
+     "algorithm": "MD5"
+    },
+    {
+     "line": 162,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    }
+   ],
+   "usages": [
+    {
+     "line": 58,
+     "family": "SHA-1",
+     "desc": "hash(\"SHA-1\", srcStr) in sha1()",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 58,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 162,
+     "family": "SHA-1",
+     "desc": "DigestUtil.digestHmac(\"HmacSHA1\", bytes, key)",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 162,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 470,
+     "family": "MD5",
+     "desc": "return sha1(md5Hex(data)) MD5 helper call",
+     "miss_detail": "helper method name md5Hex(...) call not matched",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 87,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/JavaKeyStore.java",
+   "n_lines": 841,
+   "keyword_lines": [
+    548,
+    559,
+    655,
+    801,
+    816,
+    820
+   ],
+   "scanner_findings": [],
+   "usages": [
+    {
+     "line": 820,
+     "family": "SHA-1",
+     "desc": "MessageDigest.getInstance(\"SHA\") ('SHA' is the JDK alias of SHA-1) in getPreKeyedHash",
+     "miss_detail": "\"SHA\" alias not matched by R04 patterns",
+     "detected": false,
+     "matched_findings": []
+    }
+   ]
+  },
+  {
+   "sample_no": 88,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/jca/GetInstance.java",
+   "n_lines": 264,
+   "keyword_lines": [
+    140,
+    142,
+    144
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 89,
+   "repo": "scholay-xsime/xsime",
+   "group": "java",
+   "file": "platforms/android/app/src/androidTest/java/org/scholay/rimes/android/UpgradeDataContract.java",
+   "n_lines": 70,
+   "keyword_lines": [
+    8,
+    64
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 90,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/javax/crypto/NullCipher.java",
+   "n_lines": 47,
+   "keyword_lines": [
+    39
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 91,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/tool/guard/guardian/CredentialExposureGuardian.java",
+   "n_lines": 183,
+   "keyword_lines": [
+    47
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 92,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/java/security/Security.java",
+   "n_lines": 1002,
+   "keyword_lines": [
+    626,
+    944,
+    954
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 93,
+   "repo": "Consensys-Incorporated/teku",
+   "group": "java",
+   "file": "infrastructure/bls-keystore/src/main/java/tech/pegasys/teku/bls/keystore/KeyStore.java",
+   "n_lines": 165,
+   "keyword_lines": [
+    17,
+    18,
+    28,
+    63,
+    70,
+    80,
+    86,
+    87,
+    127,
+    148,
+    153,
+    157,
+    158
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 94,
+   "repo": "chillzhuang/blade-tool",
+   "group": "java",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/SM4Util.java",
+   "n_lines": 192,
+   "keyword_lines": [
+    50
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 95,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/x509/X509Key.java",
+   "n_lines": 446,
+   "keyword_lines": [
+    51,
+    183
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 96,
+   "repo": "Nour833/StegoForge",
+   "group": "python",
+   "file": "web/app.py",
+   "n_lines": 994,
+   "keyword_lines": [
+    874
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 97,
+   "repo": "hdwallet-io/python-hdwallet",
+   "group": "python",
+   "file": "hdwallet/cryptocurrencies/bismuth.py",
+   "n_lines": 83,
+   "keyword_lines": [
+    17
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 98,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/skill/runtime/SkillSecurityService.java",
+   "n_lines": 607,
+   "keyword_lines": [
+    201
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 99,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/DHPrivateKey.java",
+   "n_lines": 324,
+   "keyword_lines": [
+    46
+   ],
+   "scanner_findings": [],
+   "usages": []
+  },
+  {
+   "sample_no": 100,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PKCS12PBECipherCore.java",
+   "n_lines": 542,
+   "keyword_lines": [
+    39,
+    41,
+    42,
+    62,
+    65,
+    90,
+    192,
+    200,
+    252,
+    253,
+    348,
+    392,
+    412,
+    450
+   ],
+   "scanner_findings": [
+    {
+     "line": 65,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 188,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 189,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 190,
+     "rule_id": "QMIG-R04",
+     "algorithm": "SHA-1"
+    },
+    {
+     "line": 348,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 392,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 412,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    },
+    {
+     "line": 450,
+     "rule_id": "QMIG-R12",
+     "algorithm": "AES-CBC"
+    }
+   ],
+   "usages": [
+    {
+     "line": 65,
+     "family": "SHA-1",
+     "desc": "derive(..., \"SHA-1\", 64) PKCS12 PBE default hash",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 65,
+       "rule_id": "QMIG-R04",
+       "algorithm": "SHA-1"
+      }
+     ]
+    },
+    {
+     "line": 348,
+     "family": "AES-CBC",
+     "desc": "engineSetMode(\"CBC\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 348,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 392,
+     "family": "AES-CBC",
+     "desc": "\"CBC\".equalsIgnoreCase(mode) check",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 392,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 412,
+     "family": "AES-CBC",
+     "desc": "engineSetMode(\"CBC\")",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 412,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    },
+    {
+     "line": 450,
+     "family": "AES-CBC",
+     "desc": "\"CBC\".equalsIgnoreCase(mode) check",
+     "detected": true,
+     "matched_findings": [
+      {
+       "line": 450,
+       "rule_id": "QMIG-R12",
+       "algorithm": "AES-CBC"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+python lycheech33/chomper                       elig=    49 excl=   21 copied=    49 bytes=   516429 nonutf8=0 nonfile=0 scanned=49 comps=0 occ=0 copy=0.004s scan=0.772s err=None
+python Nour833/StegoForge                       elig=    90 excl=   49 copied=    90 bytes=   556168 nonutf8=0 nonfile=0 scanned=90 comps=0 occ=0 copy=0.004s scan=0.722s err=None
+python crocs-muni/javacard-curated-list         elig=     1 excl=    0 copied=     1 bytes=    30567 nonutf8=0 nonfile=0 scanned=1 comps=0 occ=0 copy=0.0s scan=0.042s err=None
+python hdwallet-io/python-hdwallet              elig=   406 excl=  297 copied=   406 bytes=  1435770 nonutf8=0 nonfile=0 scanned=406 comps=5 occ=7 copy=0.018s scan=1.888s err=None
+python badkeys/badkeys                          elig=    31 excl=   18 copied=    31 bytes=    59318 nonutf8=0 nonfile=0 scanned=31 comps=9 occ=23 copy=0.002s scan=0.084s err=None
+python latchset/jwcrypto                        elig=    12 excl=    1 copied=    12 bytes=   461487 nonutf8=0 nonfile=0 scanned=12 comps=17 occ=132 copy=0.001s scan=0.607s err=None
+python mhostetter/galois                        elig=    57 excl=  241 copied=    57 bytes=   902781 nonutf8=0 nonfile=0 scanned=57 comps=0 occ=0 copy=0.003s scan=1.157s err=None
+python opentimestamps/opentimestamps-client     elig=     7 excl=    6 copied=     7 bytes=    63869 nonutf8=0 nonfile=0 scanned=7 comps=0 occ=0 copy=0.001s scan=0.075s err=None
+python lschoe/mpyc                              elig=    52 excl=   16 copied=    52 bytes=   799751 nonutf8=0 nonfile=0 scanned=52 comps=6 occ=6 copy=0.003s scan=1.127s err=None
+python wbond/asn1crypto                         elig=    42 excl=   19 copied=    42 bytes=   588147 nonutf8=0 nonfile=0 scanned=42 comps=12 occ=159 copy=0.002s scan=0.818s err=None
+java   besu-eth/besu                            elig=  3033 excl= 2015 copied=  3033 bytes= 16279439 nonutf8=0 nonfile=0 scanned=3033 comps=19 occ=441 copy=0.192s scan=18.495s err=None
+java   chillzhuang/blade-tool                   elig=   425 excl=    4 copied=   425 bytes=  1427055 nonutf8=0 nonfile=0 scanned=425 comps=4 occ=5 copy=0.033s scan=1.802s err=None
+java   qi4L/JYso                                elig=   181 excl=    3 copied=   181 bytes=   620149 nonutf8=0 nonfile=0 scanned=181 comps=1 occ=2 copy=0.009s scan=0.677s err=None
+java   eclipse-milo/milo                        elig=  2683 excl=  655 copied=  2683 bytes= 30566723 nonutf8=0 nonfile=0 scanned=2683 comps=32 occ=71 copy=0.198s scan=38.489s err=None
+java   scholay-xsime/xsime                      elig=   128 excl=   26 copied=   128 bytes=  1499243 nonutf8=0 nonfile=0 scanned=128 comps=3 occ=4 copy=0.008s scan=1.398s err=None
+java   mateaix/mateclaw                         elig=  1727 excl= 1061 copied=  1727 bytes= 12126865 nonutf8=0 nonfile=0 scanned=1727 comps=5 occ=7 copy=0.103s scan=13.074s err=None
+java   apache/accumulo                          elig=  1489 excl=  877 copied=  1489 bytes= 17063141 nonutf8=0 nonfile=0 scanned=1489 comps=3 occ=6 copy=0.101s scan=20.654s err=None
+java   yahoo/elide                              elig=   758 excl=  687 copied=   758 bytes=  2877698 nonutf8=0 nonfile=0 scanned=758 comps=1 occ=1 copy=0.048s scan=3.313s err=None
+java   mirkosertic/Bytecoder                    elig=  7666 excl=  143 copied=  7666 bytes=101621314 nonutf8=0 nonfile=0 scanned=7666 comps=139 occ=508 copy=6.649s scan=121.041s err=None
+java   Consensys-Incorporated/teku              elig=  3511 excl= 1725 copied=  3511 bytes= 18423372 nonutf8=0 nonfile=0 scanned=3511 comps=7 occ=8 copy=0.235s scan=19.504s err=None

@@ -1,0 +1,498 @@
+{
+ "experiment": "E4-P1c development-corpus calibration (extended rules v2; 40 already-seen repos)",
+ "scanner_sha256": "041209b57be3559d7a8bdcc75a222306afa218e080e6893018fb89c9bc0f5e79",
+ "repos": {
+  "OpenMined/PySyft": {
+   "src": "p1",
+   "group": "python",
+   "files": 384,
+   "occurrences": 0,
+   "scan_seconds": 2.552,
+   "by_rule": {}
+  },
+  "markqvist/Reticulum": {
+   "src": "p1",
+   "group": "python",
+   "files": 94,
+   "occurrences": 13,
+   "scan_seconds": 3.156,
+   "by_rule": {
+    "QMIG-R03": 8,
+    "QMIG-R05": 2,
+    "QMIG-R08": 1,
+    "QMIG-R12": 2
+   }
+  },
+  "pyca/cryptography": {
+   "src": "p1",
+   "group": "python",
+   "files": 114,
+   "occurrences": 68,
+   "scan_seconds": 0.688,
+   "by_rule": {
+    "QMIG-R02": 8,
+    "QMIG-R04": 11,
+    "QMIG-R05": 5,
+    "QMIG-R08": 5,
+    "QMIG-R09": 29,
+    "QMIG-R10": 8,
+    "QMIG-R12": 2
+   }
+  },
+  "RsaCtfTool/RsaCtfTool": {
+   "src": "p1",
+   "group": "python",
+   "files": 97,
+   "occurrences": 29,
+   "scan_seconds": 0.47,
+   "by_rule": {
+    "QMIG-R08": 29
+   }
+  },
+  "crypto101/book": {
+   "src": "p1",
+   "group": "python",
+   "files": 5,
+   "occurrences": 0,
+   "scan_seconds": 0.034,
+   "by_rule": {}
+  },
+  "Legrandin/pycryptodome": {
+   "src": "p1",
+   "group": "python",
+   "files": 138,
+   "occurrences": 89,
+   "scan_seconds": 1.839,
+   "by_rule": {
+    "QMIG-R02": 7,
+    "QMIG-R04": 12,
+    "QMIG-R05": 7,
+    "QMIG-R08": 9,
+    "QMIG-R09": 18,
+    "QMIG-R10": 15,
+    "QMIG-R12": 21
+   }
+  },
+  "MetapriseAI/OrgKernel": {
+   "src": "p1",
+   "group": "python",
+   "files": 14,
+   "occurrences": 0,
+   "scan_seconds": 0.181,
+   "by_rule": {}
+  },
+  "jvdsn/crypto-attacks": {
+   "src": "p1",
+   "group": "python",
+   "files": 98,
+   "occurrences": 0,
+   "scan_seconds": 0.295,
+   "by_rule": {}
+  },
+  "tlsfuzzer/python-ecdsa": {
+   "src": "p1",
+   "group": "python",
+   "files": 20,
+   "occurrences": 7,
+   "scan_seconds": 0.442,
+   "by_rule": {
+    "QMIG-R04": 1,
+    "QMIG-R09": 6
+   }
+  },
+  "google/paranoid_crypto": {
+   "src": "p1",
+   "group": "python",
+   "files": 45,
+   "occurrences": 17,
+   "scan_seconds": 0.879,
+   "by_rule": {
+    "QMIG-R02": 1,
+    "QMIG-R04": 7,
+    "QMIG-R08": 6,
+    "QMIG-R09": 3
+   }
+  },
+  "jwtk/jjwt": {
+   "src": "p1",
+   "group": "java",
+   "files": 406,
+   "occurrences": 34,
+   "scan_seconds": 1.812,
+   "by_rule": {
+    "QMIG-R02": 2,
+    "QMIG-R04": 3,
+    "QMIG-R08": 21,
+    "QMIG-R09": 4,
+    "QMIG-R10": 3,
+    "QMIG-R12": 1
+   }
+  },
+  "baomidou/dynamic-datasource": {
+   "src": "p1",
+   "group": "java",
+   "files": 131,
+   "occurrences": 11,
+   "scan_seconds": 0.617,
+   "by_rule": {
+    "QMIG-R05": 1,
+    "QMIG-R08": 10
+   }
+  },
+  "bcgit/bc-java": {
+   "src": "p1",
+   "group": "java",
+   "files": 6368,
+   "occurrences": 2616,
+   "scan_seconds": 46.232,
+   "by_rule": {
+    "QMIG-R02": 91,
+    "QMIG-R04": 918,
+    "QMIG-R05": 235,
+    "QMIG-R08": 567,
+    "QMIG-R09": 241,
+    "QMIG-R10": 339,
+    "QMIG-R12": 225
+   }
+  },
+  "hierynomus/sshj": {
+   "src": "p1",
+   "group": "java",
+   "files": 293,
+   "occurrences": 116,
+   "scan_seconds": 1.455,
+   "by_rule": {
+    "QMIG-R02": 3,
+    "QMIG-R04": 33,
+    "QMIG-R05": 17,
+    "QMIG-R08": 27,
+    "QMIG-R09": 12,
+    "QMIG-R10": 12,
+    "QMIG-R12": 12
+   }
+  },
+  "apache/ofbiz-framework": {
+   "src": "p1",
+   "group": "java",
+   "files": 863,
+   "occurrences": 8,
+   "scan_seconds": 9.989,
+   "by_rule": {
+    "QMIG-R04": 5,
+    "QMIG-R08": 3
+   }
+  },
+  "nats-io/nats.java": {
+   "src": "p1",
+   "group": "java",
+   "files": 266,
+   "occurrences": 1,
+   "scan_seconds": 2.315,
+   "by_rule": {
+    "QMIG-R04": 1
+   }
+  },
+  "jdereg/java-util": {
+   "src": "p1",
+   "group": "java",
+   "files": 185,
+   "occurrences": 3,
+   "scan_seconds": 3.71,
+   "by_rule": {
+    "QMIG-R04": 1,
+    "QMIG-R05": 1,
+    "QMIG-R12": 1
+   }
+  },
+  "ilscipio/scipio-erp": {
+   "src": "p1",
+   "group": "java",
+   "files": 3062,
+   "occurrences": 7,
+   "scan_seconds": 55.178,
+   "by_rule": {
+    "QMIG-R04": 4,
+    "QMIG-R05": 2,
+    "QMIG-R08": 1
+   }
+  },
+  "corretto/amazon-corretto-crypto-provider": {
+   "src": "p1",
+   "group": "java",
+   "files": 132,
+   "occurrences": 117,
+   "scan_seconds": 0.766,
+   "by_rule": {
+    "QMIG-R02": 8,
+    "QMIG-R04": 23,
+    "QMIG-R05": 10,
+    "QMIG-R08": 34,
+    "QMIG-R09": 16,
+    "QMIG-R12": 26
+   }
+  },
+  "martinkasa/capacitor-secure-storage-plugin": {
+   "src": "p1",
+   "group": "java",
+   "files": 3,
+   "occurrences": 7,
+   "scan_seconds": 0.021,
+   "by_rule": {
+    "QMIG-R08": 7
+   }
+  },
+  "pyca/pyopenssl": {
+   "src": "p1b",
+   "group": "python",
+   "files": 10,
+   "occurrences": 11,
+   "scan_seconds": 0.239,
+   "by_rule": {
+    "QMIG-R02": 1,
+    "QMIG-R08": 9,
+    "QMIG-R09": 1
+   }
+  },
+  "XTraceAI/cuhepy": {
+   "src": "p1b",
+   "group": "python",
+   "files": 45,
+   "occurrences": 2,
+   "scan_seconds": 0.393,
+   "by_rule": {
+    "QMIG-R09": 1,
+    "QMIG-R10": 1
+   }
+  },
+  "binref/refinery": {
+   "src": "p1b",
+   "group": "python",
+   "files": 881,
+   "occurrences": 111,
+   "scan_seconds": 15.307,
+   "by_rule": {
+    "QMIG-R02": 2,
+    "QMIG-R04": 44,
+    "QMIG-R05": 21,
+    "QMIG-R08": 16,
+    "QMIG-R09": 5,
+    "QMIG-R10": 4,
+    "QMIG-R12": 19
+   }
+  },
+  "asdfgh1445/ctf-super-hub": {
+   "src": "p1b",
+   "group": "python",
+   "files": 8,
+   "occurrences": 0,
+   "scan_seconds": 0.039,
+   "by_rule": {}
+  },
+  "blacklanternsecurity/badsecrets": {
+   "src": "p1b",
+   "group": "python",
+   "files": 31,
+   "occurrences": 65,
+   "scan_seconds": 0.207,
+   "by_rule": {
+    "QMIG-R04": 24,
+    "QMIG-R05": 8,
+    "QMIG-R08": 9,
+    "QMIG-R10": 3,
+    "QMIG-R12": 21
+   }
+  },
+  "Coldcard/firmware": {
+   "src": "p1b",
+   "group": "python",
+   "files": 166,
+   "occurrences": 22,
+   "scan_seconds": 2.323,
+   "by_rule": {
+    "QMIG-R09": 22
+   }
+  },
+  "KnifeXRage/Godot-Secure": {
+   "src": "p1b",
+   "group": "python",
+   "files": 4,
+   "occurrences": 3,
+   "scan_seconds": 0.103,
+   "by_rule": {
+    "QMIG-R05": 3
+   }
+  },
+  "nucypher/nucypher": {
+   "src": "p1b",
+   "group": "python",
+   "files": 150,
+   "occurrences": 6,
+   "scan_seconds": 1.029,
+   "by_rule": {
+    "QMIG-R02": 1,
+    "QMIG-R05": 2,
+    "QMIG-R09": 3
+   }
+  },
+  "ragibson/Steganography": {
+   "src": "p1b",
+   "group": "python",
+   "files": 6,
+   "occurrences": 0,
+   "scan_seconds": 0.031,
+   "by_rule": {}
+  },
+  "JHUISI/charm": {
+   "src": "p1b",
+   "group": "python",
+   "files": 205,
+   "occurrences": 21,
+   "scan_seconds": 1.656,
+   "by_rule": {
+    "QMIG-R02": 2,
+    "QMIG-R04": 9,
+    "QMIG-R08": 2,
+    "QMIG-R09": 8
+   }
+  },
+  "dbeaver/dbeaver": {
+   "src": "p1b",
+   "group": "java",
+   "files": 7199,
+   "occurrences": 21,
+   "scan_seconds": 46.459,
+   "by_rule": {
+    "QMIG-R04": 2,
+    "QMIG-R05": 5,
+    "QMIG-R08": 12,
+    "QMIG-R12": 2
+   }
+  },
+  "apache/spark": {
+   "src": "p1b",
+   "group": "java",
+   "files": 907,
+   "occurrences": 10,
+   "scan_seconds": 5.374,
+   "by_rule": {
+    "QMIG-R04": 2,
+    "QMIG-R05": 4,
+    "QMIG-R12": 4
+   }
+  },
+  "apache/hadoop": {
+   "src": "p1b",
+   "group": "java",
+   "files": 8158,
+   "occurrences": 40,
+   "scan_seconds": 70.285,
+   "by_rule": {
+    "QMIG-R04": 17,
+    "QMIG-R05": 16,
+    "QMIG-R08": 7
+   }
+  },
+  "OWASP/mastg": {
+   "src": "p1b",
+   "group": "java",
+   "files": 50,
+   "occurrences": 8,
+   "scan_seconds": 0.24,
+   "by_rule": {
+    "QMIG-R08": 7,
+    "QMIG-R12": 1
+   }
+  },
+  "apache/camel": {
+   "src": "p1b",
+   "group": "java",
+   "files": 10946,
+   "occurrences": 146,
+   "scan_seconds": 100.07,
+   "by_rule": {
+    "QMIG-R02": 7,
+    "QMIG-R04": 29,
+    "QMIG-R05": 7,
+    "QMIG-R08": 63,
+    "QMIG-R09": 15,
+    "QMIG-R10": 25
+   }
+  },
+  "M66B/FairEmail": {
+   "src": "p1b",
+   "group": "java",
+   "files": 815,
+   "occurrences": 31,
+   "scan_seconds": 13.265,
+   "by_rule": {
+    "QMIG-R04": 8,
+    "QMIG-R05": 10,
+    "QMIG-R08": 9,
+    "QMIG-R09": 2,
+    "QMIG-R12": 2
+   }
+  },
+  "apache/shiro": {
+   "src": "p1b",
+   "group": "java",
+   "files": 650,
+   "occurrences": 3,
+   "scan_seconds": 3.311,
+   "by_rule": {
+    "QMIG-R04": 1,
+    "QMIG-R12": 2
+   }
+  },
+  "tidev/titanium-sdk": {
+   "src": "p1b",
+   "group": "java",
+   "files": 410,
+   "occurrences": 3,
+   "scan_seconds": 4.502,
+   "by_rule": {
+    "QMIG-R04": 1,
+    "QMIG-R05": 1,
+    "QMIG-R12": 1
+   }
+  },
+  "kaikramer/keystore-explorer": {
+   "src": "p1b",
+   "group": "java",
+   "files": 540,
+   "occurrences": 315,
+   "scan_seconds": 4.539,
+   "by_rule": {
+    "QMIG-R02": 3,
+    "QMIG-R04": 135,
+    "QMIG-R05": 25,
+    "QMIG-R08": 86,
+    "QMIG-R09": 9,
+    "QMIG-R10": 23,
+    "QMIG-R12": 34
+   }
+  },
+  "Taku-OS/taku-os": {
+   "src": "p1b",
+   "group": "java",
+   "files": 958,
+   "occurrences": 6,
+   "scan_seconds": 9.522,
+   "by_rule": {
+    "QMIG-R04": 5,
+    "QMIG-R08": 1
+   }
+  }
+ },
+ "by_rule": {
+  "QMIG-R09": 395,
+  "QMIG-R04": 1296,
+  "QMIG-R02": 136,
+  "QMIG-R08": 941,
+  "QMIG-R05": 382,
+  "QMIG-R12": 376,
+  "QMIG-R10": 433,
+  "QMIG-R03": 8
+ },
+ "occurrences_total": 3967,
+ "components_total": null
+}

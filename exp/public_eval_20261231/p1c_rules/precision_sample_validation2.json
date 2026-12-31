@@ -1,0 +1,5109 @@
+{
+ "run_tag": "validation2",
+ "seed": 20261231,
+ "population_size": 1380,
+ "sample_size": 100,
+ "draw": "random.Random(seed).sample(range(population_size), sample_size); population order = occurrences_validation2.json order",
+ "records": [
+  {
+   "sample_no": 1,
+   "population_index": 549,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/validation/PresentedChainLimits.java",
+   "line": 404,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "addEcCurve(curves, \"secp256r1\", null);",
+   "context": [
+    {
+     "lineno": 401,
+     "text": "  private static List<ECParameterSpec> allowedEcCurves() {",
+     "is_match": false
+    },
+    {
+     "lineno": 402,
+     "text": "    var curves = new ArrayList<ECParameterSpec>(6);",
+     "is_match": false
+    },
+    {
+     "lineno": 403,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 404,
+     "text": "    addEcCurve(curves, \"secp256r1\", null);",
+     "is_match": true
+    },
+    {
+     "lineno": 405,
+     "text": "    addEcCurve(curves, \"secp384r1\", null);",
+     "is_match": false
+    },
+    {
+     "lineno": 406,
+     "text": "    addEcCurve(curves, \"secp521r1\", null);",
+     "is_match": false
+    },
+    {
+     "lineno": 407,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "code registers allowed EC curve \"secp256r1\" (addEcCurve) for certificate validation",
+   "fp_category": null
+  },
+  {
+   "sample_no": 2,
+   "population_index": 552,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/validation/PresentedChainLimits.java",
+   "line": 422,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "? AlgorithmParameters.getInstance(\"EC\", provider)",
+   "context": [
+    {
+     "lineno": 419,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 420,
+     "text": "      AlgorithmParameters parameters =",
+     "is_match": false
+    },
+    {
+     "lineno": 421,
+     "text": "          provider != null",
+     "is_match": false
+    },
+    {
+     "lineno": 422,
+     "text": "              ? AlgorithmParameters.getInstance(\"EC\", provider)",
+     "is_match": true
+    },
+    {
+     "lineno": 423,
+     "text": "              : AlgorithmParameters.getInstance(\"EC\");",
+     "is_match": false
+    },
+    {
+     "lineno": 424,
+     "text": "      parameters.init(new ECGenParameterSpec(curveName));",
+     "is_match": false
+    },
+    {
+     "lineno": 425,
+     "text": "      curves.add(parameters.getParameterSpec(ECParameterSpec.class));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "AlgorithmParameters.getInstance(\"EC\") EC parameter API in certificate-chain validation",
+   "fp_category": null
+  },
+  {
+   "sample_no": 3,
+   "population_index": 1360,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/keys.py",
+   "line": 790,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "algorithm must be one of \"rsa\", \"dsa\", \"ec\", not %s",
+   "context": [
+    {
+     "lineno": 787,
+     "text": "        else:",
+     "is_match": false
+    },
+    {
+     "lineno": 788,
+     "text": "            raise ValueError(unwrap(",
+     "is_match": false
+    },
+    {
+     "lineno": 789,
+     "text": "                '''",
+     "is_match": false
+    },
+    {
+     "lineno": 790,
+     "text": "                algorithm must be one of \"rsa\", \"dsa\", \"ec\", not %s",
+     "is_match": true
+    },
+    {
+     "lineno": 791,
+     "text": "                ''',",
+     "is_match": false
+    },
+    {
+     "lineno": 792,
+     "text": "                repr(algorithm)",
+     "is_match": false
+    },
+    {
+     "lineno": 793,
+     "text": "            ))",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "error message text listing algorithm names ('algorithm must be one of \"rsa\", \"dsa\", \"ec\"'); not an algorithm operation",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 4,
+   "population_index": 22,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/checks.py",
+   "line": 91,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"type\": \"rsa\",",
+   "context": [
+    {
+     "lineno": 88,
+     "text": "        \"desc\": \"RSA key size and exponent warnings\",",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "    },",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "    \"rsabias\": {",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "        \"type\": \"rsa\",",
+     "is_match": true
+    },
+    {
+     "lineno": 92,
+     "text": "        \"function\": rsabias,",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        \"desc\": \"RSA modulus with bias of 0/1 bits\",",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "    },",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "badkeys check registry entry \"type\": \"rsa\" - RSA-key check dispatch (key-type registry)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 5,
+   "population_index": 918,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/RSAPSSSignature.java",
+   "line": 67,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "|| givenAlg.equalsIgnoreCase(\"SHA1\"));",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "        } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "            if (stdAlg.equals(\"SHA-1\")) {",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "                return (givenAlg.equalsIgnoreCase(\"SHA\")",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "                        || givenAlg.equalsIgnoreCase(\"SHA1\"));",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "            } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "                StringBuilder sb = new StringBuilder(givenAlg);",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "                // case-insensitive check",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SHA1 digest-name alias branch in RSAPSSSignature (givenAlg.equalsIgnoreCase(\"SHA1\"))",
+   "fp_category": null
+  },
+  {
+   "sample_no": 6,
+   "population_index": 535,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/SelfSignedCertificateBuilder.java",
+   "line": 50,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "public static final String SA_SHA1_RSA = \"SHA1withRSA\";",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "   *",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "   * <p>SHA1 was broken in 2017 and this algorithm should not be used.",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "  public static final String SA_SHA1_RSA = \"SHA1withRSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "  /** Signature algorithm name for SHA256 with RSA. */",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "  public static final String SA_SHA256_RSA = \"SHA256withRSA\";",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "constant SA_SHA1_RSA = \"SHA1withRSA\" signature algorithm name for self-signed cert builder",
+   "fp_category": null
+  },
+  {
+   "sample_no": 7,
+   "population_index": 122,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 309,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\",",
+   "context": [
+    {
+     "lineno": 306,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 307,
+     "text": "            \"0x3554e827c700000000e1e75e624a06b3a0a353171160858129e15c544e4f0e65ed66dc34f551ac82f63d4aa4f81fe2cb0031a91d1314f835027bca0f1ceeaa0399ca123aa09b13cd194a422e18d5fda167623c3f6e5d4d6abb8953d67c0c48c72927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 308,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 309,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 310,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 311,
+     "text": "            \"0x9b6cd3b812610000000026941a0f0bb53255ea4c9fd0cb3426e3a54b9fc6965c060b700bef665c68899d44f2356a578d126b062023ccc3c056bf0f60a237012b8d186c027832965f4fcc78a3366ca95dedbb410cbef3f26d6be5d581c11d36102927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 312,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\" in benchmark test-case table (file/resource name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 8,
+   "population_index": 1188,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SecurityProviderConstants.java",
+   "line": 269,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"DSA\", \"SHA/DSA\", \"SHA-1/DSA\",",
+   "context": [
+    {
+     "lineno": 266,
+     "text": "        store(\"SHA1withDSA\", KnownOIDs.SHA1withDSA,",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "                KnownOIDs.OIW_JDK_SHA1withDSA.value(),",
+     "is_match": false
+    },
+    {
+     "lineno": 268,
+     "text": "                KnownOIDs.OIW_SHA1withDSA.value(),",
+     "is_match": false
+    },
+    {
+     "lineno": 269,
+     "text": "                \"DSA\", \"SHA/DSA\", \"SHA-1/DSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 270,
+     "text": "                \"SHA1/DSA\", \"SHAwithDSA\", \"DSAWithSHA1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 271,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 272,
+     "text": "        store(\"DSA\", KnownOIDs.DSA, KnownOIDs.OIW_DSA.value());",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "provider algorithm-name alias registration \"SHA-1/DSA\", \"SHA1/DSA\", \"DSAWithSHA1\" ...",
+   "fp_category": null
+  },
+  {
+   "sample_no": 9,
+   "population_index": 625,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/tests.py",
+   "line": 278,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "\"crv\": \"secp256k1\",",
+   "context": [
+    {
+     "lineno": 275,
+     "text": "    \"keys\": [",
+     "is_match": false
+    },
+    {
+     "lineno": 276,
+     "text": "        {",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "            \"kty\": \"EC\",",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "            \"crv\": \"secp256k1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 279,
+     "text": "            \"x\": \"Ss6na3mcci8Ud4lQrjaB_T40sfKApEcl2RLIWOJdjow\",",
+     "is_match": false
+    },
+    {
+     "lineno": 280,
+     "text": "            \"y\": \"7l9qIKtKPW6oEiOYBt7r22Sm0mtFJU-yBkkvMvpscd8\"",
+     "is_match": false
+    },
+    {
+     "lineno": 281,
+     "text": "        },",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test code jwcrypto/tests.py: test JWK data curve \"secp256k1\"",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 10,
+   "population_index": 391,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1385,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test120.json\",",
+   "context": [
+    {
+     "lineno": 1382,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1383,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd7fffffffaaaaaaaaffffffffffffffffe9a2538f37b28a2c513dee40fecbb71a67e6f659cdde869a2f65f094e94e5b4dfad636bbf95192feeed01b0f3deb7460a37e0a51f258b7aeb51dfe592f5cfd5685bbe58712c8d9233c62886437c38ba0\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1384,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1385,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test120.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1386,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1387,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdb62f26b5f2a2b26f6de86d42ad8a13da3ab3cccd0459b201de009e526adf21f22eb6412505aec05c6545f029932087e490d05511e8ec1f599617bb367f9ecaaf805f51efcc4803403f9b1ae0124890f06a43fedcddb31830f6669af292895cb0\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1388,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test120.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 11,
+   "population_index": 268,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 893,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\",",
+   "context": [
+    {
+     "lineno": 890,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 891,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91caa797da65b320ab0d5c470cda0b36b294359c7db9841d679174db34c4855743cf543a62f23e212745391aaf7505f345123d2685ee3b941d3de6d9b36242e5a0bcbb2914c79f045eaa6ecbbc612816b3be5d2d6796707d8125e9f851c18af015000000001352bb4a0fa2ea4cceb9ab63dd684ade5a1127bcf300a698a7193bc2\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 892,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 893,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 894,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 895,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f917e5f0ab5d900d3d3d7867657e5d6d36519bc54084536e7d21c336ed8001859459450c07f201faec94b82dfb322e5ac676688294aad35aa72e727ff0b19b646aabcbb2914c79f045eaa6ecbbc612816b3be5d2d6796707d8125e9f851c18af015000000001352bb4a0fa2ea4cceb9ab63dd684ade5a1127bcf300a698a7193bc2\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 896,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 12,
+   "population_index": 255,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 841,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\",",
+   "context": [
+    {
+     "lineno": 838,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 839,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f911158a08d291500b4cabed3346d891eee57c176356a2624fb011f8fbbf3466830228a8c486a736006e082325b85290c5bc91f378b75d487dda46798c18f2855193cf03d614d8939cfd499a07873fac281618f06b8ff87e8015c3f4972650049357b05e8b186e38d41d31c77f5769f22d58385ecc857d07a561a6324217fffffff\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 840,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 841,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 842,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 843,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91b1db9289649f59410ea36b0c0fc8d6aa2687b29176939dd23e0dde56d309fa9d3e1535e4280559015b0dbd987366dcf43a6d1af5c23c7d584e1c3f48a12513363cf03d614d8939cfd499a07873fac281618f06b8ff87e8015c3f4972650049357b05e8b186e38d41d31c77f5769f22d58385ecc857d07a561a6324217fffffff\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 844,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 13,
+   "population_index": 31,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/jwk.py",
+   "line": 7,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "VALIDCURVES = [\"P-256\", \"P-384\", \"P-521\", \"Ed25519\", \"Ed448\", \"X25519\", \"X448\", \"secp256k1\"]",
+   "context": [
+    {
+     "lineno": 4,
+     "text": "from .checks import checkall, checkec, checkrsa",
+     "is_match": false
+    },
+    {
+     "lineno": 5,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 6,
+     "text": "# See https://www.iana.org/assignments/jose/jose.xhtml",
+     "is_match": false
+    },
+    {
+     "lineno": 7,
+     "text": "VALIDCURVES = [\"P-256\", \"P-384\", \"P-521\", \"Ed25519\", \"Ed448\", \"X25519\", \"X448\", \"secp256k1\"]",
+     "is_match": true
+    },
+    {
+     "lineno": 8,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 9,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 10,
+     "text": "def _ub64toint(b64):",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "VALIDCURVES registry of JWK curve names [\"P-256\", ..., \"secp256k1\"] used to validate JWK",
+   "fp_category": null
+  },
+  {
+   "sample_no": 14,
+   "population_index": 533,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/DigestUtil.java",
+   "line": 33,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "messageDigest = MessageDigest.getInstance(\"SHA1\");",
+   "context": [
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "    if (messageDigest == null) {",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "      try {",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "        messageDigest = MessageDigest.getInstance(\"SHA1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 34,
+     "text": "        sha1Digest.set(messageDigest);",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "      } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "        throw new UaRuntimeException(StatusCodes.Bad_InternalError, e);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "MessageDigest.getInstance(\"SHA1\") in milo DigestUtil",
+   "fp_category": null
+  },
+  {
+   "sample_no": 15,
+   "population_index": 742,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+   "line": 67,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "validTypes.add(\"PBEWithMD5AndTripleDES\".toUpperCase(Locale.ENGLISH));",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_40\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "        // Proprietary algorithm.",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "        validTypes.add(\"PBEWithMD5AndTripleDES\".toUpperCase(Locale.ENGLISH));",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "        validTypes.add(\"PBEWithHmacSHA1AndAES_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "        validTypes.add(\"PBEWithHmacSHA224AndAES_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "        validTypes.add(\"PBEWithHmacSHA256AndAES_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PBEKeyFactory validTypes registration \"PBEWithMD5AndTripleDES\"",
+   "fp_category": null
+  },
+  {
+   "sample_no": 16,
+   "population_index": 1061,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/NamedGroup.java",
+   "line": 174,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "SECP384_R1(0x0018, \"secp384r1\",",
+   "context": [
+    {
+     "lineno": 171,
+     "text": "            CurveDB.lookup(\"secp256r1\")),",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 173,
+     "text": "    // NIST P-384",
+     "is_match": false
+    },
+    {
+     "lineno": 174,
+     "text": "    SECP384_R1(0x0018, \"secp384r1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 175,
+     "text": "            NamedGroupSpec.NAMED_GROUP_ECDHE,",
+     "is_match": false
+    },
+    {
+     "lineno": 176,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_13,",
+     "is_match": false
+    },
+    {
+     "lineno": 177,
+     "text": "            CurveDB.lookup(\"secp384r1\")),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "NamedGroup enum SECP384_R1(0x0018, \"secp384r1\", ...) TLS named-group registration",
+   "fp_category": null
+  },
+  {
+   "sample_no": 17,
+   "population_index": 1035,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/ECDHKeyExchange.java",
+   "line": 132,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 129,
+     "text": "        ECDHEPossession(ECDHECredentials credentials, SecureRandom random) {",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "            ECParameterSpec params = credentials.popPublicKey.getParams();",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "            try {",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "                KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 133,
+     "text": "                kpg.initialize(params, random);",
+     "is_match": false
+    },
+    {
+     "lineno": 134,
+     "text": "                KeyPair kp = kpg.generateKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "                privateKey = kp.getPrivate();",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "KeyPairGenerator.getInstance(\"EC\") in ECDHKeyExchange",
+   "fp_category": null
+  },
+  {
+   "sample_no": 18,
+   "population_index": 1199,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+   "line": 247,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "if (sigalg.equalsIgnoreCase(\"RSASSA-PSS\")) {",
+   "context": [
+    {
+     "lineno": 244,
+     "text": "                    throw new AssertionError(\"Unknown curve name: \" + kAlg);",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "            }",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "        } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 247,
+     "text": "            if (sigalg.equalsIgnoreCase(\"RSASSA-PSS\")) {",
+     "is_match": true
+    },
+    {
+     "lineno": 248,
+     "text": "                try {",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "                    digAlgID = AlgorithmId.get(signer.getParameters()",
+     "is_match": false
+    },
+    {
+     "lineno": 250,
+     "text": "                            .getParameterSpec(PSSParameterSpec.class)",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "sigalg.equalsIgnoreCase(\"RSASSA-PSS\") RSA signature algorithm branch in SignatureUtil",
+   "fp_category": null
+  },
+  {
+   "sample_no": 19,
+   "population_index": 499,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccPublicKeyCodec.java",
+   "line": 204,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "\"NIST P-384\");",
+   "context": [
+    {
+     "lineno": 201,
+     "text": "        NIST_P384,",
+     "is_match": false
+    },
+    {
+     "lineno": 202,
+     "text": "        NIST_P384_COORDINATE_LENGTH,",
+     "is_match": false
+    },
+    {
+     "lineno": 203,
+     "text": "        NIST_P384_PUBLIC_KEY_LENGTH,",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "        \"NIST P-384\");",
+     "is_match": true
+    },
+    {
+     "lineno": 205,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 207,
+     "text": "  /**",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "\"NIST P-384\" EC curve name in EccPublicKeyCodec curve enum",
+   "fp_category": null
+  },
+  {
+   "sample_no": 20,
+   "population_index": 650,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/tests.py",
+   "line": 673,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "{'kty': 'EC', 'kid': 'ec', 'crv': 'P-256', 'y': 'AAAA'},",
+   "context": [
+    {
+     "lineno": 670,
+     "text": "        # whole set.",
+     "is_match": false
+    },
+    {
+     "lineno": 671,
+     "text": "        incomplete_keys = [",
+     "is_match": false
+    },
+    {
+     "lineno": 672,
+     "text": "            {'kty': 'RSA', 'kid': 'rsa', 'e': 'AQAB'},",
+     "is_match": false
+    },
+    {
+     "lineno": 673,
+     "text": "            {'kty': 'EC', 'kid': 'ec', 'crv': 'P-256', 'y': 'AAAA'},",
+     "is_match": true
+    },
+    {
+     "lineno": 674,
+     "text": "            {'kty': 'oct', 'kid': 'oct'},",
+     "is_match": false
+    },
+    {
+     "lineno": 675,
+     "text": "            {'kty': 'OKP', 'kid': 'okp', 'crv': 'Ed25519'},",
+     "is_match": false
+    },
+    {
+     "lineno": 676,
+     "text": "            {'kty': 'AKP', 'kid': 'akp-no-alg', 'pub': 'AAAA'},",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test code jwcrypto/tests.py: test key data 'crv': 'P-256'",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 21,
+   "population_index": 1069,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/RSAKeyExchange.java",
+   "line": 166,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "cipher = Cipher.getInstance(JsseJce.CIPHER_RSA_PKCS1);",
+   "context": [
+    {
+     "lineno": 163,
+     "text": "            if (needFailover) {",
+     "is_match": false
+    },
+    {
+     "lineno": 164,
+     "text": "                // The cipher might be spoiled by unsuccessful call to init(),",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "                // so request a fresh instance",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "                cipher = Cipher.getInstance(JsseJce.CIPHER_RSA_PKCS1);",
+     "is_match": true
+    },
+    {
+     "lineno": 167,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "                // Use DECRYPT_MODE and dispose the previous initialization.",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "                cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "Cipher.getInstance(JsseJce.CIPHER_RSA_PKCS1) constant-indirected RSA transformation in RSAKeyExchange",
+   "fp_category": null
+  },
+  {
+   "sample_no": 22,
+   "population_index": 244,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 797,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\",",
+   "context": [
+    {
+     "lineno": 794,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 795,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca60502344a5ad0ad0636d9f12bc9e0a6bdd5e1cbcb012ea7bf091fcec15b0c43202d52e249249246db6db6ddb6db6db6db6db6dad4591868595a8ee6bf5f864ff7be0c26b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296b01cbd1c01e58065711814b583f061e9d431cca994cea1313449bf97c840ae0a\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 796,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 797,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 798,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 799,
+     "text": "            \"0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855b292a619339f6e567a305c951c0dcbcc42d16e47f219f9e98e76e09d8770b34a0177e60492c5a8242f76f07bfe3661bde59ec2a17ce5bd2dab2abebdf89a62e204aaec73635726f213fb8a9e64da3b8632e41495a944d0045b522eba7240fad587d9315798aaa3a5ba01775787ced05eaaf7b4e09fc81d6d1aa546e8365d525d\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 800,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 23,
+   "population_index": 1080,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/SSLAlgorithmDecomposer.java",
+   "line": 67,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "components.add(\"RSA\");",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "                components.add(\"RSA_EXPORT\");",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "                break;",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "            case K_DH_RSA:",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "                components.add(\"RSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "                components.add(\"DH\");",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "                components.add(\"DiffieHellman\");",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "                components.add(\"DH_RSA\");",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SSLAlgorithmDecomposer adds \"RSA\" component for K_DH_RSA key exchange",
+   "fp_category": null
+  },
+  {
+   "sample_no": 24,
+   "population_index": 294,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 997,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test23.json\",",
+   "context": [
+    {
+     "lineno": 994,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 995,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550ffffffff000000010000000000000000000000010000000000000000000000002927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 996,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 997,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test23.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 998,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 999,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632552ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325512927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1000,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test23.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 25,
+   "population_index": 118,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 293,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\",",
+   "context": [
+    {
+     "lineno": 290,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 291,
+     "text": "            \"0x7300000000213f2a525c6035725235c2f696ad3ebb5ee47f140697ad25770d919cc98be2347d469bf476dfc26b9b733df2d26d6ef524af917c665baccb23c882093496459effe2d8d70727b82462f61d0ec1b7847929d10ea631dacb16b56c322927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 292,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 293,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 294,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 295,
+     "text": "            \"0xddf2000000005e0be0635b245f0b97978afd25daadeb3edb4a0161c27fe0604573b3c90ecd390028058164524dde892703dce3dea0d53fa8093999f07ab8aa432f67b0b8e20636695bb7d8bf0a651c802ed25a395387b5f4188c0c4075c886342927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 296,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 26,
+   "population_index": 1010,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 637,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "CS_003F(\"TLS_DH_RSA_WITH_AES_128_CBC_SHA256\",           0x003f),",
+   "context": [
+    {
+     "lineno": 634,
+     "text": "    CS_0036(\"TLS_DH_DSS_WITH_AES_256_CBC_SHA\",              0x0036),",
+     "is_match": false
+    },
+    {
+     "lineno": 635,
+     "text": "    CS_0037(\"TLS_DH_RSA_WITH_AES_256_CBC_SHA\",              0x0037),",
+     "is_match": false
+    },
+    {
+     "lineno": 636,
+     "text": "    CS_003E(\"TLS_DH_DSS_WITH_AES_128_CBC_SHA256\",           0x003e),",
+     "is_match": false
+    },
+    {
+     "lineno": 637,
+     "text": "    CS_003F(\"TLS_DH_RSA_WITH_AES_128_CBC_SHA256\",           0x003f),",
+     "is_match": true
+    },
+    {
+     "lineno": 638,
+     "text": "    CS_0068(\"TLS_DH_DSS_WITH_AES_256_CBC_SHA256\",           0x0068),",
+     "is_match": false
+    },
+    {
+     "lineno": 639,
+     "text": "    CS_0069(\"TLS_DH_RSA_WITH_AES_256_CBC_SHA256\",           0x0069),",
+     "is_match": false
+    },
+    {
+     "lineno": 640,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "TLS CipherSuite enum CS_003F(\"TLS_DH_RSA_WITH_AES_128_CBC_SHA256\", 0x003f) cipher-suite registry",
+   "fp_category": null
+  },
+  {
+   "sample_no": 27,
+   "population_index": 270,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 901,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\",",
+   "context": [
+    {
+     "lineno": 898,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 899,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91d7d70c581ae9e3f66dc6a480bf037ae23f8a1e4a2136fe4b03aa69f0ca25b35689c460f8a5a5c2bbba962c8a3ee833a413e85658e62a59e2af41d9127cc47224bcbb2914c79f045eaa6ecbbc612816b3be5d2d6796707d8125e9f851c18af015fffffffeecad44b6f05d15b33146549c2297b522a5eed8430cff596758e6c43d\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 900,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 901,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 902,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 903,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91341c1b9ff3c83dd5e0dfa0bf68bcdf4bb7aa20c625975e5eeee34bb396266b3472b69f061b750fd5121b22b11366fad549c634e77765a017902a67099e0a4469bcbb2914c79f045eaa6ecbbc612816b3be5d2d6796707d8125e9f851c18af015fffffffeecad44b6f05d15b33146549c2297b522a5eed8430cff596758e6c43d\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 904,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 28,
+   "population_index": 311,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1065,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test40.json\",",
+   "context": [
+    {
+     "lineno": 1062,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1063,
+     "text": "            \"0x00000000690ed426ccf17803ebe2bd0884bcd58a1bb5e7477ead3645f356e7a916aea964a2f6506d6f78c81c91fc7e8bded7d397738448de1e19a0ec580bf266252cd762130c6667cfe8b7bc47d27d78391e8e80c578d1cd38c3ff033be928e92927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1064,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1065,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test40.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1066,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1067,
+     "text": "            \"0x7300000000213f2a525c6035725235c2f696ad3ebb5ee47f140697ad25770d919cc98be2347d469bf476dfc26b9b733df2d26d6ef524af917c665baccb23c882093496459effe2d8d70727b82462f61d0ec1b7847929d10ea631dacb16b56c322927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1068,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test40.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 29,
+   "population_index": 1097,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/SSLKeyExchange.java",
+   "line": 339,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA             (\"rsa\",         null,",
+   "context": [
+    {
+     "lineno": 336,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "    private enum T12KeyAgreement implements SSLKeyAgreement {",
+     "is_match": false
+    },
+    {
+     "lineno": 339,
+     "text": "        RSA             (\"rsa\",         null,",
+     "is_match": true
+    },
+    {
+     "lineno": 340,
+     "text": "                                        RSAKeyExchange.kaGenerator),",
+     "is_match": false
+    },
+    {
+     "lineno": 341,
+     "text": "        RSA_EXPORT      (\"rsa_export\",  RSAKeyExchange.poGenerator,",
+     "is_match": false
+    },
+    {
+     "lineno": 342,
+     "text": "                                        RSAKeyExchange.kaGenerator),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "T12KeyAgreement enum RSA(\"rsa\", ..., RSAKeyExchange.kaGenerator) key-agreement selection",
+   "fp_category": null
+  },
+  {
+   "sample_no": 30,
+   "population_index": 18,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/checks.py",
+   "line": 48,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"type\": \"rsa\",",
+   "context": [
+    {
+     "lineno": 45,
+     "text": "        \"desc\": \"0-byte pattern in modulus allowing polynomial factoring\",",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "    },",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "    \"sharedprimes\": {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "        \"type\": \"rsa\",",
+     "is_match": true
+    },
+    {
+     "lineno": 49,
+     "text": "        \"function\": sharedprimes,",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "        \"desc\": \"Shared prime factors (batchgcd)\",",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "    },",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "badkeys check registry \"type\": \"rsa\" (RSA key check dispatch)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 31,
+   "population_index": 846,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/SunJCE.java",
+   "line": 599,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA1AndAES_256\");",
+   "context": [
+    {
+     "lineno": 596,
+     "text": "                \"com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA512AndAES_128\");",
+     "is_match": false
+    },
+    {
+     "lineno": 597,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 598,
+     "text": "        ps(\"SecretKeyFactory\", \"PBEWithHmacSHA1AndAES_256\",",
+     "is_match": false
+    },
+    {
+     "lineno": 599,
+     "text": "                \"com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA1AndAES_256\");",
+     "is_match": true
+    },
+    {
+     "lineno": 600,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 601,
+     "text": "        ps(\"SecretKeyFactory\", \"PBEWithHmacSHA224AndAES_256\",",
+     "is_match": false
+    },
+    {
+     "lineno": 602,
+     "text": "                \"com.sun.crypto.provider.PBEKeyFactory$PBEWithHmacSHA224AndAES_256\");",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SunJCE provider registration \"PBEWithHmacSHA1AndAES_256\" secret-key factory class",
+   "fp_category": null
+  },
+  {
+   "sample_no": 32,
+   "population_index": 380,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1341,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test109.json\",",
+   "context": [
+    {
+     "lineno": 1338,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1339,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd4dfbc401f971cd304b33dfdb17d0fed0fe4c1a88ae648e0d2847f74977534989a0a44ca947d66a2acb736008b9c08d1ab2ad03776e02640f78495d458dd51c326337fe5cf8c4604b1f1c409dc2d872d4294a4762420df43a30a2392e40426add\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1340,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1341,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test109.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1342,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1343,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdbc4024761cd2ffd43dfdb17d0fed112b988977055cd3a8e54971eba9cda5ca71c9c2115290d008b45fb65fad0f602389298c25420b775019d42b62c3ce8a96b73877d25a8080dc02d987ca730f0405c2c9dbefac46f9e601cc3f06e9713973fd\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1344,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test109.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 33,
+   "population_index": 433,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1553,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test162.json\",",
+   "context": [
+    {
+     "lineno": 1550,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1551,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91e56c6ea2d1b017091c44d8b6cb62b9f460e3ce9aed5e5fd41e8added97c56c04a308ec31f281e955be20b457e463440b4fcf2b80258078207fc1378180f89b553cf03d614d8939cfd499a07873fac281618f06b8ff87e8015c3f49726500493584fa174d791c72bf2ce3880a8960dd2a7c7a1338a82f85a9e59cdbde80000000\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1552,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1553,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test162.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1554,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1555,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f911158a08d291500b4cabed3346d891eee57c176356a2624fb011f8fbbf3466830228a8c486a736006e082325b85290c5bc91f378b75d487dda46798c18f2855193cf03d614d8939cfd499a07873fac281618f06b8ff87e8015c3f4972650049357b05e8b186e38d41d31c77f5769f22d58385ecc857d07a561a6324217fffffff\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1556,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test162.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 34,
+   "population_index": 766,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Parameters.java",
+   "line": 164,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "case \"HmacSHA1\":",
+   "context": [
+    {
+     "lineno": 161,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "        switch (kdfAlgo) {",
+     "is_match": false
+    },
+    {
+     "lineno": 164,
+     "text": "        case \"HmacSHA1\":",
+     "is_match": true
+    },
+    {
+     "lineno": 165,
+     "text": "        case \"HmacSHA224\":",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "        case \"HmacSHA256\":",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        case \"HmacSHA384\":",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PBES2Parameters switch case \"HmacSHA1\" KDF selection",
+   "fp_category": null
+  },
+  {
+   "sample_no": 35,
+   "population_index": 741,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+   "line": 65,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "validTypes.add(\"PBEWithSHA1AndRC4_128\".toUpperCase(Locale.ENGLISH));",
+   "context": [
+    {
+     "lineno": 62,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC2_40\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC2_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_40\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": true
+    },
+    {
+     "lineno": 66,
+     "text": "        // Proprietary algorithm.",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "        validTypes.add(\"PBEWithMD5AndTripleDES\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "        validTypes.add(\"PBEWithHmacSHA1AndAES_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PBEKeyFactory validTypes.add(\"PBEWithSHA1AndRC4_128\")",
+   "fp_category": null
+  },
+  {
+   "sample_no": 36,
+   "population_index": 644,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/tests.py",
+   "line": 504,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "ec1 = ec.generate_private_key(ec.SECP256R1(), default_backend())",
+   "context": [
+    {
+     "lineno": 501,
+     "text": "        krsa2 = jwk.JWK.from_pyca(rsa1.public_key())",
+     "is_match": false
+    },
+    {
+     "lineno": 502,
+     "text": "        self.assertEqual(krsa1.get_op_key('verify').public_numbers().n,",
+     "is_match": false
+    },
+    {
+     "lineno": 503,
+     "text": "                         krsa2.get_op_key('verify').public_numbers().n)",
+     "is_match": false
+    },
+    {
+     "lineno": 504,
+     "text": "        ec1 = ec.generate_private_key(ec.SECP256R1(), default_backend())",
+     "is_match": true
+    },
+    {
+     "lineno": 505,
+     "text": "        kec1 = jwk.JWK.from_pyca(ec1)",
+     "is_match": false
+    },
+    {
+     "lineno": 506,
+     "text": "        self.assertEqual(kec1['kty'], 'EC')",
+     "is_match": false
+    },
+    {
+     "lineno": 507,
+     "text": "        kec2 = jwk.JWK.from_pyca(ec1.public_key())",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test code jwcrypto/tests.py: ec.generate_private_key(ec.SECP256R1()) inside unit test",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 37,
+   "population_index": 40,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java",
+   "line": 50,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "secp256k1.maybeEnableNative()",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "            new NativeRequirementResult(",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "                secp256k1.maybeEnableNative(),",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "                \"secp256k1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "                secp256k1.maybeEnableNative()",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "                    ? Optional.empty()",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "                    : Optional.of(\"secp256k1: Native secp256k1 failed to load\")));",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "besu NativeRequirement calls secp256k1.maybeEnableNative() (native secp256k1 library enable)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 38,
+   "population_index": 1152,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/AlgorithmDecomposer.java",
+   "line": 44,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "Map.of(\"SHA-1\", \"SHA1\", \"SHA-224\", \"SHA224\", \"SHA-256\", \"SHA256\",",
+   "context": [
+    {
+     "lineno": 41,
+     "text": "    // so that a constraint can match for example, \"SHA-1\" and also",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "    // \"SHA1withRSA\".",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "    private static final Map<String, String> DECOMPOSED_DIGEST_NAMES =",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "        Map.of(\"SHA-1\", \"SHA1\", \"SHA-224\", \"SHA224\", \"SHA-256\", \"SHA256\",",
+     "is_match": true
+    },
+    {
+     "lineno": 45,
+     "text": "               \"SHA-384\", \"SHA384\", \"SHA-512\", \"SHA512\", \"SHA-512/224\",",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "               \"SHA512/224\", \"SHA-512/256\", \"SHA512/256\");",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "DECOMPOSED_DIGEST_NAMES Map.of(\"SHA-1\", \"SHA1\", ...) algorithm-name map",
+   "fp_category": null
+  },
+  {
+   "sample_no": 39,
+   "population_index": 596,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwk.py",
+   "line": 580,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return ec.SECP256R1()",
+   "context": [
+    {
+     "lineno": 577,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 578,
+     "text": "        # Return a curve object",
+     "is_match": false
+    },
+    {
+     "lineno": 579,
+     "text": "        if cname == 'P-256':",
+     "is_match": false
+    },
+    {
+     "lineno": 580,
+     "text": "            return ec.SECP256R1()",
+     "is_match": true
+    },
+    {
+     "lineno": 581,
+     "text": "        elif cname == 'P-384':",
+     "is_match": false
+    },
+    {
+     "lineno": 582,
+     "text": "            return ec.SECP384R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 583,
+     "text": "        elif cname == 'P-521':",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jwcrypto jwk.py curve selection return ec.SECP256R1() for P-256",
+   "fp_category": null
+  },
+  {
+   "sample_no": 40,
+   "population_index": 402,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1429,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test131.json\",",
+   "context": [
+    {
+     "lineno": 1426,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1427,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd7fffffff55555555ffffffffffffffffd344a71e6f651458a27bdc81fd976e378651ce490f1b46d73f3ff475149be29136697334a519d7ddab0725c8d0793224e11c65bd8ca92dc8bc9ae82911f0b52751ce21dd9003ae60900bd825f590cc28\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1428,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1429,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test131.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1430,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1431,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3fffffff800000007fffffffffffffffde737d56d38bcf4279dce5617e3192aa6d8e1b12c831a0da8795650ff95f101ed921d9e2f72b15b1cdaca9826b9cfc6def6d63e2bc5c089570394a4bc9f892d5e6c7a6a637b20469a58c106ad486bf37\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1432,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test131.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 41,
+   "population_index": 102,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 229,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\",",
+   "context": [
+    {
+     "lineno": 226,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 227,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000000ffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000002927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 228,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 229,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 230,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 231,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000000ffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000012927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 232,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 42,
+   "population_index": 123,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 313,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\",",
+   "context": [
+    {
+     "lineno": 310,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 311,
+     "text": "            \"0x9b6cd3b812610000000026941a0f0bb53255ea4c9fd0cb3426e3a54b9fc6965c060b700bef665c68899d44f2356a578d126b062023ccc3c056bf0f60a237012b8d186c027832965f4fcc78a3366ca95dedbb410cbef3f26d6be5d581c11d36102927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 312,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 313,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 314,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 315,
+     "text": "            \"0x883ae39f50bf0100000000e7561c26fc82a52baa51c71ca877162f93c4ae01869f6adfe8d5eb5b2c24d7aa7934b6cf29c93ea76cd313c9132bb0c8e38c96831db26a9c9e40e55ee0890c944cf271756c906a33e66b5bd15e051593883b5e99022927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 316,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 43,
+   "population_index": 1282,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 434,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "'sha1_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 431,
+     "text": "            'sha3_256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 432,
+     "text": "            'sha3_384_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 433,
+     "text": "            'sha3_512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py name map 'sha1_ecdsa_plain': 'ecdsa'",
+   "fp_category": null
+  },
+  {
+   "sample_no": 44,
+   "population_index": 749,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+   "line": 97,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "super(\"PBEWithSHA1AndRC2_40\");",
+   "context": [
+    {
+     "lineno": 94,
+     "text": "    public static final class PBEWithSHA1AndRC2_40",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "            extends PBEKeyFactory {",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "        public PBEWithSHA1AndRC2_40()  {",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "            super(\"PBEWithSHA1AndRC2_40\");",
+     "is_match": true
+    },
+    {
+     "lineno": 98,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PBEWithSHA1AndRC2_40 constructor super(\"PBEWithSHA1AndRC2_40\") algorithm name registration",
+   "fp_category": null
+  },
+  {
+   "sample_no": 45,
+   "population_index": 569,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwa.py",
+   "line": 444,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "description = \"RSAES-PKCS1-v1_5\"",
+   "context": [
+    {
+     "lineno": 441,
+     "text": "class _Rsa15(_RSA, JWAAlgorithm):",
+     "is_match": false
+    },
+    {
+     "lineno": 442,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 443,
+     "text": "    name = 'RSA1_5'",
+     "is_match": false
+    },
+    {
+     "lineno": 444,
+     "text": "    description = \"RSAES-PKCS1-v1_5\"",
+     "is_match": true
+    },
+    {
+     "lineno": 445,
+     "text": "    keysize = 2048",
+     "is_match": false
+    },
+    {
+     "lineno": 446,
+     "text": "    algorithm_usage_location = 'alg'",
+     "is_match": false
+    },
+    {
+     "lineno": 447,
+     "text": "    algorithm_use = 'kex'",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jwcrypto _Rsa15 algorithm description \"RSAES-PKCS1-v1_5\"",
+   "fp_category": null
+  },
+  {
+   "sample_no": 46,
+   "population_index": 578,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwe.py",
+   "line": 45,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "'RSA-OAEP', 'RSA-OAEP-256',",
+   "context": [
+    {
+     "lineno": 42,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "default_allowed_algs = [",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "    # Key Management Algorithms",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "    'RSA-OAEP', 'RSA-OAEP-256',",
+     "is_match": true
+    },
+    {
+     "lineno": 46,
+     "text": "    'A128KW', 'A192KW', 'A256KW',",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "    'dir',",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "    'ECDH-ES', 'ECDH-ES+A128KW', 'ECDH-ES+A192KW', 'ECDH-ES+A256KW',",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jwcrypto default_allowed_algs list 'RSA-OAEP', 'RSA-OAEP-256'",
+   "fp_category": null
+  },
+  {
+   "sample_no": 47,
+   "population_index": 1194,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SecurityProviderConstants.java",
+   "line": 291,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "store(\"PKCS1\", KnownOIDs.PKCS1, KnownOIDs.RSA.value());",
+   "context": [
+    {
+     "lineno": 288,
+     "text": "        store(\"ARCFOUR\", KnownOIDs.ARCFOUR);",
+     "is_match": false
+    },
+    {
+     "lineno": 289,
+     "text": "        // For backward compatibility, refer to PKCS1 mapping for RSA",
+     "is_match": false
+    },
+    {
+     "lineno": 290,
+     "text": "        // KeyPairGenerator and KeyFactory",
+     "is_match": false
+    },
+    {
+     "lineno": 291,
+     "text": "        store(\"PKCS1\", KnownOIDs.PKCS1, KnownOIDs.RSA.value());",
+     "is_match": true
+    },
+    {
+     "lineno": 292,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 293,
+     "text": "        store(\"AES/KW/NoPadding\", null, \"AESWrap\");",
+     "is_match": false
+    },
+    {
+     "lineno": 294,
+     "text": "        store(\"AES/KWP/NoPadding\", null, \"AESWrapPad\");",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SecurityProviderConstants store(\"PKCS1\", KnownOIDs.PKCS1, KnownOIDs.RSA.value()) OID/name mapping",
+   "fp_category": null
+  },
+  {
+   "sample_no": 48,
+   "population_index": 1174,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/KnownOIDs.java",
+   "line": 340,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "secp256k1(\"1.3.132.0.10\"),",
+   "context": [
+    {
+     "lineno": 337,
+     "text": "    secp112r2(\"1.3.132.0.7\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "    secp160r1(\"1.3.132.0.8\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 339,
+     "text": "    secp160k1(\"1.3.132.0.9\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 340,
+     "text": "    secp256k1(\"1.3.132.0.10\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 341,
+     "text": "    sect163r2(\"1.3.132.0.15\", \"sect163r2\", \"NIST B-163\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 342,
+     "text": "    sect283k1(\"1.3.132.0.16\", \"sect283k1\", \"NIST K-283\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 343,
+     "text": "    sect283r1(\"1.3.132.0.17\", \"sect283r1\", \"NIST B-283\"),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "KnownOIDs enum secp256k1(\"1.3.132.0.10\") OID registration",
+   "fp_category": null
+  },
+  {
+   "sample_no": 49,
+   "population_index": 107,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 249,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\",",
+   "context": [
+    {
+     "lineno": 246,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 247,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000000ffffffffffffffffffffffffffffffff00000001000000000000000000000000ffffffffffffffffffffffff2927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 250,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 251,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000000ffffffffffffffffffffffffffffffff000000010000000000000000000000010000000000000000000000002927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 252,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 50,
+   "population_index": 627,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/tests.py",
+   "line": 396,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"crv\": \"P-256\",",
+   "context": [
+    {
+     "lineno": 393,
+     "text": "\"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 394,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 395,
+     "text": "ECPublicJWK = {",
+     "is_match": false
+    },
+    {
+     "lineno": 396,
+     "text": "    \"crv\": \"P-256\",",
+     "is_match": true
+    },
+    {
+     "lineno": 397,
+     "text": "    \"kid\": \"MWhDfZyDWdx6Fpk3N00ZMShuKhDRXw1fN4ZSfqzeAWY\",",
+     "is_match": false
+    },
+    {
+     "lineno": 398,
+     "text": "    \"kty\": \"EC\",",
+     "is_match": false
+    },
+    {
+     "lineno": 399,
+     "text": "    \"x\": \"hvGzt82WMJxqTuXCZxnvwrx4enQj6xc-erlhbTq8gTM\",",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test code jwcrypto/tests.py: ECPublicJWK test data \"crv\": \"P-256\"",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 51,
+   "population_index": 963,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+   "line": 454,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "case \"RSA\":",
+   "context": [
+    {
+     "lineno": 451,
+     "text": "                Key key) throws GeneralSecurityException {",
+     "is_match": false
+    },
+    {
+     "lineno": 452,
+     "text": "            Signature signer;",
+     "is_match": false
+    },
+    {
+     "lineno": 453,
+     "text": "            switch (algorithm) {",
+     "is_match": false
+    },
+    {
+     "lineno": 454,
+     "text": "                case \"RSA\":",
+     "is_match": true
+    },
+    {
+     "lineno": 455,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_RAWRSA);",
+     "is_match": false
+    },
+    {
+     "lineno": 456,
+     "text": "                    break;",
+     "is_match": false
+    },
+    {
+     "lineno": 457,
+     "text": "                case \"DSA\":",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "CertificateVerify switch case \"RSA\": Signature.getInstance(JsseJce.SIGNATURE_RAWRSA)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 52,
+   "population_index": 34,
+   "repo": "badkeys/badkeys",
+   "group": "python",
+   "file": "badkeys/jwk.py",
+   "line": 32,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "r[\"type\"] = \"rsa\"",
+   "context": [
+    {
+     "lineno": 29,
+     "text": "            if \"n\" not in key or \"e\" not in key or key[\"n\"] == \"\" or key[\"e\"] == \"\" \\",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "               or not isinstance(key[\"n\"], str) or not isinstance(key[\"e\"], str):",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "                return {\"type\": \"unparseable\", \"results\": {}}",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "            r[\"type\"] = \"rsa\"",
+     "is_match": true
+    },
+    {
+     "lineno": 33,
+     "text": "            r[\"n\"] = _ub64toint(key[\"n\"])",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "            r[\"e\"] = _ub64toint(key[\"e\"])",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "            r[\"bits\"] = r[\"n\"].bit_length()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "badkeys jwk.py parsed-key classification r[\"type\"] = \"rsa\" for JWK kty RSA",
+   "fp_category": null
+  },
+  {
+   "sample_no": 53,
+   "population_index": 182,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 549,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\",",
+   "context": [
+    {
+     "lineno": 546,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 547,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca60502300000000000000000000000000000000000000000000000000000000000001008f1e3c7862c58b16bb76eddbb76eddbb516af4f63f2d74d76e0d28c9bb75ea88d0f73792203716afd4be4329faa48d269f15313ebbba379d7783c97bf3e890d9971f4a3206605bec21782bf5e275c714417e8f566549e6bc68690d2363c89cc1\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 548,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 549,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 550,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 551,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023000000000000000000000000000000000000000000000000002d9b4d347952d6ef3043e7329581dbb3974497710ab11505ee1c87ff907beebadd195a0ffe6d7a4838b2be35a6276a80ef9e228140f9d9b96ce83b7a254f71ccdebbb8054ce05ffa9cbc123c919b19e00238198d04069043bd660a828814051fcb8aac738a6c6b\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 552,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 54,
+   "population_index": 381,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1345,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test110.json\",",
+   "context": [
+    {
+     "lineno": 1342,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1343,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdbc4024761cd2ffd43dfdb17d0fed112b988977055cd3a8e54971eba9cda5ca71c9c2115290d008b45fb65fad0f602389298c25420b775019d42b62c3ce8a96b73877d25a8080dc02d987ca730f0405c2c9dbefac46f9e601cc3f06e9713973fd\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1344,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1345,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test110.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1346,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1347,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd788048ed39a5ffa77bfb62fa1fda2257742bf35d128fb3459f2a0c909ee86f915eca1ef4c287dddc66b8bccf1b88e8a24c0018962f3c5e7efa83bc1a5ff6033e5e79c4cb2c245b8c45abdce8a8e4da758d92a607c32cd407ecaef22f1c934a71\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1348,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test110.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 55,
+   "population_index": 456,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSEntry.java",
+   "line": 203,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "private final SECP256K1.PublicKey pubKey;",
+   "context": [
+    {
+     "lineno": 200,
+     "text": "  class ENRTreeLink implements DNSEntry {",
+     "is_match": false
+    },
+    {
+     "lineno": 201,
+     "text": "    private final String domainName;",
+     "is_match": false
+    },
+    {
+     "lineno": 202,
+     "text": "    private final String encodedPubKey;",
+     "is_match": false
+    },
+    {
+     "lineno": 203,
+     "text": "    private final SECP256K1.PublicKey pubKey;",
+     "is_match": true
+    },
+    {
+     "lineno": 204,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "    /**",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "     * Creates a new ENRTreeLink",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "type declaration only: private final SECP256K1.PublicKey pubKey; no algorithm operation on the line",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 56,
+   "population_index": 935,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/SunRsaSignEntries.java",
+   "line": 66,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "add(p, \"KeyPairGenerator\", \"RSA\",",
+   "context": [
+    {
+     "lineno": 63,
+     "text": "        add(p, \"KeyFactory\", \"RSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "                \"sun.security.rsa.RSAKeyFactory$Legacy\",",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "                getAliases(\"PKCS1\"), null);",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "        add(p, \"KeyPairGenerator\", \"RSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 67,
+     "text": "                \"sun.security.rsa.RSAKeyPairGenerator$Legacy\",",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "                getAliases(\"PKCS1\"), null);",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "        addA(p, \"Signature\", \"MD2withRSA\",",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SunRsaSignEntries provider registration add(p, \"KeyPairGenerator\", \"RSA\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 57,
+   "population_index": 475,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifyFuzzTarget.java",
+   "line": 80,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "private static final X9ECParameters R1_PARAMS = SECNamedCurves.getByName(\"secp256r1\");",
+   "context": [
+    {
+     "lineno": 77,
+     "text": "  private static final Logger LOG = LoggerFactory.getLogger(P256VerifyFuzzTarget.class);",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "  // SECP256R1 curve parameters",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "  private static final X9ECParameters R1_PARAMS = SECNamedCurves.getByName(\"secp256r1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 81,
+     "text": "  private static final BigInteger N = R1_PARAMS.getN(); // Order of the curve",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "  private static final BigInteger P =",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "      R1_PARAMS.getCurve().getField().getCharacteristic(); // Field prime",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SECNamedCurves.getByName(\"secp256r1\") curve parameter fetch in p256verify fuzz target",
+   "fp_category": null
+  },
+  {
+   "sample_no": 58,
+   "population_index": 98,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 213,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\",",
+   "context": [
+    {
+     "lineno": 210,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 211,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632552ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325502927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 212,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 213,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 214,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 215,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632552ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325522927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 216,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 59,
+   "population_index": 59,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/api/src/test-support/java/org/hyperledger/besu/ethereum/api/tls/SelfSignedP12Certificate.java",
+   "line": 135,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "final KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");",
+   "context": [
+    {
+     "lineno": 132,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 134,
+     "text": "  private static KeyPair generateKeyPair() throws GeneralSecurityException {",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "    final KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 136,
+     "text": "    keyPairGenerator.initialize(2048, createSecureRandom());",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "    return keyPairGenerator.generateKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "  }",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-support helper code (src/test-support SelfSignedP12Certificate): KeyPairGenerator.getInstance(\"RSA\") creates test certificates",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 60,
+   "population_index": 929,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/RSAUtil.java",
+   "line": 46,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA (\"RSA\", AlgorithmId.RSAEncryption_oid, null),",
+   "context": [
+    {
+     "lineno": 43,
+     "text": "public class RSAUtil {",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "    public enum KeyType {",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "        RSA (\"RSA\", AlgorithmId.RSAEncryption_oid, null),",
+     "is_match": true
+    },
+    {
+     "lineno": 47,
+     "text": "        PSS (\"RSASSA-PSS\", AlgorithmId.RSASSA_PSS_oid, PSSParameterSpec.class)",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "        ;",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "RSAUtil.KeyType enum RSA(\"RSA\", AlgorithmId.RSAEncryption_oid, null)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 61,
+   "population_index": 221,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 705,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\",",
+   "context": [
+    {
+     "lineno": 702,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 703,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdbfffffff2aaaaaab7fffffffffffffffc815d0e60b3e596ecb1ad3a27cfd49c4d35ba58da30197d378e618ec0fa7e2e2d12cffd73ebbb2049d130bba434af09eff83986e6875e41ea432b7585a49b3a6c77cbb3c47919f8e82874c794635c1d2\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 704,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 705,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 706,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 707,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd7fffffff55555555ffffffffffffffffd344a71e6f651458a27bdc81fd976e378651ce490f1b46d73f3ff475149be29136697334a519d7ddab0725c8d0793224e11c65bd8ca92dc8bc9ae82911f0b52751ce21dd9003ae60900bd825f590cc28\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 708,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 62,
+   "population_index": 1363,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/keys.py",
+   "line": 1032,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "'1.2.840.113549.1.1.1': 'rsa',",
+   "context": [
+    {
+     "lineno": 1029,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1030,
+     "text": "    _map = {",
+     "is_match": false
+    },
+    {
+     "lineno": 1031,
+     "text": "        # https://tools.ietf.org/html/rfc3279#page-19",
+     "is_match": false
+    },
+    {
+     "lineno": 1032,
+     "text": "        '1.2.840.113549.1.1.1': 'rsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 1033,
+     "text": "        # https://tools.ietf.org/html/rfc3447#page-47",
+     "is_match": false
+    },
+    {
+     "lineno": 1034,
+     "text": "        '1.2.840.113549.1.1.7': 'rsaes_oaep',",
+     "is_match": false
+    },
+    {
+     "lineno": 1035,
+     "text": "        # https://tools.ietf.org/html/rfc4055#page-8",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto keys.py OID map '1.2.840.113549.1.1.1': 'rsa'",
+   "fp_category": null
+  },
+  {
+   "sample_no": 63,
+   "population_index": 1066,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/RSAClientKeyExchange.java",
+   "line": 267,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "if (!privateKey.getAlgorithm().equals(\"RSA\")) {     // unlikely",
+   "context": [
+    {
+     "lineno": 264,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "            PrivateKey privateKey = (rsaPossession != null) ?",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "                    rsaPossession.popPrivateKey : x509Possession.popPrivateKey;",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "            if (!privateKey.getAlgorithm().equals(\"RSA\")) {     // unlikely",
+     "is_match": true
+    },
+    {
+     "lineno": 268,
+     "text": "                throw shc.conContext.fatal(Alert.ILLEGAL_PARAMETER,",
+     "is_match": false
+    },
+    {
+     "lineno": 269,
+     "text": "                    \"Not RSA private key for client key exchange\");",
+     "is_match": false
+    },
+    {
+     "lineno": 270,
+     "text": "            }",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "RSAClientKeyExchange checks privateKey.getAlgorithm().equals(\"RSA\")",
+   "fp_category": null
+  },
+  {
+   "sample_no": 64,
+   "population_index": 305,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1041,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test34.json\",",
+   "context": [
+    {
+     "lineno": 1038,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1039,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000001000000000000000000000000ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325512927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1040,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1041,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test34.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1042,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1043,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000001000000000000000000000001000000000000000000000000ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325502927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1044,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test34.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 65,
+   "population_index": 955,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+   "line": 64,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_SIGN            ((byte)0x01, \"rsa_sign\", List.of(\"RSA\"), true),",
+   "context": [
+    {
+     "lineno": 61,
+     "text": "    // TLS 1.2 and prior versions",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "    private enum ClientCertificateType {",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "        // RFC 2246",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "        RSA_SIGN            ((byte)0x01, \"rsa_sign\", List.of(\"RSA\"), true),",
+     "is_match": true
+    },
+    {
+     "lineno": 65,
+     "text": "        DSS_SIGN            ((byte)0x02, \"dss_sign\", List.of(\"DSA\"), true),",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "        RSA_FIXED_DH        ((byte)0x03, \"rsa_fixed_dh\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "        DSS_FIXED_DH        ((byte)0x04, \"dss_fixed_dh\"),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "CertificateRequest enum ClientCertificateType RSA_SIGN((byte)0x01, \"rsa_sign\", List.of(\"RSA\"), true)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 66,
+   "population_index": 738,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+   "line": 62,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "validTypes.add(\"PBEWithSHA1AndRC2_40\".toUpperCase(Locale.ENGLISH));",
+   "context": [
+    {
+     "lineno": 59,
+     "text": "        validTypes = HashSet.newHashSet(17);",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "        validTypes.add(\"PBEWithMD5AndDES\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "        validTypes.add(\"PBEWithSHA1AndDESede\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC2_40\".toUpperCase(Locale.ENGLISH));",
+     "is_match": true
+    },
+    {
+     "lineno": 63,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC2_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_40\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "        validTypes.add(\"PBEWithSHA1AndRC4_128\".toUpperCase(Locale.ENGLISH));",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "PBEKeyFactory validTypes.add(\"PBEWithSHA1AndRC2_40\")",
+   "fp_category": null
+  },
+  {
+   "sample_no": 67,
+   "population_index": 45,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java",
+   "line": 24,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "names = {\"--Xsecp-native-enabled\", \"--Xsecp256k1-native-enabled\"},",
+   "context": [
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "  @CommandLine.Option(",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "      hidden = true,",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "      names = {\"--Xsecp-native-enabled\", \"--Xsecp256k1-native-enabled\"},",
+     "is_match": true
+    },
+    {
+     "lineno": 25,
+     "text": "      description =",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "          \"Per default a native library is used for the signature algorithm. \"",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "              + \"If the Java implementation should be used instead, this option must be set to false\",",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "CLI option name string \"--Xsecp256k1-native-enabled\" (option name, no algorithm operation)",
+   "fp_category": "string_identifier_not_algorithm"
+  },
+  {
+   "sample_no": 68,
+   "population_index": 705,
+   "repo": "mateaix/mateclaw",
+   "group": "java",
+   "file": "mateclaw-server/src/main/java/vip/mate/tool/mcp/runtime/McpIdentityForwardService.java",
+   "line": 246,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "signingKey = KeyFactory.getInstance(\"RSA\")",
+   "context": [
+    {
+     "lineno": 243,
+     "text": "                        .replaceAll(\"-----END (.*)-----\", \"\")",
+     "is_match": false
+    },
+    {
+     "lineno": 244,
+     "text": "                        .replaceAll(\"\\\\s\", \"\");",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "                byte[] der = Base64.getDecoder().decode(body);",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "                signingKey = KeyFactory.getInstance(\"RSA\")",
+     "is_match": true
+    },
+    {
+     "lineno": 247,
+     "text": "                        .generatePrivate(new PKCS8EncodedKeySpec(der));",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "                log.info(\"[McpIdentity] loaded RS256 signing key (kid={})\", properties.getToken().getKeyId());",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "            } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "KeyFactory.getInstance(\"RSA\") for RS256 signing key",
+   "fp_category": null
+  },
+  {
+   "sample_no": 69,
+   "population_index": 1290,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 775,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "'2.16.840.1.101.3.4.1.42': 'aes256_cbc',",
+   "context": [
+    {
+     "lineno": 772,
+     "text": "        '2.16.840.1.101.3.4.1.27': 'aes192_ccm',",
+     "is_match": false
+    },
+    {
+     "lineno": 773,
+     "text": "        '2.16.840.1.101.3.4.1.28': 'aes192_wrap_pad',",
+     "is_match": false
+    },
+    {
+     "lineno": 774,
+     "text": "        '2.16.840.1.101.3.4.1.41': 'aes256_ecb',",
+     "is_match": false
+    },
+    {
+     "lineno": 775,
+     "text": "        '2.16.840.1.101.3.4.1.42': 'aes256_cbc',",
+     "is_match": true
+    },
+    {
+     "lineno": 776,
+     "text": "        '2.16.840.1.101.3.4.1.43': 'aes256_ofb',",
+     "is_match": false
+    },
+    {
+     "lineno": 777,
+     "text": "        '2.16.840.1.101.3.4.1.44': 'aes256_cfb',",
+     "is_match": false
+    },
+    {
+     "lineno": 778,
+     "text": "        '2.16.840.1.101.3.4.1.45': 'aes256_wrap',",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py OID map '2.16.840.1.101.3.4.1.42': 'aes256_cbc'",
+   "fp_category": null
+  },
+  {
+   "sample_no": 70,
+   "population_index": 357,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1249,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test86.json\",",
+   "context": [
+    {
+     "lineno": 1246,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1247,
+     "text": "            \"0x3c80de54cd9226989443d593fa4fd6597e280ebeffffffffc1847eb76c217a95479e1ded14bcaed0379ba8e1b73d3115d84d31d4b7c30e1f05e1fc0d5957cfb0918f79e35b3d89487cf634a4f05b2e0c30857ca879f97c771e877027355b24432927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1248,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1249,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test86.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1250,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1251,
+     "text": "            \"0xde21754e29b85601980bef3d697ea2770ce891a8cdffffffffc7906aa794b39b43dfccd0edb9e280d9a58f01164d55c3d711e14b12ac5cf3b64840ead512a0a31dbe33fa8ba84533cd5c4934365b3442ca1174899b78ef9a3199f495843897722927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1252,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test86.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 71,
+   "population_index": 1165,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/KnownOIDs.java",
+   "line": 184,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "PKCS1(\"1.2.840.113549.1.1\", \"RSA\") { // RSA KeyPairGenerator and KeyFactory",
+   "context": [
+    {
+     "lineno": 181,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "    // RSASecurity",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "    // PKCS1 1.2.840.113549.1.1.*",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "    PKCS1(\"1.2.840.113549.1.1\", \"RSA\") { // RSA KeyPairGenerator and KeyFactory",
+     "is_match": true
+    },
+    {
+     "lineno": 185,
+     "text": "        @Override",
+     "is_match": false
+    },
+    {
+     "lineno": 186,
+     "text": "        boolean registerNames() { return false; }",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "    },",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "KnownOIDs enum PKCS1(\"1.2.840.113549.1.1\", \"RSA\") OID registration",
+   "fp_category": null
+  },
+  {
+   "sample_no": 72,
+   "population_index": 565,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwa.py",
+   "line": 337,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "super(_ES384, self).__init__('P-384', hashes.SHA384())",
+   "context": [
+    {
+     "lineno": 334,
+     "text": "    algorithm_use = 'sig'",
+     "is_match": false
+    },
+    {
+     "lineno": 335,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 336,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "        super(_ES384, self).__init__('P-384', hashes.SHA384())",
+     "is_match": true
+    },
+    {
+     "lineno": 338,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 339,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 340,
+     "text": "class _ES512(_RawEC, JWAAlgorithm):",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jwcrypto _ES384 __init__('P-384', hashes.SHA384()) curve selection for ES384",
+   "fp_category": null
+  },
+  {
+   "sample_no": 73,
+   "population_index": 597,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/jwk.py",
+   "line": 581,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "elif cname == 'P-384':",
+   "context": [
+    {
+     "lineno": 578,
+     "text": "        # Return a curve object",
+     "is_match": false
+    },
+    {
+     "lineno": 579,
+     "text": "        if cname == 'P-256':",
+     "is_match": false
+    },
+    {
+     "lineno": 580,
+     "text": "            return ec.SECP256R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 581,
+     "text": "        elif cname == 'P-384':",
+     "is_match": true
+    },
+    {
+     "lineno": 582,
+     "text": "            return ec.SECP384R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 583,
+     "text": "        elif cname == 'P-521':",
+     "is_match": false
+    },
+    {
+     "lineno": 584,
+     "text": "            return ec.SECP521R1()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "jwcrypto jwk.py curve branch cname == 'P-384' -> ec.SECP384R1()",
+   "fp_category": null
+  },
+  {
+   "sample_no": 74,
+   "population_index": 1171,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/KnownOIDs.java",
+   "line": 278,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SHA1withDSA(\"1.2.840.10040.4.3\", \"SHA1withDSA\", \"DSS\"),",
+   "context": [
+    {
+     "lineno": 275,
+     "text": "    // ANSI --",
+     "is_match": false
+    },
+    {
+     "lineno": 276,
+     "text": "    // X9 1.2.840.10040.4.*",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "    DSA(\"1.2.840.10040.4.1\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "    SHA1withDSA(\"1.2.840.10040.4.3\", \"SHA1withDSA\", \"DSS\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 279,
+     "text": "    // X9.62 1.2.840.10045.*",
+     "is_match": false
+    },
+    {
+     "lineno": 280,
+     "text": "    EC(\"1.2.840.10045.2.1\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 281,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "KnownOIDs enum SHA1withDSA(\"1.2.840.10040.4.3\", \"SHA1withDSA\", \"DSS\")",
+   "fp_category": null
+  },
+  {
+   "sample_no": 75,
+   "population_index": 557,
+   "repo": "hdwallet-io/python-hdwallet",
+   "group": "python",
+   "file": "hdwallet/eccs/slip10/secp256k1/private_key.py",
+   "line": 154,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "key_bytes, curve=curves.SECP256k1",
+   "context": [
+    {
+     "lineno": 151,
+     "text": "        try:",
+     "is_match": false
+    },
+    {
+     "lineno": 152,
+     "text": "            return cls(",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "                SigningKey.from_string(",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "                    key_bytes, curve=curves.SECP256k1",
+     "is_match": true
+    },
+    {
+     "lineno": 155,
+     "text": "                )",
+     "is_match": false
+    },
+    {
+     "lineno": 156,
+     "text": "            )",
+     "is_match": false
+    },
+    {
+     "lineno": 157,
+     "text": "        except keys.MalformedPointError as ex:",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SigningKey.from_string(key_bytes, curve=curves.SECP256k1)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 76,
+   "population_index": 337,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1169,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test66.json\",",
+   "context": [
+    {
+     "lineno": 1166,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1167,
+     "text": "            \"0x62aac98818b3b84a2c214f0d5e72ef286e1030cb53d9a82b690e00000000cd15a54c5062648339d2bff06f71c88216c26c6e19b4d80a8c602990ac82707efdfce99bbe7fcfafae3e69fd016777517aa01056317f467ad09aff09be73c9731b0d2927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1168,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1169,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test66.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1170,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1171,
+     "text": "            \"0x3760a7f37cf96218f29ae43732e513efd2b6f552ea4b6895464b9300000000c8975bd7157a8d363b309f1f444012b1a1d23096593133e71b4ca8b059cff37eaf7faa7a28b1c822baa241793f2abc930bd4c69840fe090f2aacc46786bf9196222927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1172,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test66.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 77,
+   "population_index": 1305,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 831,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "'pbes1_sha1_rc2': Pbes1Params,",
+   "context": [
+    {
+     "lineno": 828,
+     "text": "        'pbes1_md2_rc2': Pbes1Params,",
+     "is_match": false
+    },
+    {
+     "lineno": 829,
+     "text": "        'pbes1_md5_rc2': Pbes1Params,",
+     "is_match": false
+    },
+    {
+     "lineno": 830,
+     "text": "        'pbes1_sha1_des': Pbes1Params,",
+     "is_match": false
+    },
+    {
+     "lineno": 831,
+     "text": "        'pbes1_sha1_rc2': Pbes1Params,",
+     "is_match": true
+    },
+    {
+     "lineno": 832,
+     "text": "        # From PKCS#12",
+     "is_match": false
+    },
+    {
+     "lineno": 833,
+     "text": "        'pkcs12_sha1_rc4_128': Pbes1Params,",
+     "is_match": false
+    },
+    {
+     "lineno": 834,
+     "text": "        'pkcs12_sha1_rc4_40': Pbes1Params,",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py name map 'pbes1_sha1_rc2': Pbes1Params",
+   "fp_category": null
+  },
+  {
+   "sample_no": 78,
+   "population_index": 1063,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/NamedGroup.java",
+   "line": 180,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "SECP521_R1(0x0019, \"secp521r1\",",
+   "context": [
+    {
+     "lineno": 177,
+     "text": "            CurveDB.lookup(\"secp384r1\")),",
+     "is_match": false
+    },
+    {
+     "lineno": 178,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 179,
+     "text": "    // NIST P-521",
+     "is_match": false
+    },
+    {
+     "lineno": 180,
+     "text": "    SECP521_R1(0x0019, \"secp521r1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 181,
+     "text": "            NamedGroupSpec.NAMED_GROUP_ECDHE,",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_13,",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "            CurveDB.lookup(\"secp521r1\")),",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "NamedGroup enum SECP521_R1(0x0019, \"secp521r1\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 79,
+   "population_index": 551,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/validation/PresentedChainLimits.java",
+   "line": 406,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "addEcCurve(curves, \"secp521r1\", null);",
+   "context": [
+    {
+     "lineno": 403,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 404,
+     "text": "    addEcCurve(curves, \"secp256r1\", null);",
+     "is_match": false
+    },
+    {
+     "lineno": 405,
+     "text": "    addEcCurve(curves, \"secp384r1\", null);",
+     "is_match": false
+    },
+    {
+     "lineno": 406,
+     "text": "    addEcCurve(curves, \"secp521r1\", null);",
+     "is_match": true
+    },
+    {
+     "lineno": 407,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 408,
+     "text": "    Provider bc = CertificateValidationUtil.bouncyCastleProvider();",
+     "is_match": false
+    },
+    {
+     "lineno": 409,
+     "text": "    addEcCurve(curves, \"brainpoolP256r1\", bc);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "addEcCurve(curves, \"secp521r1\", null) curve registration for validation",
+   "fp_category": null
+  },
+  {
+   "sample_no": 80,
+   "population_index": 180,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 541,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\",",
+   "context": [
+    {
+     "lineno": 538,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 539,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325560000000000000000000000000000000000000000000000000000000000000006cbe0c29132cd738364fedd603152990c048e5e2fff996d883fa6caca7978c73770af6a8ce44cb41224b2603606f4c04d188e80bff7cc31ad5189d4ab0d70e8c1\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 540,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 541,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 542,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 543,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050230000000000000000000000000000000000000000000000000000000000000005ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc75fbd84be4178097002f0deab68f0d9a130e0ed33a6795d02a20796db83444b037e13920f13051e0eecdcfce4dacea0f50d1f247caa669f193c1b4075b51ae296d2d56\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 544,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 81,
+   "population_index": 1023,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 704,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "CS_C021(\"TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA\",         0xc021),",
+   "context": [
+    {
+     "lineno": 701,
+     "text": "    CS_C01E(\"TLS_SRP_SHA_RSA_WITH_AES_128_CBC_SHA\",         0xc01e),",
+     "is_match": false
+    },
+    {
+     "lineno": 702,
+     "text": "    CS_C01F(\"TLS_SRP_SHA_DSS_WITH_AES_128_CBC_SHA\",         0xc01f),",
+     "is_match": false
+    },
+    {
+     "lineno": 703,
+     "text": "    CS_C020(\"TLS_SRP_SHA_WITH_AES_256_CBC_SHA\",             0xc020),",
+     "is_match": false
+    },
+    {
+     "lineno": 704,
+     "text": "    CS_C021(\"TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA\",         0xc021),",
+     "is_match": true
+    },
+    {
+     "lineno": 705,
+     "text": "    CS_C022(\"TLS_SRP_SHA_DSS_WITH_AES_256_CBC_SHA\",         0xc022),",
+     "is_match": false
+    },
+    {
+     "lineno": 706,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 707,
+     "text": "    // Unsupported cipher suites from RFC 5489",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "TLS CipherSuite enum CS_C021(\"TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA\", 0xc021)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 82,
+   "population_index": 1205,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+   "line": 488,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "case \"RSA\" -> ifcFfcStrength(KeyUtil.getKeySize(k)) + \"withRSA\";",
+   "context": [
+    {
+     "lineno": 485,
+     "text": "        String kAlg = k.getAlgorithm().toUpperCase(Locale.ENGLISH);",
+     "is_match": false
+    },
+    {
+     "lineno": 486,
+     "text": "        return switch (kAlg) {",
+     "is_match": false
+    },
+    {
+     "lineno": 487,
+     "text": "            case \"DSA\" -> \"SHA256withDSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 488,
+     "text": "            case \"RSA\" -> ifcFfcStrength(KeyUtil.getKeySize(k)) + \"withRSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 489,
+     "text": "            case \"EC\" -> ecStrength(KeyUtil.getKeySize(k)) + \"withECDSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 490,
+     "text": "            case \"EDDSA\" -> k instanceof EdECPrivateKey",
+     "is_match": false
+    },
+    {
+     "lineno": 491,
+     "text": "                    ? ((EdECPrivateKey) k).getParams().getName()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SignatureUtil switch case \"RSA\" -> ... + \"withRSA\"",
+   "fp_category": null
+  },
+  {
+   "sample_no": 83,
+   "population_index": 377,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1329,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test106.json\",",
+   "context": [
+    {
+     "lineno": 1326,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1327,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffde91e1ba60fdedb76a46bcb51dc0b8b4b7e019f0a28721885fa5d3a8196623397db7a2c8a1ab573e5929dc24077b508d7e683d49227996bda3e9f78dbeff773504f417f3bc9a88075c2e0aadd5a13311730cf7cc76a82f11a36eaf08a6c99a206\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1328,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1329,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test106.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1330,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1331,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdfdea5843ffeb73af94313ba4831b53fe24f799e525b1e8e8c87b59b95b430ad9dead11c7a5b396862f21974dc4752fadeff994efe9bbd05ab413765ea80b6e1f1de3f0640e8ac6edcf89cff53c40e265bb94078a343736df07aa0318fc7fe1ff\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1332,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test106.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 84,
+   "population_index": 944,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/SunRsaSignEntries.java",
+   "line": 81,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "addA(p, \"Signature\", \"SHA512withRSA\",",
+   "context": [
+    {
+     "lineno": 78,
+     "text": "                \"sun.security.rsa.RSASignature$SHA256withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        addA(p, \"Signature\", \"SHA384withRSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "                \"sun.security.rsa.RSASignature$SHA384withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "        addA(p, \"Signature\", \"SHA512withRSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 82,
+     "text": "                \"sun.security.rsa.RSASignature$SHA512withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "        addA(p, \"Signature\", \"SHA512/224withRSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 84,
+     "text": "                \"sun.security.rsa.RSASignature$SHA512_224withRSA\", attrs);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SunRsaSignEntries provider registration addA(p, \"Signature\", \"SHA512withRSA\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 85,
+   "population_index": 1337,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 1221,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "'pkcs12_sha1_tripledes_2key': 8,",
+   "context": [
+    {
+     "lineno": 1218,
+     "text": "                'pkcs12_sha1_rc4_128': 0,",
+     "is_match": false
+    },
+    {
+     "lineno": 1219,
+     "text": "                'pkcs12_sha1_rc4_40': 0,",
+     "is_match": false
+    },
+    {
+     "lineno": 1220,
+     "text": "                'pkcs12_sha1_tripledes_3key': 8,",
+     "is_match": false
+    },
+    {
+     "lineno": 1221,
+     "text": "                'pkcs12_sha1_tripledes_2key': 8,",
+     "is_match": true
+    },
+    {
+     "lineno": 1222,
+     "text": "                'pkcs12_sha1_rc2_128': 8,",
+     "is_match": false
+    },
+    {
+     "lineno": 1223,
+     "text": "                'pkcs12_sha1_rc2_40': 8,",
+     "is_match": false
+    },
+    {
+     "lineno": 1224,
+     "text": "            }[encryption_algo]",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py map 'pkcs12_sha1_tripledes_2key': 8",
+   "fp_category": null
+  },
+  {
+   "sample_no": 86,
+   "population_index": 3,
+   "repo": "Consensys-Incorporated/teku",
+   "group": "java",
+   "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/NetworkConfig.java",
+   "line": 322,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "path -> new TypedFilePrivateKeySource(path, PrivateKeySource.Type.SECP256K1));",
+   "context": [
+    {
+     "lineno": 319,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 320,
+     "text": "    private Optional<PrivateKeySource> createSecp256k1FileKeySource() {",
+     "is_match": false
+    },
+    {
+     "lineno": 321,
+     "text": "      return privateKeyFileSecp256k1.map(",
+     "is_match": false
+    },
+    {
+     "lineno": 322,
+     "text": "          path -> new TypedFilePrivateKeySource(path, PrivateKeySource.Type.SECP256K1));",
+     "is_match": true
+    },
+    {
+     "lineno": 323,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 324,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 325,
+     "text": "    private Optional<PrivateKeySource> createEcdsaFileKeySource() {",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "teku PrivateKeySource.Type.SECP256K1 enum passed for key source type",
+   "fp_category": null
+  },
+  {
+   "sample_no": 87,
+   "population_index": 388,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1373,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test117.json\",",
+   "context": [
+    {
+     "lineno": 1370,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1371,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd16e1e458f021248a5b9434ae23f474b43ee55ba37ea585fef95c90416600f1baf19b78928720d5bee8e670fb90010fb15c37bf91b58a5157c3f3c059b2655e88cf701ec962fb4a11dcf273f5dc357e58468560c7cfeb942d074abd4329260509\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1372,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1373,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test117.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1374,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1375,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca6050237ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd2252d6856831b6cf895e4f0535eeaf0e5e5809753df848fe760ad86219016a9783a744459ecdfb01a5cf52b27a05bb7337482d242f235d7b4cb89345545c90a8c05d49337b9649813287de9ffe90355fd905df5f3c32945828121f37cc50de6e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1376,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test117.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 88,
+   "population_index": 38,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/config/NativeRequirement.java",
+   "line": 48,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "secp256k1.maybeEnableNative(),",
+   "context": [
+    {
+     "lineno": 45,
+     "text": "        var secp256k1 = new SECP256K1();",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "        requirements.add(",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "            new NativeRequirementResult(",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "                secp256k1.maybeEnableNative(),",
+     "is_match": true
+    },
+    {
+     "lineno": 49,
+     "text": "                \"secp256k1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "                secp256k1.maybeEnableNative()",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "                    ? Optional.empty()",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "besu NativeRequirement calls secp256k1.maybeEnableNative() (native secp256k1 library enable)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 89,
+   "population_index": 143,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 393,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\",",
+   "context": [
+    {
+     "lineno": 390,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 391,
+     "text": "            \"0x62aac98818b3b84a2c214f0d5e72ef286e1030cb53d9a82b690e00000000cd15a54c5062648339d2bff06f71c88216c26c6e19b4d80a8c602990ac82707efdfce99bbe7fcfafae3e69fd016777517aa01056317f467ad09aff09be73c9731b0d2927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 392,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 393,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 394,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 395,
+     "text": "            \"0x3760a7f37cf96218f29ae43732e513efd2b6f552ea4b6895464b9300000000c8975bd7157a8d363b309f1f444012b1a1d23096593133e71b4ca8b059cff37eaf7faa7a28b1c822baa241793f2abc930bd4c69840fe090f2aacc46786bf9196222927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 396,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 90,
+   "population_index": 678,
+   "repo": "latchset/jwcrypto",
+   "group": "python",
+   "file": "jwcrypto/tests.py",
+   "line": 1229,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "\"crv\": \"P-521\",",
+   "context": [
+    {
+     "lineno": 1226,
+     "text": "A4_payload = [80, 97, 121, 108, 111, 97, 100]",
+     "is_match": false
+    },
+    {
+     "lineno": 1227,
+     "text": "A4_key = \\",
+     "is_match": false
+    },
+    {
+     "lineno": 1228,
+     "text": "    {\"kty\": \"EC\",",
+     "is_match": false
+    },
+    {
+     "lineno": 1229,
+     "text": "     \"crv\": \"P-521\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1230,
+     "text": "     \"x\": \"AekpBQ8ST8a8VcfVOTNl353vSrDCLLJXmPk06wTjxrrjcBpXp5EOnYG_\"",
+     "is_match": false
+    },
+    {
+     "lineno": 1231,
+     "text": "          \"NjFZ6OvLFV1jSfS9tsz4qUxcWceqwQGk\",",
+     "is_match": false
+    },
+    {
+     "lineno": 1232,
+     "text": "     \"y\": \"ADSmRA43Z1DSNx_RvcLI87cdL07l6jQyyBXMoxVg_l2Th-x3S1WDhjDl\"",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test code jwcrypto/tests.py: test key data \"crv\": \"P-521\"",
+   "fp_category": "other"
+  },
+  {
+   "sample_no": 91,
+   "population_index": 919,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/RSAPSSSignature.java",
+   "line": 680,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "ap = AlgorithmParameters.getInstance(\"RSASSA-PSS\");",
+   "context": [
+    {
+     "lineno": 677,
+     "text": "        AlgorithmParameters ap = null;",
+     "is_match": false
+    },
+    {
+     "lineno": 678,
+     "text": "        if (this.sigParams != null) {",
+     "is_match": false
+    },
+    {
+     "lineno": 679,
+     "text": "            try {",
+     "is_match": false
+    },
+    {
+     "lineno": 680,
+     "text": "                ap = AlgorithmParameters.getInstance(\"RSASSA-PSS\");",
+     "is_match": true
+    },
+    {
+     "lineno": 681,
+     "text": "                ap.init(this.sigParams);",
+     "is_match": false
+    },
+    {
+     "lineno": 682,
+     "text": "            } catch (GeneralSecurityException gse) {",
+     "is_match": false
+    },
+    {
+     "lineno": 683,
+     "text": "                throw new ProviderException(gse.getMessage());",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "AlgorithmParameters.getInstance(\"RSASSA-PSS\") in RSAPSSSignature",
+   "fp_category": null
+  },
+  {
+   "sample_no": 92,
+   "population_index": 1127,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/SignatureScheme.java",
+   "line": 135,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_SHA1              (0x0203, \"ecdsa_sha1\", \"SHA1withECDSA\",",
+   "context": [
+    {
+     "lineno": 132,
+     "text": "    DSA_SHA224              (0x0302, \"dsa_sha224\", \"SHA224withDSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "                                    \"DSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 134,
+     "text": "                                    ProtocolVersion.PROTOCOLS_TO_12),",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "    ECDSA_SHA1              (0x0203, \"ecdsa_sha1\", \"SHA1withECDSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 136,
+     "text": "                                    \"EC\",",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "                                    ProtocolVersion.PROTOCOLS_TO_13),",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "    RSA_PKCS1_SHA1          (0x0201, \"rsa_pkcs1_sha1\", \"SHA1withRSA\",",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SignatureScheme enum ECDSA_SHA1(0x0203, \"ecdsa_sha1\", \"SHA1withECDSA\", \"EC\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 93,
+   "population_index": 1236,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 245,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "'1.2.840.10040.4.3': 'sha1_dsa',",
+   "context": [
+    {
+     "lineno": 242,
+     "text": "        '1.2.840.113549.1.1.12': 'sha384_rsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 243,
+     "text": "        '1.2.840.113549.1.1.13': 'sha512_rsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 244,
+     "text": "        '1.2.840.113549.1.1.10': 'rsassa_pss',",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "        '1.2.840.10040.4.3': 'sha1_dsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 246,
+     "text": "        '1.3.14.3.2.13': 'sha1_dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 247,
+     "text": "        '1.3.14.3.2.27': 'sha1_dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "        # Source: NIST CSOR Algorithm Registrations",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py OID map '1.2.840.10040.4.3': 'sha1_dsa'",
+   "fp_category": null
+  },
+  {
+   "sample_no": 94,
+   "population_index": 942,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/SunRsaSignEntries.java",
+   "line": 77,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "addA(p, \"Signature\", \"SHA256withRSA\",",
+   "context": [
+    {
+     "lineno": 74,
+     "text": "                \"sun.security.rsa.RSASignature$SHA1withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "        addA(p, \"Signature\", \"SHA224withRSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "                \"sun.security.rsa.RSASignature$SHA224withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "        addA(p, \"Signature\", \"SHA256withRSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 78,
+     "text": "                \"sun.security.rsa.RSASignature$SHA256withRSA\", attrs);",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        addA(p, \"Signature\", \"SHA384withRSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "                \"sun.security.rsa.RSASignature$SHA384withRSA\", attrs);",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SunRsaSignEntries provider registration addA(p, \"Signature\", \"SHA256withRSA\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 95,
+   "population_index": 990,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 314,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "0x003C, true, \"TLS_RSA_WITH_AES_128_CBC_SHA256\", \"\",",
+   "context": [
+    {
+     "lineno": 311,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 312,
+     "text": "    // RSA, AES_128(CBC)",
+     "is_match": false
+    },
+    {
+     "lineno": 313,
+     "text": "    TLS_RSA_WITH_AES_128_CBC_SHA256(",
+     "is_match": false
+    },
+    {
+     "lineno": 314,
+     "text": "            0x003C, true, \"TLS_RSA_WITH_AES_128_CBC_SHA256\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 315,
+     "text": "            ProtocolVersion.PROTOCOLS_OF_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 316,
+     "text": "            K_RSA, B_AES_128, M_SHA256, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 317,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "CipherSuite enum TLS_RSA_WITH_AES_128_CBC_SHA256(0x003C, true, \"TLS_RSA_WITH_AES_128_CBC_SHA256\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 96,
+   "population_index": 428,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 1533,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test157.json\",",
+   "context": [
+    {
+     "lineno": 1530,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1531,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f91d434e262a49eab7781e353a3565e482550dd0fd5defa013c7f29745eff3569f19b0c0a93f267fb6052fd8077be769c2b98953195d7bc10de844218305c6ba17a4f337ccfd67726a805e4f1600ae2849df3807eca117380239fbd816900000000ed9dea124cc8c396416411e988c30f427eb504af43a3146cd5df7ea60666d685\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1532,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 1533,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_test157.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 1534,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 1535,
+     "text": "            \"0x2f77668a9dfbf8d5848b9eeb4a7145ca94c6ed9236e4a773f6dcafa5132b2f910fe774355c04d060f76d79fd7a772e421463489221bf0a33add0be9b1979110b500dcba1c69a8fbd43fa4f57f743ce124ca8b91a1f325f3fac6181175df557374f337ccfd67726a805e4f1600ae2849df3807eca117380239fbd816900000000ed9dea124cc8c396416411e988c30f427eb504af43a3146cd5df7ea60666d685\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 1536,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test157.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 97,
+   "population_index": 838,
+   "repo": "mirkosertic/Bytecoder",
+   "group": "java",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/SunJCE.java",
+   "line": 572,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"com.sun.crypto.provider.PBEKeyFactory$PBEWithSHA1AndRC2_128\",",
+   "context": [
+    {
+     "lineno": 569,
+     "text": "                null);",
+     "is_match": false
+    },
+    {
+     "lineno": 570,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 571,
+     "text": "        psA(\"SecretKeyFactory\", \"PBEWithSHA1AndRC2_128\",",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "                \"com.sun.crypto.provider.PBEKeyFactory$PBEWithSHA1AndRC2_128\",",
+     "is_match": true
+    },
+    {
+     "lineno": 573,
+     "text": "                null);",
+     "is_match": false
+    },
+    {
+     "lineno": 574,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 575,
+     "text": "        psA(\"SecretKeyFactory\", \"PBEWithSHA1AndRC4_40\",",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "SunJCE provider registration psA(\"SecretKeyFactory\", \"PBEWithSHA1AndRC2_128\", ...)",
+   "fp_category": null
+  },
+  {
+   "sample_no": 98,
+   "population_index": 109,
+   "repo": "besu-eth/besu",
+   "group": "java",
+   "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+   "line": 257,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\",",
+   "context": [
+    {
+     "lineno": 254,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 255,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff0000000100000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000002927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 256,
+     "text": "    testCases.put(",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "        \"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\",",
+     "is_match": true
+    },
+    {
+     "lineno": 258,
+     "text": "        Bytes.fromHexString(",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "            \"0xbb5a52f42f9c9261ed4361f59422a1e30036e7c32b270c8807a419feca605023ffffffff0000000100000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000012927b10512bae3eddcfe467828128bad2903269919f7086069c8c4df6c732838c7787964eaac00e5921fb1498a60f4606766b3d9685001558d1a974e7341513e\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "    testCases.put(",
+     "is_match": false
+    }
+   ],
+   "verdict": "FP",
+   "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\" (file name, test data)",
+   "fp_category": "sample_data"
+  },
+  {
+   "sample_no": 99,
+   "population_index": 547,
+   "repo": "eclipse-milo/milo",
+   "group": "java",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/util/SelfSignedHttpsCertificateBuilder.java",
+   "line": 26,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "private static final String SA_SHA256_RSA = \"SHA256withRSA\";",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "public class SelfSignedHttpsCertificateBuilder {",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "  /** Signature Algorithm for SHA256 with RSA. */",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "  private static final String SA_SHA256_RSA = \"SHA256withRSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "  private final HttpsCertificateGenerator generator = new HttpsCertificateGenerator();",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "constant SA_SHA256_RSA = \"SHA256withRSA\" for self-signed HTTPS certificate builder",
+   "fp_category": null
+  },
+  {
+   "sample_no": 100,
+   "population_index": 1242,
+   "repo": "wbond/asn1crypto",
+   "group": "python",
+   "file": "asn1crypto/algos.py",
+   "line": 294,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "'md5_rsa': '1.2.840.113549.1.1.4',",
+   "context": [
+    {
+     "lineno": 291,
+     "text": "        'dsa': '1.2.840.10040.4.1',",
+     "is_match": false
+    },
+    {
+     "lineno": 292,
+     "text": "        'ecdsa': '1.2.840.10045.4',",
+     "is_match": false
+    },
+    {
+     "lineno": 293,
+     "text": "        'md2_rsa': '1.2.840.113549.1.1.2',",
+     "is_match": false
+    },
+    {
+     "lineno": 294,
+     "text": "        'md5_rsa': '1.2.840.113549.1.1.4',",
+     "is_match": true
+    },
+    {
+     "lineno": 295,
+     "text": "        'rsassa_pkcs1v15': '1.2.840.113549.1.1.1',",
+     "is_match": false
+    },
+    {
+     "lineno": 296,
+     "text": "        'rsassa_pss': '1.2.840.113549.1.1.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 297,
+     "text": "        'sha1_dsa': '1.2.840.10040.4.3',",
+     "is_match": false
+    }
+   ],
+   "verdict": "TP",
+   "reason": "asn1crypto algos.py name map 'md5_rsa': '1.2.840.113549.1.1.4'",
+   "fp_category": null
+  }
+ ]
+}
