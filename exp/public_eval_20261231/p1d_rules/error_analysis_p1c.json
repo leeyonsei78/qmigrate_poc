@@ -1,0 +1,1907 @@
+{
+  "experiment": "E4-P1c validation error analysis (input to E4-P1d refinement)",
+  "source": "exp/public_eval_20261231/p1c_rules/{precision,recall}_{sample,verdicts}_validation2.json, occurrences_validation2.json",
+  "precision": {
+    "population": 1380,
+    "sample": 100,
+    "TP": 63,
+    "FP": 37,
+    "fp_by_cause": {
+      "test_vector_filename_string": {
+        "count": 28,
+        "share_of_fp": 0.7568,
+        "meta": {
+          "description": "Wycheproof test-vector file-name string (e.g. \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\") in a benchmark table; the R02 quoted pattern matched any quoted token containing secp256r1 (test data, not an algorithm use)",
+          "rule_ids": [
+            "QMIG-R02"
+          ],
+          "repos": [
+            "besu-eth/besu"
+          ],
+          "p1d_response": "C1 whole-literal + file-reference literal filter"
+        },
+        "rules": {
+          "QMIG-R02": 28
+        },
+        "repos": {
+          "besu-eth/besu": 28
+        },
+        "sample_nos": [
+          "S007",
+          "S010",
+          "S011",
+          "S012",
+          "S022",
+          "S024",
+          "S025",
+          "S027",
+          "S028",
+          "S032",
+          "S033",
+          "S040",
+          "S041",
+          "S042",
+          "S049",
+          "S053",
+          "S054",
+          "S058",
+          "S061",
+          "S064",
+          "S070",
+          "S076",
+          "S080",
+          "S083",
+          "S087",
+          "S089",
+          "S096",
+          "S098"
+        ]
+      },
+      "test_code_path_tests_py": {
+        "count": 5,
+        "share_of_fp": 0.1351,
+        "meta": {
+          "description": "test module jwcrypto/tests.py (test JWK data / unit-test calls); P1c selection excluded test_*.py, *_test.py, conftest.py but not tests.py",
+          "rule_ids": [
+            "QMIG-R02",
+            "QMIG-R09"
+          ],
+          "repos": [
+            "latchset/jwcrypto"
+          ],
+          "p1d_response": "C4 test-path filter"
+        },
+        "rules": {
+          "QMIG-R09": 3,
+          "QMIG-R02": 2
+        },
+        "repos": {
+          "latchset/jwcrypto": 5
+        },
+        "sample_nos": [
+          "S009",
+          "S020",
+          "S036",
+          "S050",
+          "S090"
+        ]
+      },
+      "message_text_quoted_token": {
+        "count": 1,
+        "share_of_fp": 0.027,
+        "meta": {
+          "description": "error message literal 'algorithm must be one of \"rsa\", \"dsa\", \"ec\"' — a quoted word inside a longer message, not an algorithm operation",
+          "rule_ids": [
+            "QMIG-R08"
+          ],
+          "repos": [
+            "wbond/asn1crypto"
+          ],
+          "p1d_response": "C1 whole-literal matching"
+        },
+        "rules": {
+          "QMIG-R08": 1
+        },
+        "repos": {
+          "wbond/asn1crypto": 1
+        },
+        "sample_nos": [
+          "S003"
+        ]
+      },
+      "type_declaration_only": {
+        "count": 1,
+        "share_of_fp": 0.027,
+        "meta": {
+          "description": "type declaration `private final SECP256K1.PublicKey pubKey;` — identifier/type reference with no algorithm operation",
+          "rule_ids": [
+            "QMIG-R09"
+          ],
+          "repos": [
+            "besu-eth/besu"
+          ],
+          "p1d_response": "none (accepted residual; would need type-vs-call analysis)"
+        },
+        "rules": {
+          "QMIG-R09": 1
+        },
+        "repos": {
+          "besu-eth/besu": 1
+        },
+        "sample_nos": [
+          "S055"
+        ]
+      },
+      "test_code_path_test_support_dir": {
+        "count": 1,
+        "share_of_fp": 0.027,
+        "meta": {
+          "description": "test helper in besu src/test-support (SelfSignedP12Certificate); directory name not in the P1c exclusion list",
+          "rule_ids": [
+            "QMIG-R08"
+          ],
+          "repos": [
+            "besu-eth/besu"
+          ],
+          "p1d_response": "C4 test-path filter"
+        },
+        "rules": {
+          "QMIG-R08": 1
+        },
+        "repos": {
+          "besu-eth/besu": 1
+        },
+        "sample_nos": [
+          "S059"
+        ]
+      },
+      "cli_option_name_string": {
+        "count": 1,
+        "share_of_fp": 0.027,
+        "meta": {
+          "description": "CLI option name \"--Xsecp256k1-native-enabled\" — an option string, not an algorithm operation",
+          "rule_ids": [
+            "QMIG-R09"
+          ],
+          "repos": [
+            "besu-eth/besu"
+          ],
+          "p1d_response": "C5 R09 literal token must be a curve name (not a --option)"
+        },
+        "rules": {
+          "QMIG-R09": 1
+        },
+        "repos": {
+          "besu-eth/besu": 1
+        },
+        "sample_nos": [
+          "S067"
+        ]
+      }
+    },
+    "fp_items": [
+      {
+        "sample_no": "S003",
+        "rule_id": "QMIG-R08",
+        "algorithm": "RSA (legacy API)",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/keys.py",
+        "line": 790,
+        "snippet": "algorithm must be one of \"rsa\", \"dsa\", \"ec\", not %s",
+        "verdict": "FP",
+        "reason": "error message text listing algorithm names ('algorithm must be one of \"rsa\", \"dsa\", \"ec\"'); not an algorithm operation",
+        "cause": "message_text_quoted_token",
+        "p1d_response": "C1 whole-literal matching"
+      },
+      {
+        "sample_no": "S007",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 309,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\" in benchmark test-case table (file/resource name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S009",
+        "rule_id": "QMIG-R09",
+        "algorithm": "EC (legacy API)",
+        "repo": "latchset/jwcrypto",
+        "file": "jwcrypto/tests.py",
+        "line": 278,
+        "snippet": "\"crv\": \"secp256k1\",",
+        "verdict": "FP",
+        "reason": "test code jwcrypto/tests.py: test JWK data curve \"secp256k1\"",
+        "cause": "test_code_path_tests_py",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S010",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1385,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test120.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test120.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S011",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 893,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test207.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S012",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 841,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test194.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S020",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "latchset/jwcrypto",
+        "file": "jwcrypto/tests.py",
+        "line": 673,
+        "snippet": "{'kty': 'EC', 'kid': 'ec', 'crv': 'P-256', 'y': 'AAAA'},",
+        "verdict": "FP",
+        "reason": "test code jwcrypto/tests.py: test key data 'crv': 'P-256'",
+        "cause": "test_code_path_tests_py",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S022",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 797,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test183.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S024",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 997,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test23.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test23.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S025",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 293,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test57.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S027",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 901,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test209.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S028",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1065,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test40.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test40.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S032",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1341,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test109.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test109.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S033",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1553,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test162.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test162.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S036",
+        "rule_id": "QMIG-R09",
+        "algorithm": "EC (legacy API)",
+        "repo": "latchset/jwcrypto",
+        "file": "jwcrypto/tests.py",
+        "line": 504,
+        "snippet": "ec1 = ec.generate_private_key(ec.SECP256R1(), default_backend())",
+        "verdict": "FP",
+        "reason": "test code jwcrypto/tests.py: ec.generate_private_key(ec.SECP256R1()) inside unit test",
+        "cause": "test_code_path_tests_py",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S040",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1429,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test131.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test131.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S041",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 229,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test41.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S042",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 313,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test62.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S049",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 249,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test46.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S050",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "latchset/jwcrypto",
+        "file": "jwcrypto/tests.py",
+        "line": 396,
+        "snippet": "\"crv\": \"P-256\",",
+        "verdict": "FP",
+        "reason": "test code jwcrypto/tests.py: ECPublicJWK test data \"crv\": \"P-256\"",
+        "cause": "test_code_path_tests_py",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S053",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 549,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test121.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S054",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1345,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test110.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test110.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S055",
+        "rule_id": "QMIG-R09",
+        "algorithm": "EC (legacy API)",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSEntry.java",
+        "line": 203,
+        "snippet": "private final SECP256K1.PublicKey pubKey;",
+        "verdict": "FP",
+        "reason": "type declaration only: private final SECP256K1.PublicKey pubKey; no algorithm operation on the line",
+        "cause": "type_declaration_only",
+        "p1d_response": "none (accepted residual; would need type-vs-call analysis)"
+      },
+      {
+        "sample_no": "S058",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 213,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test37.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S059",
+        "rule_id": "QMIG-R08",
+        "algorithm": "RSA (legacy API)",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/api/src/test-support/java/org/hyperledger/besu/ethereum/api/tls/SelfSignedP12Certificate.java",
+        "line": 135,
+        "snippet": "final KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");",
+        "verdict": "FP",
+        "reason": "test-support helper code (src/test-support SelfSignedP12Certificate): KeyPairGenerator.getInstance(\"RSA\") creates test certificates",
+        "cause": "test_code_path_test_support_dir",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S061",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 705,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test160.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S064",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1041,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test34.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test34.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S067",
+        "rule_id": "QMIG-R09",
+        "algorithm": "EC (legacy API)",
+        "repo": "besu-eth/besu",
+        "file": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java",
+        "line": 24,
+        "snippet": "names = {\"--Xsecp-native-enabled\", \"--Xsecp256k1-native-enabled\"},",
+        "verdict": "FP",
+        "reason": "CLI option name string \"--Xsecp256k1-native-enabled\" (option name, no algorithm operation)",
+        "cause": "cli_option_name_string",
+        "p1d_response": "C5 R09 literal token must be a curve name (not a --option)"
+      },
+      {
+        "sample_no": "S070",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1249,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test86.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test86.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S076",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1169,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test66.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test66.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S080",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 541,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test119.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S083",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1329,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test106.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test106.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S087",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1373,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test117.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test117.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S089",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 393,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test82.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S090",
+        "rule_id": "QMIG-R09",
+        "algorithm": "EC (legacy API)",
+        "repo": "latchset/jwcrypto",
+        "file": "jwcrypto/tests.py",
+        "line": 1229,
+        "snippet": "\"crv\": \"P-521\",",
+        "verdict": "FP",
+        "reason": "test code jwcrypto/tests.py: test key data \"crv\": \"P-521\"",
+        "cause": "test_code_path_tests_py",
+        "p1d_response": "C4 test-path filter"
+      },
+      {
+        "sample_no": "S096",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 1533,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_test157.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_test157.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      {
+        "sample_no": "S098",
+        "rule_id": "QMIG-R02",
+        "algorithm": "ECDSA-P256",
+        "repo": "besu-eth/besu",
+        "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+        "line": 257,
+        "snippet": "\"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\",",
+        "verdict": "FP",
+        "reason": "test-vector file name string \"wycheproof/ecdsa_secp256r1_sha256_p1363_test48.json\" (file name, test data)",
+        "cause": "test_vector_filename_string",
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      }
+    ]
+  },
+  "recall": {
+    "usages_total": 185,
+    "detected_p1c": 96,
+    "missed_p1c": 89,
+    "fn_by_cause": {
+      "ecdsa_name_map": {
+        "count": 67,
+        "share_of_fn": 0.7528,
+        "meta": {
+          "description": "ECDSA OID/name map entries in asn1crypto/algos.py: '<digest>_ecdsa', '<digest>_ecdsa_plain', 'ecdsa' (67 sites in one file)",
+          "rules": [
+            "QMIG-R10"
+          ],
+          "p1d_response": "C2 R10 whole-literal ECDSA name forms"
+        },
+        "families": {
+          "ECDSA": 67
+        },
+        "repos": {
+          "wbond/asn1crypto": 67
+        },
+        "files": {
+          "asn1crypto/algos.py": 67
+        },
+        "sites": [
+          "R042 wbond/asn1crypto asn1crypto/algos.py:254",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:255",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:256",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:257",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:263",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:264",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:265",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:266",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:274",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:280",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:281",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:282",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:283",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:284",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:285",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:286",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:287",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:292",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:301",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:304",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:307",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:310",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:317",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:318",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:319",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:320",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:328",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:329",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:330",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:331",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:332",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:333",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:334",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:335",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:365",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:366",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:367",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:368",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:369",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:370",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:371",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:372",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:377",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:378",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:379",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:380",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:381",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:382",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:383",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:384",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:426",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:427",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:428",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:429",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:430",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:431",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:432",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:433",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:435",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:436",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:437",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:438",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:439",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:440",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:441",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:442",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:443"
+        ]
+      },
+      "ecdsa_bare_enum_or_string": {
+        "count": 9,
+        "share_of_fn": 0.1011,
+        "meta": {
+          "description": "bare ECDSA enum constant (teku enum/case), ECDSA_* constants (ECDSA_SIGN, ECDSA_FIXED_ECDH), quoted \"ECDSA\" dispatch, quoted \"ecdsa\", \"WITHPLAIN-ECDSA\" (9 sites)",
+          "rules": [
+            "QMIG-R10"
+          ],
+          "p1d_response": "C2 R10 bare ECDSA / ECDSA_* constants + quoted ECDSA name forms"
+        },
+        "families": {
+          "ECDSA": 9
+        },
+        "repos": {
+          "Consensys-Incorporated/teku": 2,
+          "mirkosertic/Bytecoder": 5,
+          "hdwallet-io/python-hdwallet": 1,
+          "eclipse-milo/milo": 1
+        },
+        "files": {
+          "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/PrivateKeySource.java": 1,
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java": 2,
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java": 3,
+          "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/libp2p/LibP2PPrivateKeyLoader.java": 1,
+          "hdwallet/eccs/slip10/secp256k1/private_key.py": 1,
+          "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java": 1
+        },
+        "sites": [
+          "R003 Consensys-Incorporated/teku networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/PrivateKeySource.java:28",
+          "R004 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java:75",
+          "R004 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java:79",
+          "R014 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java:119",
+          "R014 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java:153",
+          "R014 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java:299",
+          "R026 Consensys-Incorporated/teku networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/libp2p/LibP2PPrivateKeyLoader.java:54",
+          "R066 hdwallet-io/python-hdwallet hdwallet/eccs/slip10/secp256k1/private_key.py:205",
+          "R079 eclipse-milo/milo opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java:409"
+        ]
+      },
+      "ecdsa_cross_class_constant": {
+        "count": 3,
+        "share_of_fn": 0.0337,
+        "meta": {
+          "description": "Signature.getInstance(JsseJce.SIGNATURE_ECDSA / SIGNATURE_RAWECDSA): constant defined in another class, so file-local constant propagation cannot resolve it (3 sites)",
+          "rules": [
+            "QMIG-R10"
+          ],
+          "p1d_response": "C2 R10 getInstance(...ECDSA...) identifier argument"
+        },
+        "families": {
+          "ECDSA": 3
+        },
+        "repos": {
+          "mirkosertic/Bytecoder": 3
+        },
+        "files": {
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/ECDHServerKeyExchange.java": 1,
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java": 2
+        },
+        "sites": [
+          "R050 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/ECDHServerKeyExchange.java:439",
+          "R063 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java:208",
+          "R063 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java:461"
+        ]
+      },
+      "rsa_pkcs1_sha1_constant": {
+        "count": 2,
+        "share_of_fn": 0.0225,
+        "meta": {
+          "description": "unquoted enum constant RSA_PKCS1_SHA1 in milo SecurityPolicyProfiles (2 sites)",
+          "rules": [
+            "QMIG-R08"
+          ],
+          "p1d_response": "C2 R08 RSA_PKCS1_* constants"
+        },
+        "families": {
+          "RSA": 2
+        },
+        "repos": {
+          "eclipse-milo/milo": 2
+        },
+        "files": {
+          "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java": 2
+        },
+        "sites": [
+          "R021 eclipse-milo/milo opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java:117",
+          "R021 eclipse-milo/milo opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java:143"
+        ]
+      },
+      "oid_only_map_entry": {
+        "count": 2,
+        "share_of_fn": 0.0225,
+        "meta": {
+          "description": "OID-only map entries '1.2.840.113549.1.1.1' (rsaEncryption) and '1.3.14.3.2.26' (id-sha1) with no algorithm-name token (2 sites)",
+          "rules": [
+            "QMIG-R08",
+            "QMIG-R04"
+          ],
+          "p1d_response": "C2 R08/R04 OID literals"
+        },
+        "families": {
+          "RSA": 1,
+          "SHA-1": 1
+        },
+        "repos": {
+          "wbond/asn1crypto": 2
+        },
+        "files": {
+          "asn1crypto/algos.py": 2
+        },
+        "sites": [
+          "R042 wbond/asn1crypto asn1crypto/algos.py:62",
+          "R042 wbond/asn1crypto asn1crypto/algos.py:67"
+        ]
+      },
+      "sha1_static_import_call": {
+        "count": 2,
+        "share_of_fn": 0.0225,
+        "meta": {
+          "description": "static-imported bare sha1(...) helper call in milo (2 sites)",
+          "rules": [
+            "QMIG-R04"
+          ],
+          "p1d_response": "C2 R04 bare sha1(...) call"
+        },
+        "families": {
+          "SHA-1": 2
+        },
+        "repos": {
+          "eclipse-milo/milo": 2
+        },
+        "files": {
+          "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java": 2
+        },
+        "sites": [
+          "R075 eclipse-milo/milo opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java:140",
+          "R075 eclipse-milo/milo opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java:210"
+        ]
+      },
+      "secp256r1_static_call": {
+        "count": 1,
+        "share_of_fn": 0.0112,
+        "meta": {
+          "description": "SECP256R1.isNativeAvailable() static call on the curve class in besu CLI (1 site)",
+          "rules": [
+            "QMIG-R02"
+          ],
+          "p1d_response": "C2 R02 SECP256R1.<method>(...)"
+        },
+        "families": {
+          "EC": 1
+        },
+        "repos": {
+          "besu-eth/besu": 1
+        },
+        "files": {
+          "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java": 1
+        },
+        "sites": [
+          "R022 besu-eth/besu app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java:1636"
+        ]
+      },
+      "hmacsha1_inner_class": {
+        "count": 1,
+        "share_of_fn": 0.0112,
+        "meta": {
+          "description": "new PBKDF2Core.HmacSHA1() (JDK inner class reference, SHA-1) (1 site)",
+          "rules": [
+            "QMIG-R04"
+          ],
+          "p1d_response": "C2 R04 HmacSHA1 identifier"
+        },
+        "families": {
+          "SHA-1": 1
+        },
+        "repos": {
+          "mirkosertic/Bytecoder": 1
+        },
+        "files": {
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Core.java": 1
+        },
+        "sites": [
+          "R084 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Core.java:78"
+        ]
+      },
+      "md5_helper_call": {
+        "count": 1,
+        "share_of_fn": 0.0112,
+        "meta": {
+          "description": "md5Hex(data) helper call in blade-tool DigestUtil (1 site)",
+          "rules": [
+            "QMIG-R05"
+          ],
+          "p1d_response": "C2 R05 md5-named helper call"
+        },
+        "families": {
+          "MD5": 1
+        },
+        "repos": {
+          "chillzhuang/blade-tool": 1
+        },
+        "files": {
+          "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java": 1
+        },
+        "sites": [
+          "R086 chillzhuang/blade-tool blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java:470"
+        ]
+      },
+      "sha_alias_string": {
+        "count": 1,
+        "share_of_fn": 0.0112,
+        "meta": {
+          "description": "MessageDigest.getInstance(\"SHA\") — JDK alias of SHA-1 (1 site)",
+          "rules": [
+            "QMIG-R04"
+          ],
+          "p1d_response": "C2 R04 MessageDigest.getInstance(\"SHA\")"
+        },
+        "families": {
+          "SHA-1": 1
+        },
+        "repos": {
+          "mirkosertic/Bytecoder": 1
+        },
+        "files": {
+          "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/JavaKeyStore.java": 1
+        },
+        "sites": [
+          "R087 mirkosertic/Bytecoder classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/JavaKeyStore.java:820"
+        ]
+      }
+    },
+    "fn_items": [
+      {
+        "sample_no": "R003",
+        "repo": "Consensys-Incorporated/teku",
+        "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/PrivateKeySource.java",
+        "line": 28,
+        "family": "ECDSA",
+        "desc": "enum Type { SECP256K1, ECDSA } private-key source type",
+        "miss_detail": "bare enum constant ECDSA (no class prefix) not matched; R09 matched SECP256K1 on line 27",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R004",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+        "line": 75,
+        "family": "ECDSA",
+        "desc": "ClientCertificateType ECDSA_SIGN enum with \"ecdsa_sign\"",
+        "miss_detail": "ECDSA enum constant + lowercase ecdsa_sign string not matched (R10 has no enum form)",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R004",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+        "line": 79,
+        "family": "ECDSA",
+        "desc": "ClientCertificateType ECDSA_FIXED_ECDH enum",
+        "miss_detail": "ECDSA enum constant not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R014",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+        "line": 119,
+        "family": "ECDSA",
+        "desc": "sigName.contains(\"ECDSA\") branch in SignatureUtil",
+        "miss_detail": "\"ECDSA\" string dispatch not matched (R10 needs SHAwithECDSA/ecdsa_with forms)",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R014",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+        "line": 153,
+        "family": "ECDSA",
+        "desc": "sigName.contains(\"ECDSA\") branch",
+        "miss_detail": "\"ECDSA\" string dispatch not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R014",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+        "line": 299,
+        "family": "ECDSA",
+        "desc": "keyAlgorithm.equalsIgnoreCase(\"ECDSA\") -> \"EC\" normalization",
+        "miss_detail": "\"ECDSA\" string normalization not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R021",
+        "repo": "eclipse-milo/milo",
+        "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+        "line": 117,
+        "family": "RSA",
+        "desc": "profile(... Basic128Rsa15, RSA_PKCS1_SHA1, ...) enum constant (RSA PKCS1 + SHA-1)",
+        "miss_detail": "unquoted enum constant RSA_PKCS1_SHA1 not matched",
+        "cause": "rsa_pkcs1_sha1_constant"
+      },
+      {
+        "sample_no": "R021",
+        "repo": "eclipse-milo/milo",
+        "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+        "line": 143,
+        "family": "RSA",
+        "desc": "profile(... Basic256, RSA_PKCS1_SHA1, ...) enum constant",
+        "miss_detail": "unquoted enum constant RSA_PKCS1_SHA1 not matched",
+        "cause": "rsa_pkcs1_sha1_constant"
+      },
+      {
+        "sample_no": "R022",
+        "repo": "besu-eth/besu",
+        "file": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java",
+        "line": 1636,
+        "family": "EC",
+        "desc": "SECP256R1.isNativeAvailable() native secp256r1 implementation selection",
+        "miss_detail": "SECP256R1 static call/identifier not matched (R09 patterns need secp256k1/384/521 or getInstance)",
+        "cause": "secp256r1_static_call"
+      },
+      {
+        "sample_no": "R026",
+        "repo": "Consensys-Incorporated/teku",
+        "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/libp2p/LibP2PPrivateKeyLoader.java",
+        "line": 54,
+        "family": "ECDSA",
+        "desc": "switch case ECDSA -> unmarshalEcdsaPrivateKey",
+        "miss_detail": "bare enum constant ECDSA in switch case not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 254,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 255,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 256,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 257,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 263,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 264,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 265,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 266,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 274,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 280,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 281,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 282,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 283,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 284,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 285,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 286,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 287,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 292,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 301,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 304,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 307,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 310,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 317,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 318,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 319,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 320,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 328,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 329,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 330,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 331,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 332,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 333,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 334,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 335,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 365,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 366,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 367,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 368,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 369,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 370,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 371,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 372,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 377,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 378,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 379,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 380,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 381,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 382,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 383,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 384,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 426,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 427,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 428,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 429,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 430,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 431,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 432,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 433,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 435,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 436,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 437,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 438,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 439,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 440,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 441,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 442,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 443,
+        "family": "ECDSA",
+        "desc": "algos.py OID<->name map entry for ECDSA-with-... algorithm (<digest>_ecdsa form)",
+        "miss_detail": "OID map name form '<digest>_ecdsa' / 'ecdsa' not matched by R10 (only SHAwithECDSA / ecdsa_with_ / ecdsa-sha forms)",
+        "cause": "ecdsa_name_map"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 62,
+        "family": "RSA",
+        "desc": "_null_algos OID '1.2.840.113549.1.1.1' (rsaEncryption/rsassa_pkcs1v15)",
+        "miss_detail": "OID string without algorithm-name token not matched",
+        "cause": "oid_only_map_entry"
+      },
+      {
+        "sample_no": "R042",
+        "repo": "wbond/asn1crypto",
+        "file": "asn1crypto/algos.py",
+        "line": 67,
+        "family": "SHA-1",
+        "desc": "_null_algos OID '1.3.14.3.2.26' (id-sha1)",
+        "miss_detail": "OID string without algorithm-name token not matched",
+        "cause": "oid_only_map_entry"
+      },
+      {
+        "sample_no": "R050",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/ECDHServerKeyExchange.java",
+        "line": 439,
+        "family": "ECDSA",
+        "desc": "Signature.getInstance(JsseJce.SIGNATURE_ECDSA) where constant = \"SHA1withECDSA\"",
+        "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_ECDSA) not matched (constant defined in another class)",
+        "cause": "ecdsa_cross_class_constant"
+      },
+      {
+        "sample_no": "R063",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+        "line": 208,
+        "family": "ECDSA",
+        "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA) where constant = \"NONEwithECDSA\"",
+        "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_RAWECDSA) not matched",
+        "cause": "ecdsa_cross_class_constant"
+      },
+      {
+        "sample_no": "R063",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+        "line": 461,
+        "family": "ECDSA",
+        "desc": "Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA)",
+        "miss_detail": "constant-indirected Signature.getInstance(SIGNATURE_RAWECDSA) not matched",
+        "cause": "ecdsa_cross_class_constant"
+      },
+      {
+        "sample_no": "R066",
+        "repo": "hdwallet-io/python-hdwallet",
+        "file": "hdwallet/eccs/slip10/secp256k1/private_key.py",
+        "line": 205,
+        "family": "ECDSA",
+        "desc": "SLIP10_SECP256K1_CONST.USE == \"ecdsa\" backend selection",
+        "miss_detail": "\"ecdsa\" string config branch not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R075",
+        "repo": "eclipse-milo/milo",
+        "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java",
+        "line": 140,
+        "family": "SHA-1",
+        "desc": "DigestUtil.sha1(certificate.getEncoded()) via static import",
+        "miss_detail": "static-imported bare sha1() call not matched (only hashlib.sha1)",
+        "cause": "sha1_static_import_call"
+      },
+      {
+        "sample_no": "R075",
+        "repo": "eclipse-milo/milo",
+        "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/FileBasedCertificateQuarantine.java",
+        "line": 210,
+        "family": "SHA-1",
+        "desc": "sha1(encoded) thumbprint",
+        "miss_detail": "static-imported bare sha1() call not matched",
+        "cause": "sha1_static_import_call"
+      },
+      {
+        "sample_no": "R079",
+        "repo": "eclipse-milo/milo",
+        "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+        "line": 409,
+        "family": "ECDSA",
+        "desc": "ecdsaTransformation: digestName + \"WITHPLAIN-ECDSA\"",
+        "miss_detail": "\"WITHPLAIN-ECDSA\" transformation suffix not matched",
+        "cause": "ecdsa_bare_enum_or_string"
+      },
+      {
+        "sample_no": "R084",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Core.java",
+        "line": 78,
+        "family": "SHA-1",
+        "desc": "kdf = new PBKDF2Core.HmacSHA1()",
+        "miss_detail": "class reference new PBKDF2Core.HmacSHA1() not matched",
+        "cause": "hmacsha1_inner_class"
+      },
+      {
+        "sample_no": "R086",
+        "repo": "chillzhuang/blade-tool",
+        "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+        "line": 470,
+        "family": "MD5",
+        "desc": "return sha1(md5Hex(data)) MD5 helper call",
+        "miss_detail": "helper method name md5Hex(...) call not matched",
+        "cause": "md5_helper_call"
+      },
+      {
+        "sample_no": "R087",
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/JavaKeyStore.java",
+        "line": 820,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA\") ('SHA' is the JDK alias of SHA-1) in getPreKeyedHash",
+        "miss_detail": "\"SHA\" alias not matched by R04 patterns",
+        "cause": "sha_alias_string"
+      }
+    ]
+  },
+  "summary": {
+    "fp_causes": {
+      "test_vector_filename_string": 28,
+      "test_code_path_tests_py": 5,
+      "message_text_quoted_token": 1,
+      "type_declaration_only": 1,
+      "test_code_path_test_support_dir": 1,
+      "cli_option_name_string": 1
+    },
+    "fn_causes": {
+      "ecdsa_name_map": 67,
+      "ecdsa_bare_enum_or_string": 9,
+      "ecdsa_cross_class_constant": 3,
+      "rsa_pkcs1_sha1_constant": 2,
+      "oid_only_map_entry": 2,
+      "sha1_static_import_call": 2,
+      "secp256r1_static_call": 1,
+      "hmacsha1_inner_class": 1,
+      "md5_helper_call": 1,
+      "sha_alias_string": 1
+    }
+  }
+}

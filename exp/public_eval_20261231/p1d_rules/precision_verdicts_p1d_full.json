@@ -1,0 +1,409 @@
+{
+ "run_tag": "p1d_full_population",
+ "seed": 20261231,
+ "occurrences_digest": "4b1b7d55527a283789aa7eb90e042b8e416ffdc99d4afbd280a09461b1123cee",
+ "reviewer": "single reviewer (author), same TP/FP rubric as E4-P1c validation",
+ "note": "E4-P1d fresh precision sample over the FULL P1d occurrence population (1,214 occurrences; seed 20261231; sample 100). Same corpus as P1c; labels adjudicated 2026-12-31 from the review sheet precision_review_p1d_full.md (+-3 lines context).",
+ "verdicts": {
+  "S001": [
+   "TP",
+   "HTTP Digest default algorithm \"MD5\" (RFC 2069) selected in DigestAuthentication"
+  ],
+  "S002": [
+   "TP",
+   "ProviderList SHA2RSA_GROUP algorithm-name registry \"SHA256withRSA\"..."
+  ],
+  "S003": [
+   "TP",
+   "badkeys check registry entry \"type\": \"rsa\" - RSA key check dispatch"
+  ],
+  "S004": [
+   "TP",
+   "KnownOIDs enum MD5(\"1.2.840.113549.2.5\") OID registry"
+  ],
+  "S005": [
+   "TP",
+   "java.security.Signature ServiceId(\"Cipher\", \"RSA/ECB\") algorithm registration"
+  ],
+  "S006": [
+   "TP",
+   "\"SHA256withECDSA\" signature algorithm passed to certificate builder"
+  ],
+  "S007": [
+   "TP",
+   "asn1crypto keys.py OID map entry '1.2.840.113549.1.1.10': 'rsassa_pss' (RSA-PSS)"
+  ],
+  "S008": [
+   "TP",
+   "TLS MAC algorithm selection \"SslMacMD5\" : \"HmacMD5\""
+  ],
+  "S009": [
+   "TP",
+   "PBEKeyFactory validTypes registration \"PBEWithSHA1AndRC2_40\""
+  ],
+  "S010": [
+   "TP",
+   "addEcCurve(curves, \"secp521r1\") EC curve registration for certificate validation"
+  ],
+  "S011": [
+   "TP",
+   "KeyPairGenerator.getInstance(\"EC\") EC key pair generation"
+  ],
+  "S012": [
+   "TP",
+   "DKIM key type default \"rsa\" (dkim[\"k\"] = \"rsa\")"
+  ],
+  "S013": [
+   "TP",
+   "constant RSA_CIPHER = \"RSA/ECB/PKCS1Padding\" RSA transformation name"
+  ],
+  "S014": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256 registration"
+  ],
+  "S015": [
+   "TP",
+   "asn1crypto algos.py name map 'sha1_ecdsa_plain': 'sha1' (SHA-1)"
+  ],
+  "S016": [
+   "TP",
+   "asn1crypto algos.py OID map 'sha3_224_ecdsa' -> ECDSA-with-SHA3 OID"
+  ],
+  "S017": [
+   "TP",
+   "asn1crypto keys.py algorithm-name to parameter-class map 'rsassa_pss'"
+  ],
+  "S018": [
+   "TP",
+   "SunJCE provider registration PBEKeyFactory$PBEWithSHA1AndRC2_128"
+  ],
+  "S019": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384"
+  ],
+  "S020": [
+   "TP",
+   "asn1crypto algos.py name map 'sha384_ecdsa_plain': 'sha384' (ECDSA)"
+  ],
+  "S021": [
+   "TP",
+   "milo CertificateUtil thumbprint via sha1(certificate.getEncoded())"
+  ],
+  "S022": [
+   "TP",
+   "asn1crypto algos.py name map 'md5_rsa': 'rsassa_pkcs1v15'"
+  ],
+  "S023": [
+   "TP",
+   "jwcrypto JWA _RsaOaep algorithm name = 'RSA-OAEP'"
+  ],
+  "S024": [
+   "TP",
+   "milo auth-axis switch case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384"
+  ],
+  "S025": [
+   "TP",
+   "asn1crypto algos.py OID map '0.4.0.127.0.7.1.1.4.1.2': 'sha224_ecdsa_plain'"
+  ],
+  "S026": [
+   "TP",
+   "AlgorithmParameters.getInstance(\"EC\") EC parameter API"
+  ],
+  "S027": [
+   "TP",
+   "jwcrypto curve map 'secp521r1': 'P-521'"
+  ],
+  "S028": [
+   "TP",
+   "asn1crypto algos.py name map 'sha256_ecdsa': 'ecdsa'"
+  ],
+  "S029": [
+   "TP",
+   "badkeys check registry entry \"type\": \"rsa\""
+  ],
+  "S030": [
+   "TP",
+   "SignatureScheme enum ECDSA_SECP384R1_SHA384 / \"SHA384withECDSA\""
+  ],
+  "S031": [
+   "TP",
+   "new PBEWithMD5AndTripleDESCipher() MD5-based PBE cipher implementation"
+  ],
+  "S032": [
+   "TP",
+   "PBKDF2Core.HmacSHA1 inner class constructor super(\"HmacSHA1\")"
+  ],
+  "S033": [
+   "TP",
+   "Signature.getInstance(JsseJce.SIGNATURE_ECDSA) = SHA1withECDSA constant"
+  ],
+  "S034": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDH_ECDSA_WITH_ARIA_256_GCM_SHA384"
+  ],
+  "S035": [
+   "TP",
+   "Signature.getInstance(JsseJce.SIGNATURE_RAWRSA) in case \"RSA\""
+  ],
+  "S036": [
+   "TP",
+   "SSH key-type list [\"rsa\", \"dss\", \"ecdsa\", \"ed25519\"] key type selection"
+  ],
+  "S037": [
+   "TP",
+   "asn1crypto algos.py PKCS#12 key-length map 'pkcs12_sha1_rc2_40' (SHA-1)"
+  ],
+  "S038": [
+   "TP",
+   "RSAPadding OAEP MGF1 default digest name mdName = \"SHA-1\""
+  ],
+  "S039": [
+   "TP",
+   "PBEWithSHA1AndRC2_40 constructor super(\"PBEWithSHA1AndRC2_40\")"
+  ],
+  "S040": [
+   "TP",
+   "md5Hex helper method definition delegating to DigestUtil.md5Hex (MD5 digest helper)"
+  ],
+  "S041": [
+   "TP",
+   "\"SHA384withECDSA\" signature algorithm passed to certificate builder"
+  ],
+  "S042": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384"
+  ],
+  "S043": [
+   "TP",
+   "sun.security.provider.MD5 constructor super(\"MD5\", 16, 64) MD5 implementation"
+  ],
+  "S044": [
+   "TP",
+   "SunEntries provider registration addWithAlias(\"Signature\", \"SHA1withDSA\")"
+  ],
+  "S045": [
+   "TP",
+   "asn1crypto keys.py algorithm branch self.algorithm == 'rsa'"
+  ],
+  "S046": [
+   "TP",
+   "asn1crypto algos.py name list 'aes256_cbc' AES-CBC name map"
+  ],
+  "S047": [
+   "FP",
+   "getContentMD5() is an OSS object metadata getter (Content-MD5 of the stored object, like a header value); the line sets hash metadata and performs no MD5 operation - md5-helper-name regex false match"
+  ],
+  "S048": [
+   "TP",
+   "switch case \"RSA\" key algorithm dispatch in CertificateMessage"
+  ],
+  "S049": [
+   "TP",
+   "KU_SERVER_ENCRYPTION key-exchange algorithm list List.of(\"RSA\")"
+  ],
+  "S050": [
+   "TP",
+   "small-curve check curve in {..., \"secp256k1\", ...} curve name selection"
+  ],
+  "S051": [
+   "TP",
+   "milo SecurityAlgorithm RsaSha1(xmldsig URI, \"SHA1withRSA\") algorithm registry"
+  ],
+  "S052": [
+   "TP",
+   "CipherForKeyProtector \"PBEWithMD5AndTripleDES\" transformation name"
+  ],
+  "S053": [
+   "TP",
+   "SunJCE provider registration AESCipher$AES128_CBC_NoPadding (AES-CBC impl)"
+  ],
+  "S054": [
+   "TP",
+   "algoName.equals(\"RSASSA-PSS\") RSA signature algorithm branch"
+  ],
+  "S055": [
+   "TP",
+   "SunJCE provider registration PBES2Core$HmacSHA1AndAES_128"
+  ],
+  "S056": [
+   "TP",
+   "blade-tool DigestUtil encrypt(): sha1(md5Hex(data)) SHA-1/MD5 helper call"
+  ],
+  "S057": [
+   "TP",
+   "besu SECP256R1 class constructor (super(CURVE_NAME, SecP256R1Curve.q)) - P-256 curve implementation"
+  ],
+  "S058": [
+   "TP",
+   "KnownOIDs enum SHA_1(\"1.3.14.3.2.26\", \"SHA-1\", \"SHA\", \"SHA1\") OID registry"
+  ],
+  "S059": [
+   "TP",
+   "Signature.getInstance(\"SHA256withRSA\", ...) RSA signature"
+  ],
+  "S060": [
+   "TP",
+   "asn1crypto algos.py name map 'sha512_ecdsa': 'sha512' (ECDSA)"
+  ],
+  "S061": [
+   "TP",
+   "jwcrypto JWKEllipticCurveRegistry {'P-256': ...} curve name registry"
+  ],
+  "S062": [
+   "TP",
+   "SignatureUtil key algorithm branch kAlg.equals(\"RSA\")"
+  ],
+  "S063": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256"
+  ],
+  "S064": [
+   "TP",
+   "besu NativeRequirement \"secp256k1\" alias name for the native EC library"
+  ],
+  "S065": [
+   "TP",
+   "TLS CipherSuite enum TLS_PSK_WITH_AES_256_CBC_SHA"
+  ],
+  "S066": [
+   "TP",
+   "CipherCore modeUpperCase.equals(\"CBC\") cipher mode selection"
+  ],
+  "S067": [
+   "TP",
+   "asn1crypto algos.py PKCS#12 key-length map 'pbes1_sha1_rc2' (SHA-1)"
+  ],
+  "S068": [
+   "TP",
+   "DSA.SHA1withDSA constructor MessageDigest.getInstance(\"SHA-1\")"
+  ],
+  "S069": [
+   "TP",
+   "MessageDigest.getInstance(mdName) where mdName = \"SHA-1\" in the same OAEP MGF1 branch (constant propagation)"
+  ],
+  "S070": [
+   "TP",
+   "asn1crypto algos.py PKCS#12 key-length map 'pkcs12_sha1_rc2_40' (SHA-1)"
+  ],
+  "S071": [
+   "TP",
+   "ProviderList algorithm alias branch algorithm.compareToIgnoreCase(\"SHA-1\") == 0"
+  ],
+  "S072": [
+   "TP",
+   "mpyc demo SecEllipticCurve('secp256k1', 'projective') curve selection"
+  ],
+  "S073": [
+   "TP",
+   "asn1crypto algos.py name map 'sha224_ecdsa': 'sha224' (ECDSA)"
+  ],
+  "S074": [
+   "TP",
+   "ProviderList SHA2RSA_GROUP registry \"SHA224withRSA\"..."
+  ],
+  "S075": [
+   "TP",
+   "milo SecurityAlgorithm Aes128(xmlenc#aes128-cbc, \"AES/CBC/NoPadding\") algorithm registry"
+  ],
+  "S076": [
+   "TP",
+   "asn1crypto algos.py OID map 'sha1_ecdsa': '1.2.840.10045.4.1'"
+  ],
+  "S077": [
+   "TP",
+   "asn1crypto keys.py algorithm branch self.algorithm == 'rsa'"
+  ],
+  "S078": [
+   "TP",
+   "MessageDigest.getInstance(\"SHA\") - JDK alias of SHA-1"
+  ],
+  "S079": [
+   "TP",
+   "keyAlgorithm.equals(\"RSASSA-PSS\") RSA-PSS key algorithm branch"
+  ],
+  "S080": [
+   "TP",
+   "teku KeyKt.generateKeyPair(KeyType.SECP256K1) EC key generation"
+  ],
+  "S081": [
+   "TP",
+   "OAEPParameters default mgfSpec = MGF1ParameterSpec.SHA1 (SHA-1 default)"
+  ],
+  "S082": [
+   "TP",
+   "badkeys jwk.py r[\"type\"] = \"rsa\" key-type classification"
+  ],
+  "S083": [
+   "TP",
+   "milo signatureSize switch case ECDSA_NIST_P256_SHA256 ... ECDSA P-256/P-384"
+  ],
+  "S084": [
+   "TP",
+   "TLS CipherSuite enum TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA"
+  ],
+  "S085": [
+   "TP",
+   "KnownOIDs enum HmacSHA1(\"1.2.840.113549.2.7\") OID registry"
+  ],
+  "S086": [
+   "TP",
+   "asn1crypto algos.py OID map 'pkcs12_sha1_tripledes_3key' (SHA-1)"
+  ],
+  "S087": [
+   "TP",
+   "SecurityProviderConstants store(\"PBEWithMD5AndDES\", ...) algorithm registration"
+  ],
+  "S088": [
+   "TP",
+   "asn1crypto algos.py OID map '1.2.840.113549.1.1.12': 'sha384_rsa' (RSA)"
+  ],
+  "S089": [
+   "FP",
+   "mode check \"CBC\" inside PBEWithMD5AndDESCipher (DES-based PBE), not AES-CBC - R12 wrong-algorithm match"
+  ],
+  "S090": [
+   "TP",
+   "defaultPeerSupportedSignAlgs list SignatureScheme.ECDSA_SHA1"
+  ],
+  "S091": [
+   "TP",
+   "milo SessionManager thumbprint ByteString.of(sha1(...))"
+  ],
+  "S092": [
+   "TP",
+   "OAEPParameterSpec.DEFAULT \"SHA-1\", MGF1, MGF1ParameterSpec.SHA1 default parameter"
+  ],
+  "S093": [
+   "TP",
+   "AlgorithmParameters.getInstance(\"EC\", BouncyCastleProvider) EC parameter API"
+  ],
+  "S094": [
+   "TP",
+   "besu AbstractSECP256 verify(): new ECDSASigner() ECDSA implementation usage"
+  ],
+  "S095": [
+   "TP",
+   "SunJCE provider registration psA(\"Cipher\", \"PBEWithSHA1AndRC2_40\", ...)"
+  ],
+  "S096": [
+   "TP",
+   "SunJSSE provider registration ps(\"Signature\", \"MD5andSHA1withRSA\", ...)"
+  ],
+  "S097": [
+   "TP",
+   "SecurityProviderConstants SHA-1 alias list \"SHA1/DSA\", \"SHAwithDSA\", \"DSAWithSHA1\""
+  ],
+  "S098": [
+   "TP",
+   "badkeys check registry entry \"type\": \"rsa\""
+  ],
+  "S099": [
+   "TP",
+   "PBES2Core kdf = new PBKDF2Core.HmacSHA1() SHA-1 KDF"
+  ],
+  "S100": [
+   "TP",
+   "asn1crypto algos.py name map 'sha512_rsa': 'sha512' (RSA)"
+  ]
+ }
+}

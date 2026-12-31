@@ -1,0 +1,302 @@
+[
+ {
+  "repo": "Nour833/StegoForge",
+  "group": "python",
+  "commit_sha": "dc070ce1a582c49b6931f2bdd7060a8de9bf8b8b",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 5,
+  "files_scanned": 5,
+  "test_path_excluded_files": [],
+  "components_total": 0,
+  "occurrences_total": 0,
+  "by_rule": {},
+  "copied_bytes": 67840,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.094
+ },
+ {
+  "repo": "hdwallet-io/python-hdwallet",
+  "group": "python",
+  "commit_sha": "e922c6ec0bab4170bdd4b726cf48c3ce0f2d4b62",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 2,
+  "files_scanned": 2,
+  "test_path_excluded_files": [],
+  "components_total": 2,
+  "occurrences_total": 2,
+  "by_rule": {
+   "QMIG-R09": 1,
+   "QMIG-R10": 1
+  },
+  "copied_bytes": 7689,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.01
+ },
+ {
+  "repo": "badkeys/badkeys",
+  "group": "python",
+  "commit_sha": "268ec5251e273297a7f873a69ffb33dc21c777e2",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 5,
+  "files_scanned": 5,
+  "test_path_excluded_files": [],
+  "components_total": 5,
+  "occurrences_total": 19,
+  "by_rule": {
+   "QMIG-R02": 1,
+   "QMIG-R08": 17,
+   "QMIG-R09": 1
+  },
+  "copied_bytes": 22146,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.038
+ },
+ {
+  "repo": "latchset/jwcrypto",
+  "group": "python",
+  "commit_sha": "8fa9e88b82eb65a0a30a36cb794c7332b676fcc2",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 4,
+  "files_scanned": 3,
+  "test_path_excluded_files": [
+   "jwcrypto/tests.py"
+  ],
+  "components_total": 10,
+  "occurrences_total": 49,
+  "by_rule": {
+   "QMIG-R02": 6,
+   "QMIG-R03": 2,
+   "QMIG-R04": 2,
+   "QMIG-R08": 17,
+   "QMIG-R09": 20,
+   "QMIG-R10": 2
+  },
+  "copied_bytes": 293379,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.177
+ },
+ {
+  "repo": "mhostetter/galois",
+  "group": "python",
+  "commit_sha": "2bea0b06752168fcb11dad9b0ee15a25948a4a2d",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 1,
+  "files_scanned": 1,
+  "test_path_excluded_files": [],
+  "components_total": 0,
+  "occurrences_total": 0,
+  "by_rule": {},
+  "copied_bytes": 3047,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.004
+ },
+ {
+  "repo": "lschoe/mpyc",
+  "group": "python",
+  "commit_sha": "926406f6de9753692047999e0bf57d803ea7fbde",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 2,
+  "files_scanned": 2,
+  "test_path_excluded_files": [],
+  "components_total": 2,
+  "occurrences_total": 2,
+  "by_rule": {
+   "QMIG-R01": 1,
+   "QMIG-R08": 1
+  },
+  "copied_bytes": 8923,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.012
+ },
+ {
+  "repo": "wbond/asn1crypto",
+  "group": "python",
+  "commit_sha": "a767d2daa8ef4549d497b67a0304561c2eb4b858",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 4,
+  "files_scanned": 4,
+  "test_path_excluded_files": [],
+  "components_total": 11,
+  "occurrences_total": 228,
+  "by_rule": {
+   "QMIG-R02": 1,
+   "QMIG-R04": 74,
+   "QMIG-R05": 2,
+   "QMIG-R08": 61,
+   "QMIG-R09": 3,
+   "QMIG-R10": 75,
+   "QMIG-R12": 12
+  },
+  "copied_bytes": 118352,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.174
+ },
+ {
+  "repo": "besu-eth/besu",
+  "group": "java",
+  "commit_sha": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 11,
+  "files_scanned": 8,
+  "test_path_excluded_files": [
+   "ethereum/api/src/test-support/java/org/hyperledger/besu/ethereum/api/tls/SelfSignedP12Certificate.java",
+   "testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifyFuzzTarget.java",
+   "testfuzz/src/main/java/org/hyperledger/besu/testfuzz/javafuzz/Corpus.java"
+  ],
+  "components_total": 5,
+  "occurrences_total": 15,
+  "by_rule": {
+   "QMIG-R02": 6,
+   "QMIG-R09": 9
+  },
+  "copied_bytes": 621581,
+  "copy_seconds": 0.001,
+  "scan_seconds": 0.725
+ },
+ {
+  "repo": "chillzhuang/blade-tool",
+  "group": "java",
+  "commit_sha": "b2334bc7d5e6ce9334d088746d0123cec65107b6",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 2,
+  "files_scanned": 2,
+  "test_path_excluded_files": [],
+  "components_total": 2,
+  "occurrences_total": 17,
+  "by_rule": {
+   "QMIG-R04": 4,
+   "QMIG-R05": 13
+  },
+  "copied_bytes": 17298,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.022
+ },
+ {
+  "repo": "qi4L/JYso",
+  "group": "java",
+  "commit_sha": "d6b60a2cb99f5d265f25ab31e9bd76d9165bf397",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 1,
+  "files_scanned": 1,
+  "test_path_excluded_files": [],
+  "components_total": 1,
+  "occurrences_total": 2,
+  "by_rule": {
+   "QMIG-R12": 2
+  },
+  "copied_bytes": 1644,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.002
+ },
+ {
+  "repo": "eclipse-milo/milo",
+  "group": "java",
+  "commit_sha": "fb9ef07fe492fb14c00d4bf7385af01d21cd4125",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 15,
+  "files_scanned": 15,
+  "test_path_excluded_files": [],
+  "components_total": 18,
+  "occurrences_total": 67,
+  "by_rule": {
+   "QMIG-R02": 4,
+   "QMIG-R04": 6,
+   "QMIG-R08": 13,
+   "QMIG-R09": 9,
+   "QMIG-R10": 35
+  },
+  "copied_bytes": 206209,
+  "copy_seconds": 0.001,
+  "scan_seconds": 0.232
+ },
+ {
+  "repo": "scholay-xsime/xsime",
+  "group": "java",
+  "commit_sha": "60b7eee97161245b6eae4855dc5b49ab5352f258",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 2,
+  "files_scanned": 1,
+  "test_path_excluded_files": [
+   "platforms/android/app/src/androidTest/java/org/scholay/rimes/android/UpgradeDataContract.java"
+  ],
+  "components_total": 0,
+  "occurrences_total": 0,
+  "by_rule": {},
+  "copied_bytes": 13982,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.009
+ },
+ {
+  "repo": "mateaix/mateclaw",
+  "group": "java",
+  "commit_sha": "e745cb189049c548d651353b7be6590a83fb4216",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 9,
+  "files_scanned": 9,
+  "test_path_excluded_files": [],
+  "components_total": 1,
+  "occurrences_total": 1,
+  "by_rule": {
+   "QMIG-R08": 1
+  },
+  "copied_bytes": 151948,
+  "copy_seconds": 0.001,
+  "scan_seconds": 0.155
+ },
+ {
+  "repo": "apache/accumulo",
+  "group": "java",
+  "commit_sha": "938a460d3a1aab66b2768de742b787e30bcc7511",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 1,
+  "files_scanned": 1,
+  "test_path_excluded_files": [],
+  "components_total": 0,
+  "occurrences_total": 0,
+  "by_rule": {},
+  "copied_bytes": 28837,
+  "copy_seconds": 0.0,
+  "scan_seconds": 0.029
+ },
+ {
+  "repo": "mirkosertic/Bytecoder",
+  "group": "java",
+  "commit_sha": "226cc46863467c8a032d566daae55a2c44f5c43d",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 65,
+  "files_scanned": 65,
+  "test_path_excluded_files": [],
+  "components_total": 73,
+  "occurrences_total": 431,
+  "by_rule": {
+   "QMIG-R02": 6,
+   "QMIG-R04": 113,
+   "QMIG-R05": 37,
+   "QMIG-R08": 103,
+   "QMIG-R09": 20,
+   "QMIG-R10": 65,
+   "QMIG-R12": 87
+  },
+  "copied_bytes": 1215360,
+  "copy_seconds": 0.005,
+  "scan_seconds": 1.393
+ },
+ {
+  "repo": "Consensys-Incorporated/teku",
+  "group": "java",
+  "commit_sha": "92c457ef9cc8d7b69fe86fa72267c4504f981769",
+  "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "files_staged": 4,
+  "files_scanned": 4,
+  "test_path_excluded_files": [],
+  "components_total": 6,
+  "occurrences_total": 7,
+  "by_rule": {
+   "QMIG-R09": 4,
+   "QMIG-R10": 3
+  },
+  "copied_bytes": 29106,
+  "copy_seconds": 0.001,
+  "scan_seconds": 0.033
+ }
+]

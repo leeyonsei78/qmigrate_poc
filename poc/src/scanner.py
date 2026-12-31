@@ -9,6 +9,7 @@ accuracy against ``fixtures/ground_truth.json``.
 """
 from __future__ import annotations
 
+import bisect
 import datetime as dt
 import io
 import json
@@ -44,14 +45,27 @@ class Rule:
     recommended_replacement: str
     code_patterns: tuple[str, ...] = ()
     token_patterns: tuple[str, ...] = ()
+    # E4-P1d: patterns matched against an ENTIRE string literal (quotes included) rather than a
+    # line, so a quoted word inside a longer message (e.g. an error text naming "rsa") cannot fire.
+    literal_patterns: tuple[str, ...] = ()
 
     def matches_code(self, line: str) -> bool:
         return any(re.search(p, line) for p in self.code_patterns)
 
-    def matches_code_extended(self, line_keep_strings: str, line_no_strings: str) -> bool:
-        """Extended mode: patterns containing quote characters match string-literal text (comments
-        and docstrings already masked); all other patterns match the variant whose string
-        literal contents are blanked, so they cannot fire on words inside messages."""
+    def matches_code_extended(
+        self, line_keep_strings: str, line_no_strings: str, literals: tuple[str, ...] | list[str] = ()
+    ) -> bool:
+        """Extended mode: ``literal_patterns`` are matched against whole string literals found on
+        the line (file-name / path-shaped literals are skipped), patterns containing quote
+        characters match the line with comments/docstrings masked, and all other patterns match
+        the variant whose string-literal contents are blanked, so they cannot fire on words
+        inside messages."""
+        for p in self.literal_patterns:
+            for lit in literals:
+                if _looks_like_file_reference(lit):
+                    continue
+                if re.fullmatch(p, lit):
+                    return True
         for p in self.code_patterns:
             target = line_keep_strings if ('"' in p or "'" in p) else line_no_strings
             if re.search(p, target):
@@ -272,15 +286,79 @@ def _ext(rule_id: str, **changes: Any) -> Rule:
     return replace(RULES_BY_ID[rule_id], **changes)
 
 
+# ---------------------------------------------------------------------------
+# E4-P1d refinement (third extended rule set, still opt-in)
+# ---------------------------------------------------------------------------
+# Every change below is grounded in the E4-P1c validation error analysis
+# (exp/public_eval_20261231/p1d_rules/error_analysis_p1c.json):
+#   precision (FP -> removed)
+#     * quoted-token patterns now match an ENTIRE string literal
+#       (``literal_patterns``) instead of any quoted substring of a line, so a
+#       quoted word inside an error message cannot fire (P1c FP S003);
+#     * literals that look like file names / paths (known extension, backslash)
+#       are skipped, so test-vector file names such as
+#       "wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json" cannot fire
+#       (P1c FP: 28 sampled, 409 occurrences in total);
+#     * test code paths/dirs are skipped in extended mode
+#       (jwcrypto/tests.py, besu src/test-support, testFixtures, testfuzz ...):
+#       P1c FP 6 sampled (test code), 95 occurrences in total.
+#   recall (FN -> recovered)
+#     * R10: bare ECDSA enum constants, ECDSA_* constants, quoted "ECDSA" /
+#       "<digest>_ecdsa" / "ecdsa_sign" / "WITHPLAIN-ECDSA" tokens, and
+#       getInstance(...ECDSA...) constant-indirected calls cross-class (R050,
+#       R063); R02: static call on the SECP256R1 class (SECP256R1.isNativeAvailable());
+#     * R04: HmacSHA1 identifier, bare sha1(...) helper call, the JDK "SHA"
+#       alias of SHA-1, and the id-sha1 OID 1.3.14.3.2.26;
+#     * R05: md5-named helper calls (md5Hex(...));
+#     * R08: RSA_PKCS1_* constants (RSA_PKCS1_SHA1) and the rsaEncryption OID
+#       1.2.840.113549.1.1.1.
+
+_FILE_EXTENSIONS = frozenset(
+    """
+    json pem der crt cer p12 pfx jks keystore txt xml html htm yml yaml properties ini cfg conf toml
+    java kt kts groovy gradle scala py pyc pyi js mjs cjs ts tsx jsx md rst csv tsv sql sig key pub
+    class jar war ear zip gz tgz tar bz2 xz bin dat so dll dylib exe cs go rs c h cc cpp hpp rb php
+    sh bash bat ps1 cmd lock log bak tmp out patch diff jsonl ndjson pb proto avro parquet
+    """.split()
+)
+
+
+def _looks_like_file_reference(literal_text: str) -> bool:
+    """True when a quoted literal looks like a file name / path / CLI option, not an algorithm name.
+
+    P1c false positives were Wycheproof test-vector file names such as
+    "wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json" and the CLI option
+    "--Xsecp256k1-native-enabled".  Algorithm names that contain a slash
+    ("RSA/ECB/PKCS1Padding", xmldsig URIs) have no file extension and are kept.
+    """
+    inner = literal_text[1:-1] if len(literal_text) >= 2 else literal_text
+    if not inner:
+        return False
+    if inner.startswith("-"):
+        return True
+    if "\\" in inner:
+        return True
+    last = inner.rsplit("/", 1)[-1]
+    if "." in last:
+        ext = last.rsplit(".", 1)[1].lower()
+        if ext in _FILE_EXTENSIONS:
+            return True
+    return False
+
+
 _EXT_R02 = _ext(
     "QMIG-R02",
     code_patterns=(
         r"\bec\.SECP256R1\b",
         r"\bSECP256R1\s*\(",
         r"(?<![A-Za-z0-9])secp256r1(?![A-Za-z0-9])",
+        r"\bprime256v1\b",
+        # E4-P1d: static call on the SECP256R1 class (besu SECP256R1.isNativeAvailable())
+        r"\bSECP256R1\s*\.\s*[A-Za-z_]\w*\s*\(",
+    ),
+    literal_patterns=(
         r'["\'][^"\'\s]{0,60}?secp256r1[^"\'\s]{0,60}?["\']',
         r"[\"'](?:NIST[ _])?P-256[\"']",
-        r"\bprime256v1\b",
     ),
 )
 
@@ -293,8 +371,6 @@ _EXT_R04 = _ext(
         r"\bSHA1\s*\.\s*new\s*\(",
         r"\bSHA1Digest\s*\(",
         r"MessageDigest\.getInstance\s*\(\s*[\"']SHA-?1[\"']",
-        # quoted algorithm-name token; E4-P1c: exclude header/manifest/extension-shaped identifiers
-        r'(?i)["\'](?!(?:\.[A-Za-z0-9]+|midlet|manifest|header|x-ms|content))[^"\'\s]{0,60}?sha-?1(?!prng)[^"\'\s]{0,60}?["\']',
         r"\b(?:idSHA1|id_sha1|id_hmacWithSHA1|id_dsa_with_sha1|dsaWithSHA1|ecdsa_with_SHA1|dsa_with_sha1)\b",
         r"\b(?:SHA1withRSA|HMACSHA1|PBKDF2WITHHMACSHA1)\b",
         r"CryptoHashAlgorithm\.(?:sha1|SHA1)\b",
@@ -303,8 +379,18 @@ _EXT_R04 = _ext(
         # E4-P1c additions
         r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*SHA1\b(?!\s*\()",  # Java enum/constant: DigestMethod.SHA1
         r"(?i)\bPBEWithSHA(?![-_]?\d)[A-Za-z0-9_-]*",  # PKCS#12 PBEWithSHA[And...] (SHA-1, no SHA1 token)
-        r'(?i)["\'][^"\'\s]{0,80}?pbewithsha(?![-_]?\d)[^"\'\s]{0,80}?["\']',
         r"\bchecksumSHA1\s*\(",  # AWS S3 SDK checksum API
+        # E4-P1d additions (P1c FN)
+        r"\bHmacSHA1\b",  # new PBKDF2Core.HmacSHA1()
+        r"MessageDigest\.getInstance\s*\(\s*[\"']SHA[\"']",  # JDK alias "SHA" of SHA-1
+        r"\bsha1\s*\(",  # bare / static-imported sha1(...) helper call (milo DigestUtil.sha1)
+    ),
+    literal_patterns=(
+        # quoted algorithm-name token; E4-P1c: exclude header/manifest/extension-shaped identifiers
+        r'(?i)["\'](?!(?:\.(?:[A-Za-z0-9]{1,8})|midlet|manifest|header|x-ms|content))[^"\'\s]{0,60}?sha-?1(?!prng)[^"\'\s]{0,60}?["\']',
+        r'(?i)["\'][^"\'\s]{0,80}?pbewithsha(?![-_]?\d)[^"\'\s]{0,80}?["\']',
+        # E4-P1d: id-sha1 OID map entry '1.3.14.3.2.26'
+        r"[\"']1\.3\.14\.3\.2\.26[\"']",
     ),
 )
 
@@ -317,8 +403,6 @@ _EXT_R05 = _ext(
         r"\bMD5\s*\.\s*new\s*\(",
         r"\bMD5Digest\s*\(",
         r"MessageDigest\.getInstance\s*\(\s*[\"']MD5[\"']",
-        # E4-P1c: algorithm-shaped quoted tokens only (drops Content-MD5 headers, md5OfBody, ".md5" ...)
-        r'(?i)["\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)["\']',
         r"\b(?:MD5withRSA|HMACMD5|id_md5)\b",
         # E4-P1c: OID/helper member ``X.md5`` on a class (PKCSObjectIdentifiers.md5, DigestUtils.md5); field access ``bs.md5`` is not a usage
         r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*md5\b",
@@ -328,14 +412,18 @@ _EXT_R05 = _ext(
         # E4-P1c additions
         r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*MD5\b(?!\s*\()",  # Java enum/constant: DigestMethod.MD5
         r"(?i)\bPBEWithMD5[A-Za-z0-9_-]*",
+        # E4-P1d: MD5 helper calls such as md5Hex(data) (P1c FN R086)
+        r"(?:[a-z][A-Za-z0-9_]*)?[mM][dD]5[A-Za-z0-9_]*\s*\(",
+    ),
+    literal_patterns=(
+        # E4-P1c: algorithm-shaped quoted tokens only (drops Content-MD5 headers, md5OfBody, ".md5" ...)
+        r'(?i)["\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)["\']',
     ),
 )
 
 _EXT_R08 = _ext(
     "QMIG-R08",
     code_patterns=(
-        # E4-P1c: algorithm-shaped quoted tokens only (drops "OP_EPHEMERAL_RSA", ".RSA", resource keys ...)
-        r'(?i)["\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^"\'\s]*(?:#|/)(?:rsa[-_]sha\d*|sha-?\d+[-_]rsa[a-z0-9_-]*))["\']',
         r"getInstance\s*\(\s*(?:[A-Za-z_][\w.]*\s*\.\s*)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
         r"createCipher\s*\(\s*(?:[A-Za-z_][\w.]*\s*\.\s*)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
         r"\b(?:RSA|rsa)\s*\.\s*(?:construct|generate|generate_private_key|newkeys|import_key|importKey)\s*\(",
@@ -346,6 +434,14 @@ _EXT_R08 = _ext(
         r"\bRSA_[a-z][a-z0-9_]*\s*\(",
         r"\bEVP_PKEY_(?:assign|get1|set1|get0)_RSA\s*\(",
         r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*RSA\b(?!\s*\()",  # KeyPairType.RSA
+        # E4-P1d: RSA_PKCS1_* constants (milo SecurityPolicyProfiles RSA_PKCS1_SHA1; P1c FN R021)
+        r"\bRSA_PKCS1_[A-Z0-9_]+\b",
+    ),
+    literal_patterns=(
+        # E4-P1c: algorithm-shaped quoted tokens only (drops "OP_EPHEMERAL_RSA", ".RSA", resource keys ...)
+        r'(?i)["\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^"\'\s]*(?:#|/)(?:rsa[-_]sha\d*|sha-?\d+[-_]rsa[a-z0-9_-]*))["\']',
+        # E4-P1d: rsaEncryption OID map entry '1.2.840.113549.1.1.1'
+        r"[\"']1\.2\.840\.113549\.1\.1\.1[\"']",
     ),
 )
 
@@ -359,13 +455,15 @@ _EXT_R09 = _ext(
         r"\bec\.SECP(?:384R1|521R1)\b",
         r"\bec\.(?:generate_private_key|derive_private_key)\s*\(",
         r"\bTYPE_EC\b",
-        r"(?<![A-Za-z0-9_])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9_])",
-        r"(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])",
-        r"(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])",
+        r"(?<![A-Za-z0-9_])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9_])(?!\s*\.\s*(?:PublicKey|PrivateKey)\b(?!\s*\.))",
+        r"(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])(?!\s*\.\s*(?:PublicKey|PrivateKey)\b(?!\s*\.))",
+        r"(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])(?!\s*\.\s*(?:PublicKey|PrivateKey)\b(?!\s*\.))",
+        r'^(?=.*(?:ObjectIdentifier|id_ec|getInstance|KeyPair|KeyFactory|Algorithm|Provider|register|addService|addAlgorithm|NamedGroup|secp)).*["\']EC["\']\s*[,)]',
+    ),
+    literal_patterns=(
         r'["\'][^"\'\s]{0,60}?secp(?:384r1|521r1|256k1)[^"\'\s]{0,60}?["\']',
         r"[\"'](?:NIST[ _])?P-(?:384|521)[\"']",
         r"[\"']secp256k1[\"']",
-        r'^(?=.*(?:ObjectIdentifier|id_ec|getInstance|KeyPair|KeyFactory|Algorithm|Provider|register|addService|addAlgorithm|NamedGroup|secp)).*[\"\']EC[\"\']\s*[,)]',
     ),
 )
 
@@ -373,12 +471,20 @@ _EXT_R10 = _ext(
     "QMIG-R10",
     code_patterns=(
         r'Signature\.getInstance\s*\(\s*["\']SHA256withECDSA["\']',
-        r'(?i)["\'][^"\'\s]{0,60}?(?:SHA\d*withECDSA|ECDSAwithSHA\d*)[^"\'\s]{0,60}?["\']',
-        r'(?i)["\'][^"\'\s]{0,80}?ecdsa[-_]sha\d+[^"\'\s]{0,40}?["\']',  # xmldsig URI ecdsa-sha256 / SSH ecdsa-sha2-…
         r"\becdsa_with_[A-Za-z0-9_]+\b",
         r"\bid_ecdsa_with_[A-Za-z0-9_]+\b",
         r"\bec\.ECDSA\s*\(",
         r"\bnew\s+ECDSA\w*\s*\(",
+        # E4-P1d additions (P1c FN: ECDSA enum/name forms, 76 sampled usage sites)
+        r"\bECDSA\b",  # bare enum constant / switch case (teku enum Type { ECDSA }, case ECDSA)
+        r"\bECDSA_[A-Z0-9_]+\b",  # enum constants ECDSA_SIGN, ECDSA_FIXED_ECDH, ECDSA_SHA1 ...
+        r"getInstance\s*\(\s*(?:[A-Za-z_][\w.]*\s*\.\s*)?[A-Za-z0-9_]*ECDSA[A-Za-z0-9_]*\s*[,)]",  # JsseJce.SIGNATURE_ECDSA (constant in another class)
+    ),
+    literal_patterns=(
+        r'(?i)["\'][^"\'\s]{0,60}?(?:SHA\d*withECDSA|ECDSAwithSHA\d*)[^"\'\s]{0,60}?["\']',
+        r'(?i)["\'][^"\'\s]{0,80}?ecdsa[-_]sha\d+[^"\'\s]{0,40}?["\']',  # xmldsig URI ecdsa-sha256 / SSH ecdsa-sha2-…
+        # E4-P1d: whole-literal ECDSA names such as "ECDSA", "ecdsa_sign", "WITHPLAIN-ECDSA", "sha256_ecdsa", "sha256_ecdsa_plain"
+        r'(?i)["\'](?:[a-z0-9_.-]*[-_])?ecdsa(?:[-_][a-z0-9_.-]+)?["\']',
     ),
 )
 
@@ -396,8 +502,6 @@ R12_AES_CBC = Rule(
     reason="CBC without AEAD is padding-oracle prone and deprecated for new designs.",
     recommended_replacement="AES-256-GCM (AEAD)",
     code_patterns=(
-        r'(?i)["\'][^"\'\s]{0,60}?aes[^"\'\s]{0,60}?cbc[^"\'\s]{0,60}?["\']',
-        r'(?i)["\']\s*cbc\s*["\']',
         # E4-P1c: MODE_CBC on a cipher module/class, excluding non-AES ciphers (DES.MODE_CBC is DES-CBC)
         r"(?<![A-Za-z0-9_])(?!(?:DES|DES3|Blowfish|ARC2|ARC4|CAST|IDEA|Camellia|SEED|SM4|ChaCha20|Salsa20|Twofish|RC2)\s*\.)(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*\s*\.\s*MODE_CBC\b",
         # E4-P1c: unquoted enum references (OperationMode.CBC, CipherMode.CBC, CBC.name, return CBC, case CBC)
@@ -405,6 +509,10 @@ R12_AES_CBC = Rule(
         r"\bCBC\s*\.\s*name\b",
         r"\breturn\s+CBC\s*;",
         r"\bcase\s+CBC\b",
+    ),
+    literal_patterns=(
+        r'(?i)["\'][^"\'\s]{0,60}?aes[^"\'\s]{0,60}?cbc[^"\'\s]{0,60}?["\']',
+        r'(?i)["\']\s*cbc\s*["\']',
     ),
 )
 
@@ -432,15 +540,37 @@ def _blank_span(chars: list[str], start: int, end: int) -> None:
             chars[i] = " "
 
 
-def _mask_python_pair(text: str) -> tuple[str, str]:
-    """Return (comments/docstrings masked, string literals kept) and (same, string literals blanked).
+_STRING_TOKEN_PREFIX = re.compile(r"^[rRbBuUfF]*([\"']{1,3})")
+_FALLBACK_LITERAL_RX = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+
+
+def _python_literal_candidate(raw: str) -> str | None:
+    """Normalize a single-line Python string token to a double-quoted literal candidate."""
+    if "\n" in raw or "\r" in raw:
+        return None
+    m = _STRING_TOKEN_PREFIX.match(raw)
+    if not m:
+        return None
+    quote = m.group(1)
+    rest = raw[m.end():]
+    if len(rest) < len(quote) or not rest.endswith(quote):
+        return None
+    return '"' + rest[: -len(quote)] + '"'
+
+
+def _mask_python_pair(text: str) -> tuple[str, str, dict[int, list[str]]]:
+    """Return (comments/docstrings masked, string literals kept), (same, string literals blanked),
+    and the single-line string literal candidates per 1-based line number.
 
     Line/column positions are preserved.  The first variant is used by patterns that look for
     algorithm-name string literals; the second hides string contents so identifier/API patterns
-    do not fire on words inside messages or base64 blobs.
+    do not fire on words inside messages or base64 blobs.  E4-P1d: literal candidates are whole
+    literals (quotes included, normalized to double quotes); a multi-line literal (triple-quoted
+    block) yields no candidate, so words inside it cannot be taken for standalone algorithm names.
     """
     keep = list(text)
     nostr = list(text)
+    literals: dict[int, list[str]] = {}
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
@@ -453,7 +583,11 @@ def _mask_python_pair(text: str) -> tuple[str, str]:
             else:
                 out.append(line)
         fallback = "".join(out)
-        return fallback, fallback
+        for lineno, line in enumerate(fallback.splitlines(), start=1):
+            cands = _FALLBACK_LITERAL_RX.findall(line)
+            if cands:
+                literals[lineno] = ['"' + c[1:-1].replace('"', "") + '"' for c in cands]
+        return fallback, fallback, literals
     lines = text.splitlines(keepends=True)
     offsets = [0]
     for ln in lines:
@@ -494,23 +628,32 @@ def _mask_python_pair(text: str) -> tuple[str, str]:
                 mask(nostr, *tok.start, *tok.end)
             else:
                 mask(nostr, *tok.start, *tok.end)
+                cand = _python_literal_candidate(tok.string)
+                if cand is not None:
+                    literals.setdefault(tok.start[0], []).append(cand)
         elif fstring_middle != -1 and tok.type == fstring_middle:
             mask(nostr, *tok.start, *tok.end)
-    return "".join(keep), "".join(nostr)
+    return "".join(keep), "".join(nostr), literals
 
 
-def _mask_c_like_pair(text: str) -> tuple[str, str]:
-    """Return (comments masked, strings kept) and (comments masked, string/char contents blanked).
+def _mask_c_like_pair(text: str) -> tuple[str, str, dict[int, list[str]]]:
+    """Return (comments masked, strings kept), (comments masked, string/char contents blanked),
+    and the single-line string literal candidates per 1-based line number.
 
     Handles // line comments, /* */ block comments, double/single-quoted literals with escapes
     and triple-double-quote text blocks / raw strings (Java 15+, C#).  Newlines are never removed
-    so line numbers stay aligned.
+    so line numbers stay aligned.  E4-P1d: one candidate per single-line literal (quotes kept);
+    text blocks spanning lines yield no candidate.
     """
     keep = list(text)
     nostr = list(text)
     n = len(text)
     i = 0
     state = "code"
+    spans: list[tuple[int, int]] = []
+    str_start = 0
+    char_start = 0
+    tb_start = 0
 
     def blank(chars: list[str], idx: int) -> None:
         if chars[idx] != "\n":
@@ -538,15 +681,18 @@ def _mask_c_like_pair(text: str) -> tuple[str, str]:
                 continue
             if c == '"':
                 if text[i:i + 3] == '"""':
+                    tb_start = i
                     for k in range(3):
                         blank(nostr, i + k)
                     state = "text_block"
                     i += 3
                     continue
+                str_start = i
                 state = "string"
                 i += 1
                 continue
             if c == "'":
+                char_start = i
                 state = "char"
                 i += 1
                 continue
@@ -581,7 +727,12 @@ def _mask_c_like_pair(text: str) -> tuple[str, str]:
                     blank(nostr, i + 1)
                 i += 2
                 continue
-            if c == '"' or c == "\n":
+            if c == '"':
+                spans.append((str_start, i + 1))
+                state = "code"
+                i += 1
+                continue
+            if c == "\n":
                 state = "code"
                 i += 1
                 continue
@@ -595,7 +746,12 @@ def _mask_c_like_pair(text: str) -> tuple[str, str]:
                     blank(nostr, i + 1)
                 i += 2
                 continue
-            if c == "'" or c == "\n":
+            if c == "'":
+                spans.append((char_start, i + 1))
+                state = "code"
+                i += 1
+                continue
+            if c == "\n":
                 state = "code"
                 i += 1
                 continue
@@ -606,21 +762,35 @@ def _mask_c_like_pair(text: str) -> tuple[str, str]:
         if text[i:i + 3] == '"""':
             for k in range(3):
                 blank(nostr, i + k)
+            spans.append((tb_start, i + 3))
             state = "code"
             i += 3
             continue
         blank(nostr, i)
         i += 1
-    return "".join(keep), "".join(nostr)
+
+    literals: dict[int, list[str]] = {}
+    nl = [m.start() for m in re.finditer("\n", text)]
+    for s, e in spans:
+        span = text[s:e]
+        if "\n" in span:
+            continue
+        if span.startswith('"""') and span.endswith('"""') and len(span) >= 6:
+            cand = '"' + span[3:-3] + '"'
+        else:
+            cand = span
+        lineno = bisect.bisect_left(nl, s) + 1
+        literals.setdefault(lineno, []).append(cand)
+    return "".join(keep), "".join(nostr), literals
 
 
-def _mask_code_comments(rel: str, text: str) -> tuple[str, str]:
+def _mask_code_comments(rel: str, text: str) -> tuple[str, str, dict[int, list[str]]]:
     lower = rel.lower()
     if lower.endswith(".py"):
         return _mask_python_pair(text)
     if lower.endswith((".java", ".cs")):
         return _mask_c_like_pair(text)
-    return text, text
+    return text, text, {}
 
 
 def _python_import_lines(text: str) -> set[int]:
@@ -801,7 +971,8 @@ def _java_constant_hits(keep_lines: list[str], nostr_lines: list[str], rules: li
     env = _resolve_java_constants(keep_lines)
     if not env:
         return {}
-    quote_pats = [(r.rule_id, [p for p in r.code_patterns if ('"' in p or "'" in p)]) for r in rules]
+    # E4-P1d: the resolved value is a whole literal, matched with the rule's literal_patterns
+    quote_pats = [(r.rule_id, r.literal_patterns) for r in rules if r.literal_patterns]
     hits: dict[int, set[str]] = {}
     for idx, line in enumerate(nostr_lines, start=1):
         for m in _INDIRECT_ARG.finditer(line):
@@ -811,8 +982,10 @@ def _java_constant_hits(keep_lines: list[str], nostr_lines: list[str], rules: li
             if not val:
                 continue
             syn = '"' + val + '"'
+            if _looks_like_file_reference(syn):
+                continue
             for rid, pats in quote_pats:
-                if any(re.search(p, syn) for p in pats):
+                if any(re.fullmatch(p, syn) for p in pats):
                     hits.setdefault(idx, set()).add(rid)
     return hits
 
@@ -865,22 +1038,25 @@ def _line_scan(
     nostr_lines: list[str] = orig_lines
     extra_hits: dict[int, set[str]] = {}
     import_lines: set[int] = set()
+    literals_by_line: dict[int, list[str]] = {}
     if mask_comments and source_type == "code":
-        keep_text, nostr_text = _mask_code_comments(rel, text)
+        keep_text, nostr_text, literal_map = _mask_code_comments(rel, text)
         keep_split = keep_text.splitlines()
         nostr_split = nostr_text.splitlines()
         if len(keep_split) == len(orig_lines) and len(nostr_split) == len(orig_lines):
             keep_lines, nostr_lines = keep_split, nostr_split
+            literals_by_line = literal_map
             extra_hits, import_lines = _code_context_hits(rel, text, keep_lines, nostr_lines, rules)
     for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
         stripped = orig_line.strip()
+        line_literals = literals_by_line.get(idx, ())
         for rule in rules:
             if matcher == "code":
                 if import_lines and idx in import_lines:
                     ok = False
                 else:
                     ok = (
-                        rule.matches_code_extended(keep_line, nostr_line)
+                        rule.matches_code_extended(keep_line, nostr_line, line_literals)
                         if mask_comments
                         else rule.matches_code(orig_line)
                     ) or rule.rule_id in extra_hits.get(idx, ())
@@ -990,6 +1166,60 @@ def _source_type_for(rel_path: Path, include_extended_languages: bool = False) -
     return None
 
 
+# E4-P1d: test-code paths skipped in extended mode (P1c FP: jwcrypto/tests.py, besu
+# src/test-support/SelfSignedP12Certificate.java, teku testFixtures, testfuzz ...).
+_NON_TEST_WORDS = frozenset(
+    "latest attest attestation attestations contest protest digest suggest request forest interest harvest honest modest manifest guest nest rest".split()
+)
+
+
+def _is_test_component(comp: str) -> bool:
+    low = comp.lower()
+    if low in _NON_TEST_WORDS:
+        return False
+    if low.startswith("test"):
+        return True
+    if low.endswith("tests"):
+        return True
+    if low.endswith("test") or low.endswith("-test") or low.endswith("_test"):
+        return True
+    return False
+
+
+def _is_test_path(rel_path: Path) -> bool:
+    """True when a fixture-relative path is test code or test fixtures.
+
+    Directory components: names starting with ``test`` (test, tests, testing, testFixtures,
+    test-support, testfuzz, testutil, testcases ...) or ending with ``test``/``tests``
+    (androidTest, referenceTest, integration-test, iteratortest ...).  File names: Python
+    ``test_*.py`` / ``tests*.py`` / ``*_test(s).py`` / ``conftest.py``; Java/C# ``Test*.java`` /
+    ``*Test(s).java`` / ``*IT.java`` / ``*TestCase.java`` / ``*TestUtil(s).java`` /
+    ``*TestFixture(s).java`` / ``*TestHelper(s).java``.
+    """
+    parts = rel_path.parts
+    if not parts:
+        return False
+    dirs = parts[:-1]
+    for i, comp in enumerate(dirs):
+        if comp == "legacy_code":
+            continue
+        # fixture layout: legacy_code/<owner__name application slug>/<repo-relative path>
+        if i > 0 and dirs[i - 1] == "legacy_code" and "__" in comp:
+            continue
+        if _is_test_component(comp):
+            return True
+    name = parts[-1]
+    low = name.lower()
+    if low.endswith(".py"):
+        return bool(re.match(r"^(?:test_.*|tests?\.py|tests?[-_].*|conftest\.py|.*_tests?\.py)$", low))
+    if low.endswith((".java", ".cs")):
+        stem = name[: -5] if low.endswith(".java") else name[:-3]
+        return bool(
+            re.match(r"^(?:Test.*|.*(?:Test|Tests|IT|TestCase|TestUtil|TestUtils|TestFixture|TestFixtures|TestHelper|TestHelpers))$", stem)
+        )
+    return False
+
+
 def scan_fixtures(
     fixtures_dir: str | Path,
     application_name: str = "legacy-insurance-core-fixtures",
@@ -1025,6 +1255,8 @@ def scan_fixtures(
         if any(part in ("keys", "__pycache__") for part in rel_path.parts):
             continue
         if path.name in SKIP_FILES:
+            continue
+        if include_extended_rules and _is_test_path(rel_path):
             continue
         source_type = _source_type_for(rel_path, include_extended_languages)
         if source_type is None:

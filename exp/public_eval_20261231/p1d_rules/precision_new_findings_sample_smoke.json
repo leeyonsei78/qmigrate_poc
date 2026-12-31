@@ -1,0 +1,5004 @@
+{
+ "run_tag": "p1d_new_findings",
+ "seed": 20261231,
+ "population_size": 196,
+ "sample_size": 100,
+ "draw": "random.Random(seed).sample(range(population_size), sample_size); population order = sorted new_items",
+ "records": [
+  {
+   "sample_no": "N001",
+   "population_index": 68,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/JavaKeyStore.java",
+   "line": 820,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "MessageDigest md = MessageDigest.getInstance(\"SHA\");",
+   "context": [
+    {
+     "lineno": 817,
+     "text": "        throws NoSuchAlgorithmException",
+     "is_match": false
+    },
+    {
+     "lineno": 818,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 819,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 820,
+     "text": "        MessageDigest md = MessageDigest.getInstance(\"SHA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 821,
+     "text": "        byte[] passwdBytes = convertToBytes(password);",
+     "is_match": false
+    },
+    {
+     "lineno": 822,
+     "text": "        md.update(passwdBytes);",
+     "is_match": false
+    },
+    {
+     "lineno": 823,
+     "text": "        Arrays.fill(passwdBytes, (byte) 0x00);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N002",
+   "population_index": 69,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+   "line": 75,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_SIGN          ((byte)0x40, \"ecdsa_sign\",",
+   "context": [
+    {
+     "lineno": 72,
+     "text": "        FORTEZZA_DMS        ((byte)0x14, \"fortezza_dms\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "        // RFC 4492 and 8442",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "        ECDSA_SIGN          ((byte)0x40, \"ecdsa_sign\",",
+     "is_match": true
+    },
+    {
+     "lineno": 76,
+     "text": "                                            List.of(\"EC\", \"EdDSA\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "                                            JsseJce.isEcAvailable()),",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "        RSA_FIXED_ECDH      ((byte)0x41, \"rsa_fixed_ecdh\"),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N003",
+   "population_index": 184,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 433,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_512_ecdsa': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 430,
+     "text": "            'sha3_224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 431,
+     "text": "            'sha3_256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 432,
+     "text": "            'sha3_384_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 433,
+     "text": "            'sha3_512_ecdsa': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N004",
+   "population_index": 170,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 378,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_256_ecdsa': 'sha3_256',",
+   "context": [
+    {
+     "lineno": 375,
+     "text": "        'sha3_384_dsa': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 376,
+     "text": "        'sha3_512_dsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 377,
+     "text": "        'sha3_224_ecdsa': 'sha3_224',",
+     "is_match": false
+    },
+    {
+     "lineno": 378,
+     "text": "        'sha3_256_ecdsa': 'sha3_256',",
+     "is_match": true
+    },
+    {
+     "lineno": 379,
+     "text": "        'sha3_384_ecdsa': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 380,
+     "text": "        'sha3_512_ecdsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 381,
+     "text": "        'sha3_224_ecdsa_plain': 'sha3_224',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N005",
+   "population_index": 2,
+   "repo": "Consensys-Incorporated/teku",
+   "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/network/config/PrivateKeySource.java",
+   "line": 28,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "  enum Type {",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    SECP256K1,",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    ECDSA",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "}",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N006",
+   "population_index": 114,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/SSLAlgorithmDecomposer.java",
+   "line": 105,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "components.add(\"ECDH_ECDSA\");",
+   "context": [
+    {
+     "lineno": 102,
+     "text": "            case K_ECDH_ECDSA:",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "                components.add(\"ECDH\");",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "                components.add(\"ECDSA\");",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "                components.add(\"ECDH_ECDSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 106,
+     "text": "                break;",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "            case K_ECDH_RSA:",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "                components.add(\"ECDH\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N007",
+   "population_index": 66,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBES2Parameters.java",
+   "line": 120,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "ObjectIdentifier.of(KnownOIDs.HmacSHA1);",
+   "context": [
+    {
+     "lineno": 117,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "    // the key derivation function (default is HmacSHA1)",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "    private ObjectIdentifier kdfAlgo_OID =",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "            ObjectIdentifier.of(KnownOIDs.HmacSHA1);",
+     "is_match": true
+    },
+    {
+     "lineno": 121,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "    // the encryption function",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "    private ObjectIdentifier cipherAlgo_OID = null;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N008",
+   "population_index": 193,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 443,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'ecdsa': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 440,
+     "text": "            'sha3_256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 441,
+     "text": "            'sha3_384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 442,
+     "text": "            'sha3_512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 443,
+     "text": "            'ecdsa': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 444,
+     "text": "            'ed25519': 'ed25519',",
+     "is_match": false
+    },
+    {
+     "lineno": 445,
+     "text": "            'ed448': 'ed448',",
+     "is_match": false
+    },
+    {
+     "lineno": 446,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N009",
+   "population_index": 15,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 140,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "return DigestUtil.encodeHex(hmacMd5(bytes, key));",
+   "context": [
+    {
+     "lineno": 137,
+     "text": "\t * @return digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "\tpublic static String hmacMd5Hex(final byte[] bytes, String key) {",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "\t\treturn DigestUtil.encodeHex(hmacMd5(bytes, key));",
+     "is_match": true
+    },
+    {
+     "lineno": 141,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "\t/**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N010",
+   "population_index": 148,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 310,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha512_ecdsa': '1.2.840.10045.4.3.4',",
+   "context": [
+    {
+     "lineno": 307,
+     "text": "        'sha384_ecdsa': '1.2.840.10045.4.3.3',",
+     "is_match": false
+    },
+    {
+     "lineno": 308,
+     "text": "        'sha384_rsa': '1.2.840.113549.1.1.12',",
+     "is_match": false
+    },
+    {
+     "lineno": 309,
+     "text": "        'sha512_dsa': '2.16.840.1.101.3.4.3.4',",
+     "is_match": false
+    },
+    {
+     "lineno": 310,
+     "text": "        'sha512_ecdsa': '1.2.840.10045.4.3.4',",
+     "is_match": true
+    },
+    {
+     "lineno": 311,
+     "text": "        'sha512_rsa': '1.2.840.113549.1.1.13',",
+     "is_match": false
+    },
+    {
+     "lineno": 312,
+     "text": "        # Source: NIST CSOR Algorithm Registrations",
+     "is_match": false
+    },
+    {
+     "lineno": 313,
+     "text": "        'sha3_224_dsa': '2.16.840.1.101.3.4.3.5',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N011",
+   "population_index": 78,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 198,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC02D, true, \"TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256\", \"\",",
+   "context": [
+    {
+     "lineno": 195,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 196,
+     "text": "    // AES_128(GCM)",
+     "is_match": false
+    },
+    {
+     "lineno": 197,
+     "text": "    TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256(",
+     "is_match": false
+    },
+    {
+     "lineno": 198,
+     "text": "            0xC02D, true, \"TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 199,
+     "text": "            ProtocolVersion.PROTOCOLS_OF_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 200,
+     "text": "            K_ECDH_ECDSA, B_AES_128_GCM, M_NULL, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 201,
+     "text": "    TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N012",
+   "population_index": 48,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 169,
+   "rules": [
+    "QMIG-R08"
+   ],
+   "snippet": "RSA_PKCS1_SHA256,",
+   "context": [
+    {
+     "lineno": 166,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "            SecurityPolicy.Basic256Sha256,",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "            RSA_PKCS1_SHA256,",
+     "is_match": true
+    },
+    {
+     "lineno": 170,
+     "text": "            List.of(NodeIds.RsaSha256ApplicationCertificateType),",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "            RSA_NONCE,",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "            CBC_HMAC,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N013",
+   "population_index": 33,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 65,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 -> ECDSA_SHA256_URI;",
+   "context": [
+    {
+     "lineno": 62,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "  public static String getSignatureAlgorithmUri(SecurityPolicyProfile profile) throws UaException {",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 -> ECDSA_SHA256_URI;",
+     "is_match": true
+    },
+    {
+     "lineno": 66,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 -> ECDSA_SHA384_URI;",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "      case ED25519 -> ED25519_URI;",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "      case ED448 -> ED448_URI;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N014",
+   "population_index": 31,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 44,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "public static final int ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH = 64;",
+   "context": [
+    {
+     "lineno": 41,
+     "text": "  public static final String ED25519_URI = \"http://www.w3.org/2021/04/xmldsig-more#eddsa-ed25519\";",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "  public static final String ED448_URI = \"http://www.w3.org/2021/04/xmldsig-more#eddsa-ed448\";",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "  public static final int ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH = 64;",
+     "is_match": true
+    },
+    {
+     "lineno": 45,
+     "text": "  public static final int ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH = 96;",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "  public static final int ED25519_SIGNATURE_LENGTH = 64;",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "  public static final int ED448_SIGNATURE_LENGTH = 114;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N015",
+   "population_index": 3,
+   "repo": "besu-eth/besu",
+   "file": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java",
+   "line": 1636,
+   "rules": [
+    "QMIG-R02"
+   ],
+   "snippet": "if (SECP256R1.isNativeAvailable()) {",
+   "context": [
+    {
+     "lineno": 1633,
+     "text": "      logger.info(\"Using the native BoringSSL implementation of p256verify\");",
+     "is_match": false
+    },
+    {
+     "lineno": 1634,
+     "text": "    } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 1635,
+     "text": "      P256VerifyPrecompiledContract.disableNativeBoringSSL();",
+     "is_match": false
+    },
+    {
+     "lineno": 1636,
+     "text": "      if (SECP256R1.isNativeAvailable()) {",
+     "is_match": true
+    },
+    {
+     "lineno": 1637,
+     "text": "        logger.info(\"Using the native secp256r1 signature algorithm implementation of p256verify\");",
+     "is_match": false
+    },
+    {
+     "lineno": 1638,
+     "text": "      } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 1639,
+     "text": "        logger.info(\"Using the Java secp256r1 implementation of p256verify\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N016",
+   "population_index": 189,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 439,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_224_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 439,
+     "text": "            'sha3_224_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 440,
+     "text": "            'sha3_256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 441,
+     "text": "            'sha3_384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 442,
+     "text": "            'sha3_512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N017",
+   "population_index": 92,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 733,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C04A(\"TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256\",      0xc04a),",
+   "context": [
+    {
+     "lineno": 730,
+     "text": "    CS_C047(\"TLS_DH_anon_WITH_ARIA_256_CBC_SHA384\",         0xc047),",
+     "is_match": false
+    },
+    {
+     "lineno": 731,
+     "text": "    CS_C048(\"TLS_ECDHE_ECDSA_WITH_ARIA_128_CBC_SHA256\",     0xc048),",
+     "is_match": false
+    },
+    {
+     "lineno": 732,
+     "text": "    CS_C049(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_CBC_SHA384\",     0xc049),",
+     "is_match": false
+    },
+    {
+     "lineno": 733,
+     "text": "    CS_C04A(\"TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256\",      0xc04a),",
+     "is_match": true
+    },
+    {
+     "lineno": 734,
+     "text": "    CS_C04B(\"TLS_ECDH_ECDSA_WITH_ARIA_256_CBC_SHA384\",      0xc04b),",
+     "is_match": false
+    },
+    {
+     "lineno": 735,
+     "text": "    CS_C04C(\"TLS_ECDHE_RSA_WITH_ARIA_128_CBC_SHA256\",       0xc04c),",
+     "is_match": false
+    },
+    {
+     "lineno": 736,
+     "text": "    CS_C04D(\"TLS_ECDHE_RSA_WITH_ARIA_256_CBC_SHA384\",       0xc04d),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N018",
+   "population_index": 132,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 264,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'2.16.840.1.101.3.4.3.10': 'sha3_256_ecdsa',",
+   "context": [
+    {
+     "lineno": 261,
+     "text": "        '2.16.840.1.101.3.4.3.7': 'sha3_384_dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "        '2.16.840.1.101.3.4.3.8': 'sha3_512_dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "        '2.16.840.1.101.3.4.3.9': 'sha3_224_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "        '2.16.840.1.101.3.4.3.10': 'sha3_256_ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 265,
+     "text": "        '2.16.840.1.101.3.4.3.11': 'sha3_384_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "        '2.16.840.1.101.3.4.3.12': 'sha3_512_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "        '2.16.840.1.101.3.4.3.13': 'sha3_224_rsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N019",
+   "population_index": 129,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 256,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'1.2.840.10045.4.3.3': 'sha384_ecdsa',",
+   "context": [
+    {
+     "lineno": 253,
+     "text": "        '1.2.840.10045.4.1': 'sha1_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 254,
+     "text": "        '1.2.840.10045.4.3.1': 'sha224_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 255,
+     "text": "        '1.2.840.10045.4.3.2': 'sha256_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 256,
+     "text": "        '1.2.840.10045.4.3.3': 'sha384_ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 257,
+     "text": "        '1.2.840.10045.4.3.4': 'sha512_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 258,
+     "text": "        # Source: NIST CSOR Algorithm Registrations",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "        '2.16.840.1.101.3.4.3.5': 'sha3_224_dsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N020",
+   "population_index": 149,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 317,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_224_ecdsa': '2.16.840.1.101.3.4.3.9',",
+   "context": [
+    {
+     "lineno": 314,
+     "text": "        'sha3_256_dsa': '2.16.840.1.101.3.4.3.6',",
+     "is_match": false
+    },
+    {
+     "lineno": 315,
+     "text": "        'sha3_384_dsa': '2.16.840.1.101.3.4.3.7',",
+     "is_match": false
+    },
+    {
+     "lineno": 316,
+     "text": "        'sha3_512_dsa': '2.16.840.1.101.3.4.3.8',",
+     "is_match": false
+    },
+    {
+     "lineno": 317,
+     "text": "        'sha3_224_ecdsa': '2.16.840.1.101.3.4.3.9',",
+     "is_match": true
+    },
+    {
+     "lineno": 318,
+     "text": "        'sha3_256_ecdsa': '2.16.840.1.101.3.4.3.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 319,
+     "text": "        'sha3_384_ecdsa': '2.16.840.1.101.3.4.3.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 320,
+     "text": "        'sha3_512_ecdsa': '2.16.840.1.101.3.4.3.12',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N021",
+   "population_index": 62,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacMD5KeyGenerator.java",
+   "line": 52,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "public HmacMD5KeyGenerator() {",
+   "context": [
+    {
+     "lineno": 49,
+     "text": "    /**",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "     * Empty constructor",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "    public HmacMD5KeyGenerator() {",
+     "is_match": true
+    },
+    {
+     "lineno": 53,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "    /**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N022",
+   "population_index": 81,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 428,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC007, false, \"TLS_ECDHE_ECDSA_WITH_RC4_128_SHA\", \"\",",
+   "context": [
+    {
+     "lineno": 425,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 426,
+     "text": "    // RC4",
+     "is_match": false
+    },
+    {
+     "lineno": 427,
+     "text": "    TLS_ECDHE_ECDSA_WITH_RC4_128_SHA(",
+     "is_match": false
+    },
+    {
+     "lineno": 428,
+     "text": "            0xC007, false, \"TLS_ECDHE_ECDSA_WITH_RC4_128_SHA\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 429,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_TLS12,",
+     "is_match": false
+    },
+    {
+     "lineno": 430,
+     "text": "            K_ECDHE_ECDSA, B_RC4_128, M_SHA, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 431,
+     "text": "    TLS_ECDHE_RSA_WITH_RC4_128_SHA(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N023",
+   "population_index": 133,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 265,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'2.16.840.1.101.3.4.3.11': 'sha3_384_ecdsa',",
+   "context": [
+    {
+     "lineno": 262,
+     "text": "        '2.16.840.1.101.3.4.3.8': 'sha3_512_dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "        '2.16.840.1.101.3.4.3.9': 'sha3_224_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "        '2.16.840.1.101.3.4.3.10': 'sha3_256_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "        '2.16.840.1.101.3.4.3.11': 'sha3_384_ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 266,
+     "text": "        '2.16.840.1.101.3.4.3.12': 'sha3_512_ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "        '2.16.840.1.101.3.4.3.13': 'sha3_224_rsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 268,
+     "text": "        '2.16.840.1.101.3.4.3.14': 'sha3_256_rsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N024",
+   "population_index": 30,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 39,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "public static final String ECDSA_SHA384_URI =",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "  public static final String ECDSA_SHA256_URI =",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "      \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\";",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "  public static final String ECDSA_SHA384_URI =",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "      \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384\";",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "  public static final String ED25519_URI = \"http://www.w3.org/2021/04/xmldsig-more#eddsa-ed25519\";",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "  public static final String ED448_URI = \"http://www.w3.org/2021/04/xmldsig-more#eddsa-ed448\";",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N025",
+   "population_index": 135,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 274,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'1.2.840.10045.4': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 271,
+     "text": "        # For when the digest is specified elsewhere in a Sequence",
+     "is_match": false
+    },
+    {
+     "lineno": 272,
+     "text": "        '1.2.840.113549.1.1.1': 'rsassa_pkcs1v15',",
+     "is_match": false
+    },
+    {
+     "lineno": 273,
+     "text": "        '1.2.840.10040.4.1': 'dsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 274,
+     "text": "        '1.2.840.10045.4': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 275,
+     "text": "        # RFC 8410 -- https://tools.ietf.org/html/rfc8410",
+     "is_match": false
+    },
+    {
+     "lineno": 276,
+     "text": "        '1.3.101.112': 'ed25519',",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "        '1.3.101.113': 'ed448',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N026",
+   "population_index": 36,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 94,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+   "context": [
+    {
+     "lineno": 91,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "          signEcdsaP256Sha256P1363(providerProfile, privateKey, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 95,
+     "text": "          signEcdsaP384Sha384P1363(providerProfile, privateKey, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "      case ED25519 -> signEd25519(providerProfile, privateKey, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "      case ED448 -> signEd448(providerProfile, privateKey, buffers);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N027",
+   "population_index": 14,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 139,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "public static String hmacMd5Hex(final byte[] bytes, String key) {",
+   "context": [
+    {
+     "lineno": 136,
+     "text": "\t * @param key   key",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "\t * @return digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "\tpublic static String hmacMd5Hex(final byte[] bytes, String key) {",
+     "is_match": true
+    },
+    {
+     "lineno": 140,
+     "text": "\t\treturn DigestUtil.encodeHex(hmacMd5(bytes, key));",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N028",
+   "population_index": 126,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 67,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "'1.3.14.3.2.26',           # sha1",
+   "context": [
+    {
+     "lineno": 64,
+     "text": "        '1.2.840.113549.1.1.12',   # sha384_rsa",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "        '1.2.840.113549.1.1.13',   # sha512_rsa",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "        '1.2.840.113549.1.1.14',   # sha224_rsa",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "        '1.3.14.3.2.26',           # sha1",
+     "is_match": true
+    },
+    {
+     "lineno": 68,
+     "text": "        '2.16.840.1.101.3.4.2.4',  # sha224",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "        '2.16.840.1.101.3.4.2.1',  # sha256",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "        '2.16.840.1.101.3.4.2.2',  # sha384",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N029",
+   "population_index": 183,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 432,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_384_ecdsa': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 429,
+     "text": "            'sha512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 430,
+     "text": "            'sha3_224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 431,
+     "text": "            'sha3_256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 432,
+     "text": "            'sha3_384_ecdsa': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 433,
+     "text": "            'sha3_512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N030",
+   "population_index": 38,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 126,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+   "context": [
+    {
+     "lineno": 123,
+     "text": "    switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 125,
+     "text": "          verifyEcdsaP256Sha256P1363(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 127,
+     "text": "          verifyEcdsaP384Sha384P1363(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "      case ED25519 -> verifyEd25519(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 129,
+     "text": "      case ED448 -> verifyEd448(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N031",
+   "population_index": 137,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 281,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'0.4.0.127.0.7.1.1.4.1.3': 'sha256_ecdsa_plain',",
+   "context": [
+    {
+     "lineno": 278,
+     "text": "        # Source: BSI TR-03111 V-2",
+     "is_match": false
+    },
+    {
+     "lineno": 279,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.1': 'sha1_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 280,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.2': 'sha224_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 281,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.3': 'sha256_ecdsa_plain',",
+     "is_match": true
+    },
+    {
+     "lineno": 282,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.4': 'sha384_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 283,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.5': 'sha512_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 284,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.8': 'sha3_224_ecdsa_plain',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N032",
+   "population_index": 191,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 441,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_384_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 439,
+     "text": "            'sha3_224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 440,
+     "text": "            'sha3_256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 441,
+     "text": "            'sha3_384_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 442,
+     "text": "            'sha3_512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 443,
+     "text": "            'ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 444,
+     "text": "            'ed25519': 'ed25519',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N033",
+   "population_index": 105,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 798,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C089(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\",  0xc089),",
+   "context": [
+    {
+     "lineno": 795,
+     "text": "    CS_C086(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\", 0xc086),",
+     "is_match": false
+    },
+    {
+     "lineno": 796,
+     "text": "    CS_C087(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\", 0xc087),",
+     "is_match": false
+    },
+    {
+     "lineno": 797,
+     "text": "    CS_C088(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\",  0xc088),",
+     "is_match": false
+    },
+    {
+     "lineno": 798,
+     "text": "    CS_C089(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\",  0xc089),",
+     "is_match": true
+    },
+    {
+     "lineno": 799,
+     "text": "    CS_C08A(\"TLS_ECDHE_RSA_WITH_CAMELLIA_128_GCM_SHA256\",   0xc08a),",
+     "is_match": false
+    },
+    {
+     "lineno": 800,
+     "text": "    CS_C08B(\"TLS_ECDHE_RSA_WITH_CAMELLIA_256_GCM_SHA384\",   0xc08b),",
+     "is_match": false
+    },
+    {
+     "lineno": 801,
+     "text": "    CS_C08C(\"TLS_ECDH_RSA_WITH_CAMELLIA_128_GCM_SHA256\",    0xc08c),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N034",
+   "population_index": 47,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 143,
+   "rules": [
+    "QMIG-R08"
+   ],
+   "snippet": "RSA_PKCS1_SHA1,",
+   "context": [
+    {
+     "lineno": 140,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "            SecurityPolicy.Basic256,",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "            RSA_PKCS1_SHA1,",
+     "is_match": true
+    },
+    {
+     "lineno": 144,
+     "text": "            List.of(",
+     "is_match": false
+    },
+    {
+     "lineno": 145,
+     "text": "                NodeIds.RsaSha256ApplicationCertificateType,",
+     "is_match": false
+    },
+    {
+     "lineno": 146,
+     "text": "                NodeIds.RsaMinApplicationCertificateType),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N035",
+   "population_index": 54,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 349,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_BRAINPOOL_P256R1_SHA256,",
+   "context": [
+    {
+     "lineno": 346,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 347,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 348,
+     "text": "            SecurityPolicy.ECC_brainpoolP256r1_AesGcm,",
+     "is_match": false
+    },
+    {
+     "lineno": 349,
+     "text": "            ECDSA_BRAINPOOL_P256R1_SHA256,",
+     "is_match": true
+    },
+    {
+     "lineno": 350,
+     "text": "            List.of(NodeIds.EccBrainpoolP256r1ApplicationCertificateType),",
+     "is_match": false
+    },
+    {
+     "lineno": 351,
+     "text": "            ECDH_BRAINPOOL_P256R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 352,
+     "text": "            AES_GCM,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N036",
+   "population_index": 95,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 752,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C05D(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_GCM_SHA384\",     0xc05d),",
+   "context": [
+    {
+     "lineno": 749,
+     "text": "    CS_C05A(\"TLS_DH_anon_WITH_ARIA_128_GCM_SHA256\",         0xc05a),",
+     "is_match": false
+    },
+    {
+     "lineno": 750,
+     "text": "    CS_C05B(\"TLS_DH_anon_WITH_ARIA_256_GCM_SHA384\",         0xc05b),",
+     "is_match": false
+    },
+    {
+     "lineno": 751,
+     "text": "    CS_C05C(\"TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256\",     0xc05c),",
+     "is_match": false
+    },
+    {
+     "lineno": 752,
+     "text": "    CS_C05D(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_GCM_SHA384\",     0xc05d),",
+     "is_match": true
+    },
+    {
+     "lineno": 753,
+     "text": "    CS_C05E(\"TLS_ECDH_ECDSA_WITH_ARIA_128_GCM_SHA256\",      0xc05e),",
+     "is_match": false
+    },
+    {
+     "lineno": 754,
+     "text": "    CS_C05F(\"TLS_ECDH_ECDSA_WITH_ARIA_256_GCM_SHA384\",      0xc05f),",
+     "is_match": false
+    },
+    {
+     "lineno": 755,
+     "text": "    CS_C060(\"TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256\",       0xc060),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N037",
+   "population_index": 179,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 428,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha384_ecdsa': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 425,
+     "text": "            'sha1_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 426,
+     "text": "            'sha224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 427,
+     "text": "            'sha256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 428,
+     "text": "            'sha384_ecdsa': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 429,
+     "text": "            'sha512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 430,
+     "text": "            'sha3_224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 431,
+     "text": "            'sha3_256_ecdsa': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N038",
+   "population_index": 80,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 404,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC003, false, \"TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA\", \"\",",
+   "context": [
+    {
+     "lineno": 401,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 402,
+     "text": "    // 3DES_EDE, not forward secrecy.",
+     "is_match": false
+    },
+    {
+     "lineno": 403,
+     "text": "    TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA(",
+     "is_match": false
+    },
+    {
+     "lineno": 404,
+     "text": "            0xC003, false, \"TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 405,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 406,
+     "text": "            K_ECDH_ECDSA, B_3DES, M_SHA, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 407,
+     "text": "    TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N039",
+   "population_index": 5,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 42,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "return DigestUtil.md5DigestAsHex(data.getBytes(Charsets.UTF_8));",
+   "context": [
+    {
+     "lineno": 39,
+     "text": "\t * @return MD5 digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\tpublic static String md5Hex(final String data) {",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\treturn DigestUtil.md5DigestAsHex(data.getBytes(Charsets.UTF_8));",
+     "is_match": true
+    },
+    {
+     "lineno": 43,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "\t/**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N040",
+   "population_index": 144,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 292,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'ecdsa': '1.2.840.10045.4',",
+   "context": [
+    {
+     "lineno": 289,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 290,
+     "text": "    _reverse_map = {",
+     "is_match": false
+    },
+    {
+     "lineno": 291,
+     "text": "        'dsa': '1.2.840.10040.4.1',",
+     "is_match": false
+    },
+    {
+     "lineno": 292,
+     "text": "        'ecdsa': '1.2.840.10045.4',",
+     "is_match": true
+    },
+    {
+     "lineno": 293,
+     "text": "        'md2_rsa': '1.2.840.113549.1.1.2',",
+     "is_match": false
+    },
+    {
+     "lineno": 294,
+     "text": "        'md5_rsa': '1.2.840.113549.1.1.4',",
+     "is_match": false
+    },
+    {
+     "lineno": 295,
+     "text": "        'rsassa_pkcs1v15': '1.2.840.113549.1.1.1',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N041",
+   "population_index": 74,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 83,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC02C, true, \"TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384\", \"\",",
+   "context": [
+    {
+     "lineno": 80,
+     "text": "    // so that applications can make use of Suite-B compliant cipher",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "    // suite firstly.",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "    TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384(",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "            0xC02C, true, \"TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 84,
+     "text": "            ProtocolVersion.PROTOCOLS_OF_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "            K_ECDHE_ECDSA, B_AES_256_GCM, M_NULL, H_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "    TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N042",
+   "population_index": 161,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 365,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha224_ecdsa': 'sha224',",
+   "context": [
+    {
+     "lineno": 362,
+     "text": "        'sha512_dsa': 'sha512',",
+     "is_match": false
+    },
+    {
+     "lineno": 363,
+     "text": "        'sha1_ecdsa': 'sha1',",
+     "is_match": false
+    },
+    {
+     "lineno": 364,
+     "text": "        'sha1_ecdsa_plain': 'sha1',",
+     "is_match": false
+    },
+    {
+     "lineno": 365,
+     "text": "        'sha224_ecdsa': 'sha224',",
+     "is_match": true
+    },
+    {
+     "lineno": 366,
+     "text": "        'sha256_ecdsa': 'sha256',",
+     "is_match": false
+    },
+    {
+     "lineno": 367,
+     "text": "        'sha384_ecdsa': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "        'sha512_ecdsa': 'sha512',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N043",
+   "population_index": 50,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 247,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_NIST_P256_SHA256,",
+   "context": [
+    {
+     "lineno": 244,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "            SecurityPolicy.ECC_nistP256_AesGcm,",
+     "is_match": false
+    },
+    {
+     "lineno": 247,
+     "text": "            ECDSA_NIST_P256_SHA256,",
+     "is_match": true
+    },
+    {
+     "lineno": 248,
+     "text": "            List.of(NodeIds.EccNistP256ApplicationCertificateType),",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "            ECDH_NIST_P256,",
+     "is_match": false
+    },
+    {
+     "lineno": 250,
+     "text": "            AES_GCM,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N044",
+   "population_index": 12,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 128,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "public static String hmacMd5Hex(String data, String key) {",
+   "context": [
+    {
+     "lineno": 125,
+     "text": "\t * @param key  key",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "\t * @return digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "\tpublic static String hmacMd5Hex(String data, String key) {",
+     "is_match": true
+    },
+    {
+     "lineno": 129,
+     "text": "\t\treturn DigestUtil.encodeHex(hmacMd5(data.getBytes(Charsets.UTF_8), key));",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N045",
+   "population_index": 187,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 437,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha384_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 439,
+     "text": "            'sha3_224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 440,
+     "text": "            'sha3_256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N046",
+   "population_index": 93,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 734,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C04B(\"TLS_ECDH_ECDSA_WITH_ARIA_256_CBC_SHA384\",      0xc04b),",
+   "context": [
+    {
+     "lineno": 731,
+     "text": "    CS_C048(\"TLS_ECDHE_ECDSA_WITH_ARIA_128_CBC_SHA256\",     0xc048),",
+     "is_match": false
+    },
+    {
+     "lineno": 732,
+     "text": "    CS_C049(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_CBC_SHA384\",     0xc049),",
+     "is_match": false
+    },
+    {
+     "lineno": 733,
+     "text": "    CS_C04A(\"TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256\",      0xc04a),",
+     "is_match": false
+    },
+    {
+     "lineno": 734,
+     "text": "    CS_C04B(\"TLS_ECDH_ECDSA_WITH_ARIA_256_CBC_SHA384\",      0xc04b),",
+     "is_match": true
+    },
+    {
+     "lineno": 735,
+     "text": "    CS_C04C(\"TLS_ECDHE_RSA_WITH_ARIA_128_CBC_SHA256\",       0xc04c),",
+     "is_match": false
+    },
+    {
+     "lineno": 736,
+     "text": "    CS_C04D(\"TLS_ECDHE_RSA_WITH_ARIA_256_CBC_SHA384\",       0xc04d),",
+     "is_match": false
+    },
+    {
+     "lineno": 737,
+     "text": "    CS_C04E(\"TLS_ECDH_RSA_WITH_ARIA_128_CBC_SHA256\",        0xc04e),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N047",
+   "population_index": 71,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateRequest.java",
+   "line": 83,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_SIGN.id,",
+   "context": [
+    {
+     "lineno": 80,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "        private static final byte[] CERT_TYPES =",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "                JsseJce.isEcAvailable() ? new byte[] {",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "                        ECDSA_SIGN.id,",
+     "is_match": true
+    },
+    {
+     "lineno": 84,
+     "text": "                        RSA_SIGN.id,",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "                        DSS_SIGN.id",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "                    } :  new byte[] {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N048",
+   "population_index": 72,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+   "line": 208,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "signer = Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA);",
+   "context": [
+    {
+     "lineno": 205,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_RAWDSA);",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "                    break;",
+     "is_match": false
+    },
+    {
+     "lineno": 207,
+     "text": "                case \"EC\":",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA);",
+     "is_match": true
+    },
+    {
+     "lineno": 209,
+     "text": "                    break;",
+     "is_match": false
+    },
+    {
+     "lineno": 210,
+     "text": "                default:",
+     "is_match": false
+    },
+    {
+     "lineno": 211,
+     "text": "                    throw new SignatureException(\"Unrecognized algorithm: \"",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N049",
+   "population_index": 188,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 438,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha512_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 439,
+     "text": "            'sha3_224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 440,
+     "text": "            'sha3_256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 441,
+     "text": "            'sha3_384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N050",
+   "population_index": 146,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 304,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha256_ecdsa': '1.2.840.10045.4.3.2',",
+   "context": [
+    {
+     "lineno": 301,
+     "text": "        'sha224_ecdsa': '1.2.840.10045.4.3.1',",
+     "is_match": false
+    },
+    {
+     "lineno": 302,
+     "text": "        'sha224_rsa': '1.2.840.113549.1.1.14',",
+     "is_match": false
+    },
+    {
+     "lineno": 303,
+     "text": "        'sha256_dsa': '2.16.840.1.101.3.4.3.2',",
+     "is_match": false
+    },
+    {
+     "lineno": 304,
+     "text": "        'sha256_ecdsa': '1.2.840.10045.4.3.2',",
+     "is_match": true
+    },
+    {
+     "lineno": 305,
+     "text": "        'sha256_rsa': '1.2.840.113549.1.1.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 306,
+     "text": "        'sha384_dsa': '2.16.840.1.101.3.4.3.3',",
+     "is_match": false
+    },
+    {
+     "lineno": 307,
+     "text": "        'sha384_ecdsa': '1.2.840.10045.4.3.3',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N051",
+   "population_index": 13,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 129,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "return DigestUtil.encodeHex(hmacMd5(data.getBytes(Charsets.UTF_8), key));",
+   "context": [
+    {
+     "lineno": 126,
+     "text": "\t * @return digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "\tpublic static String hmacMd5Hex(String data, String key) {",
+     "is_match": false
+    },
+    {
+     "lineno": 129,
+     "text": "\t\treturn DigestUtil.encodeHex(hmacMd5(data.getBytes(Charsets.UTF_8), key));",
+     "is_match": true
+    },
+    {
+     "lineno": 130,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "\t/**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N052",
+   "population_index": 185,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 435,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha224_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 432,
+     "text": "            'sha3_384_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 433,
+     "text": "            'sha3_512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N053",
+   "population_index": 120,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/SignatureUtil.java",
+   "line": 119,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "} else if (sigName.contains(\"ECDSA\")) {",
+   "context": [
+    {
+     "lineno": 116,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "            if (sigName.contains(\"RSA\")) {",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "                paramSpec = RSAUtil.getParamSpec(params);",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "            } else if (sigName.contains(\"ECDSA\")) {",
+     "is_match": true
+    },
+    {
+     "lineno": 120,
+     "text": "                try {",
+     "is_match": false
+    },
+    {
+     "lineno": 121,
+     "text": "                    paramSpec = params.getParameterSpec(ECParameterSpec.class);",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "                } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N054",
+   "population_index": 4,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 41,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "public static String md5Hex(final String data) {",
+   "context": [
+    {
+     "lineno": 38,
+     "text": "\t * @param data Data to digest",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\t * @return MD5 digest as a hex string",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\tpublic static String md5Hex(final String data) {",
+     "is_match": true
+    },
+    {
+     "lineno": 42,
+     "text": "\t\treturn DigestUtil.md5DigestAsHex(data.getBytes(Charsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N055",
+   "population_index": 22,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "line": 1045,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+   "context": [
+    {
+     "lineno": 1042,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1043,
+     "text": "          EccSignatureUtil.ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1044,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1045,
+     "text": "          EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+     "is_match": true
+    },
+    {
+     "lineno": 1046,
+     "text": "      case ED25519 -> EccSignatureUtil.ED25519_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1047,
+     "text": "      case ED448 -> EccSignatureUtil.ED448_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1048,
+     "text": "      case RSA_PKCS1_SHA256 -> signatureSize(profile, certificate.getPublicKey());",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N056",
+   "population_index": 171,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 379,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_384_ecdsa': 'sha3_384',",
+   "context": [
+    {
+     "lineno": 376,
+     "text": "        'sha3_512_dsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 377,
+     "text": "        'sha3_224_ecdsa': 'sha3_224',",
+     "is_match": false
+    },
+    {
+     "lineno": 378,
+     "text": "        'sha3_256_ecdsa': 'sha3_256',",
+     "is_match": false
+    },
+    {
+     "lineno": 379,
+     "text": "        'sha3_384_ecdsa': 'sha3_384',",
+     "is_match": true
+    },
+    {
+     "lineno": 380,
+     "text": "        'sha3_512_ecdsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 381,
+     "text": "        'sha3_224_ecdsa_plain': 'sha3_224',",
+     "is_match": false
+    },
+    {
+     "lineno": 382,
+     "text": "        'sha3_256_ecdsa_plain': 'sha3_256',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N057",
+   "population_index": 162,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 366,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha256_ecdsa': 'sha256',",
+   "context": [
+    {
+     "lineno": 363,
+     "text": "        'sha1_ecdsa': 'sha1',",
+     "is_match": false
+    },
+    {
+     "lineno": 364,
+     "text": "        'sha1_ecdsa_plain': 'sha1',",
+     "is_match": false
+    },
+    {
+     "lineno": 365,
+     "text": "        'sha224_ecdsa': 'sha224',",
+     "is_match": false
+    },
+    {
+     "lineno": 366,
+     "text": "        'sha256_ecdsa': 'sha256',",
+     "is_match": true
+    },
+    {
+     "lineno": 367,
+     "text": "        'sha384_ecdsa': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "        'sha512_ecdsa': 'sha512',",
+     "is_match": false
+    },
+    {
+     "lineno": 369,
+     "text": "        'sha224_ecdsa_plain': 'sha224',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N058",
+   "population_index": 57,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 523,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_BRAINPOOL_P384R1_SHA384,",
+   "context": [
+    {
+     "lineno": 520,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 521,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 522,
+     "text": "            SecurityPolicy.ECC_brainpoolP384r1_AesGcm,",
+     "is_match": false
+    },
+    {
+     "lineno": 523,
+     "text": "            ECDSA_BRAINPOOL_P384R1_SHA384,",
+     "is_match": true
+    },
+    {
+     "lineno": 524,
+     "text": "            List.of(NodeIds.EccBrainpoolP384r1ApplicationCertificateType),",
+     "is_match": false
+    },
+    {
+     "lineno": 525,
+     "text": "            ECDH_BRAINPOOL_P384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 526,
+     "text": "            AES_GCM,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N059",
+   "population_index": 116,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/SSLAlgorithmDecomposer.java",
+   "line": 115,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "components.add(\"ECDHE_ECDSA\");",
+   "context": [
+    {
+     "lineno": 112,
+     "text": "            case K_ECDHE_ECDSA:",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "                components.add(\"ECDHE\");",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "                components.add(\"ECDSA\");",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "                components.add(\"ECDHE_ECDSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 116,
+     "text": "                break;",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "            case K_ECDHE_RSA:",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "                components.add(\"ECDHE\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N060",
+   "population_index": 59,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/SecurityPolicyProfiles.java",
+   "line": 575,
+   "rules": [
+    "QMIG-R08"
+   ],
+   "snippet": "RSA_PKCS1_SHA256,",
+   "context": [
+    {
+     "lineno": 572,
+     "text": "        profiles,",
+     "is_match": false
+    },
+    {
+     "lineno": 573,
+     "text": "        profile(",
+     "is_match": false
+    },
+    {
+     "lineno": 574,
+     "text": "            SecurityPolicy.RSA_DH_ChaChaPoly,",
+     "is_match": false
+    },
+    {
+     "lineno": 575,
+     "text": "            RSA_PKCS1_SHA256,",
+     "is_match": true
+    },
+    {
+     "lineno": 576,
+     "text": "            List.of(NodeIds.RsaSha256ApplicationCertificateType),",
+     "is_match": false
+    },
+    {
+     "lineno": 577,
+     "text": "            FFDH_3072,",
+     "is_match": false
+    },
+    {
+     "lineno": 578,
+     "text": "            CHACHA20_POLY1305,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N061",
+   "population_index": 152,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 320,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_512_ecdsa': '2.16.840.1.101.3.4.3.12',",
+   "context": [
+    {
+     "lineno": 317,
+     "text": "        'sha3_224_ecdsa': '2.16.840.1.101.3.4.3.9',",
+     "is_match": false
+    },
+    {
+     "lineno": 318,
+     "text": "        'sha3_256_ecdsa': '2.16.840.1.101.3.4.3.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 319,
+     "text": "        'sha3_384_ecdsa': '2.16.840.1.101.3.4.3.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 320,
+     "text": "        'sha3_512_ecdsa': '2.16.840.1.101.3.4.3.12',",
+     "is_match": true
+    },
+    {
+     "lineno": 321,
+     "text": "        'sha3_224_rsa': '2.16.840.1.101.3.4.3.13',",
+     "is_match": false
+    },
+    {
+     "lineno": 322,
+     "text": "        'sha3_256_rsa': '2.16.840.1.101.3.4.3.14',",
+     "is_match": false
+    },
+    {
+     "lineno": 323,
+     "text": "        'sha3_384_rsa': '2.16.840.1.101.3.4.3.15',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N062",
+   "population_index": 7,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 52,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "return DigestUtil.md5DigestAsHex(bytes);",
+   "context": [
+    {
+     "lineno": 49,
+     "text": "\t * @return a hexadecimal digest string",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "\tpublic static String md5Hex(final byte[] bytes) {",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\treturn DigestUtil.md5DigestAsHex(bytes);",
+     "is_match": true
+    },
+    {
+     "lineno": 53,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "\tprivate static final char[] HEX_DIGITS = \"0123456789abcdef\".toCharArray();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N063",
+   "population_index": 165,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 369,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha224_ecdsa_plain': 'sha224',",
+   "context": [
+    {
+     "lineno": 366,
+     "text": "        'sha256_ecdsa': 'sha256',",
+     "is_match": false
+    },
+    {
+     "lineno": 367,
+     "text": "        'sha384_ecdsa': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "        'sha512_ecdsa': 'sha512',",
+     "is_match": false
+    },
+    {
+     "lineno": 369,
+     "text": "        'sha224_ecdsa_plain': 'sha224',",
+     "is_match": true
+    },
+    {
+     "lineno": 370,
+     "text": "        'sha256_ecdsa_plain': 'sha256',",
+     "is_match": false
+    },
+    {
+     "lineno": 371,
+     "text": "        'sha384_ecdsa_plain': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 372,
+     "text": "        'sha512_ecdsa_plain': 'sha512',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N064",
+   "population_index": 27,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "line": 1059,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+   "context": [
+    {
+     "lineno": 1056,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1057,
+     "text": "          EccSignatureUtil.ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1058,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1059,
+     "text": "          EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+     "is_match": true
+    },
+    {
+     "lineno": 1060,
+     "text": "      case ED25519 -> EccSignatureUtil.ED25519_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1061,
+     "text": "      case ED448 -> EccSignatureUtil.ED448_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1062,
+     "text": "      case RSA_PKCS1_SHA256 -> {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N065",
+   "population_index": 166,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 370,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha256_ecdsa_plain': 'sha256',",
+   "context": [
+    {
+     "lineno": 367,
+     "text": "        'sha384_ecdsa': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "        'sha512_ecdsa': 'sha512',",
+     "is_match": false
+    },
+    {
+     "lineno": 369,
+     "text": "        'sha224_ecdsa_plain': 'sha224',",
+     "is_match": false
+    },
+    {
+     "lineno": 370,
+     "text": "        'sha256_ecdsa_plain': 'sha256',",
+     "is_match": true
+    },
+    {
+     "lineno": 371,
+     "text": "        'sha384_ecdsa_plain': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 372,
+     "text": "        'sha512_ecdsa_plain': 'sha512',",
+     "is_match": false
+    },
+    {
+     "lineno": 373,
+     "text": "        'sha3_224_dsa': 'sha3_224',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N066",
+   "population_index": 119,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/KnownOIDs.java",
+   "line": 261,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "HmacSHA1(\"1.2.840.113549.2.7\"),",
+   "context": [
+    {
+     "lineno": 258,
+     "text": "    // digestAlgs 1.2.840.113549.2.*",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "    MD2(\"1.2.840.113549.2.2\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "    MD5(\"1.2.840.113549.2.5\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "    HmacSHA1(\"1.2.840.113549.2.7\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 262,
+     "text": "    HmacSHA224(\"1.2.840.113549.2.8\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "    HmacSHA256(\"1.2.840.113549.2.9\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "    HmacSHA384(\"1.2.840.113549.2.10\"),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N067",
+   "population_index": 159,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 334,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.10',",
+   "context": [
+    {
+     "lineno": 331,
+     "text": "        'sha512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.5',",
+     "is_match": false
+    },
+    {
+     "lineno": 332,
+     "text": "        'sha3_224_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.8',",
+     "is_match": false
+    },
+    {
+     "lineno": 333,
+     "text": "        'sha3_256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.9',",
+     "is_match": false
+    },
+    {
+     "lineno": 334,
+     "text": "        'sha3_384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.10',",
+     "is_match": true
+    },
+    {
+     "lineno": 335,
+     "text": "        'sha3_512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 336,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N068",
+   "population_index": 157,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 332,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_224_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.8',",
+   "context": [
+    {
+     "lineno": 329,
+     "text": "        'sha256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.3',",
+     "is_match": false
+    },
+    {
+     "lineno": 330,
+     "text": "        'sha384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.4',",
+     "is_match": false
+    },
+    {
+     "lineno": 331,
+     "text": "        'sha512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.5',",
+     "is_match": false
+    },
+    {
+     "lineno": 332,
+     "text": "        'sha3_224_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.8',",
+     "is_match": true
+    },
+    {
+     "lineno": 333,
+     "text": "        'sha3_256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.9',",
+     "is_match": false
+    },
+    {
+     "lineno": 334,
+     "text": "        'sha3_384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 335,
+     "text": "        'sha3_512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.11',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N069",
+   "population_index": 88,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 536,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC001, false, \"TLS_ECDH_ECDSA_WITH_NULL_SHA\", \"\",",
+   "context": [
+    {
+     "lineno": 533,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 534,
+     "text": "            K_RSA, B_NULL, M_SHA, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 535,
+     "text": "    TLS_ECDH_ECDSA_WITH_NULL_SHA(",
+     "is_match": false
+    },
+    {
+     "lineno": 536,
+     "text": "            0xC001, false, \"TLS_ECDH_ECDSA_WITH_NULL_SHA\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 537,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 538,
+     "text": "            K_ECDH_ECDSA, B_NULL, M_SHA, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 539,
+     "text": "    TLS_ECDH_RSA_WITH_NULL_SHA(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N070",
+   "population_index": 158,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 333,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.9',",
+   "context": [
+    {
+     "lineno": 330,
+     "text": "        'sha384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.4',",
+     "is_match": false
+    },
+    {
+     "lineno": 331,
+     "text": "        'sha512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.5',",
+     "is_match": false
+    },
+    {
+     "lineno": 332,
+     "text": "        'sha3_224_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.8',",
+     "is_match": false
+    },
+    {
+     "lineno": 333,
+     "text": "        'sha3_256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.9',",
+     "is_match": true
+    },
+    {
+     "lineno": 334,
+     "text": "        'sha3_384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 335,
+     "text": "        'sha3_512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 336,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N071",
+   "population_index": 141,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 285,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'0.4.0.127.0.7.1.1.4.1.9': 'sha3_256_ecdsa_plain',",
+   "context": [
+    {
+     "lineno": 282,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.4': 'sha384_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 283,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.5': 'sha512_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 284,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.8': 'sha3_224_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 285,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.9': 'sha3_256_ecdsa_plain',",
+     "is_match": true
+    },
+    {
+     "lineno": 286,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.10': 'sha3_384_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 287,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.11': 'sha3_512_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 288,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N072",
+   "population_index": 186,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 436,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha256_ecdsa_plain': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 433,
+     "text": "            'sha3_512_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 434,
+     "text": "            'sha1_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 435,
+     "text": "            'sha224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 436,
+     "text": "            'sha256_ecdsa_plain': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 437,
+     "text": "            'sha384_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 438,
+     "text": "            'sha512_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 439,
+     "text": "            'sha3_224_ecdsa_plain': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N073",
+   "population_index": 173,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 381,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_224_ecdsa_plain': 'sha3_224',",
+   "context": [
+    {
+     "lineno": 378,
+     "text": "        'sha3_256_ecdsa': 'sha3_256',",
+     "is_match": false
+    },
+    {
+     "lineno": 379,
+     "text": "        'sha3_384_ecdsa': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 380,
+     "text": "        'sha3_512_ecdsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 381,
+     "text": "        'sha3_224_ecdsa_plain': 'sha3_224',",
+     "is_match": true
+    },
+    {
+     "lineno": 382,
+     "text": "        'sha3_256_ecdsa_plain': 'sha3_256',",
+     "is_match": false
+    },
+    {
+     "lineno": 383,
+     "text": "        'sha3_384_ecdsa_plain': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 384,
+     "text": "        'sha3_512_ecdsa_plain': 'sha3_512',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N074",
+   "population_index": 35,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 92,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+   "context": [
+    {
+     "lineno": 89,
+     "text": "    ProviderProfile providerProfile = PROVIDER_RESOLVER.resolve(profile);",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 93,
+     "text": "          signEcdsaP256Sha256P1363(providerProfile, privateKey, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "          signEcdsaP384Sha384P1363(providerProfile, privateKey, buffers);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N075",
+   "population_index": 37,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 124,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+   "context": [
+    {
+     "lineno": 121,
+     "text": "    ProviderProfile providerProfile = PROVIDER_RESOLVER.resolve(profile);",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "    switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 125,
+     "text": "          verifyEcdsaP256Sha256P1363(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "          verifyEcdsaP384Sha384P1363(providerProfile, publicKey, signatureBytes, buffers);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N076",
+   "population_index": 73,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CertificateVerify.java",
+   "line": 461,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "signer = Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA);",
+   "context": [
+    {
+     "lineno": 458,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_RAWDSA);",
+     "is_match": false
+    },
+    {
+     "lineno": 459,
+     "text": "                    break;",
+     "is_match": false
+    },
+    {
+     "lineno": 460,
+     "text": "                case \"EC\":",
+     "is_match": false
+    },
+    {
+     "lineno": 461,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_RAWECDSA);",
+     "is_match": true
+    },
+    {
+     "lineno": 462,
+     "text": "                    break;",
+     "is_match": false
+    },
+    {
+     "lineno": 463,
+     "text": "                case \"EdDSA\":",
+     "is_match": false
+    },
+    {
+     "lineno": 464,
+     "text": "                    signer = Signature.getInstance(JsseJce.SIGNATURE_EDDSA);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N077",
+   "population_index": 104,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 797,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C088(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\",  0xc088),",
+   "context": [
+    {
+     "lineno": 794,
+     "text": "    CS_C085(\"TLS_DH_anon_WITH_CAMELLIA_256_GCM_SHA384\",     0xc085),",
+     "is_match": false
+    },
+    {
+     "lineno": 795,
+     "text": "    CS_C086(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\", 0xc086),",
+     "is_match": false
+    },
+    {
+     "lineno": 796,
+     "text": "    CS_C087(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\", 0xc087),",
+     "is_match": false
+    },
+    {
+     "lineno": 797,
+     "text": "    CS_C088(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\",  0xc088),",
+     "is_match": true
+    },
+    {
+     "lineno": 798,
+     "text": "    CS_C089(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\",  0xc089),",
+     "is_match": false
+    },
+    {
+     "lineno": 799,
+     "text": "    CS_C08A(\"TLS_ECDHE_RSA_WITH_CAMELLIA_128_GCM_SHA256\",   0xc08a),",
+     "is_match": false
+    },
+    {
+     "lineno": 800,
+     "text": "    CS_C08B(\"TLS_ECDHE_RSA_WITH_CAMELLIA_256_GCM_SHA384\",   0xc08b),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N078",
+   "population_index": 34,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 66,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 -> ECDSA_SHA384_URI;",
+   "context": [
+    {
+     "lineno": 63,
+     "text": "  public static String getSignatureAlgorithmUri(SecurityPolicyProfile profile) throws UaException {",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 -> ECDSA_SHA256_URI;",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 -> ECDSA_SHA384_URI;",
+     "is_match": true
+    },
+    {
+     "lineno": 67,
+     "text": "      case ED25519 -> ED25519_URI;",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "      case ED448 -> ED448_URI;",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "      default ->",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N079",
+   "population_index": 21,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "line": 1044,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+   "context": [
+    {
+     "lineno": 1041,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 1042,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1043,
+     "text": "          EccSignatureUtil.ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1044,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 1045,
+     "text": "          EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1046,
+     "text": "      case ED25519 -> EccSignatureUtil.ED25519_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1047,
+     "text": "      case ED448 -> EccSignatureUtil.ED448_SIGNATURE_LENGTH;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N080",
+   "population_index": 174,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 382,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_256_ecdsa_plain': 'sha3_256',",
+   "context": [
+    {
+     "lineno": 379,
+     "text": "        'sha3_384_ecdsa': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 380,
+     "text": "        'sha3_512_ecdsa': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 381,
+     "text": "        'sha3_224_ecdsa_plain': 'sha3_224',",
+     "is_match": false
+    },
+    {
+     "lineno": 382,
+     "text": "        'sha3_256_ecdsa_plain': 'sha3_256',",
+     "is_match": true
+    },
+    {
+     "lineno": 383,
+     "text": "        'sha3_384_ecdsa_plain': 'sha3_384',",
+     "is_match": false
+    },
+    {
+     "lineno": 384,
+     "text": "        'sha3_512_ecdsa_plain': 'sha3_512',",
+     "is_match": false
+    },
+    {
+     "lineno": 385,
+     "text": "        'sha3_224_rsa': 'sha3_224',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N081",
+   "population_index": 180,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 429,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha512_ecdsa': 'ecdsa',",
+   "context": [
+    {
+     "lineno": 426,
+     "text": "            'sha224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 427,
+     "text": "            'sha256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 428,
+     "text": "            'sha384_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 429,
+     "text": "            'sha512_ecdsa': 'ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 430,
+     "text": "            'sha3_224_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 431,
+     "text": "            'sha3_256_ecdsa': 'ecdsa',",
+     "is_match": false
+    },
+    {
+     "lineno": 432,
+     "text": "            'sha3_384_ecdsa': 'ecdsa',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N082",
+   "population_index": 118,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/util/KnownOIDs.java",
+   "line": 260,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "MD5(\"1.2.840.113549.2.5\"),",
+   "context": [
+    {
+     "lineno": 257,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 258,
+     "text": "    // digestAlgs 1.2.840.113549.2.*",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "    MD2(\"1.2.840.113549.2.2\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "    MD5(\"1.2.840.113549.2.5\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 261,
+     "text": "    HmacSHA1(\"1.2.840.113549.2.7\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "    HmacSHA224(\"1.2.840.113549.2.8\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "    HmacSHA256(\"1.2.840.113549.2.9\"),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N083",
+   "population_index": 11,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 117,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "public static byte[] hmacMd5(final byte[] bytes, String key) {",
+   "context": [
+    {
+     "lineno": 114,
+     "text": "\t * @param key   key",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "\t * @return digest as a byte array",
+     "is_match": false
+    },
+    {
+     "lineno": 116,
+     "text": "\t */",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "\tpublic static byte[] hmacMd5(final byte[] bytes, String key) {",
+     "is_match": true
+    },
+    {
+     "lineno": 118,
+     "text": "\t\treturn DigestUtil.digestHmac(\"HmacMD5\", bytes, key);",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N084",
+   "population_index": 63,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacSHA1.java",
+   "line": 40,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "public final class HmacSHA1 extends HmacCore {",
+   "context": [
+    {
+     "lineno": 37,
+     "text": " *",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": " * @author Jan Luehe",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": " */",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "public final class HmacSHA1 extends HmacCore {",
+     "is_match": true
+    },
+    {
+     "lineno": 41,
+     "text": "    /**",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "     * Standard constructor, creates a new HmacSHA1 instance.",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "     */",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N085",
+   "population_index": 91,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 732,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C049(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_CBC_SHA384\",     0xc049),",
+   "context": [
+    {
+     "lineno": 729,
+     "text": "    CS_C046(\"TLS_DH_anon_WITH_ARIA_128_CBC_SHA256\",         0xc046),",
+     "is_match": false
+    },
+    {
+     "lineno": 730,
+     "text": "    CS_C047(\"TLS_DH_anon_WITH_ARIA_256_CBC_SHA384\",         0xc047),",
+     "is_match": false
+    },
+    {
+     "lineno": 731,
+     "text": "    CS_C048(\"TLS_ECDHE_ECDSA_WITH_ARIA_128_CBC_SHA256\",     0xc048),",
+     "is_match": false
+    },
+    {
+     "lineno": 732,
+     "text": "    CS_C049(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_CBC_SHA384\",     0xc049),",
+     "is_match": true
+    },
+    {
+     "lineno": 733,
+     "text": "    CS_C04A(\"TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256\",      0xc04a),",
+     "is_match": false
+    },
+    {
+     "lineno": 734,
+     "text": "    CS_C04B(\"TLS_ECDH_ECDSA_WITH_ARIA_256_CBC_SHA384\",      0xc04b),",
+     "is_match": false
+    },
+    {
+     "lineno": 735,
+     "text": "    CS_C04C(\"TLS_ECDHE_RSA_WITH_ARIA_128_CBC_SHA256\",       0xc04c),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N086",
+   "population_index": 98,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 775,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C072(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256\", 0xc072),",
+   "context": [
+    {
+     "lineno": 772,
+     "text": "    CS_C071(\"TLS_ECDHE_PSK_WITH_ARIA_256_CBC_SHA384\",       0xc071),",
+     "is_match": false
+    },
+    {
+     "lineno": 773,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 774,
+     "text": "    // Unsupported cipher suites from RFC 6367",
+     "is_match": false
+    },
+    {
+     "lineno": 775,
+     "text": "    CS_C072(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256\", 0xc072),",
+     "is_match": true
+    },
+    {
+     "lineno": 776,
+     "text": "    CS_C073(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384\", 0xc073),",
+     "is_match": false
+    },
+    {
+     "lineno": 777,
+     "text": "    CS_C074(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_128_CBC_SHA256\",  0xc074),",
+     "is_match": false
+    },
+    {
+     "lineno": 778,
+     "text": "    CS_C075(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_256_CBC_SHA384\",  0xc075),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N087",
+   "population_index": 75,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 87,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "0xC02B, true, \"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256\", \"\",",
+   "context": [
+    {
+     "lineno": 84,
+     "text": "            ProtocolVersion.PROTOCOLS_OF_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "            K_ECDHE_ECDSA, B_AES_256_GCM, M_NULL, H_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "    TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256(",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "            0xC02B, true, \"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256\", \"\",",
+     "is_match": true
+    },
+    {
+     "lineno": 88,
+     "text": "            ProtocolVersion.PROTOCOLS_OF_12,",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "            K_ECDHE_ECDSA, B_AES_128_GCM, M_NULL, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N088",
+   "population_index": 96,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 753,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C05E(\"TLS_ECDH_ECDSA_WITH_ARIA_128_GCM_SHA256\",      0xc05e),",
+   "context": [
+    {
+     "lineno": 750,
+     "text": "    CS_C05B(\"TLS_DH_anon_WITH_ARIA_256_GCM_SHA384\",         0xc05b),",
+     "is_match": false
+    },
+    {
+     "lineno": 751,
+     "text": "    CS_C05C(\"TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256\",     0xc05c),",
+     "is_match": false
+    },
+    {
+     "lineno": 752,
+     "text": "    CS_C05D(\"TLS_ECDHE_ECDSA_WITH_ARIA_256_GCM_SHA384\",     0xc05d),",
+     "is_match": false
+    },
+    {
+     "lineno": 753,
+     "text": "    CS_C05E(\"TLS_ECDH_ECDSA_WITH_ARIA_128_GCM_SHA256\",      0xc05e),",
+     "is_match": true
+    },
+    {
+     "lineno": 754,
+     "text": "    CS_C05F(\"TLS_ECDH_ECDSA_WITH_ARIA_256_GCM_SHA384\",      0xc05f),",
+     "is_match": false
+    },
+    {
+     "lineno": 755,
+     "text": "    CS_C060(\"TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256\",       0xc060),",
+     "is_match": false
+    },
+    {
+     "lineno": 756,
+     "text": "    CS_C061(\"TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384\",       0xc061),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N089",
+   "population_index": 23,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "line": 1048,
+   "rules": [
+    "QMIG-R08"
+   ],
+   "snippet": "case RSA_PKCS1_SHA256 -> signatureSize(profile, certificate.getPublicKey());",
+   "context": [
+    {
+     "lineno": 1045,
+     "text": "          EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1046,
+     "text": "      case ED25519 -> EccSignatureUtil.ED25519_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1047,
+     "text": "      case ED448 -> EccSignatureUtil.ED448_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1048,
+     "text": "      case RSA_PKCS1_SHA256 -> signatureSize(profile, certificate.getPublicKey());",
+     "is_match": true
+    },
+    {
+     "lineno": 1049,
+     "text": "      default -> throw unsupported(profile, \"signature size\");",
+     "is_match": false
+    },
+    {
+     "lineno": 1050,
+     "text": "    };",
+     "is_match": false
+    },
+    {
+     "lineno": 1051,
+     "text": "  }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N090",
+   "population_index": 106,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 837,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C0AC(\"TLS_ECDHE_ECDSA_WITH_AES_128_CCM\",             0xc0Ac),",
+   "context": [
+    {
+     "lineno": 834,
+     "text": "    CS_C0AB(\"TLS_PSK_DHE_WITH_AES_256_CCM_8\",               0xc0Ab),",
+     "is_match": false
+    },
+    {
+     "lineno": 835,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 836,
+     "text": "    // Unsupported cipher suites from RFC 7251",
+     "is_match": false
+    },
+    {
+     "lineno": 837,
+     "text": "    CS_C0AC(\"TLS_ECDHE_ECDSA_WITH_AES_128_CCM\",             0xc0Ac),",
+     "is_match": true
+    },
+    {
+     "lineno": 838,
+     "text": "    CS_C0AD(\"TLS_ECDHE_ECDSA_WITH_AES_256_CCM\",             0xc0Ad),",
+     "is_match": false
+    },
+    {
+     "lineno": 839,
+     "text": "    CS_C0AE(\"TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8\",           0xc0Ae),",
+     "is_match": false
+    },
+    {
+     "lineno": 840,
+     "text": "    CS_C0AF(\"TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8\",           0xc0Af),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N091",
+   "population_index": 102,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 795,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "CS_C086(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\", 0xc086),",
+   "context": [
+    {
+     "lineno": 792,
+     "text": "    CS_C083(\"TLS_DH_DSS_WITH_CAMELLIA_256_GCM_SHA384\",      0xc083),",
+     "is_match": false
+    },
+    {
+     "lineno": 793,
+     "text": "    CS_C084(\"TLS_DH_anon_WITH_CAMELLIA_128_GCM_SHA256\",     0xc084),",
+     "is_match": false
+    },
+    {
+     "lineno": 794,
+     "text": "    CS_C085(\"TLS_DH_anon_WITH_CAMELLIA_256_GCM_SHA384\",     0xc085),",
+     "is_match": false
+    },
+    {
+     "lineno": 795,
+     "text": "    CS_C086(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\", 0xc086),",
+     "is_match": true
+    },
+    {
+     "lineno": 796,
+     "text": "    CS_C087(\"TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\", 0xc087),",
+     "is_match": false
+    },
+    {
+     "lineno": 797,
+     "text": "    CS_C088(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256\",  0xc088),",
+     "is_match": false
+    },
+    {
+     "lineno": 798,
+     "text": "    CS_C089(\"TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384\",  0xc089),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N092",
+   "population_index": 160,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 335,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.11',",
+   "context": [
+    {
+     "lineno": 332,
+     "text": "        'sha3_224_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.8',",
+     "is_match": false
+    },
+    {
+     "lineno": 333,
+     "text": "        'sha3_256_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.9',",
+     "is_match": false
+    },
+    {
+     "lineno": 334,
+     "text": "        'sha3_384_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.10',",
+     "is_match": false
+    },
+    {
+     "lineno": 335,
+     "text": "        'sha3_512_ecdsa_plain': '0.4.0.127.0.7.1.1.4.1.11',",
+     "is_match": true
+    },
+    {
+     "lineno": 336,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 338,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N093",
+   "population_index": 150,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 318,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha3_256_ecdsa': '2.16.840.1.101.3.4.3.10',",
+   "context": [
+    {
+     "lineno": 315,
+     "text": "        'sha3_384_dsa': '2.16.840.1.101.3.4.3.7',",
+     "is_match": false
+    },
+    {
+     "lineno": 316,
+     "text": "        'sha3_512_dsa': '2.16.840.1.101.3.4.3.8',",
+     "is_match": false
+    },
+    {
+     "lineno": 317,
+     "text": "        'sha3_224_ecdsa': '2.16.840.1.101.3.4.3.9',",
+     "is_match": false
+    },
+    {
+     "lineno": 318,
+     "text": "        'sha3_256_ecdsa': '2.16.840.1.101.3.4.3.10',",
+     "is_match": true
+    },
+    {
+     "lineno": 319,
+     "text": "        'sha3_384_ecdsa': '2.16.840.1.101.3.4.3.11',",
+     "is_match": false
+    },
+    {
+     "lineno": 320,
+     "text": "        'sha3_512_ecdsa': '2.16.840.1.101.3.4.3.12',",
+     "is_match": false
+    },
+    {
+     "lineno": 321,
+     "text": "        'sha3_224_rsa': '2.16.840.1.101.3.4.3.13',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N094",
+   "population_index": 136,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 280,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'0.4.0.127.0.7.1.1.4.1.2': 'sha224_ecdsa_plain',",
+   "context": [
+    {
+     "lineno": 277,
+     "text": "        '1.3.101.113': 'ed448',",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "        # Source: BSI TR-03111 V-2",
+     "is_match": false
+    },
+    {
+     "lineno": 279,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.1': 'sha1_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 280,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.2': 'sha224_ecdsa_plain',",
+     "is_match": true
+    },
+    {
+     "lineno": 281,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.3': 'sha256_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 282,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.4': 'sha384_ecdsa_plain',",
+     "is_match": false
+    },
+    {
+     "lineno": 283,
+     "text": "        '0.4.0.127.0.7.1.1.4.1.5': 'sha512_ecdsa_plain',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N095",
+   "population_index": 83,
+   "repo": "mirkosertic/Bytecoder",
+   "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/ssl/CipherSuite.java",
+   "line": 448,
+   "rules": [
+    "QMIG-R05"
+   ],
+   "snippet": "SSL_RSA_WITH_RC4_128_MD5(",
+   "context": [
+    {
+     "lineno": 445,
+     "text": "            0xC00C, false, \"TLS_ECDH_RSA_WITH_RC4_128_SHA\", \"\",",
+     "is_match": false
+    },
+    {
+     "lineno": 446,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_TLS12,",
+     "is_match": false
+    },
+    {
+     "lineno": 447,
+     "text": "            K_ECDH_RSA, B_RC4_128, M_SHA, H_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 448,
+     "text": "    SSL_RSA_WITH_RC4_128_MD5(",
+     "is_match": true
+    },
+    {
+     "lineno": 449,
+     "text": "            0x0004, false, \"SSL_RSA_WITH_RC4_128_MD5\",",
+     "is_match": false
+    },
+    {
+     "lineno": 450,
+     "text": "                           \"TLS_RSA_WITH_RC4_128_MD5\",",
+     "is_match": false
+    },
+    {
+     "lineno": 451,
+     "text": "            ProtocolVersion.PROTOCOLS_TO_TLS12,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N096",
+   "population_index": 0,
+   "repo": "Consensys-Incorporated/teku",
+   "file": "networking/p2p/src/main/java/tech/pegasys/teku/networking/p2p/libp2p/LibP2PPrivateKeyLoader.java",
+   "line": 54,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA -> unmarshalEcdsaPrivateKey(privKeyBytes.toArrayUnsafe());",
+   "context": [
+    {
+     "lineno": 51,
+     "text": "    return type.map(",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "            value ->",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "                switch (value) {",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "                  case ECDSA -> unmarshalEcdsaPrivateKey(privKeyBytes.toArrayUnsafe());",
+     "is_match": true
+    },
+    {
+     "lineno": 55,
+     "text": "                  case SECP256K1 -> unmarshalSecp256k1PrivateKey(privKeyBytes.toArrayUnsafe());",
+     "is_match": false
+    },
+    {
+     "lineno": 56,
+     "text": "                })",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "        .orElseGet(() -> KeyKt.unmarshalPrivateKey(privKeyBytes.toArrayUnsafe()));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N097",
+   "population_index": 24,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccEncryptedSecret.java",
+   "line": 1056,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+   "context": [
+    {
+     "lineno": 1053,
+     "text": "  private static int signatureSize(SecurityPolicyProfile profile, PublicKey publicKey)",
+     "is_match": false
+    },
+    {
+     "lineno": 1054,
+     "text": "      throws UaException {",
+     "is_match": false
+    },
+    {
+     "lineno": 1055,
+     "text": "    return switch (profile.authAxis()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 1056,
+     "text": "      case ECDSA_NIST_P256_SHA256, ECDSA_BRAINPOOL_P256R1_SHA256 ->",
+     "is_match": true
+    },
+    {
+     "lineno": 1057,
+     "text": "          EccSignatureUtil.ECDSA_P256_SHA256_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    },
+    {
+     "lineno": 1058,
+     "text": "      case ECDSA_NIST_P384_SHA384, ECDSA_BRAINPOOL_P384R1_SHA384 ->",
+     "is_match": false
+    },
+    {
+     "lineno": 1059,
+     "text": "          EccSignatureUtil.ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N098",
+   "population_index": 164,
+   "repo": "wbond/asn1crypto",
+   "file": "asn1crypto/algos.py",
+   "line": 368,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "'sha512_ecdsa': 'sha512',",
+   "context": [
+    {
+     "lineno": 365,
+     "text": "        'sha224_ecdsa': 'sha224',",
+     "is_match": false
+    },
+    {
+     "lineno": 366,
+     "text": "        'sha256_ecdsa': 'sha256',",
+     "is_match": false
+    },
+    {
+     "lineno": 367,
+     "text": "        'sha384_ecdsa': 'sha384',",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "        'sha512_ecdsa': 'sha512',",
+     "is_match": true
+    },
+    {
+     "lineno": 369,
+     "text": "        'sha224_ecdsa_plain': 'sha224',",
+     "is_match": false
+    },
+    {
+     "lineno": 370,
+     "text": "        'sha256_ecdsa_plain': 'sha256',",
+     "is_match": false
+    },
+    {
+     "lineno": 371,
+     "text": "        'sha384_ecdsa_plain': 'sha384',",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N099",
+   "population_index": 8,
+   "repo": "chillzhuang/blade-tool",
+   "file": "blade-core-tool/src/main/java/org/springblade/core/tool/utils/DigestUtil.java",
+   "line": 57,
+   "rules": [
+    "QMIG-R04"
+   ],
+   "snippet": "public static String sha1(String srcStr) {",
+   "context": [
+    {
+     "lineno": 54,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "\tprivate static final char[] HEX_DIGITS = \"0123456789abcdef\".toCharArray();",
+     "is_match": false
+    },
+    {
+     "lineno": 56,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "\tpublic static String sha1(String srcStr) {",
+     "is_match": true
+    },
+    {
+     "lineno": 58,
+     "text": "\t\treturn hash(\"SHA-1\", srcStr);",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": "N100",
+   "population_index": 42,
+   "repo": "eclipse-milo/milo",
+   "file": "opc-ua-stack/stack-core/src/main/java/org/eclipse/milo/opcua/stack/core/security/EccSignatureUtil.java",
+   "line": 243,
+   "rules": [
+    "QMIG-R10"
+   ],
+   "snippet": "ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH,",
+   "context": [
+    {
+     "lineno": 240,
+     "text": "        ecdsaTransformation(providerProfile, \"SHA384\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 241,
+     "text": "        publicKey,",
+     "is_match": false
+    },
+    {
+     "lineno": 242,
+     "text": "        signatureBytes,",
+     "is_match": false
+    },
+    {
+     "lineno": 243,
+     "text": "        ECDSA_P384_SHA384_P1363_SIGNATURE_LENGTH,",
+     "is_match": true
+    },
+    {
+     "lineno": 244,
+     "text": "        buffers);",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  }
+ ]
+}

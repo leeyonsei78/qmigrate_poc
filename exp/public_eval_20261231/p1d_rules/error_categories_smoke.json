@@ -1,0 +1,157 @@
+{
+  "profile": "smoke",
+  "p1c_fp_causes_reference": {
+    "counts": {
+      "test_vector_filename_string": 28,
+      "test_code_path_tests_py": 5,
+      "test_code_path_test_support_dir": 1,
+      "message_text_quoted_token": 1,
+      "cli_option_name_string": 1,
+      "type_declaration_only": 1
+    },
+    "meta": {
+      "test_vector_filename_string": {
+        "description": "Wycheproof test-vector file-name string (e.g. \"wycheproof/ecdsa_secp256r1_sha256_p1363_test61.json\") in a benchmark table; the R02 quoted pattern matched any quoted token containing secp256r1 (test data, not an algorithm use)",
+        "rule_ids": [
+          "QMIG-R02"
+        ],
+        "repos": [
+          "besu-eth/besu"
+        ],
+        "p1d_response": "C1 whole-literal + file-reference literal filter"
+      },
+      "test_code_path_tests_py": {
+        "description": "test module jwcrypto/tests.py (test JWK data / unit-test calls); P1c selection excluded test_*.py, *_test.py, conftest.py but not tests.py",
+        "rule_ids": [
+          "QMIG-R02",
+          "QMIG-R09"
+        ],
+        "repos": [
+          "latchset/jwcrypto"
+        ],
+        "p1d_response": "C4 test-path filter"
+      },
+      "test_code_path_test_support_dir": {
+        "description": "test helper in besu src/test-support (SelfSignedP12Certificate); directory name not in the P1c exclusion list",
+        "rule_ids": [
+          "QMIG-R08"
+        ],
+        "repos": [
+          "besu-eth/besu"
+        ],
+        "p1d_response": "C4 test-path filter"
+      },
+      "message_text_quoted_token": {
+        "description": "error message literal 'algorithm must be one of \"rsa\", \"dsa\", \"ec\"' — a quoted word inside a longer message, not an algorithm operation",
+        "rule_ids": [
+          "QMIG-R08"
+        ],
+        "repos": [
+          "wbond/asn1crypto"
+        ],
+        "p1d_response": "C1 whole-literal matching"
+      },
+      "cli_option_name_string": {
+        "description": "CLI option name \"--Xsecp256k1-native-enabled\" — an option string, not an algorithm operation",
+        "rule_ids": [
+          "QMIG-R09"
+        ],
+        "repos": [
+          "besu-eth/besu"
+        ],
+        "p1d_response": "C5 R09 literal token must be a curve name (not a --option)"
+      },
+      "type_declaration_only": {
+        "description": "type declaration `private final SECP256K1.PublicKey pubKey;` — identifier/type reference with no algorithm operation",
+        "rule_ids": [
+          "QMIG-R09"
+        ],
+        "repos": [
+          "besu-eth/besu"
+        ],
+        "p1d_response": "none (accepted residual; would need type-vs-call analysis)"
+      }
+    }
+  },
+  "p1d_fp_kept_by_cause": {},
+  "p1d_fp_resolved_count": 37,
+  "p1d_tp_lost_count": 1,
+  "p1d_tp_lost_by_cause": {
+    "test_path_filter": 1
+  },
+  "fn_causes_reference": {
+    "ecdsa_name_map": {
+      "description": "ECDSA OID/name map entries in asn1crypto/algos.py: '<digest>_ecdsa', '<digest>_ecdsa_plain', 'ecdsa' (67 sites in one file)",
+      "rules": [
+        "QMIG-R10"
+      ],
+      "p1d_response": "C2 R10 whole-literal ECDSA name forms"
+    },
+    "ecdsa_bare_enum_or_string": {
+      "description": "bare ECDSA enum constant (teku enum/case), ECDSA_* constants (ECDSA_SIGN, ECDSA_FIXED_ECDH), quoted \"ECDSA\" dispatch, quoted \"ecdsa\", \"WITHPLAIN-ECDSA\" (9 sites)",
+      "rules": [
+        "QMIG-R10"
+      ],
+      "p1d_response": "C2 R10 bare ECDSA / ECDSA_* constants + quoted ECDSA name forms"
+    },
+    "ecdsa_cross_class_constant": {
+      "description": "Signature.getInstance(JsseJce.SIGNATURE_ECDSA / SIGNATURE_RAWECDSA): constant defined in another class, so file-local constant propagation cannot resolve it (3 sites)",
+      "rules": [
+        "QMIG-R10"
+      ],
+      "p1d_response": "C2 R10 getInstance(...ECDSA...) identifier argument"
+    },
+    "rsa_pkcs1_sha1_constant": {
+      "description": "unquoted enum constant RSA_PKCS1_SHA1 in milo SecurityPolicyProfiles (2 sites)",
+      "rules": [
+        "QMIG-R08"
+      ],
+      "p1d_response": "C2 R08 RSA_PKCS1_* constants"
+    },
+    "oid_only_map_entry": {
+      "description": "OID-only map entries '1.2.840.113549.1.1.1' (rsaEncryption) and '1.3.14.3.2.26' (id-sha1) with no algorithm-name token (2 sites)",
+      "rules": [
+        "QMIG-R08",
+        "QMIG-R04"
+      ],
+      "p1d_response": "C2 R08/R04 OID literals"
+    },
+    "sha1_static_import_call": {
+      "description": "static-imported bare sha1(...) helper call in milo (2 sites)",
+      "rules": [
+        "QMIG-R04"
+      ],
+      "p1d_response": "C2 R04 bare sha1(...) call"
+    },
+    "hmacsha1_inner_class": {
+      "description": "new PBKDF2Core.HmacSHA1() (JDK inner class reference, SHA-1) (1 site)",
+      "rules": [
+        "QMIG-R04"
+      ],
+      "p1d_response": "C2 R04 HmacSHA1 identifier"
+    },
+    "md5_helper_call": {
+      "description": "md5Hex(data) helper call in blade-tool DigestUtil (1 site)",
+      "rules": [
+        "QMIG-R05"
+      ],
+      "p1d_response": "C2 R05 md5-named helper call"
+    },
+    "sha_alias_string": {
+      "description": "MessageDigest.getInstance(\"SHA\") — JDK alias of SHA-1 (1 site)",
+      "rules": [
+        "QMIG-R04"
+      ],
+      "p1d_response": "C2 R04 MessageDigest.getInstance(\"SHA\")"
+    },
+    "secp256r1_static_call": {
+      "description": "SECP256R1.isNativeAvailable() static call on the curve class in besu CLI (1 site)",
+      "rules": [
+        "QMIG-R02"
+      ],
+      "p1d_response": "C2 R02 SECP256R1.<method>(...)"
+    }
+  },
+  "p1d_still_missed_by_cause": {},
+  "p1d_fixed_count": 89
+}

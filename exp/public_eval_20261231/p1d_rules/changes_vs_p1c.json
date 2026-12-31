@@ -1,0 +1,244 @@
+{
+  "base_commit": "8fde7eb",
+  "base_branch": "exp/e4-p1c-rule-expansion-2",
+  "scanner_sha256_p1c": "041209b57be3559d7a8bdcc75a222306afa218e080e6893018fb89c9bc0f5e79",
+  "scanner_sha256_p1d": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+  "default_rules_unchanged": true,
+  "default_rules_note": "RULES (default, include_extended_rules=False) is byte-for-byte unchanged; all P1d edits are confined to the extended-mode rules/helpers",
+  "changes": [
+    {
+      "id": "C1",
+      "title": "quoted-token patterns match a WHOLE string literal",
+      "where": "poc/src/scanner.py: Rule.literal_patterns + Rule.matches_code_extended + _mask_python_pair/_mask_c_like_pair literal extraction",
+      "grounding": "P1c FP message_text_quoted_token (S003, 1/37): a quoted word inside an error message (\"rsa\") fired the line-level quoted pattern",
+      "effect": "literal_patterns are re.fullmatch'ed against each single-line string literal of the line; multi-line literals yield no candidate; _java_constant_hits resolves constants against literal_patterns with fullmatch"
+    },
+    {
+      "id": "C2",
+      "title": "file-name / path / CLI-option literals are skipped",
+      "where": "_looks_like_file_reference(literal_text) applied to every literal_patterns match",
+      "grounding": "P1c FP test_vector_filename_string (28/37 sampled; 409 occurrences in P1c, 389 lines in scope) and cli_option_name_string (S067, 1/37)",
+      "effect": "literal containing a backslash, starting with '-', or whose last path segment has a known file extension is skipped; \"RSA/ECB/PKCS1Padding\" and xmldsig URIs (no extension) are kept"
+    },
+    {
+      "id": "C3",
+      "title": "recall patterns for the P1c FN causes (EC/RSA/SHA-1/MD5/ECDSA)",
+      "where": "EXTENDED_RULES _EXT_R02/_EXT_R04/_EXT_R05/_EXT_R08/_EXT_R10 additions",
+      "grounding": "P1c FN 89/89: ecdsa_name_map 67, ecdsa_bare_enum_or_string 9, ecdsa_cross_class_constant 3, rsa_pkcs1_sha1_constant 2, oid_only_map_entry 2, sha1_static_import_call 2, hmacsha1_inner_class 1, md5_helper_call 1, sha_alias_string 1, secp256r1_static_call 1",
+      "effect": "R10: bare ECDSA, ECDSA_* constants, getInstance(...ECDSA...) identifier, whole-literal ECDSA names (<digest>_ecdsa, ecdsa_sign, WITHPLAIN-ECDSA, \"ECDSA\", \"ecdsa\"); R02: SECP256R1.<method>(...); R04: HmacSHA1, sha1(...), getInstance(\"SHA\"), id-sha1 OID 1.3.14.3.2.26; R05: md5-named helper calls; R08: RSA_PKCS1_*, rsaEncryption OID 1.2.840.113549.1.1.1"
+    },
+    {
+      "id": "C4",
+      "title": "test-code path filter in extended mode",
+      "where": "scan_fixtures(..., include_extended_rules=True): _is_test_path(rel_path) skips the file",
+      "grounding": "P1c FP test_code_path_tests_py (5/37, jwcrypto/tests.py) and test_code_path_test_support_dir (1/37, besu src/test-support); 95 of the 96 P1c occurrences in test-like paths (jwcrypto tests*.py 83, test-support 2, testfuzz 9, testFixtures 1)",
+      "effect": "dir components starting with 'test' or ending with 'test'/'tests' (not 'attestation'/'latest' ...) and test file names (test_*.py, tests*.py, *_test.py, conftest.py; Test*.java, *Test(s).java, *IT.java, *TestCase/TestUtil/TestFixture/TestHelper) are skipped; 541 of 22,348 P1c corpus files are skipped"
+    },
+    {
+      "id": "C5",
+      "title": "narrow guards for non-operation identifiers",
+      "where": "R09: (?!\\s*\\.\\s*(?:PublicKey|PrivateKey)\\b(?!\\s*\\.)) after the SECP token",
+      "grounding": "P1c FP type_declaration_only (S055, 1/37): 'private final SECP256K1.PublicKey pubKey;'",
+      "effect": "type references to SECP256K1.PublicKey/PrivateKey are skipped while SECP256K1.PublicKey.fromBytes(...) calls are kept"
+    }
+  ],
+  "pattern_diff": {
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "code_patterns_added": [
+        "\\bSECP256R1\\s*\\.\\s*[A-Za-z_]\\w*\\s*\\("
+      ],
+      "code_patterns_removed": [
+        "[\"\\'][^\"\\'\\s]{0,60}?secp256r1[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-256[\\\"']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "[\"\\'][^\"\\'\\s]{0,60}?secp256r1[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-256[\\\"']"
+      ],
+      "literal_patterns_added": [
+        "[\"\\'][^\"\\'\\s]{0,60}?secp256r1[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-256[\\\"']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        6,
+        5
+      ],
+      "literal_pattern_count": [
+        0,
+        2
+      ]
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "code_patterns_added": [
+        "\\bHmacSHA1\\b",
+        "MessageDigest\\.getInstance\\s*\\(\\s*[\\\"']SHA[\\\"']",
+        "\\bsha1\\s*\\("
+      ],
+      "code_patterns_removed": [
+        "(?i)[\"\\'](?!(?:\\.[A-Za-z0-9]+|midlet|manifest|header|x-ms|content))[^\"\\'\\s]{0,60}?sha-?1(?!prng)[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?pbewithsha(?![-_]?\\d)[^\"\\'\\s]{0,80}?[\"\\']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?pbewithsha(?![-_]?\\d)[^\"\\'\\s]{0,80}?[\"\\']"
+      ],
+      "literal_patterns_added": [
+        "(?i)[\"\\'](?!(?:\\.(?:[A-Za-z0-9]{1,8})|midlet|manifest|header|x-ms|content))[^\"\\'\\s]{0,60}?sha-?1(?!prng)[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?pbewithsha(?![-_]?\\d)[^\"\\'\\s]{0,80}?[\"\\']",
+        "[\\\"']1\\.3\\.14\\.3\\.2\\.26[\\\"']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        15,
+        16
+      ],
+      "literal_pattern_count": [
+        0,
+        3
+      ]
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "code_patterns_added": [
+        "(?:[a-z][A-Za-z0-9_]*)?[mM][dD]5[A-Za-z0-9_]*\\s*\\("
+      ],
+      "code_patterns_removed": [
+        "(?i)[\"\\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)[\"\\']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "(?i)[\"\\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)[\"\\']"
+      ],
+      "literal_patterns_added": [
+        "(?i)[\"\\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)[\"\\']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        13,
+        13
+      ],
+      "literal_pattern_count": [
+        0,
+        1
+      ]
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "code_patterns_added": [
+        "\\bRSA_PKCS1_[A-Z0-9_]+\\b"
+      ],
+      "code_patterns_removed": [
+        "(?i)[\"\\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^\"\\'\\s]*(?:#|/)(?:rsa[-_]sha\\d*|sha-?\\d+[-_]rsa[a-z0-9_-]*))[\"\\']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "(?i)[\"\\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^\"\\'\\s]*(?:#|/)(?:rsa[-_]sha\\d*|sha-?\\d+[-_]rsa[a-z0-9_-]*))[\"\\']"
+      ],
+      "literal_patterns_added": [
+        "(?i)[\"\\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^\"\\'\\s]*(?:#|/)(?:rsa[-_]sha\\d*|sha-?\\d+[-_]rsa[a-z0-9_-]*))[\"\\']",
+        "[\\\"']1\\.2\\.840\\.113549\\.1\\.1\\.1[\\\"']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        10,
+        10
+      ],
+      "literal_pattern_count": [
+        0,
+        2
+      ]
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "code_patterns_added": [
+        "(?<![A-Za-z0-9_])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9_])(?!\\s*\\.\\s*(?:PublicKey|PrivateKey)\\b(?!\\s*\\.))",
+        "(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])(?!\\s*\\.\\s*(?:PublicKey|PrivateKey)\\b(?!\\s*\\.))",
+        "(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])(?!\\s*\\.\\s*(?:PublicKey|PrivateKey)\\b(?!\\s*\\.))",
+        "^(?=.*(?:ObjectIdentifier|id_ec|getInstance|KeyPair|KeyFactory|Algorithm|Provider|register|addService|addAlgorithm|NamedGroup|secp)).*[\"\\']EC[\"\\']\\s*[,)]"
+      ],
+      "code_patterns_removed": [
+        "(?<![A-Za-z0-9_])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9_])",
+        "(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])",
+        "(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])",
+        "[\"\\'][^\"\\'\\s]{0,60}?secp(?:384r1|521r1|256k1)[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-(?:384|521)[\\\"']",
+        "[\\\"']secp256k1[\\\"']",
+        "^(?=.*(?:ObjectIdentifier|id_ec|getInstance|KeyPair|KeyFactory|Algorithm|Provider|register|addService|addAlgorithm|NamedGroup|secp)).*[\\\"\\']EC[\\\"\\']\\s*[,)]"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "[\"\\'][^\"\\'\\s]{0,60}?secp(?:384r1|521r1|256k1)[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-(?:384|521)[\\\"']",
+        "[\\\"']secp256k1[\\\"']"
+      ],
+      "literal_patterns_added": [
+        "[\"\\'][^\"\\'\\s]{0,60}?secp(?:384r1|521r1|256k1)[^\"\\'\\s]{0,60}?[\"\\']",
+        "[\\\"'](?:NIST[ _])?P-(?:384|521)[\\\"']",
+        "[\\\"']secp256k1[\\\"']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        14,
+        11
+      ],
+      "literal_pattern_count": [
+        0,
+        3
+      ]
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "code_patterns_added": [
+        "\\bECDSA\\b",
+        "\\bECDSA_[A-Z0-9_]+\\b",
+        "getInstance\\s*\\(\\s*(?:[A-Za-z_][\\w.]*\\s*\\.\\s*)?[A-Za-z0-9_]*ECDSA[A-Za-z0-9_]*\\s*[,)]"
+      ],
+      "code_patterns_removed": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?(?:SHA\\d*withECDSA|ECDSAwithSHA\\d*)[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?ecdsa[-_]sha\\d+[^\"\\'\\s]{0,40}?[\"\\']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?(?:SHA\\d*withECDSA|ECDSAwithSHA\\d*)[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?ecdsa[-_]sha\\d+[^\"\\'\\s]{0,40}?[\"\\']"
+      ],
+      "literal_patterns_added": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?(?:SHA\\d*withECDSA|ECDSAwithSHA\\d*)[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\'][^\"\\'\\s]{0,80}?ecdsa[-_]sha\\d+[^\"\\'\\s]{0,40}?[\"\\']",
+        "(?i)[\"\\'](?:[a-z0-9_.-]*[-_])?ecdsa(?:[-_][a-z0-9_.-]+)?[\"\\']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        7,
+        8
+      ],
+      "literal_pattern_count": [
+        0,
+        3
+      ]
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "code_patterns_added": [],
+      "code_patterns_removed": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?aes[^\"\\'\\s]{0,60}?cbc[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\']\\s*cbc\\s*[\"\\']"
+      ],
+      "moved_from_code_to_literal_patterns": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?aes[^\"\\'\\s]{0,60}?cbc[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\']\\s*cbc\\s*[\"\\']"
+      ],
+      "literal_patterns_added": [
+        "(?i)[\"\\'][^\"\\'\\s]{0,60}?aes[^\"\\'\\s]{0,60}?cbc[^\"\\'\\s]{0,60}?[\"\\']",
+        "(?i)[\"\\']\\s*cbc\\s*[\"\\']"
+      ],
+      "literal_patterns_removed": [],
+      "code_pattern_count": [
+        7,
+        5
+      ],
+      "literal_pattern_count": [
+        0,
+        2
+      ]
+    }
+  }
+}

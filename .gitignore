@@ -5,3 +5,7 @@ __pycache__/
 poc/out/
 # PoC generates these on run; keep only the committed baseline
 !poc/out/.gitkeep
+
+# E4-P1d evaluation: fetched corpus caches and per-repo scan cache (never committed)
+.e4p1d_cache/
+exp/public_eval_20261231/p1d_rules/_scan_parts_*/
