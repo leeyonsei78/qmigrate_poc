@@ -14,7 +14,7 @@
 
 **Article type:** Original Paper
 
-**Acknowledgments:** None.
+**Acknowledgments:** The public-data evaluation uses the CCADB certificate list (Mozilla / Linux Foundation; CCADB Data Usage Terms / CDLA-Permissive-2.0, attribution) and the UCI Online Retail dataset (Chen 2015; DOI 10.24432/C5BW33; CC BY 4.0).
 
 **Author contributions (CRediT):** Jongjae Lee: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing.
 
