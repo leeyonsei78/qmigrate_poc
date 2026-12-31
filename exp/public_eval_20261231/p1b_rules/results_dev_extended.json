@@ -1,0 +1,276 @@
+{
+ "experiment": "E4-P1b development-corpus calibration (extended rules; E4-P1 20 repos only)",
+ "scanner_sha256": "aa8409dc35f84791a5395dcb896095d16603dce4d03756bfa18456200637e501",
+ "total_seconds": 121.62,
+ "repos": {
+  "OpenMined/PySyft": {
+   "group": "python",
+   "files": 384,
+   "components": 0,
+   "occurrences": 0,
+   "by_rule": {},
+   "copy_seconds": 0.027,
+   "scan_seconds": 1.924
+  },
+  "markqvist/Reticulum": {
+   "group": "python",
+   "files": 94,
+   "components": 4,
+   "occurrences": 13,
+   "by_rule": {
+    "QMIG-R03": 8,
+    "QMIG-R05": 2,
+    "QMIG-R08": 1,
+    "QMIG-R12": 2
+   },
+   "copy_seconds": 0.007,
+   "scan_seconds": 2.264
+  },
+  "pyca/cryptography": {
+   "group": "python",
+   "files": 114,
+   "components": 19,
+   "occurrences": 64,
+   "by_rule": {
+    "QMIG-R02": 8,
+    "QMIG-R04": 11,
+    "QMIG-R05": 5,
+    "QMIG-R08": 5,
+    "QMIG-R09": 29,
+    "QMIG-R10": 4,
+    "QMIG-R12": 2
+   },
+   "copy_seconds": 0.006,
+   "scan_seconds": 0.526
+  },
+  "RsaCtfTool/RsaCtfTool": {
+   "group": "python",
+   "files": 97,
+   "components": 19,
+   "occurrences": 31,
+   "by_rule": {
+    "QMIG-R08": 31
+   },
+   "copy_seconds": 0.005,
+   "scan_seconds": 0.363
+  },
+  "crypto101/book": {
+   "group": "python",
+   "files": 5,
+   "components": 0,
+   "occurrences": 0,
+   "by_rule": {},
+   "copy_seconds": 0.001,
+   "scan_seconds": 0.026
+  },
+  "Legrandin/pycryptodome": {
+   "group": "python",
+   "files": 138,
+   "components": 34,
+   "occurrences": 112,
+   "by_rule": {
+    "QMIG-R02": 7,
+    "QMIG-R04": 12,
+    "QMIG-R05": 10,
+    "QMIG-R08": 36,
+    "QMIG-R09": 21,
+    "QMIG-R12": 26
+   },
+   "copy_seconds": 0.008,
+   "scan_seconds": 1.399
+  },
+  "MetapriseAI/OrgKernel": {
+   "group": "python",
+   "files": 14,
+   "components": 0,
+   "occurrences": 0,
+   "by_rule": {},
+   "copy_seconds": 0.001,
+   "scan_seconds": 0.136
+  },
+  "jvdsn/crypto-attacks": {
+   "group": "python",
+   "files": 98,
+   "components": 0,
+   "occurrences": 0,
+   "by_rule": {},
+   "copy_seconds": 0.005,
+   "scan_seconds": 0.221
+  },
+  "tlsfuzzer/python-ecdsa": {
+   "group": "python",
+   "files": 20,
+   "components": 3,
+   "occurrences": 12,
+   "by_rule": {
+    "QMIG-R09": 12
+   },
+   "copy_seconds": 0.001,
+   "scan_seconds": 0.331
+  },
+  "google/paranoid_crypto": {
+   "group": "python",
+   "files": 45,
+   "components": 9,
+   "occurrences": 29,
+   "by_rule": {
+    "QMIG-R02": 1,
+    "QMIG-R04": 7,
+    "QMIG-R08": 18,
+    "QMIG-R09": 3
+   },
+   "copy_seconds": 0.003,
+   "scan_seconds": 0.656
+  },
+  "jwtk/jjwt": {
+   "group": "java",
+   "files": 406,
+   "components": 15,
+   "occurrences": 36,
+   "by_rule": {
+    "QMIG-R02": 2,
+    "QMIG-R04": 2,
+    "QMIG-R08": 24,
+    "QMIG-R09": 4,
+    "QMIG-R10": 3,
+    "QMIG-R12": 1
+   },
+   "copy_seconds": 0.018,
+   "scan_seconds": 1.418
+  },
+  "baomidou/dynamic-datasource": {
+   "group": "java",
+   "files": 131,
+   "components": 2,
+   "occurrences": 11,
+   "by_rule": {
+    "QMIG-R05": 1,
+    "QMIG-R08": 10
+   },
+   "copy_seconds": 0.009,
+   "scan_seconds": 0.456
+  },
+  "bcgit/bc-java": {
+   "group": "java",
+   "files": 6368,
+   "components": 617,
+   "occurrences": 2504,
+   "by_rule": {
+    "QMIG-R02": 91,
+    "QMIG-R04": 691,
+    "QMIG-R05": 209,
+    "QMIG-R08": 671,
+    "QMIG-R09": 281,
+    "QMIG-R10": 336,
+    "QMIG-R12": 225
+   },
+   "copy_seconds": 6.099,
+   "scan_seconds": 35.383
+  },
+  "hierynomus/sshj": {
+   "group": "java",
+   "files": 293,
+   "components": 47,
+   "occurrences": 110,
+   "by_rule": {
+    "QMIG-R02": 3,
+    "QMIG-R04": 33,
+    "QMIG-R05": 19,
+    "QMIG-R08": 27,
+    "QMIG-R09": 12,
+    "QMIG-R10": 4,
+    "QMIG-R12": 12
+   },
+   "copy_seconds": 0.014,
+   "scan_seconds": 1.01
+  },
+  "apache/ofbiz-framework": {
+   "group": "java",
+   "files": 863,
+   "components": 5,
+   "occurrences": 8,
+   "by_rule": {
+    "QMIG-R04": 5,
+    "QMIG-R08": 3
+   },
+   "copy_seconds": 0.049,
+   "scan_seconds": 6.971
+  },
+  "nats-io/nats.java": {
+   "group": "java",
+   "files": 266,
+   "components": 1,
+   "occurrences": 1,
+   "by_rule": {
+    "QMIG-R04": 1
+   },
+   "copy_seconds": 0.012,
+   "scan_seconds": 1.672
+  },
+  "jdereg/java-util": {
+   "group": "java",
+   "files": 185,
+   "components": 4,
+   "occurrences": 4,
+   "by_rule": {
+    "QMIG-R04": 1,
+    "QMIG-R05": 1,
+    "QMIG-R08": 1,
+    "QMIG-R12": 1
+   },
+   "copy_seconds": 0.01,
+   "scan_seconds": 2.66
+  },
+  "ilscipio/scipio-erp": {
+   "group": "java",
+   "files": 3062,
+   "components": 6,
+   "occurrences": 14,
+   "by_rule": {
+    "QMIG-R04": 4,
+    "QMIG-R05": 9,
+    "QMIG-R08": 1
+   },
+   "copy_seconds": 3.31,
+   "scan_seconds": 39.252
+  },
+  "corretto/amazon-corretto-crypto-provider": {
+   "group": "java",
+   "files": 132,
+   "components": 41,
+   "occurrences": 104,
+   "by_rule": {
+    "QMIG-R02": 8,
+    "QMIG-R04": 22,
+    "QMIG-R05": 9,
+    "QMIG-R08": 23,
+    "QMIG-R09": 16,
+    "QMIG-R12": 26
+   },
+   "copy_seconds": 0.007,
+   "scan_seconds": 0.546
+  },
+  "martinkasa/capacitor-secure-storage-plugin": {
+   "group": "java",
+   "files": 3,
+   "components": 1,
+   "occurrences": 7,
+   "by_rule": {
+    "QMIG-R08": 7
+   },
+   "copy_seconds": 0.001,
+   "scan_seconds": 0.016
+  }
+ },
+ "by_rule": {
+  "QMIG-R09": 378,
+  "QMIG-R12": 295,
+  "QMIG-R05": 265,
+  "QMIG-R04": 789,
+  "QMIG-R02": 120,
+  "QMIG-R08": 858,
+  "QMIG-R10": 347,
+  "QMIG-R03": 8
+ },
+ "occurrences_total": 3060
+}

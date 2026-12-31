@@ -1,0 +1,402 @@
+{
+ "S001": [
+  "TP",
+  "@Metadata(defaultValue = \"PBEWithMD5AndDES\"): functional default algorithm name for the decrypt option (PBE with MD5)"
+ ],
+ "S002": [
+  "TP",
+  "KeyPairGenerator.getInstance(\"EC\") in the EC branch (EC key generation)"
+ ],
+ "S003": [
+  "TP",
+  "oidToNameMapping entry \"RsaSignatureWithsha1_l640_l2\" (OID -> legacy SHA-1/RSA signature name map)"
+ ],
+ "S004": [
+  "TP",
+  "oidToNameMapping entry \"BsiRI_DH_SHA1\" (OID -> SHA-1 algorithm name map)"
+ ],
+ "S005": [
+  "TP",
+  "ngu.secp256k1.pubkey(pu): secp256k1 public-key operation"
+ ],
+ "S006": [
+  "FP",
+  "rule_false_match: DES.new(..., DES.MODE_CBC, iv) is DES-CBC, not AES-CBC (rule R12 targets AES-CBC)"
+ ],
+ "S007": [
+  "TP",
+  "CLASSICAL_FALLBACK_NAMED_GROUPS list with \"secp256r1\"/\"secp384r1\" (TLS named-group configuration)"
+ ],
+ "S008": [
+  "TP",
+  "oidToNameMapping entry \"RsaSignatureWithsha1_l640_l11\" (OID -> legacy SHA-1/RSA signature name map)"
+ ],
+ "S009": [
+  "TP",
+  "pr.hasCapability(\"AUTH=CRAM-MD5\"): selects/checks MD5-based CRAM-MD5 SASL auth mechanism"
+ ],
+ "S010": [
+  "TP",
+  "SignatureType enum SHA3_224_RSA(\"SHA3-224withRSA\", ...) (RSA signature algorithm enum)"
+ ],
+ "S011": [
+  "FP",
+  "HTTP header name string \"x-ms-range-get-content-md5\" (string constant, no MD5 algorithm operation)"
+ ],
+ "S012": [
+  "FP",
+  "GCS object metadata key \"Content-Md5\" (header key string, no MD5 algorithm operation)"
+ ],
+ "S013": [
+  "TP",
+  "AS2SignatureAlgorithm enum SHA1WITHRSA (AlgorithmIdentifier + \"RSA\")"
+ ],
+ "S014": [
+  "TP",
+  "AS2SignatureAlgorithm enum SHA3_224WITHRSA (RSA signature algorithm enum)"
+ ],
+ "S015": [
+  "TP",
+  "ngu.secp256k1.keypair(): secp256k1 key generation"
+ ],
+ "S016": [
+  "TP",
+  "CLASSICAL_FALLBACK_NAMED_GROUPS list with \"secp256r1\"/\"secp384r1\" (TLS named-group configuration)"
+ ],
+ "S017": [
+  "TP",
+  "OID name map '1.2.840.113549.2.7': 'hmacWithSHA1' (SHA-1 algorithm OID map)"
+ ],
+ "S018": [
+  "TP",
+  "KeyPairType enum RSA(\"RSA\", \"1.2.840.113549.1.1.1\", ...) (key pair type registry)"
+ ],
+ "S019": [
+  "TP",
+  "DigestType enum SHA1(\"SHA1\", \"1.3.14.3.2.26\", \"SHA-1\") (digest algorithm enum)"
+ ],
+ "S020": [
+  "TP",
+  "SignatureType enum SHA1_ECDSA(\"SHA1withECDSA\", ...) (signature algorithm enum)"
+ ],
+ "S021": [
+  "FP",
+  "AWS SQS attribute name \"md5OfBody\" (protocol field string, no MD5 algorithm operation)"
+ ],
+ "S022": [
+  "TP",
+  "DefaultSignatureAlgorithmIdentifierFinder().find(\"SHA512WITHRSA\") (RSA signature AlgorithmIdentifier)"
+ ],
+ "S023": [
+  "TP",
+  "kdb Version enum V4((byte) 0x04, \"HmacSHA1\") (HMAC algorithm selection for key database format)"
+ ],
+ "S024": [
+  "TP",
+  "SHA_1_AS2_ALGORITHM_NAME = \"sha1\" (AS2 MIC hash algorithm name constant)"
+ ],
+ "S025": [
+  "TP",
+  "OpenSslPbeType enum AES_128BIT_CBC(\"AES-128-CBC\", \"AES/CBC/PKCS5Padding\", ...)"
+ ],
+ "S026": [
+  "TP",
+  "AS2SignatureAlgorithm enum SHA3_512WITHECDSA (AlgorithmIdentifier id_ecdsa_with_sha3_512 + \"ECDSA\")"
+ ],
+ "S027": [
+  "FP",
+  "HTTP header name string \"Content-MD5\" (header key, no MD5 algorithm operation)"
+ ],
+ "S028": [
+  "TP",
+  "KeyFactory.getInstance(\"RSA\").generatePrivate(new RSAPrivateCrtKeySpec(...)) (RSA key parsing)"
+ ],
+ "S029": [
+  "TP",
+  "AS2SignatureAlgorithm enum MD2WITHRSA (RSA signature algorithm enum)"
+ ],
+ "S030": [
+  "TP",
+  "AS2SignatureAlgorithm enum SHA1WITHRSAANDMGF1 with OIWObjectIdentifiers.idSHA1 (SHA-1 algorithm identifier)"
+ ],
+ "S031": [
+  "TP",
+  "Pkcs8PbeType enum SHA1_128BIT_RC2(pbeWithSHAAnd128BitRC2_CBC, ...) (PBE with SHA-1)"
+ ],
+ "S032": [
+  "TP",
+  "ngu.secp256k1.keypair(): secp256k1 key generation"
+ ],
+ "S033": [
+  "TP",
+  "data | aes(mode='CBC', key=...): AES-CBC unit"
+ ],
+ "S034": [
+  "TP",
+  "BoxConfiguration RSA_SHA_256 = \"RSA_SHA_256\" (Box API RSA signing algorithm constant)"
+ ],
+ "S035": [
+  "TP",
+  "PQCClassicalKEMAlgorithms enum ECDH_P521(\"ECDH\", \"secp521r1\", 521) (classical EC key agreement enum)"
+ ],
+ "S036": [
+  "TP",
+  "@_derivation('md5', True): registers the MD5 hash derivation (hashlib.md5)"
+ ],
+ "S037": [
+  "TP",
+  "OID name map '2.16.840.1.101.3.4.1.42': 'aes256-CBC' (AES-CBC OID map)"
+ ],
+ "S038": [
+  "FP",
+  "\".md5\" file extension string (Path imagename + \".md5\"), no MD5 algorithm operation"
+ ],
+ "S039": [
+  "TP",
+  "ngu.secp256k1.sign(pk, ...): secp256k1 ECDSA signing"
+ ],
+ "S040": [
+  "TP",
+  "PasswordType enum PBEWITHSHA256AND192BITAES_CBC_BC(\"PBEWITHSHA256AND192BITAES-CBC-BC\", ...) (AES-CBC PBE name)"
+ ],
+ "S041": [
+  "FP",
+  "property name string \"imageMD5Digest\" (config property key, no MD5 algorithm operation)"
+ ],
+ "S042": [
+  "TP",
+  "OID name map \"EncISO9796-2Withrsa\" (RSA OID name map)"
+ ],
+ "S043": [
+  "FP",
+  "Camel header constant \"CamelIBMCOSContentMD5\" (header name string, no MD5 algorithm operation)"
+ ],
+ "S044": [
+  "TP",
+  "hashlib.md5(buffer_seed.encode()): MD5 hash call"
+ ],
+ "S045": [
+  "FP",
+  "OpenSSL option name string \"OP_EPHEMERAL_RSA\" in module attribute list (name string, no RSA operation)"
+ ],
+ "S046": [
+  "TP",
+  "new JcaContentSignerBuilder(\"SHA256withRSA\") (RSA signature algorithm selection)"
+ ],
+ "S047": [
+  "TP",
+  "RSA.construct((self.modulus, self.exponent)) (RSA key construction)"
+ ],
+ "S048": [
+  "TP",
+  "DigestUtils.md5(Files.readAllBytes(keyPath)): MD5 hash call"
+ ],
+ "S049": [
+  "TP",
+  "MessageDigest.getInstance(\"MD5\") (MD5 fetch)"
+ ],
+ "S050": [
+  "TP",
+  "ec.generate_private_key(curve(), default_backend()): EC key generation"
+ ],
+ "S051": [
+  "TP",
+  "OID name map \"Sqmod-NwithRSA\" (RSA OID name map)"
+ ],
+ "S052": [
+  "TP",
+  "SignatureType enum SHA3_512_RSA(\"SHA3-512withRSA\", ...) (RSA signature algorithm enum)"
+ ],
+ "S053": [
+  "TP",
+  "SignatureType enum RIPEMD160_RSA(\"RIPEMD160withRSA\", ...) (RSA signature algorithm enum)"
+ ],
+ "S054": [
+  "TP",
+  "Helper.md5(email.getBytes()): MD5 hash call"
+ ],
+ "S055": [
+  "FP",
+  "HTTP header name string \"x-ms-blob-content-md5\" (header key, no MD5 algorithm operation)"
+ ],
+ "S056": [
+  "TP",
+  "return {\"hash_algorithm\": \"SHA1\"}: identifies SHA-1 hash algorithm"
+ ],
+ "S057": [
+  "TP",
+  "ngu.secp256k1.keypair(): secp256k1 key generation"
+ ],
+ "S058": [
+  "TP",
+  "salgo = \"SHA256withRSA\" (DKIM signature algorithm selection branch)"
+ ],
+ "S059": [
+  "TP",
+  "OID name map \"Aes192-CBC\" (AES-CBC OID map)"
+ ],
+ "S060": [
+  "TP",
+  "OID name map \"RsaIndicateSHA1\" (RSA/SHA-1 OID map)"
+ ],
+ "S061": [
+  "TP",
+  "switch case \"secp256r1\" -> 256 (curve name branch)"
+ ],
+ "S062": [
+  "TP",
+  "xmldsig URI map \"...#sha512-rsa-MGF1\": \"PS512\" (RSA signature algorithm URI map)"
+ ],
+ "S063": [
+  "TP",
+  "new ECGenParameterSpec(\"secp256r1\") (P-256 curve parameter)"
+ ],
+ "S064": [
+  "FP",
+  "import statement `from charm.toolbox.eccurve import secp256k1` (import, no algorithm operation)"
+ ],
+ "S065": [
+  "FP",
+  "import list entry `get_secp256k1_generator` inside from-import (import, no algorithm operation)"
+ ],
+ "S066": [
+  "TP",
+  "xmldsig URI map \"...#rsa-sha512\": \"RS512\" (RSA signature algorithm URI map)"
+ ],
+ "S067": [
+  "TP",
+  "KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA, \"AndroidKeyStore\") (RSA key generation)"
+ ],
+ "S068": [
+  "TP",
+  "OID name map \"BsiRI_ECDH_SHA1\" (OID -> SHA-1 algorithm name map)"
+ ],
+ "S069": [
+  "TP",
+  "String signatureAlgorithm = \"SHA256withECDSA\" (ECDSA signature selection)"
+ ],
+ "S070": [
+  "TP",
+  "AS2SignatureAlgorithm enum SHA384WITHECDSA (AlgorithmIdentifier ecdsa_with_SHA384)"
+ ],
+ "S071": [
+  "TP",
+  "AES.new(aes_key, AES.MODE_CBC, iv=iv): AES-CBC decryption"
+ ],
+ "S072": [
+  "TP",
+  "OID name map '2.16.840.1.101.3.4.1.22': 'aes192-CBC' (AES-CBC OID map)"
+ ],
+ "S073": [
+  "TP",
+  "ngu.secp256k1.keypair(sk): secp256k1 key operation"
+ ],
+ "S074": [
+  "TP",
+  "_DIGESTS OID table '1.3.14.3.2.26': _digest(SHA1, ...) (SHA-1 digest OID dispatch)"
+ ],
+ "S075": [
+  "FP",
+  "sample UI table row data with \"RSA\" string (hardcoded sample data, no algorithm operation)"
+ ],
+ "S076": [
+  "TP",
+  "EC_SIGNING_ALGORITHMS list with \"SHA384WITHECDSA\" (ECDSA signature algorithm list)"
+ ],
+ "S077": [
+  "FP",
+  "manifest attribute name string \"MIDlet-Jar-RSA-SHA1\" (protocol attribute name, no algorithm operation)"
+ ],
+ "S078": [
+  "TP",
+  "MessageDigest.getInstance(\"MD5\") (MD5 fetch)"
+ ],
+ "S079": [
+  "TP",
+  "OID name map \"RsaSignatureWithsha1_l896_l3\" (OID -> SHA-1/RSA signature name map)"
+ ],
+ "S080": [
+  "TP",
+  "SignatureType enum MD5_RSA(\"MD5withRSA\", ...) (MD5/RSA signature algorithm enum)"
+ ],
+ "S081": [
+  "TP",
+  "\"RSA\".equals(type) branch selecting RSA KeyPairGenerator"
+ ],
+ "S082": [
+  "TP",
+  "RSA_SIGNING_ALGORITHMS list with \"SHA512WITHRSA\" (RSA signature algorithm list)"
+ ],
+ "S083": [
+  "TP",
+  "OID name map \"BsiEcdsaWithSHA224\" (ECDSA OID name map)"
+ ],
+ "S084": [
+  "TP",
+  "String signatureAlgorithm = \"SHA256withRSA\" (RSA signature selection)"
+ ],
+ "S085": [
+  "TP",
+  "@Metadata(enums = \"EC,RSA\", defaultValue = \"EC\", ...) (key algorithm configuration default/allowed values)"
+ ],
+ "S086": [
+  "TP",
+  "\"rsa-sha256\".equals(a) branch selecting RSA signature algorithm (DKIM)"
+ ],
+ "S087": [
+  "FP",
+  "JAR signature file extension \".RSA\" check (file extension, no RSA algorithm operation)"
+ ],
+ "S088": [
+  "TP",
+  "SignatureType enum SHA256_ECDSA(\"SHA256withECDSA\", ...) (ECDSA signature algorithm enum)"
+ ],
+ "S089": [
+  "TP",
+  "BoxConfiguration RSA_SHA_512 = \"RSA_SHA_512\" (Box API RSA signing algorithm constant)"
+ ],
+ "S090": [
+  "TP",
+  "for cipher_mode in [\"CBC\", \"ECB\"] (CBC mode selection loop)"
+ ],
+ "S091": [
+  "TP",
+  "OID name map \"BsiPACE_DH_GM_AES_CBC_CMAC_128\" (AES-CBC OID name map)"
+ ],
+ "S092": [
+  "TP",
+  "def make_key_from_seed(seed, curve=SECP256k1): default curve selecting secp256k1"
+ ],
+ "S093": [
+  "FP",
+  "Camel header constant \"CamelGoogleCloudStorageContentMd5\" (header name string, no MD5 algorithm operation)"
+ ],
+ "S094": [
+  "TP",
+  "ngu.secp256k1.keypair(): secp256k1 key generation"
+ ],
+ "S095": [
+  "TP",
+  "SSL cipher blacklist Pattern with MD5/RSA (algorithm-based filtering of TLS ciphers)"
+ ],
+ "S096": [
+  "TP",
+  "digestToHexString(\"MD5\", input) (MD5 digest)"
+ ],
+ "S097": [
+  "TP",
+  "TYPE_RSA: int = _lib.EVP_PKEY_RSA (RSA key type constant)"
+ ],
+ "S098": [
+  "TP",
+  "PasswordType enum PBEWithMD5AndTripleDES(\"PBEWithMD5AndTripleDES\", ...) (MD5 PBE enum)"
+ ],
+ "S099": [
+  "FP",
+  "resource bundle key \"DProperties.properties.public.rsa.Modulus\" (resource key string, no algorithm operation)"
+ ],
+ "S100": [
+  "TP",
+  "AES.new(password_bytes, AES.MODE_CBC, iv): AES-CBC decryption"
+ ]
+}

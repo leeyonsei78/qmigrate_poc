@@ -1,0 +1,1232 @@
+{
+  "meta": {
+    "experiment": "E4-P1b validation corpus scan with extended scanner rules",
+    "run_tag": "validation",
+    "protocol": "qmigrate_public_eval_protocol_20261231.md (E4-P1b)",
+    "date": "2026-12-31",
+    "scanner_source": "poc/src/scanner.py",
+    "scanner_version": "0.2.0",
+    "scanner_sha256": "aa8409dc35f84791a5395dcb896095d16603dce4d03756bfa18456200637e501",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1b-<repo>', include_extended_languages=<group=='java'>, include_extended_rules=True)",
+    "fixture_layout": "<tmp>/legacy_code/<owner>__<name>/<repo-relative path>",
+    "exclusion_rule": {
+      "description": "protocol test/vendor exclusion (same as E4-P1 primary): dir components + standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "encoding_rule": "files are read strictly as UTF-8; non-UTF-8 files are excluded and counted in read_failures (scanner would raise UnicodeDecodeError); non-regular files (broken symlinks) are counted in non_regular_files",
+    "seed": 20261231,
+    "repos_dir_not_committed": "/workspace/.e4p1_public_eval/p1b_repos"
+  },
+  "repos": {
+    "pyca/pyopenssl": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "bb135c7497c5c038698901d7fc7a4c77c536a045",
+      "eligible_files": 10,
+      "excluded_files": 8,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 10,
+      "copied_bytes": 204367,
+      "files_scanned": 10,
+      "copied_but_not_scanned": 0,
+      "components_total": 4,
+      "occurrences_total": 7,
+      "quantum_vulnerable_occurrences": 7,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 5
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.002,
+      "scan_seconds": 0.186,
+      "stars": 943,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T11:19:23-05:00"
+    },
+    "XTraceAI/cuhepy": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "6a8fc29419b2ff881d05171d7e40c6098dca4b96",
+      "eligible_files": 45,
+      "excluded_files": 24,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 45,
+      "copied_bytes": 350214,
+      "files_scanned": 45,
+      "copied_but_not_scanned": 0,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "quantum_vulnerable_occurrences": 2,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.003,
+      "scan_seconds": 0.287,
+      "stars": 891,
+      "license": "apache-2.0",
+      "commit_date": "2026-09-17T17:57:32-07:00"
+    },
+    "binref/refinery": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "73e184475ed39d2c71e8b58afd0f879ae9c07eb4",
+      "eligible_files": 881,
+      "excluded_files": 846,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 881,
+      "copied_bytes": 13726347,
+      "files_scanned": 881,
+      "copied_but_not_scanned": 0,
+      "components_total": 48,
+      "occurrences_total": 79,
+      "quantum_vulnerable_occurrences": 23,
+      "classically_weak_occurrences": 56,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 17,
+          "occurrences": 26
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 9,
+          "occurrences": 11
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 6,
+          "occurrences": 12
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 5
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 4
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 11,
+          "occurrences": 19
+        }
+      },
+      "copy_seconds": 0.195,
+      "scan_seconds": 11.233,
+      "stars": 886,
+      "license": "other",
+      "commit_date": "2026-12-30T22:53:47+01:00"
+    },
+    "asdfgh1445/ctf-super-hub": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "7715719738578b36b0a84b74aeb0de41bda0eaae",
+      "eligible_files": 8,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 8,
+      "copied_bytes": 31071,
+      "files_scanned": 8,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.029,
+      "stars": 870,
+      "license": "other",
+      "commit_date": "2026-10-02T17:35:19+08:00"
+    },
+    "blacklanternsecurity/badsecrets": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "78176c21cf9b8fb6a289114c11359b02429745e6",
+      "eligible_files": 31,
+      "excluded_files": 40,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 31,
+      "copied_bytes": 182684,
+      "files_scanned": 31,
+      "copied_but_not_scanned": 0,
+      "components_total": 28,
+      "occurrences_total": 65,
+      "quantum_vulnerable_occurrences": 9,
+      "classically_weak_occurrences": 56,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 9,
+          "occurrences": 22
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 5,
+          "occurrences": 8
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 9
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 12,
+          "occurrences": 26
+        }
+      },
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.154,
+      "stars": 846,
+      "license": "agpl-3.0",
+      "commit_date": "2026-11-09T10:15:46-08:00"
+    },
+    "Coldcard/firmware": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "8ba875bd8c253572133be3b560c5309b1b1dcafc",
+      "eligible_files": 168,
+      "excluded_files": 109,
+      "read_failures": 0,
+      "non_regular_files": 2,
+      "copied_files": 166,
+      "copied_bytes": 2100452,
+      "files_scanned": 166,
+      "copied_but_not_scanned": 0,
+      "components_total": 11,
+      "occurrences_total": 23,
+      "quantum_vulnerable_occurrences": 23,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 11,
+          "occurrences": 23
+        }
+      },
+      "copy_seconds": 0.008,
+      "scan_seconds": 1.787,
+      "stars": 780,
+      "license": "other",
+      "commit_date": "2026-12-16T11:11:04-05:00"
+    },
+    "KnifeXRage/Godot-Secure": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "4f2af432d7ebd85f091eaffa9e3b6ccbfc0b177c",
+      "eligible_files": 4,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 4,
+      "copied_bytes": 85334,
+      "files_scanned": 4,
+      "copied_but_not_scanned": 0,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 3,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 3,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.0,
+      "scan_seconds": 0.069,
+      "stars": 711,
+      "license": "mit",
+      "commit_date": "2026-09-06T14:27:14+05:30"
+    },
+    "nucypher/nucypher": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "fbec7ec2fe7e089f63f7a6fa475ddff6dc0da0d7",
+      "eligible_files": 150,
+      "excluded_files": 163,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 150,
+      "copied_bytes": 886092,
+      "files_scanned": 150,
+      "copied_but_not_scanned": 0,
+      "components_total": 2,
+      "occurrences_total": 4,
+      "quantum_vulnerable_occurrences": 4,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.006,
+      "scan_seconds": 0.788,
+      "stars": 704,
+      "license": "agpl-3.0",
+      "commit_date": "2026-05-24T23:24:28+02:00"
+    },
+    "ragibson/Steganography": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "9bbed81fff2323e2e6c9aba7a9b2de029c689f1a",
+      "eligible_files": 6,
+      "excluded_files": 5,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 6,
+      "copied_bytes": 24455,
+      "files_scanned": 6,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.0,
+      "scan_seconds": 0.02,
+      "stars": 672,
+      "license": "mit",
+      "commit_date": "2026-11-15T12:05:02-05:00"
+    },
+    "JHUISI/charm": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "bf613cc70f9d371d13be5c1f7eb6da34583a0b5a",
+      "eligible_files": 205,
+      "excluded_files": 91,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 205,
+      "copied_bytes": 1431236,
+      "files_scanned": 205,
+      "copied_but_not_scanned": 0,
+      "components_total": 14,
+      "occurrences_total": 27,
+      "quantum_vulnerable_occurrences": 20,
+      "classically_weak_occurrences": 7,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 3,
+          "occurrences": 7
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 9,
+          "occurrences": 16
+        }
+      },
+      "copy_seconds": 0.009,
+      "scan_seconds": 1.235,
+      "stars": 650,
+      "license": "lgpl-3.0",
+      "commit_date": "2026-12-13T14:07:11-05:00"
+    },
+    "dbeaver/dbeaver": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "a432f0094c8cbf2e00221373e4ab416db4da3381",
+      "eligible_files": 7204,
+      "excluded_files": 540,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 7204,
+      "copied_bytes": 40851505,
+      "files_scanned": 7199,
+      "copied_but_not_scanned": 5,
+      "components_total": 15,
+      "occurrences_total": 23,
+      "quantum_vulnerable_occurrences": 13,
+      "classically_weak_occurrences": 10,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 6,
+          "occurrences": 7
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 6,
+          "occurrences": 13
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 7.056,
+      "scan_seconds": 37.53,
+      "stars": 52861,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T16:07:53+01:00"
+    },
+    "apache/spark": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "5f75874227b340503e5c330402163de7a1614682",
+      "eligible_files": 907,
+      "excluded_files": 511,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 907,
+      "copied_bytes": 5171206,
+      "files_scanned": 907,
+      "copied_but_not_scanned": 0,
+      "components_total": 8,
+      "occurrences_total": 13,
+      "quantum_vulnerable_occurrences": 5,
+      "classically_weak_occurrences": 8,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 4,
+          "occurrences": 5
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 5
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.06,
+      "scan_seconds": 4.23,
+      "stars": 44880,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T19:54:55Z"
+    },
+    "apache/hadoop": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "5c3734805005033d59c20d309b3ad7fc27bdbeeb",
+      "eligible_files": 8158,
+      "excluded_files": 4590,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 8158,
+      "copied_bytes": 59022779,
+      "files_scanned": 8158,
+      "copied_but_not_scanned": 0,
+      "components_total": 37,
+      "occurrences_total": 48,
+      "quantum_vulnerable_occurrences": 7,
+      "classically_weak_occurrences": 41,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 5,
+          "occurrences": 5
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 29,
+          "occurrences": 36
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 3,
+          "occurrences": 7
+        }
+      },
+      "copy_seconds": 7.638,
+      "scan_seconds": 54.74,
+      "stars": 15754,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T17:08:53+05:30"
+    },
+    "OWASP/mastg": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "eecafaded7676668c97a999b657908ffa3a95836",
+      "eligible_files": 50,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 50,
+      "copied_bytes": 259315,
+      "files_scanned": 50,
+      "copied_but_not_scanned": 0,
+      "components_total": 3,
+      "occurrences_total": 6,
+      "quantum_vulnerable_occurrences": 5,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 5
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.004,
+      "scan_seconds": 0.168,
+      "stars": 13445,
+      "license": "cc-by-sa-4.0",
+      "commit_date": "2026-12-21T13:25:41+01:00"
+    },
+    "apache/camel": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "1b45704e5ec57b869e93cdefd64430c96d6bb0fc",
+      "eligible_files": 10946,
+      "excluded_files": 22131,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 10946,
+      "copied_bytes": 85939588,
+      "files_scanned": 10946,
+      "copied_but_not_scanned": 0,
+      "components_total": 76,
+      "occurrences_total": 165,
+      "quantum_vulnerable_occurrences": 113,
+      "classically_weak_occurrences": 52,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 6,
+          "occurrences": 7
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 12,
+          "occurrences": 26
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 21,
+          "occurrences": 26
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 20,
+          "occurrences": 67
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 9,
+          "occurrences": 15
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 8,
+          "occurrences": 24
+        }
+      },
+      "copy_seconds": 12.197,
+      "scan_seconds": 75.127,
+      "stars": 6464,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-31T00:10:16Z"
+    },
+    "M66B/FairEmail": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "c8a528d7e152226b41c67da2147d256f18d5ed5d",
+      "eligible_files": 815,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 815,
+      "copied_bytes": 12451887,
+      "files_scanned": 815,
+      "copied_but_not_scanned": 0,
+      "components_total": 26,
+      "occurrences_total": 49,
+      "quantum_vulnerable_occurrences": 12,
+      "classically_weak_occurrences": 37,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 4,
+          "occurrences": 8
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 15,
+          "occurrences": 27
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 4,
+          "occurrences": 10
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.04,
+      "scan_seconds": 9.596,
+      "stars": 4933,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-30T16:27:38+01:00"
+    },
+    "apache/shiro": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "cc8acc2408daa0b20886e135e110308648530f98",
+      "eligible_files": 650,
+      "excluded_files": 283,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 650,
+      "copied_bytes": 3150767,
+      "files_scanned": 650,
+      "copied_but_not_scanned": 0,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.041,
+      "scan_seconds": 2.477,
+      "stars": 4468,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T12:36:27+02:00"
+    },
+    "tidev/titanium-sdk": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "337a645de80dbcb403e90a234a83e31f9a7d59a3",
+      "eligible_files": 410,
+      "excluded_files": 6,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 410,
+      "copied_bytes": 3589938,
+      "files_scanned": 410,
+      "copied_but_not_scanned": 0,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 3,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.029,
+      "scan_seconds": 3.222,
+      "stars": 2806,
+      "license": "other",
+      "commit_date": "2026-12-27T11:16:10+01:00"
+    },
+    "kaikramer/keystore-explorer": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "2680d0afc40fc9ff2017cbdc0824966ac30407b0",
+      "eligible_files": 540,
+      "excluded_files": 41,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 540,
+      "copied_bytes": 4247241,
+      "files_scanned": 540,
+      "copied_but_not_scanned": 0,
+      "components_total": 63,
+      "occurrences_total": 264,
+      "quantum_vulnerable_occurrences": 91,
+      "classically_weak_occurrences": 173,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 3
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 17,
+          "occurrences": 106
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 7,
+          "occurrences": 33
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 24,
+          "occurrences": 61
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 4,
+          "occurrences": 9
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 5,
+          "occurrences": 18
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 4,
+          "occurrences": 34
+        }
+      },
+      "copy_seconds": 0.03,
+      "scan_seconds": 3.377,
+      "stars": 2087,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-29T23:13:59+01:00"
+    },
+    "Taku-OS/taku-os": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "08c261467a0a8d118ee19d59e095aa7972396068",
+      "eligible_files": 958,
+      "excluded_files": 791,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 958,
+      "copied_bytes": 9853419,
+      "files_scanned": 958,
+      "copied_but_not_scanned": 0,
+      "components_total": 5,
+      "occurrences_total": 7,
+      "quantum_vulnerable_occurrences": 2,
+      "classically_weak_occurrences": 5,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 3,
+          "occurrences": 5
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.058,
+      "scan_seconds": 6.673,
+      "stars": 2005,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T19:13:26Z"
+    }
+  },
+  "read_failures": [],
+  "scanner_skipped": [
+    {
+      "repo": "dbeaver/dbeaver",
+      "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDBip39Wordlist.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "dbeaver/dbeaver",
+      "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDEncryptionKeyGenerator.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "dbeaver/dbeaver",
+      "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDGatewayKeyMaterialGenerator.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "dbeaver/dbeaver",
+      "path": "plugins/org.jkiss.dbeaver.ui.datadam/src/org/jkiss/dbeaver/ui/datadam/project/keys/DDGeneratedEncryptionKeyDialog.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "dbeaver/dbeaver",
+      "path": "plugins/org.jkiss.dbeaver.ui.datadam/src/org/jkiss/dbeaver/ui/datadam/project/keys/DDProjectKeyUIManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    }
+  ],
+  "non_regular_files": [
+    {
+      "repo": "Coldcard/firmware",
+      "path": "shared/public_constants.py",
+      "reason": "not a regular file (broken symlink or special file)"
+    },
+    {
+      "repo": "Coldcard/firmware",
+      "path": "stm32/mk4-bootloader/mk-sigheader.py",
+      "reason": "not a regular file (broken symlink or special file)"
+    }
+  ],
+  "totals": {
+    "repos_total": 20,
+    "repos_with_findings": 18,
+    "eligible_files": 32146,
+    "excluded_files": 30179,
+    "copied_files": 32144,
+    "copied_bytes": 243559897,
+    "files_scanned": 32139,
+    "read_failures": 0,
+    "scanner_skipped_files": 5,
+    "non_regular_files": 2,
+    "components_total": 350,
+    "occurrences_total": 790,
+    "quantum_vulnerable_occurrences": 336,
+    "classically_weak_occurrences": 454,
+    "copy_seconds_total": 27.378,
+    "scan_seconds_total": 212.928
+  },
+  "by_rule": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "components": 13,
+      "occurrences": 16,
+      "repos_with_findings": 6
+    },
+    "QMIG-R03": {
+      "algorithm": "AES-128-CBC",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "components": 76,
+      "occurrences": 211,
+      "repos_with_findings": 12
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "components": 101,
+      "occurrences": 158,
+      "repos_with_findings": 11
+    },
+    "QMIG-R06": {
+      "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R07": {
+      "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "components": 73,
+      "occurrences": 198,
+      "repos_with_findings": 12
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "components": 40,
+      "occurrences": 75,
+      "repos_with_findings": 9
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "components": 15,
+      "occurrences": 47,
+      "repos_with_findings": 4
+    },
+    "QMIG-R11": {
+      "algorithm": "AESManaged (.NET)",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "components": 32,
+      "occurrences": 85,
+      "repos_with_findings": 8
+    }
+  },
+  "by_repo_totals": {
+    "pyca/pyopenssl": {
+      "group": "python",
+      "stars": 943,
+      "license": "apache-2.0",
+      "commit_sha": "bb135c7497c5c038698901d7fc7a4c77c536a045",
+      "eligible_files": 10,
+      "copied_files": 10,
+      "copied_bytes": 204367,
+      "components_total": 4,
+      "occurrences_total": 7,
+      "scan_seconds": 0.186
+    },
+    "XTraceAI/cuhepy": {
+      "group": "python",
+      "stars": 891,
+      "license": "apache-2.0",
+      "commit_sha": "6a8fc29419b2ff881d05171d7e40c6098dca4b96",
+      "eligible_files": 45,
+      "copied_files": 45,
+      "copied_bytes": 350214,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "scan_seconds": 0.287
+    },
+    "binref/refinery": {
+      "group": "python",
+      "stars": 886,
+      "license": "other",
+      "commit_sha": "73e184475ed39d2c71e8b58afd0f879ae9c07eb4",
+      "eligible_files": 881,
+      "copied_files": 881,
+      "copied_bytes": 13726347,
+      "components_total": 48,
+      "occurrences_total": 79,
+      "scan_seconds": 11.233
+    },
+    "asdfgh1445/ctf-super-hub": {
+      "group": "python",
+      "stars": 870,
+      "license": "other",
+      "commit_sha": "7715719738578b36b0a84b74aeb0de41bda0eaae",
+      "eligible_files": 8,
+      "copied_files": 8,
+      "copied_bytes": 31071,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.029
+    },
+    "blacklanternsecurity/badsecrets": {
+      "group": "python",
+      "stars": 846,
+      "license": "agpl-3.0",
+      "commit_sha": "78176c21cf9b8fb6a289114c11359b02429745e6",
+      "eligible_files": 31,
+      "copied_files": 31,
+      "copied_bytes": 182684,
+      "components_total": 28,
+      "occurrences_total": 65,
+      "scan_seconds": 0.154
+    },
+    "Coldcard/firmware": {
+      "group": "python",
+      "stars": 780,
+      "license": "other",
+      "commit_sha": "8ba875bd8c253572133be3b560c5309b1b1dcafc",
+      "eligible_files": 168,
+      "copied_files": 166,
+      "copied_bytes": 2100452,
+      "components_total": 11,
+      "occurrences_total": 23,
+      "scan_seconds": 1.787
+    },
+    "KnifeXRage/Godot-Secure": {
+      "group": "python",
+      "stars": 711,
+      "license": "mit",
+      "commit_sha": "4f2af432d7ebd85f091eaffa9e3b6ccbfc0b177c",
+      "eligible_files": 4,
+      "copied_files": 4,
+      "copied_bytes": 85334,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "scan_seconds": 0.069
+    },
+    "nucypher/nucypher": {
+      "group": "python",
+      "stars": 704,
+      "license": "agpl-3.0",
+      "commit_sha": "fbec7ec2fe7e089f63f7a6fa475ddff6dc0da0d7",
+      "eligible_files": 150,
+      "copied_files": 150,
+      "copied_bytes": 886092,
+      "components_total": 2,
+      "occurrences_total": 4,
+      "scan_seconds": 0.788
+    },
+    "ragibson/Steganography": {
+      "group": "python",
+      "stars": 672,
+      "license": "mit",
+      "commit_sha": "9bbed81fff2323e2e6c9aba7a9b2de029c689f1a",
+      "eligible_files": 6,
+      "copied_files": 6,
+      "copied_bytes": 24455,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.02
+    },
+    "JHUISI/charm": {
+      "group": "python",
+      "stars": 650,
+      "license": "lgpl-3.0",
+      "commit_sha": "bf613cc70f9d371d13be5c1f7eb6da34583a0b5a",
+      "eligible_files": 205,
+      "copied_files": 205,
+      "copied_bytes": 1431236,
+      "components_total": 14,
+      "occurrences_total": 27,
+      "scan_seconds": 1.235
+    },
+    "dbeaver/dbeaver": {
+      "group": "java",
+      "stars": 52861,
+      "license": "apache-2.0",
+      "commit_sha": "a432f0094c8cbf2e00221373e4ab416db4da3381",
+      "eligible_files": 7204,
+      "copied_files": 7204,
+      "copied_bytes": 40851505,
+      "components_total": 15,
+      "occurrences_total": 23,
+      "scan_seconds": 37.53
+    },
+    "apache/spark": {
+      "group": "java",
+      "stars": 44880,
+      "license": "apache-2.0",
+      "commit_sha": "5f75874227b340503e5c330402163de7a1614682",
+      "eligible_files": 907,
+      "copied_files": 907,
+      "copied_bytes": 5171206,
+      "components_total": 8,
+      "occurrences_total": 13,
+      "scan_seconds": 4.23
+    },
+    "apache/hadoop": {
+      "group": "java",
+      "stars": 15754,
+      "license": "apache-2.0",
+      "commit_sha": "5c3734805005033d59c20d309b3ad7fc27bdbeeb",
+      "eligible_files": 8158,
+      "copied_files": 8158,
+      "copied_bytes": 59022779,
+      "components_total": 37,
+      "occurrences_total": 48,
+      "scan_seconds": 54.74
+    },
+    "OWASP/mastg": {
+      "group": "java",
+      "stars": 13445,
+      "license": "cc-by-sa-4.0",
+      "commit_sha": "eecafaded7676668c97a999b657908ffa3a95836",
+      "eligible_files": 50,
+      "copied_files": 50,
+      "copied_bytes": 259315,
+      "components_total": 3,
+      "occurrences_total": 6,
+      "scan_seconds": 0.168
+    },
+    "apache/camel": {
+      "group": "java",
+      "stars": 6464,
+      "license": "apache-2.0",
+      "commit_sha": "1b45704e5ec57b869e93cdefd64430c96d6bb0fc",
+      "eligible_files": 10946,
+      "copied_files": 10946,
+      "copied_bytes": 85939588,
+      "components_total": 76,
+      "occurrences_total": 165,
+      "scan_seconds": 75.127
+    },
+    "M66B/FairEmail": {
+      "group": "java",
+      "stars": 4933,
+      "license": "gpl-3.0",
+      "commit_sha": "c8a528d7e152226b41c67da2147d256f18d5ed5d",
+      "eligible_files": 815,
+      "copied_files": 815,
+      "copied_bytes": 12451887,
+      "components_total": 26,
+      "occurrences_total": 49,
+      "scan_seconds": 9.596
+    },
+    "apache/shiro": {
+      "group": "java",
+      "stars": 4468,
+      "license": "apache-2.0",
+      "commit_sha": "cc8acc2408daa0b20886e135e110308648530f98",
+      "eligible_files": 650,
+      "copied_files": 650,
+      "copied_bytes": 3150767,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "scan_seconds": 2.477
+    },
+    "tidev/titanium-sdk": {
+      "group": "java",
+      "stars": 2806,
+      "license": "other",
+      "commit_sha": "337a645de80dbcb403e90a234a83e31f9a7d59a3",
+      "eligible_files": 410,
+      "copied_files": 410,
+      "copied_bytes": 3589938,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "scan_seconds": 3.222
+    },
+    "kaikramer/keystore-explorer": {
+      "group": "java",
+      "stars": 2087,
+      "license": "gpl-3.0",
+      "commit_sha": "2680d0afc40fc9ff2017cbdc0824966ac30407b0",
+      "eligible_files": 540,
+      "copied_files": 540,
+      "copied_bytes": 4247241,
+      "components_total": 63,
+      "occurrences_total": 264,
+      "scan_seconds": 3.377
+    },
+    "Taku-OS/taku-os": {
+      "group": "java",
+      "stars": 2005,
+      "license": "apache-2.0",
+      "commit_sha": "08c261467a0a8d118ee19d59e095aa7972396068",
+      "eligible_files": 958,
+      "copied_files": 958,
+      "copied_bytes": 9853419,
+      "components_total": 5,
+      "occurrences_total": 7,
+      "scan_seconds": 6.673
+    }
+  }
+}

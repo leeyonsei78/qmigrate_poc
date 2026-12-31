@@ -1,0 +1,20 @@
+python pyca/pyopenssl                           elig=    10 excl=    8 copied=    10 bytes=   204367 nonutf8=0 nonfile=0 scanned=10 comps=4 occ=7 copy=0.002s scan=0.186s err=None
+python XTraceAI/cuhepy                          elig=    45 excl=   24 copied=    45 bytes=   350214 nonutf8=0 nonfile=0 scanned=45 comps=2 occ=2 copy=0.003s scan=0.287s err=None
+python binref/refinery                          elig=   881 excl=  846 copied=   881 bytes= 13726347 nonutf8=0 nonfile=0 scanned=881 comps=48 occ=79 copy=0.195s scan=11.233s err=None
+python asdfgh1445/ctf-super-hub                 elig=     8 excl=    0 copied=     8 bytes=    31071 nonutf8=0 nonfile=0 scanned=8 comps=0 occ=0 copy=0.001s scan=0.029s err=None
+python blacklanternsecurity/badsecrets          elig=    31 excl=   40 copied=    31 bytes=   182684 nonutf8=0 nonfile=0 scanned=31 comps=28 occ=65 copy=0.001s scan=0.154s err=None
+python Coldcard/firmware                        elig=   168 excl=  109 copied=   166 bytes=  2100452 nonutf8=0 nonfile=2 scanned=166 comps=11 occ=23 copy=0.008s scan=1.787s err=None
+python KnifeXRage/Godot-Secure                  elig=     4 excl=    0 copied=     4 bytes=    85334 nonutf8=0 nonfile=0 scanned=4 comps=3 occ=3 copy=0.0s scan=0.069s err=None
+python nucypher/nucypher                        elig=   150 excl=  163 copied=   150 bytes=   886092 nonutf8=0 nonfile=0 scanned=150 comps=2 occ=4 copy=0.006s scan=0.788s err=None
+python ragibson/Steganography                   elig=     6 excl=    5 copied=     6 bytes=    24455 nonutf8=0 nonfile=0 scanned=6 comps=0 occ=0 copy=0.0s scan=0.02s err=None
+python JHUISI/charm                             elig=   205 excl=   91 copied=   205 bytes=  1431236 nonutf8=0 nonfile=0 scanned=205 comps=14 occ=27 copy=0.009s scan=1.235s err=None
+java   dbeaver/dbeaver                          elig=  7204 excl=  540 copied=  7204 bytes= 40851505 nonutf8=0 nonfile=0 scanned=7199 comps=15 occ=23 copy=7.056s scan=37.53s err=None
+java   apache/spark                             elig=   907 excl=  511 copied=   907 bytes=  5171206 nonutf8=0 nonfile=0 scanned=907 comps=8 occ=13 copy=0.06s scan=4.23s err=None
+java   apache/hadoop                            elig=  8158 excl= 4590 copied=  8158 bytes= 59022779 nonutf8=0 nonfile=0 scanned=8158 comps=37 occ=48 copy=7.638s scan=54.74s err=None
+java   OWASP/mastg                              elig=    50 excl=    0 copied=    50 bytes=   259315 nonutf8=0 nonfile=0 scanned=50 comps=3 occ=6 copy=0.004s scan=0.168s err=None
+java   apache/camel                             elig= 10946 excl=22131 copied= 10946 bytes= 85939588 nonutf8=0 nonfile=0 scanned=10946 comps=76 occ=165 copy=12.197s scan=75.127s err=None
+java   M66B/FairEmail                           elig=   815 excl=    0 copied=   815 bytes= 12451887 nonutf8=0 nonfile=0 scanned=815 comps=26 occ=49 copy=0.04s scan=9.596s err=None
+java   apache/shiro                             elig=   650 excl=  283 copied=   650 bytes=  3150767 nonutf8=0 nonfile=0 scanned=650 comps=2 occ=2 copy=0.041s scan=2.477s err=None
+java   tidev/titanium-sdk                       elig=   410 excl=    6 copied=   410 bytes=  3589938 nonutf8=0 nonfile=0 scanned=410 comps=3 occ=3 copy=0.029s scan=3.222s err=None
+java   kaikramer/keystore-explorer              elig=   540 excl=   41 copied=   540 bytes=  4247241 nonutf8=0 nonfile=0 scanned=540 comps=63 occ=264 copy=0.03s scan=3.377s err=None
+java   Taku-OS/taku-os                          elig=   958 excl=  791 copied=   958 bytes=  9853419 nonutf8=0 nonfile=0 scanned=958 comps=5 occ=7 copy=0.058s scan=6.673s err=None

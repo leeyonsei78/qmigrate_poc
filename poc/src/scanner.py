@@ -10,10 +10,12 @@ accuracy against ``fixtures/ground_truth.json``.
 from __future__ import annotations
 
 import datetime as dt
+import io
 import json
 import re
+import tokenize
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +47,16 @@ class Rule:
 
     def matches_code(self, line: str) -> bool:
         return any(re.search(p, line) for p in self.code_patterns)
+
+    def matches_code_extended(self, line_keep_strings: str, line_no_strings: str) -> bool:
+        """Extended mode: patterns containing quote characters match string-literal text (comments
+        and docstrings already masked); all other patterns match the variant whose string
+        literal contents are blanked, so they cannot fire on words inside messages."""
+        for p in self.code_patterns:
+            target = line_keep_strings if ('"' in p or "'" in p) else line_no_strings
+            if re.search(p, target):
+                return True
+        return False
 
     def matches_token(self, line: str) -> bool:
         return any(re.search(p, line) for p in self.token_patterns)
@@ -236,6 +248,356 @@ RULES: tuple[Rule, ...] = (
 RULES_BY_ID = {r.rule_id: r for r in RULES}
 
 
+# ---------------------------------------------------------------------------
+# Extended rules (E4-P1b, opt-in via scan_fixtures(..., include_extended_rules=True))
+# ---------------------------------------------------------------------------
+# The default RULES tuple above is left byte-for-byte unchanged so the original
+# fixture CBOM and the 63-test baseline are unaffected.  With
+# ``include_extended_rules=True`` the scanner uses ``EXTENDED_RULES``:
+#   * broadened/tightened code patterns for the existing rule IDs
+#     (R01, R02, R04, R05, R08, R09, R10);
+#   * one new rule ID, QMIG-R12, for AES-CBC as written in JCA
+#     transformation strings / mode constants (R03 stays Python-only
+#     ``modes.CBC(`` and is labelled AES-128-CBC);
+#   * comment / Javadoc / docstring masking on code files before matching;
+#     patterns containing quote characters run against text whose comments and
+#     docstrings are blanked (string literals kept, because algorithm names are
+#     usually passed as strings), while all other patterns run against a variant
+#     whose string-literal contents are also blanked so identifiers/APIs cannot
+#     fire on words hidden inside messages or base64 blobs.
+
+
+def _ext(rule_id: str, **changes: Any) -> Rule:
+    """Derive an extended-mode Rule from a base rule (same metadata/ID)."""
+    return replace(RULES_BY_ID[rule_id], **changes)
+
+
+_EXT_R02 = _ext(
+    "QMIG-R02",
+    code_patterns=(
+        r"\bec\.SECP256R1\b",
+        r"\bSECP256R1\s*\(",
+        r"(?<![A-Za-z0-9])secp256r1(?![A-Za-z0-9])",
+        r'["\'][^"\'\s]{0,60}?secp256r1[^"\'\s]{0,60}?["\']',
+        r"[\"'](?:NIST[ _])?P-256[\"']",
+        r"\bprime256v1\b",
+    ),
+)
+
+_EXT_R04 = _ext(
+    "QMIG-R04",
+    code_patterns=(
+        r"hashlib\.sha1\s*\(",
+        r"hashes\.SHA1\s*\(",
+        r"\bSHA1\s*\.\s*new\s*\(",
+        r"\bSHA1Digest\s*\(",
+        r"MessageDigest\.getInstance\s*\(\s*[\"']SHA-?1[\"']",
+        r'(?i)["\'][^"\'\s]{0,60}?sha-?1(?!prng)[^"\'\s]{0,60}?["\']',
+        r"\b(?:idSHA1|id_sha1|id_hmacWithSHA1|id_dsa_with_sha1|dsaWithSHA1|ecdsa_with_SHA1|dsa_with_sha1)\b",
+        r"\b(?:SHA1withRSA|HMACSHA1|PBKDF2WITHHMACSHA1)\b",
+        r"CryptoHashAlgorithm\.(?:sha1|SHA1)\b",
+        r"[(,]\s*SHA1\s*[,)]",
+        r"\bnew\s+SHA1\s*\(",
+    ),
+)
+
+_EXT_R05 = _ext(
+    "QMIG-R05",
+    code_patterns=(
+        r"hashlib\.md5\s*\(",
+        r"hashes\.MD5\s*\(",
+        r"\bMD5\s*\.\s*new\s*\(",
+        r"\bMD5Digest\s*\(",
+        r"MessageDigest\.getInstance\s*\(\s*[\"']MD5[\"']",
+        r'(?i)["\'][^"\'\s]{0,60}?md5[^"\'\s]{0,60}?["\']',
+        r"\b(?:MD5withRSA|HMACMD5|id_md5)\b",
+        r"\.\s*md5\b",
+        r"CryptoHashAlgorithm\.(?:md5|MD5)\b",
+        r"[(,]\s*MD5\s*[,)]",
+        r"\bnew\s+MD5\s*\(",
+    ),
+)
+
+_EXT_R08 = _ext(
+    "QMIG-R08",
+    code_patterns=(
+        r'(?i)["\'][^"\'\s]{0,60}?(?:(?<=with)rsa|(?<![a-z])rsa)(?:ssa)?(?![a-z])[^"\'\s]{0,60}?["\']',
+        r"getInstance\s*\(\s*(?:[A-Za-z_][\w.]*\.)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
+        r"createCipher\s*\(\s*(?:[A-Za-z_][\w.]*\.)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
+        r"\b(?:RSA|rsa)\s*\.\s*(?:construct|generate|generate_private_key|newkeys|import_key|importKey)\s*\(",
+        r"\bRSAKeyPairGenerator\s*\(",
+        r"\.\s*rsaEncryption\b",
+        r"\bTYPE_RSA\b",
+    ),
+)
+
+_EXT_R09 = _ext(
+    "QMIG-R09",
+    code_patterns=(
+        r"KeyPairGenerator\.getInstance\s*\(\s*[\"']EC[\"']",
+        r"\.getInstance\s*\(\s*[\"']EC[\"']\s*[,)]",
+        r"\bECKeyPairGenerator\s*\(",
+        r"\bECDsa\.Create\s*\(",
+        r"\bec\.SECP(?:384R1|521R1)\b",
+        r"\bec\.(?:generate_private_key|derive_private_key)\s*\(",
+        r"\bTYPE_EC\b",
+        r"(?<![A-Za-z0-9])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9])",
+        r"(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])",
+        r"(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])",
+        r'["\'][^"\'\s]{0,60}?secp(?:384r1|521r1|256k1)[^"\'\s]{0,60}?["\']',
+        r"[\"'](?:NIST[ _])?P-(?:384|521)[\"']",
+        r"[\"']secp256k1[\"']",
+        r'^(?=.*(?:ObjectIdentifier|id_ec|getInstance|KeyPair|KeyFactory|Algorithm|Provider|register|addService|addAlgorithm|NamedGroup|secp)).*[\"\']EC[\"\']\s*[,)]',
+    ),
+)
+
+_EXT_R10 = _ext(
+    "QMIG-R10",
+    code_patterns=(
+        r'Signature\.getInstance\s*\(\s*["\']SHA256withECDSA["\']',
+        r'(?i)["\'][^"\'\s]{0,60}?(?:SHA\d*withECDSA|ECDSAwithSHA\d*)[^"\'\s]{0,60}?["\']',
+        r"\becdsa_with_[A-Za-z0-9_]+\b",
+        r"\bid_ecdsa_with_[A-Za-z0-9_]+\b",
+        r"\bec\.ECDSA\s*\(",
+        r"\bnew\s+ECDSA\w*\s*\(",
+    ),
+)
+
+R12_AES_CBC = Rule(
+    rule_id="QMIG-R12",
+    algorithm="AES-CBC",
+    primitive="block-cipher",
+    parameter_set="CBC mode (JCA transformation string / cipher mode constant)",
+    category="symmetric",
+    quantum_vulnerable=False,
+    classical_status="deprecated",
+    classical_security_level=128,
+    nist_quantum_security_level=1,
+    crypto_functions=("encrypt", "decrypt"),
+    reason="CBC without AEAD is padding-oracle prone and deprecated for new designs.",
+    recommended_replacement="AES-256-GCM (AEAD)",
+    code_patterns=(
+        r'(?i)["\'][^"\'\s]{0,60}?aes[^"\'\s]{0,60}?cbc[^"\'\s]{0,60}?["\']',
+        r'(?i)["\']\s*cbc\s*["\']',
+        r"\.\s*MODE_CBC\b",
+    ),
+)
+
+EXTENDED_RULES: tuple[Rule, ...] = (
+    _ext("QMIG-R01", code_patterns=(r"(?<![\w.])key_size\s*=\s*2048\b",)),
+    _EXT_R02,
+    RULES_BY_ID["QMIG-R03"],
+    _EXT_R04,
+    _EXT_R05,
+    RULES_BY_ID["QMIG-R06"],
+    RULES_BY_ID["QMIG-R07"],
+    _EXT_R08,
+    _EXT_R09,
+    _EXT_R10,
+    RULES_BY_ID["QMIG-R11"],
+    R12_AES_CBC,
+)
+
+EXTENDED_RULES_BY_ID = {r.rule_id: r for r in EXTENDED_RULES}
+
+
+def _blank_span(chars: list[str], start: int, end: int) -> None:
+    for i in range(start, min(end, len(chars))):
+        if chars[i] != "\n":
+            chars[i] = " "
+
+
+def _mask_python_pair(text: str) -> tuple[str, str]:
+    """Return (comments/docstrings masked, string literals kept) and (same, string literals blanked).
+
+    Line/column positions are preserved.  The first variant is used by patterns that look for
+    algorithm-name string literals; the second hides string contents so identifier/API patterns
+    do not fire on words inside messages or base64 blobs.
+    """
+    keep = list(text)
+    nostr = list(text)
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        out = []
+        for line in text.splitlines(keepends=True):
+            idx = line.find("#")
+            if idx >= 0:
+                body, tail = line[:idx], line[idx:]
+                out.append(body + "".join("\n" if ch == "\n" else " " for ch in tail))
+            else:
+                out.append(line)
+        fallback = "".join(out)
+        return fallback, fallback
+    lines = text.splitlines(keepends=True)
+    offsets = [0]
+    for ln in lines:
+        offsets.append(offsets[-1] + len(ln))
+
+    def mask(chars: list[str], srow: int, scol: int, erow: int, ecol: int) -> None:
+        for row in range(srow, erow + 1):
+            base = offsets[row - 1]
+            cs = scol if row == srow else 0
+            ce = ecol if row == erow else (offsets[row] - offsets[row - 1])
+            _blank_span(chars, base + cs, base + ce)
+
+    significant = [t for t in tokens if t.type not in (tokenize.NL, tokenize.COMMENT, tokenize.ENCODING)]
+    for tok in tokens:
+        if tok.type == tokenize.COMMENT:
+            mask(keep, *tok.start, *tok.end)
+            mask(nostr, *tok.start, *tok.end)
+    docstring_ids: set[int] = set()
+    for i, tok in enumerate(significant):
+        if tok.type != tokenize.STRING:
+            continue
+        prev = significant[i - 1] if i > 0 else None
+        at_start = prev is None or prev.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT)
+        if not at_start:
+            continue
+        j = i + 1
+        while j < len(significant) and significant[j].type == tokenize.STRING:
+            j += 1
+        after = significant[j] if j < len(significant) else None
+        if after is None or after.type in (tokenize.NEWLINE, tokenize.ENDMARKER):
+            for k in range(i, j):
+                docstring_ids.add(id(significant[k]))
+    fstring_middle = getattr(tokenize, "FSTRING_MIDDLE", -1)
+    for tok in tokens:
+        if tok.type == tokenize.STRING:
+            if id(tok) in docstring_ids:
+                mask(keep, *tok.start, *tok.end)
+                mask(nostr, *tok.start, *tok.end)
+            else:
+                mask(nostr, *tok.start, *tok.end)
+        elif fstring_middle != -1 and tok.type == fstring_middle:
+            mask(nostr, *tok.start, *tok.end)
+    return "".join(keep), "".join(nostr)
+
+
+def _mask_c_like_pair(text: str) -> tuple[str, str]:
+    """Return (comments masked, strings kept) and (comments masked, string/char contents blanked).
+
+    Handles // line comments, /* */ block comments, double/single-quoted literals with escapes
+    and triple-double-quote text blocks / raw strings (Java 15+, C#).  Newlines are never removed
+    so line numbers stay aligned.
+    """
+    keep = list(text)
+    nostr = list(text)
+    n = len(text)
+    i = 0
+    state = "code"
+
+    def blank(chars: list[str], idx: int) -> None:
+        if chars[idx] != "\n":
+            chars[idx] = " "
+
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if state == "code":
+            if c == "/" and nxt == "/":
+                blank(keep, i)
+                blank(keep, i + 1)
+                blank(nostr, i)
+                blank(nostr, i + 1)
+                state = "line_comment"
+                i += 2
+                continue
+            if c == "/" and nxt == "*":
+                blank(keep, i)
+                blank(keep, i + 1)
+                blank(nostr, i)
+                blank(nostr, i + 1)
+                state = "block_comment"
+                i += 2
+                continue
+            if c == '"':
+                if text[i:i + 3] == '"""':
+                    for k in range(3):
+                        blank(nostr, i + k)
+                    state = "text_block"
+                    i += 3
+                    continue
+                state = "string"
+                i += 1
+                continue
+            if c == "'":
+                state = "char"
+                i += 1
+                continue
+            i += 1
+            continue
+        if state == "line_comment":
+            if c == "\n":
+                state = "code"
+            else:
+                blank(keep, i)
+                blank(nostr, i)
+            i += 1
+            continue
+        if state == "block_comment":
+            if c == "*" and nxt == "/":
+                blank(keep, i)
+                blank(keep, i + 1)
+                blank(nostr, i)
+                blank(nostr, i + 1)
+                state = "code"
+                i += 2
+                continue
+            if c != "\n":
+                blank(keep, i)
+                blank(nostr, i)
+            i += 1
+            continue
+        if state == "string":
+            if c == "\\":
+                blank(nostr, i)
+                if i + 1 < n:
+                    blank(nostr, i + 1)
+                i += 2
+                continue
+            if c == '"' or c == "\n":
+                state = "code"
+                i += 1
+                continue
+            blank(nostr, i)
+            i += 1
+            continue
+        if state == "char":
+            if c == "\\":
+                blank(nostr, i)
+                if i + 1 < n:
+                    blank(nostr, i + 1)
+                i += 2
+                continue
+            if c == "'" or c == "\n":
+                state = "code"
+                i += 1
+                continue
+            blank(nostr, i)
+            i += 1
+            continue
+        # text_block
+        if text[i:i + 3] == '"""':
+            for k in range(3):
+                blank(nostr, i + k)
+            state = "code"
+            i += 3
+            continue
+        blank(nostr, i)
+        i += 1
+    return "".join(keep), "".join(nostr)
+
+
+def _mask_code_comments(rel: str, text: str) -> tuple[str, str]:
+    lower = rel.lower()
+    if lower.endswith(".py"):
+        return _mask_python_pair(text)
+    if lower.endswith((".java", ".cs")):
+        return _mask_c_like_pair(text)
+    return text, text
+
+
 @dataclass
 class Occurrence:
     file: str
@@ -250,12 +612,32 @@ class Occurrence:
         return f"{self.file}:{self.line}" if self.line is not None else self.file
 
 
-def _line_scan(rel: str, text: str, source_type: str, rules: list[Rule], matcher: str) -> list[tuple[Rule, Occurrence]]:
+def _line_scan(
+    rel: str,
+    text: str,
+    source_type: str,
+    rules: list[Rule],
+    matcher: str,
+    *,
+    mask_comments: bool = False,
+) -> list[tuple[Rule, Occurrence]]:
     out: list[tuple[Rule, Occurrence]] = []
-    for idx, line in enumerate(text.splitlines(), start=1):
-        stripped = line.strip()
+    orig_lines = text.splitlines()
+    keep_lines: list[str] = orig_lines
+    nostr_lines: list[str] = orig_lines
+    if mask_comments and source_type == "code":
+        keep_text, nostr_text = _mask_code_comments(rel, text)
+        keep_split = keep_text.splitlines()
+        nostr_split = nostr_text.splitlines()
+        if len(keep_split) == len(orig_lines) and len(nostr_split) == len(orig_lines):
+            keep_lines, nostr_lines = keep_split, nostr_split
+    for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
+        stripped = orig_line.strip()
         for rule in rules:
-            ok = rule.matches_code(line) if matcher == "code" else rule.matches_token(line)
+            if matcher == "code":
+                ok = rule.matches_code_extended(keep_line, nostr_line) if mask_comments else rule.matches_code(orig_line)
+            else:
+                ok = rule.matches_token(orig_line)
             if ok:
                 out.append(
                     (
@@ -263,7 +645,7 @@ def _line_scan(rel: str, text: str, source_type: str, rules: list[Rule], matcher
                         Occurrence(
                             file=rel,
                             line=idx,
-                            column=line.find(rule.algorithm.split("-")[0]) + 1 if rule.algorithm.split("-")[0] in line else None,
+                            column=orig_line.find(rule.algorithm.split("-")[0]) + 1 if rule.algorithm.split("-")[0] in orig_line else None,
                             evidence=stripped[:200],
                             source_type=source_type,
                         ),
@@ -365,6 +747,7 @@ def scan_fixtures(
     application_name: str = "legacy-insurance-core-fixtures",
     *,
     include_extended_languages: bool = False,
+    include_extended_rules: bool = False,
 ) -> dict[str, Any]:
     """Scan fixtures and return a deterministic CBOM document.
 
@@ -372,7 +755,14 @@ def scan_fixtures(
     scanning.  It is intentionally opt-in for backward compatibility with the
     original 51-test PoC and its baseline CBOM; production callers can enable
     it for a full JVM/.NET inventory.
+
+    ``include_extended_rules`` switches the code rules to ``EXTENDED_RULES``
+    (broadened algorithm-name/OID/transformation matching plus comment and
+    docstring masking).  It is also opt-in so the default fixture CBOM stays
+    byte-for-byte reproducible.
     """
+    rules = list(EXTENDED_RULES) if include_extended_rules else list(RULES)
+    rules_by_id = EXTENDED_RULES_BY_ID if include_extended_rules else RULES_BY_ID
     root = Path(fixtures_dir)
     if not root.is_dir():
         raise FileNotFoundError(f"fixtures directory not found: {root}")
@@ -397,9 +787,16 @@ def scan_fixtures(
         if source_type == "certificate":
             pairs = _scan_cert(rel, path)
         elif source_type == "code":
-            pairs = _line_scan(rel, path.read_text(encoding="utf-8"), source_type, list(RULES), "code")
+            pairs = _line_scan(
+                rel,
+                path.read_text(encoding="utf-8"),
+                source_type,
+                rules,
+                "code",
+                mask_comments=include_extended_rules,
+            )
         else:
-            pairs = _line_scan(rel, path.read_text(encoding="utf-8"), source_type, list(RULES), "token")
+            pairs = _line_scan(rel, path.read_text(encoding="utf-8"), source_type, rules, "token")
 
         for rule, occ in pairs:
             findings.setdefault((rule.rule_id, rel), []).append(occ)
@@ -414,7 +811,7 @@ def scan_fixtures(
     qv_occurrences = 0
 
     for idx, (rule_id, rel) in enumerate(ordered_keys, start=1):
-        rule = RULES_BY_ID[rule_id]
+        rule = rules_by_id[rule_id]
         occs = findings[(rule_id, rel)]
         bom_ref = f"qmig-cbom-{idx:04d}"
         total_occurrences += len(occs)

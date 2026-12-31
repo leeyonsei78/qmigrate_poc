@@ -1,0 +1,78 @@
+sample_no,repo,file,line,family,description,detected,miss_detail
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,34,SHA-1,PasswordType enum PBEWITHHMACSHA1 (PBE with HMAC-SHA1),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,49,MD5,PasswordType enum PBEWITHMD5AND128BITAES-CBC-OPENSSL (PBE with MD5),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,50,MD5,PasswordType enum PBEWITHMD5AND192BITAES-CBC-OPENSSL (PBE with MD5),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,51,MD5,PasswordType enum PBEWITHMD5AND256BITAES-CBC-OPENSSL (PBE with MD5),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,55,SHA-1,PasswordType enum PBEWITHSHAAND2-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE),False,PBEWithSHA name has no explicit SHA1/SHA-1 token; SHA-1 rule patterns require SHA-1/SHA1 spelling
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,56,SHA-1,PasswordType enum PBEWITHSHAAND3-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE),False,PBEWithSHA name has no explicit SHA1/SHA-1 token
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,57,AES-CBC,PasswordType enum PBEWITHSHAAND128BITAES-CBC-BC (AES-CBC PBE name),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,58,AES-CBC,PasswordType enum PBEWITHSHAAND192BITAES-CBC-BC (AES-CBC PBE name),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,59,AES-CBC,PasswordType enum PBEWITHSHAAND256BITAES-CBC-BC (AES-CBC PBE name),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,62,SHA-1,PasswordType enum PBEWITHSHAANDIDEA-CBC (PBEWithSHA = SHA-1 PBE),False,PBEWithSHA name has no explicit SHA1/SHA-1 token
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,69,SHA-1,PasswordType enum PBEWITHSHAANDTWOFISH-CBC (PBEWithSHA = SHA-1 PBE),False,PBEWithSHA name has no explicit SHA1/SHA-1 token
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,70,AES-CBC,PasswordType enum PBEWITHSHA256AND128BITAES-CBC-BC (AES-CBC PBE name),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,71,AES-CBC,PasswordType enum PBEWITHSHA256AND192BITAES-CBC-BC (AES-CBC PBE name),True,
+3,kaikramer/keystore-explorer,kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java,72,AES-CBC,PasswordType enum PBEWITHSHA256AND256BITAES-CBC-BC (AES-CBC PBE name),True,
+6,apache/camel,components/camel-crypto/src/main/java/org/apache/camel/converter/crypto/CryptoDataFormat.java,105,SHA-1,"CryptoDataFormat macAlgorithm default ""HmacSHA1"" (SHA-1 MAC algorithm)",True,
+8,binref/refinery,refinery/units/crypto/keyderive/mspdb.py,12,SHA-1,MSPDB __init__ default hash='SHA1' (SHA-1 key-derivation parameter),True,
+10,Taku-OS/taku-os,system/memory/src/org/agentos/memory/Delta.java,68,SHA-1,"MessageDigest.getInstance(""SHA-1"")",True,
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,40,RSA,"this.ALGORITHM = ""RSA"" (JCA transformation component)",True,
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,81,RSA,"KeyPairGenerator.getInstance(""RSA"", this.ANDROID_KEYSTORE)",True,
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,104,RSA,Cipher.getInstance(this.TRANSFORMATION) where TRANSFORMATION is built as ALGORITHM+'/'+BLOCK_MODE+'/'+PADDING = RSA/ECB/PKCS1Padding,False,"constant/field-indirected transformation (built from ALGORITHM=""RSA"" fields); no RSA token on the getInstance line"
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,120,RSA,Cipher.getInstance(this.TRANSFORMATION) (RSA/ECB/PKCS1Padding decrypt path),False,constant/field-indirected transformation; no RSA token on the getInstance line
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,136,RSA,"Signature.getInstance(""SHA256withRSA"")",True,
+11,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java,147,RSA,"Signature.getInstance(""SHA256withRSA"")",True,
+15,apache/camel,components/camel-xmlsecurity/src/main/java/org/apache/camel/dataformat/xmlsecurity/XMLSecurityDataFormat.java,120,SHA-1,"Map.entry(""SHA1"", XMLCipher.SHA1) algorithm-name/URI map",True,
+15,apache/camel,components/camel-xmlsecurity/src/main/java/org/apache/camel/dataformat/xmlsecurity/XMLSecurityDataFormat.java,124,SHA-1,"Map.entry(""MGF1_SHA1"", EncryptionConstants.MGF1_SHA1) algorithm-name/URI map",True,
+18,binref/refinery,refinery/units/formats/archive/xtzpaq.py,1348,SHA-1,hashlib.sha1(),True,
+18,binref/refinery,refinery/units/formats/archive/xtzpaq.py,1420,SHA-1,hashlib.sha1(fragment).digest(),True,
+23,binref/refinery,refinery/lib/asn1/cms.py,93,SHA-1,hashlib.sha1(item.view[...]).hexdigest() certificate fingerprint,True,
+25,JHUISI/charm,charm/schemes/pksig/pksig_rsa_hw09.py,33,SHA-1,hashlib.new('sha1'),True,
+25,JHUISI/charm,charm/schemes/pksig/pksig_rsa_hw09.py,63,SHA-1,"hmac.new(serialize(k), b'', hashlib.sha1) (SHA-1 digestmod reference)",False,hashlib.sha1 passed as a digestmod reference without call parentheses; rule pattern requires hashlib.sha1(
+25,JHUISI/charm,charm/schemes/pksig/pksig_rsa_hw09.py,65,SHA-1,"hmac.new(..., hashlib.sha1) (SHA-1 digestmod reference)",False,hashlib.sha1 passed as a digestmod reference without call parentheses
+27,OWASP/mastg,demos/android/MASVS-CRYPTO/MASTG-DEMO-0075/MastgTest_reversed.java,85,AES-CBC,"Cipher.getInstance(""AES/CBC/PKCS5Padding"", ""CustomProvider"")",True,
+34,apache/camel,core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java,60,SHA-1,"@Metadata(defaultValue = ""HmacSHA1"") MAC algorithm default",True,
+34,apache/camel,core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java,62,SHA-1,"macAlgorithm = ""HmacSHA1"" default",True,
+34,apache/camel,core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java,191,SHA-1,"macAlgorithm = ""HmacSHA1"" default (builder)",True,
+40,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/DViewCsr.java,455,RSA,"KeyPairGenerator.getInstance(""RSA"", KSE.BC)",True,
+43,nucypher/nucypher,nucypher/policy/conditions/lingo.py,225,MD5,self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5),False,bare md5() call after `from hashlib import md5`; rule pattern requires hashlib.md5(
+43,nucypher/nucypher,nucypher/policy/conditions/lingo.py,703,MD5,self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5),False,bare md5() call after `from hashlib import md5`
+55,KnifeXRage/Godot-Secure,Godot Secure Scripts/universal/Godot Secure AES-256 Universal v6.py,148,MD5,hashlib.md5(buffer_seed.encode()).hexdigest(),True,
+56,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java,376,RSA,"KeyPairUtil.generateKeyPair(KeyPairType.RSA, 1024, KSE.BC) (RSA key generation)",False,"unquoted enum constant KeyPairType.RSA; RSA rule patterns require a quoted ""RSA"", getInstance(...RSA...) or RSA_* API call"
+56,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java,377,RSA,"new DSignCrl(..., KeyPairType.RSA, ...) (RSA key pair type selection)",False,unquoted enum constant KeyPairType.RSA
+57,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/DViewPem.java,348,RSA,"KeyPairGenerator.getInstance(""RSA"", KSE.BC)",True,
+59,apache/hadoop,hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapreduce/lib/input/SequenceFileInputFilter.java,211,MD5,"MessageDigest.getInstance(""MD5"")",True,
+63,apache/hadoop,hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-common/src/main/java/org/apache/hadoop/mapred/LocalJobRunner.java,93,SHA-1,"INTERMEDIATE_DATA_ENCRYPTION_ALGO = ""HmacSHA1"" (MapReduce intermediate data MAC algorithm)",True,
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,63,AES-CBC,"CipherMode enum CBC(""CBC"", ..., ""AES/CBC/PKCS5Padding"", ...)",True,
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,93,AES-CBC,modeName.equalsIgnoreCase(CBC.name) branch selecting the CBC mode,False,"enum CBC reference without quoted ""CBC""/""AES/CBC"" on the line"
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,94,AES-CBC,return CBC (CBC mode selection),False,"enum CBC reference without quoted ""CBC""/""AES/CBC"" on the line"
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,258,SHA-1,"case ""SHA-1"", ""SHA1"" -> ""HmacSHA1"" (HMAC-SHA1 mapping)",True,
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,259,MD5,"case ""MD5"" -> ""HmacMD5"" (HMAC-MD5 mapping)",True,
+65,apache/spark,sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java,290,AES-CBC,case CBC -> new IvParameterSpec(...) (CBC mode IV parameter),False,"enum CBC reference without quoted ""CBC""/""AES/CBC"" on the line"
+68,apache/camel,components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java,177,SHA-1,"private static final String SHA1 = ""sha1"" (SHA-1 algorithm name constant)",True,
+68,apache/camel,components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java,844,SHA-1,if (signatureAlgorithm.contains(SHA1)) branch selecting SHA-1 digest method,True,
+68,apache/camel,components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java,845,SHA-1,result = DigestMethod.SHA1 (SHA-1 digest method selection),False,unquoted enum reference DigestMethod.SHA1 not matched
+71,dbeaver/dbeaver,plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java,43,AES-CBC,"CIPHER_NAME = ""AES/CBC/PKCS5Padding""",True,
+71,dbeaver/dbeaver,plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java,52,AES-CBC,Cipher.getInstance(CIPHER_NAME) (transformation constant = AES/CBC/PKCS5Padding),False,constant-indirected transformation; no CBC token on the getInstance line
+75,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java,498,RSA,"KeyPairGenerator.getInstance(""RSA"", KSE.BC)",True,
+75,kaikramer/keystore-explorer,kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java,503,RSA,"new DGenerateKeyPairCert(..., KeyPairType.RSA, ...) (RSA key pair type selection)",False,unquoted enum constant KeyPairType.RSA
+80,apache/spark,common/utils-java/src/main/java/org/apache/spark/network/util/JavaUtils.java,805,MD5,"digestToHexString(""MD5"", input)",True,
+80,apache/spark,common/utils-java/src/main/java/org/apache/spark/network/util/JavaUtils.java,813,MD5,"digestToHexString(""MD5"", input)",True,
+83,apache/shiro,crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java,180,AES-CBC,this.modeName = OperationMode.CBC.name() (default CBC mode for block cipher services),False,"enum CBC reference without quoted ""CBC"" on the line"
+83,apache/shiro,crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java,185,AES-CBC,this.streamingModeName = OperationMode.CBC.name() (default CBC mode for streaming),False,"enum CBC reference without quoted ""CBC"" on the line"
+86,apache/hadoop,hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3ABlockOutputStream.java,1095,SHA-1,.checksumSHA1(response.checksumSHA1()) (S3 SHA-1 checksum algorithm selection),False,checksumSHA1 method name; no SHA-1 rule pattern matches checksum-algorithm API names
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,381,RSA,rsa = _lib.RSA_new() (OpenSSL RSA key object creation),False,OpenSSL FFI RSA_* API not matched (rules cover JCA/Python library forms)
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,383,RSA,"_lib.RSA_generate_key_ex(rsa, bits, exponent, _ffi.NULL) (RSA key generation)",False,OpenSSL FFI RSA_* API not matched
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,386,RSA,"_lib.EVP_PKEY_assign_RSA(self._pkey, rsa) (assign RSA key to EVP_PKEY)",False,OpenSSL FFI *_RSA API not matched
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,429,RSA,_lib.EVP_PKEY_get1_RSA(self._pkey) (extract RSA key),False,OpenSSL FFI *_RSA API not matched
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,431,RSA,_lib.RSA_check_key(rsa) (RSA key consistency check),False,OpenSSL FFI RSA_* API not matched
+92,pyca/pyopenssl,src/OpenSSL/crypto.py,1792,RSA,_lib.EVP_PKEY_get1_RSA(pkey._pkey) (extract RSA key for print),False,OpenSSL FFI *_RSA API not matched
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,18,RSA,"xmldsig URI map ""...#rsa-sha256"": ""RS256""",True,
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,19,RSA,"xmldsig URI map ""...#rsa-sha384"": ""RS384""",True,
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,20,RSA,"xmldsig URI map ""...#rsa-sha512"": ""RS512""",True,
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,21,ECDSA,"xmldsig URI map ""...#ecdsa-sha256"": ""ES256""",False,"ECDSA URI name form ecdsa-sha256 (lowercase, no with-/With- pattern) not matched"
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,22,ECDSA,"xmldsig URI map ""...#ecdsa-sha384"": ""ES384""",False,ECDSA URI name form ecdsa-sha256 not matched
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,23,ECDSA,"xmldsig URI map ""...#ecdsa-sha512"": ""ES512""",False,ECDSA URI name form ecdsa-sha256 not matched
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,24,RSA,"xmldsig URI map ""...#sha256-rsa-MGF1"": ""PS256""",True,
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,25,RSA,"xmldsig URI map ""...#sha384-rsa-MGF1"": ""PS384""",True,
+94,blacklanternsecurity/badsecrets,badsecrets/modules/passive/generic_jwt.py,26,RSA,"xmldsig URI map ""...#sha512-rsa-MGF1"": ""PS512""",True,

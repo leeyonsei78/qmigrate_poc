@@ -1,0 +1,1875 @@
+{
+  "experiment": "E4-P1b — extended scanner rules re-validated on a fresh public-code corpus",
+  "date": "2026-12-31",
+  "protocol": "qmigrate_public_eval_protocol_20261231.md (E4-P1b)",
+  "seed": 20261231,
+  "scanner": "0.2.0",
+  "scanner_sha256": "aa8409dc35f84791a5395dcb896095d16603dce4d03756bfa18456200637e501",
+  "criteria": {
+    "precision_min": 0.85,
+    "recall_min": 0.7,
+    "judged_on": "validation corpus only"
+  },
+  "verdict": {
+    "precision_pass": false,
+    "recall_pass": false,
+    "overall_pass": false
+  },
+  "validation_corpus": {
+    "selected": {
+      "python": [
+        "pyca/pyopenssl",
+        "XTraceAI/cuhepy",
+        "binref/refinery",
+        "asdfgh1445/ctf-super-hub",
+        "blacklanternsecurity/badsecrets",
+        "Coldcard/firmware",
+        "KnifeXRage/Godot-Secure",
+        "nucypher/nucypher",
+        "ragibson/Steganography",
+        "JHUISI/charm"
+      ],
+      "java": [
+        "dbeaver/dbeaver",
+        "apache/spark",
+        "apache/hadoop",
+        "OWASP/mastg",
+        "apache/camel",
+        "M66B/FairEmail",
+        "apache/shiro",
+        "tidev/titanium-sdk",
+        "kaikramer/keystore-explorer",
+        "Taku-OS/taku-os"
+      ]
+    },
+    "repos": {
+      "pyca/pyopenssl": {
+        "group": "python",
+        "url": "https://github.com/pyca/pyopenssl",
+        "commit_sha": "bb135c7497c5c038698901d7fc7a4c77c536a045",
+        "commit_date": "2026-12-30T11:19:23-05:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "XTraceAI/cuhepy": {
+        "group": "python",
+        "url": "https://github.com/XTraceAI/cuhepy",
+        "commit_sha": "6a8fc29419b2ff881d05171d7e40c6098dca4b96",
+        "commit_date": "2026-09-17T17:57:32-07:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "binref/refinery": {
+        "group": "python",
+        "url": "https://github.com/binref/refinery",
+        "commit_sha": "73e184475ed39d2c71e8b58afd0f879ae9c07eb4",
+        "commit_date": "2026-12-30T22:53:47+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "asdfgh1445/ctf-super-hub": {
+        "group": "python",
+        "url": "https://github.com/asdfgh1445/ctf-super-hub",
+        "commit_sha": "7715719738578b36b0a84b74aeb0de41bda0eaae",
+        "commit_date": "2026-10-02T17:35:19+08:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "blacklanternsecurity/badsecrets": {
+        "group": "python",
+        "url": "https://github.com/blacklanternsecurity/badsecrets",
+        "commit_sha": "78176c21cf9b8fb6a289114c11359b02429745e6",
+        "commit_date": "2026-11-09T10:15:46-08:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "Coldcard/firmware": {
+        "group": "python",
+        "url": "https://github.com/Coldcard/firmware",
+        "commit_sha": "8ba875bd8c253572133be3b560c5309b1b1dcafc",
+        "commit_date": "2026-12-16T11:11:04-05:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "KnifeXRage/Godot-Secure": {
+        "group": "python",
+        "url": "https://github.com/KnifeXRage/Godot-Secure",
+        "commit_sha": "4f2af432d7ebd85f091eaffa9e3b6ccbfc0b177c",
+        "commit_date": "2026-09-06T14:27:14+05:30",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "nucypher/nucypher": {
+        "group": "python",
+        "url": "https://github.com/nucypher/nucypher",
+        "commit_sha": "fbec7ec2fe7e089f63f7a6fa475ddff6dc0da0d7",
+        "commit_date": "2026-05-24T23:24:28+02:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "ragibson/Steganography": {
+        "group": "python",
+        "url": "https://github.com/ragibson/Steganography",
+        "commit_sha": "9bbed81fff2323e2e6c9aba7a9b2de029c689f1a",
+        "commit_date": "2026-11-15T12:05:02-05:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "JHUISI/charm": {
+        "group": "python",
+        "url": "https://github.com/JHUISI/charm",
+        "commit_sha": "bf613cc70f9d371d13be5c1f7eb6da34583a0b5a",
+        "commit_date": "2026-12-13T14:07:11-05:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "dbeaver/dbeaver": {
+        "group": "java",
+        "url": "https://github.com/dbeaver/dbeaver",
+        "commit_sha": "a432f0094c8cbf2e00221373e4ab416db4da3381",
+        "commit_date": "2026-12-30T16:07:53+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "apache/spark": {
+        "group": "java",
+        "url": "https://github.com/apache/spark",
+        "commit_sha": "5f75874227b340503e5c330402163de7a1614682",
+        "commit_date": "2026-12-30T19:54:55Z",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "apache/hadoop": {
+        "group": "java",
+        "url": "https://github.com/apache/hadoop",
+        "commit_sha": "5c3734805005033d59c20d309b3ad7fc27bdbeeb",
+        "commit_date": "2026-12-30T17:08:53+05:30",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "OWASP/mastg": {
+        "group": "java",
+        "url": "https://github.com/OWASP/mastg",
+        "commit_sha": "eecafaded7676668c97a999b657908ffa3a95836",
+        "commit_date": "2026-12-21T13:25:41+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "apache/camel": {
+        "group": "java",
+        "url": "https://github.com/apache/camel",
+        "commit_sha": "1b45704e5ec57b869e93cdefd64430c96d6bb0fc",
+        "commit_date": "2026-12-31T00:10:16Z",
+        "clone_method": "tarball_fallback (codeload; git clone returned HTTP 413)"
+      },
+      "M66B/FairEmail": {
+        "group": "java",
+        "url": "https://github.com/M66B/FairEmail",
+        "commit_sha": "c8a528d7e152226b41c67da2147d256f18d5ed5d",
+        "commit_date": "2026-12-30T16:27:38+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "apache/shiro": {
+        "group": "java",
+        "url": "https://github.com/apache/shiro",
+        "commit_sha": "cc8acc2408daa0b20886e135e110308648530f98",
+        "commit_date": "2026-12-30T12:36:27+02:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "tidev/titanium-sdk": {
+        "group": "java",
+        "url": "https://github.com/tidev/titanium-sdk",
+        "commit_sha": "337a645de80dbcb403e90a234a83e31f9a7d59a3",
+        "commit_date": "2026-12-27T11:16:10+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "kaikramer/keystore-explorer": {
+        "group": "java",
+        "url": "https://github.com/kaikramer/keystore-explorer",
+        "commit_sha": "2680d0afc40fc9ff2017cbdc0824966ac30407b0",
+        "commit_date": "2026-12-29T23:13:59+01:00",
+        "clone_method": "git clone --depth 1 --single-branch"
+      },
+      "Taku-OS/taku-os": {
+        "group": "java",
+        "url": "https://github.com/Taku-OS/taku-os",
+        "commit_sha": "08c261467a0a8d118ee19d59e095aa7972396068",
+        "commit_date": "2026-12-30T19:13:26Z",
+        "clone_method": "tarball_fallback (codeload; git clone returned HTTP 413)"
+      }
+    },
+    "search_attempts": {
+      "python": {
+        "rows": 25,
+        "accepted_new_after_exclusion": 14,
+        "note": "E4-P1 20 repos are excluded by full_name; the next accepted candidates (ranks below) are selected."
+      },
+      "java_same_query": {
+        "rows": 12,
+        "accepted_new_after_exclusion": 0,
+        "note": "same query as E4-P1 returns only the E4-P1 candidates (10 selected + 2 unlicensed) -> 0 new repositories; fallback code search used (documented change)."
+      },
+      "java_fallback_code_search": {
+        "distinct_repos_union": 2464,
+        "note": "repository search does not index code; code search (legacy engine, best-match, capped 1000 results per keyword) returns Java files containing javax.crypto; repositories are filtered with the protocol thresholds.",
+        "accepted_after_filters": 43,
+        "selected_preview": [
+          {
+            "full_name": "dbeaver/dbeaver",
+            "stars": 52861,
+            "license": "apache-2.0"
+          },
+          {
+            "full_name": "apache/spark",
+            "stars": 44880,
+            "license": "apache-2.0"
+          },
+          {
+            "full_name": "apache/hadoop",
+            "stars": 15754,
+            "license": "apache-2.0"
+          },
+          {
+            "full_name": "OWASP/mastg",
+            "stars": 13445,
+            "license": "cc-by-sa-4.0"
+          },
+          {
+            "full_name": "apache/camel",
+            "stars": 6464,
+            "license": "apache-2.0"
+          },
+          {
+            "full_name": "M66B/FairEmail",
+            "stars": 4933,
+            "license": "gpl-3.0"
+          },
+          {
+            "full_name": "apache/shiro",
+            "stars": 4468,
+            "license": "apache-2.0"
+          },
+          {
+            "full_name": "tidev/titanium-sdk",
+            "stars": 2806,
+            "license": "other"
+          },
+          {
+            "full_name": "kaikramer/keystore-explorer",
+            "stars": 2087,
+            "license": "gpl-3.0"
+          },
+          {
+            "full_name": "Taku-OS/taku-os",
+            "stars": 2005,
+            "license": "apache-2.0"
+          }
+        ]
+      }
+    },
+    "queries": {
+      "python": {
+        "protocol_query": "language:python cryptography stars:>=500 (sort:stars, license present, pushed within 1 year)",
+        "executed_args": [
+          "gh",
+          "search",
+          "repos",
+          "cryptography",
+          "language:python",
+          "stars:>=500",
+          "pushed:>=2025-12-31",
+          "--sort",
+          "stars",
+          "--order",
+          "desc",
+          "--limit",
+          "100",
+          "--json",
+          "fullName,stargazersCount,license,pushedAt,defaultBranch,isArchived,isFork,description,size,url,createdAt,updatedAt"
+        ],
+        "raw_file": "raw/validation_search_python.json",
+        "returned_rows": 25
+      },
+      "java_same_query": {
+        "protocol_query": "javax.crypto in:readme language:java stars:>=200 pushed:>=2025-12-31 (E4-P1 executed query)",
+        "executed_args": [
+          "gh",
+          "search",
+          "repos",
+          "javax.crypto in:readme",
+          "language:java",
+          "stars:>=200",
+          "pushed:>=2025-12-31",
+          "--sort",
+          "stars",
+          "--order",
+          "desc",
+          "--limit",
+          "100",
+          "--json",
+          "fullName,stargazersCount,license,pushedAt,defaultBranch,isArchived,isFork,description,size,url,createdAt,updatedAt"
+        ],
+        "raw_file": "raw/validation_search_java_repo.json",
+        "returned_rows": 12
+      },
+      "java_fallback_code_search": {
+        "javax.crypto": {
+          "args": [
+            "gh",
+            "search",
+            "code",
+            "javax.crypto",
+            "--language=java",
+            "--limit",
+            "1000",
+            "--json",
+            "repository"
+          ],
+          "raw_file": "raw/validation_code_search_javax_crypto.json",
+          "results": 999,
+          "distinct_repos": 715
+        },
+        "javax.crypto.Cipher": {
+          "args": [
+            "gh",
+            "search",
+            "code",
+            "javax.crypto.Cipher",
+            "--language=java",
+            "--limit",
+            "1000",
+            "--json",
+            "repository"
+          ],
+          "raw_file": "raw/validation_code_search_javax_crypto_Cipher.json",
+          "results": 999,
+          "distinct_repos": 723
+        },
+        "javax.crypto.spec": {
+          "args": [
+            "gh",
+            "search",
+            "code",
+            "javax.crypto.spec",
+            "--language=java",
+            "--limit",
+            "1000",
+            "--json",
+            "repository"
+          ],
+          "raw_file": "raw/validation_code_search_javax_crypto_spec.json",
+          "results": 999,
+          "distinct_repos": 662
+        },
+        "javax.crypto.KeyGenerator": {
+          "args": [
+            "gh",
+            "search",
+            "code",
+            "javax.crypto.KeyGenerator",
+            "--language=java",
+            "--limit",
+            "1000",
+            "--json",
+            "repository"
+          ],
+          "raw_file": "raw/validation_code_search_javax_crypto_KeyGenerator.json",
+          "results": 999,
+          "distinct_repos": 738
+        },
+        "javax.crypto.CipherInputStream": {
+          "args": [
+            "gh",
+            "search",
+            "code",
+            "javax.crypto.CipherInputStream",
+            "--language=java",
+            "--limit",
+            "1000",
+            "--json",
+            "repository"
+          ],
+          "raw_file": "raw/validation_code_search_javax_crypto_CipherInputStream.json",
+          "results": 1000,
+          "distinct_repos": 773
+        }
+      }
+    },
+    "read_failures": [],
+    "scanner_skipped": [
+      {
+        "repo": "dbeaver/dbeaver",
+        "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDBip39Wordlist.java",
+        "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+      },
+      {
+        "repo": "dbeaver/dbeaver",
+        "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDEncryptionKeyGenerator.java",
+        "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+      },
+      {
+        "repo": "dbeaver/dbeaver",
+        "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDGatewayKeyMaterialGenerator.java",
+        "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+      },
+      {
+        "repo": "dbeaver/dbeaver",
+        "path": "plugins/org.jkiss.dbeaver.ui.datadam/src/org/jkiss/dbeaver/ui/datadam/project/keys/DDGeneratedEncryptionKeyDialog.java",
+        "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+      },
+      {
+        "repo": "dbeaver/dbeaver",
+        "path": "plugins/org.jkiss.dbeaver.ui.datadam/src/org/jkiss/dbeaver/ui/datadam/project/keys/DDProjectKeyUIManager.java",
+        "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+      }
+    ],
+    "non_regular_files": [
+      {
+        "repo": "Coldcard/firmware",
+        "path": "shared/public_constants.py",
+        "reason": "not a regular file (broken symlink or special file)"
+      },
+      {
+        "repo": "Coldcard/firmware",
+        "path": "stm32/mk4-bootloader/mk-sigheader.py",
+        "reason": "not a regular file (broken symlink or special file)"
+      }
+    ],
+    "substitutions": []
+  },
+  "validation": {
+    "totals": {
+      "repos_total": 20,
+      "repos_with_findings": 18,
+      "eligible_files": 32146,
+      "excluded_files": 30179,
+      "copied_files": 32144,
+      "copied_bytes": 243559897,
+      "files_scanned": 32139,
+      "read_failures": 0,
+      "scanner_skipped_files": 5,
+      "non_regular_files": 2,
+      "components_total": 350,
+      "occurrences_total": 790,
+      "quantum_vulnerable_occurrences": 336,
+      "classically_weak_occurrences": 454,
+      "copy_seconds_total": 27.378,
+      "scan_seconds_total": 212.928
+    },
+    "by_rule": {
+      "QMIG-R01": {
+        "algorithm": "RSA-2048",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R02": {
+        "algorithm": "ECDSA-P256",
+        "components": 13,
+        "occurrences": 16,
+        "repos_with_findings": 6
+      },
+      "QMIG-R03": {
+        "algorithm": "AES-128-CBC",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R04": {
+        "algorithm": "SHA-1",
+        "components": 76,
+        "occurrences": 211,
+        "repos_with_findings": 12
+      },
+      "QMIG-R05": {
+        "algorithm": "MD5",
+        "components": 101,
+        "occurrences": 158,
+        "repos_with_findings": 11
+      },
+      "QMIG-R06": {
+        "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R07": {
+        "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R08": {
+        "algorithm": "RSA (legacy API)",
+        "components": 73,
+        "occurrences": 198,
+        "repos_with_findings": 12
+      },
+      "QMIG-R09": {
+        "algorithm": "EC (legacy API)",
+        "components": 40,
+        "occurrences": 75,
+        "repos_with_findings": 9
+      },
+      "QMIG-R10": {
+        "algorithm": "ECDSA (legacy API)",
+        "components": 15,
+        "occurrences": 47,
+        "repos_with_findings": 4
+      },
+      "QMIG-R11": {
+        "algorithm": "AESManaged (.NET)",
+        "components": 0,
+        "occurrences": 0,
+        "repos_with_findings": 0
+      },
+      "QMIG-R12": {
+        "algorithm": "AES-CBC",
+        "components": 32,
+        "occurrences": 85,
+        "repos_with_findings": 8
+      }
+    },
+    "repos": {
+      "pyca/pyopenssl": {
+        "group": "python",
+        "stars": 943,
+        "license": "apache-2.0",
+        "commit_sha": "bb135c7497c5c038698901d7fc7a4c77c536a045",
+        "eligible_files": 10,
+        "copied_files": 10,
+        "copied_bytes": 204367,
+        "components_total": 4,
+        "occurrences_total": 7,
+        "scan_seconds": 0.186
+      },
+      "XTraceAI/cuhepy": {
+        "group": "python",
+        "stars": 891,
+        "license": "apache-2.0",
+        "commit_sha": "6a8fc29419b2ff881d05171d7e40c6098dca4b96",
+        "eligible_files": 45,
+        "copied_files": 45,
+        "copied_bytes": 350214,
+        "components_total": 2,
+        "occurrences_total": 2,
+        "scan_seconds": 0.287
+      },
+      "binref/refinery": {
+        "group": "python",
+        "stars": 886,
+        "license": "other",
+        "commit_sha": "73e184475ed39d2c71e8b58afd0f879ae9c07eb4",
+        "eligible_files": 881,
+        "copied_files": 881,
+        "copied_bytes": 13726347,
+        "components_total": 48,
+        "occurrences_total": 79,
+        "scan_seconds": 11.233
+      },
+      "asdfgh1445/ctf-super-hub": {
+        "group": "python",
+        "stars": 870,
+        "license": "other",
+        "commit_sha": "7715719738578b36b0a84b74aeb0de41bda0eaae",
+        "eligible_files": 8,
+        "copied_files": 8,
+        "copied_bytes": 31071,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.029
+      },
+      "blacklanternsecurity/badsecrets": {
+        "group": "python",
+        "stars": 846,
+        "license": "agpl-3.0",
+        "commit_sha": "78176c21cf9b8fb6a289114c11359b02429745e6",
+        "eligible_files": 31,
+        "copied_files": 31,
+        "copied_bytes": 182684,
+        "components_total": 28,
+        "occurrences_total": 65,
+        "scan_seconds": 0.154
+      },
+      "Coldcard/firmware": {
+        "group": "python",
+        "stars": 780,
+        "license": "other",
+        "commit_sha": "8ba875bd8c253572133be3b560c5309b1b1dcafc",
+        "eligible_files": 168,
+        "copied_files": 166,
+        "copied_bytes": 2100452,
+        "components_total": 11,
+        "occurrences_total": 23,
+        "scan_seconds": 1.787
+      },
+      "KnifeXRage/Godot-Secure": {
+        "group": "python",
+        "stars": 711,
+        "license": "mit",
+        "commit_sha": "4f2af432d7ebd85f091eaffa9e3b6ccbfc0b177c",
+        "eligible_files": 4,
+        "copied_files": 4,
+        "copied_bytes": 85334,
+        "components_total": 3,
+        "occurrences_total": 3,
+        "scan_seconds": 0.069
+      },
+      "nucypher/nucypher": {
+        "group": "python",
+        "stars": 704,
+        "license": "agpl-3.0",
+        "commit_sha": "fbec7ec2fe7e089f63f7a6fa475ddff6dc0da0d7",
+        "eligible_files": 150,
+        "copied_files": 150,
+        "copied_bytes": 886092,
+        "components_total": 2,
+        "occurrences_total": 4,
+        "scan_seconds": 0.788
+      },
+      "ragibson/Steganography": {
+        "group": "python",
+        "stars": 672,
+        "license": "mit",
+        "commit_sha": "9bbed81fff2323e2e6c9aba7a9b2de029c689f1a",
+        "eligible_files": 6,
+        "copied_files": 6,
+        "copied_bytes": 24455,
+        "components_total": 0,
+        "occurrences_total": 0,
+        "scan_seconds": 0.02
+      },
+      "JHUISI/charm": {
+        "group": "python",
+        "stars": 650,
+        "license": "lgpl-3.0",
+        "commit_sha": "bf613cc70f9d371d13be5c1f7eb6da34583a0b5a",
+        "eligible_files": 205,
+        "copied_files": 205,
+        "copied_bytes": 1431236,
+        "components_total": 14,
+        "occurrences_total": 27,
+        "scan_seconds": 1.235
+      },
+      "dbeaver/dbeaver": {
+        "group": "java",
+        "stars": 52861,
+        "license": "apache-2.0",
+        "commit_sha": "a432f0094c8cbf2e00221373e4ab416db4da3381",
+        "eligible_files": 7204,
+        "copied_files": 7204,
+        "copied_bytes": 40851505,
+        "components_total": 15,
+        "occurrences_total": 23,
+        "scan_seconds": 37.53
+      },
+      "apache/spark": {
+        "group": "java",
+        "stars": 44880,
+        "license": "apache-2.0",
+        "commit_sha": "5f75874227b340503e5c330402163de7a1614682",
+        "eligible_files": 907,
+        "copied_files": 907,
+        "copied_bytes": 5171206,
+        "components_total": 8,
+        "occurrences_total": 13,
+        "scan_seconds": 4.23
+      },
+      "apache/hadoop": {
+        "group": "java",
+        "stars": 15754,
+        "license": "apache-2.0",
+        "commit_sha": "5c3734805005033d59c20d309b3ad7fc27bdbeeb",
+        "eligible_files": 8158,
+        "copied_files": 8158,
+        "copied_bytes": 59022779,
+        "components_total": 37,
+        "occurrences_total": 48,
+        "scan_seconds": 54.74
+      },
+      "OWASP/mastg": {
+        "group": "java",
+        "stars": 13445,
+        "license": "cc-by-sa-4.0",
+        "commit_sha": "eecafaded7676668c97a999b657908ffa3a95836",
+        "eligible_files": 50,
+        "copied_files": 50,
+        "copied_bytes": 259315,
+        "components_total": 3,
+        "occurrences_total": 6,
+        "scan_seconds": 0.168
+      },
+      "apache/camel": {
+        "group": "java",
+        "stars": 6464,
+        "license": "apache-2.0",
+        "commit_sha": "1b45704e5ec57b869e93cdefd64430c96d6bb0fc",
+        "eligible_files": 10946,
+        "copied_files": 10946,
+        "copied_bytes": 85939588,
+        "components_total": 76,
+        "occurrences_total": 165,
+        "scan_seconds": 75.127
+      },
+      "M66B/FairEmail": {
+        "group": "java",
+        "stars": 4933,
+        "license": "gpl-3.0",
+        "commit_sha": "c8a528d7e152226b41c67da2147d256f18d5ed5d",
+        "eligible_files": 815,
+        "copied_files": 815,
+        "copied_bytes": 12451887,
+        "components_total": 26,
+        "occurrences_total": 49,
+        "scan_seconds": 9.596
+      },
+      "apache/shiro": {
+        "group": "java",
+        "stars": 4468,
+        "license": "apache-2.0",
+        "commit_sha": "cc8acc2408daa0b20886e135e110308648530f98",
+        "eligible_files": 650,
+        "copied_files": 650,
+        "copied_bytes": 3150767,
+        "components_total": 2,
+        "occurrences_total": 2,
+        "scan_seconds": 2.477
+      },
+      "tidev/titanium-sdk": {
+        "group": "java",
+        "stars": 2806,
+        "license": "other",
+        "commit_sha": "337a645de80dbcb403e90a234a83e31f9a7d59a3",
+        "eligible_files": 410,
+        "copied_files": 410,
+        "copied_bytes": 3589938,
+        "components_total": 3,
+        "occurrences_total": 3,
+        "scan_seconds": 3.222
+      },
+      "kaikramer/keystore-explorer": {
+        "group": "java",
+        "stars": 2087,
+        "license": "gpl-3.0",
+        "commit_sha": "2680d0afc40fc9ff2017cbdc0824966ac30407b0",
+        "eligible_files": 540,
+        "copied_files": 540,
+        "copied_bytes": 4247241,
+        "components_total": 63,
+        "occurrences_total": 264,
+        "scan_seconds": 3.377
+      },
+      "Taku-OS/taku-os": {
+        "group": "java",
+        "stars": 2005,
+        "license": "apache-2.0",
+        "commit_sha": "08c261467a0a8d118ee19d59e095aa7972396068",
+        "eligible_files": 958,
+        "copied_files": 958,
+        "copied_bytes": 9853419,
+        "components_total": 5,
+        "occurrences_total": 7,
+        "scan_seconds": 6.673
+      }
+    },
+    "precision": {
+      "seed": 20261231,
+      "population_size": 790,
+      "sample_size": 100,
+      "TP": 83,
+      "FP": 17,
+      "precision": 0.83,
+      "precision_wilson95": [
+        0.7445,
+        0.8911
+      ],
+      "fp_categories": {
+        "rule_false_match": 1,
+        "string_identifier_not_algorithm": 13,
+        "import_statement": 2,
+        "sample_data": 1
+      },
+      "by_rule": {
+        "QMIG-R02": {
+          "TP": 3,
+          "FP": 0
+        },
+        "QMIG-R04": {
+          "TP": 15,
+          "FP": 1
+        },
+        "QMIG-R05": {
+          "TP": 12,
+          "FP": 9
+        },
+        "QMIG-R08": {
+          "TP": 25,
+          "FP": 4
+        },
+        "QMIG-R09": {
+          "TP": 12,
+          "FP": 2
+        },
+        "QMIG-R10": {
+          "TP": 6,
+          "FP": 0
+        },
+        "QMIG-R12": {
+          "TP": 10,
+          "FP": 1
+        }
+      },
+      "sample_file": "precision_sample_validation.json / .csv",
+      "review_sheet": "precision_review_sheet_validation.md"
+    },
+    "recall": {
+      "seed": 20261231,
+      "universe_files": 32144,
+      "pool_size": 739,
+      "sample_files": 100,
+      "files_with_usages": 27,
+      "usages_total": 77,
+      "detected": 47,
+      "recall": 0.6104,
+      "recall_wilson95": [
+        0.4987,
+        0.7116
+      ],
+      "by_family": {
+        "SHA-1": {
+          "usages": 25,
+          "detected": 17
+        },
+        "RSA": {
+          "usages": 24,
+          "detected": 13
+        },
+        "AES-CBC": {
+          "usages": 15,
+          "detected": 9
+        },
+        "MD5": {
+          "usages": 10,
+          "detected": 8
+        },
+        "ECDSA": {
+          "usages": 3,
+          "detected": 0
+        }
+      },
+      "miss_types": {
+        "rule_gap": 30,
+        "file_format": 0
+      },
+      "miss_details": [
+        {
+          "id": "R003",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+          "line": 55,
+          "family": "SHA-1",
+          "desc": "PasswordType enum PBEWITHSHAAND2-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+          "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token; SHA-1 rule patterns require SHA-1/SHA1 spelling"
+        },
+        {
+          "id": "R003",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+          "line": 56,
+          "family": "SHA-1",
+          "desc": "PasswordType enum PBEWITHSHAAND3-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+          "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+        },
+        {
+          "id": "R003",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+          "line": 62,
+          "family": "SHA-1",
+          "desc": "PasswordType enum PBEWITHSHAANDIDEA-CBC (PBEWithSHA = SHA-1 PBE)",
+          "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+        },
+        {
+          "id": "R003",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+          "line": 69,
+          "family": "SHA-1",
+          "desc": "PasswordType enum PBEWITHSHAANDTWOFISH-CBC (PBEWithSHA = SHA-1 PBE)",
+          "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+        },
+        {
+          "id": "R011",
+          "repo": "OWASP/mastg",
+          "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+          "line": 104,
+          "family": "RSA",
+          "desc": "Cipher.getInstance(this.TRANSFORMATION) where TRANSFORMATION is built as ALGORITHM+'/'+BLOCK_MODE+'/'+PADDING = RSA/ECB/PKCS1Padding",
+          "miss_detail": "constant/field-indirected transformation (built from ALGORITHM=\"RSA\" fields); no RSA token on the getInstance line"
+        },
+        {
+          "id": "R011",
+          "repo": "OWASP/mastg",
+          "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+          "line": 120,
+          "family": "RSA",
+          "desc": "Cipher.getInstance(this.TRANSFORMATION) (RSA/ECB/PKCS1Padding decrypt path)",
+          "miss_detail": "constant/field-indirected transformation; no RSA token on the getInstance line"
+        },
+        {
+          "id": "R025",
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+          "line": 63,
+          "family": "SHA-1",
+          "desc": "hmac.new(serialize(k), b'', hashlib.sha1) (SHA-1 digestmod reference)",
+          "miss_detail": "hashlib.sha1 passed as a digestmod reference without call parentheses; rule pattern requires hashlib.sha1("
+        },
+        {
+          "id": "R025",
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+          "line": 65,
+          "family": "SHA-1",
+          "desc": "hmac.new(..., hashlib.sha1) (SHA-1 digestmod reference)",
+          "miss_detail": "hashlib.sha1 passed as a digestmod reference without call parentheses"
+        },
+        {
+          "id": "R043",
+          "repo": "nucypher/nucypher",
+          "file": "nucypher/policy/conditions/lingo.py",
+          "line": 225,
+          "family": "MD5",
+          "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+          "miss_detail": "bare md5() call after `from hashlib import md5`; rule pattern requires hashlib.md5("
+        },
+        {
+          "id": "R043",
+          "repo": "nucypher/nucypher",
+          "file": "nucypher/policy/conditions/lingo.py",
+          "line": 703,
+          "family": "MD5",
+          "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+          "miss_detail": "bare md5() call after `from hashlib import md5`"
+        },
+        {
+          "id": "R056",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java",
+          "line": 376,
+          "family": "RSA",
+          "desc": "KeyPairUtil.generateKeyPair(KeyPairType.RSA, 1024, KSE.BC) (RSA key generation)",
+          "miss_detail": "unquoted enum constant KeyPairType.RSA; RSA rule patterns require a quoted \"RSA\", getInstance(...RSA...) or RSA_* API call"
+        },
+        {
+          "id": "R056",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java",
+          "line": 377,
+          "family": "RSA",
+          "desc": "new DSignCrl(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+          "miss_detail": "unquoted enum constant KeyPairType.RSA"
+        },
+        {
+          "id": "R065",
+          "repo": "apache/spark",
+          "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+          "line": 93,
+          "family": "AES-CBC",
+          "desc": "modeName.equalsIgnoreCase(CBC.name) branch selecting the CBC mode",
+          "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+        },
+        {
+          "id": "R065",
+          "repo": "apache/spark",
+          "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+          "line": 94,
+          "family": "AES-CBC",
+          "desc": "return CBC (CBC mode selection)",
+          "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+        },
+        {
+          "id": "R065",
+          "repo": "apache/spark",
+          "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+          "line": 290,
+          "family": "AES-CBC",
+          "desc": "case CBC -> new IvParameterSpec(...) (CBC mode IV parameter)",
+          "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+        },
+        {
+          "id": "R068",
+          "repo": "apache/camel",
+          "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java",
+          "line": 845,
+          "family": "SHA-1",
+          "desc": "result = DigestMethod.SHA1 (SHA-1 digest method selection)",
+          "miss_detail": "unquoted enum reference DigestMethod.SHA1 not matched"
+        },
+        {
+          "id": "R071",
+          "repo": "dbeaver/dbeaver",
+          "file": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java",
+          "line": 52,
+          "family": "AES-CBC",
+          "desc": "Cipher.getInstance(CIPHER_NAME) (transformation constant = AES/CBC/PKCS5Padding)",
+          "miss_detail": "constant-indirected transformation; no CBC token on the getInstance line"
+        },
+        {
+          "id": "R075",
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java",
+          "line": 503,
+          "family": "RSA",
+          "desc": "new DGenerateKeyPairCert(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+          "miss_detail": "unquoted enum constant KeyPairType.RSA"
+        },
+        {
+          "id": "R083",
+          "repo": "apache/shiro",
+          "file": "crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java",
+          "line": 180,
+          "family": "AES-CBC",
+          "desc": "this.modeName = OperationMode.CBC.name() (default CBC mode for block cipher services)",
+          "miss_detail": "enum CBC reference without quoted \"CBC\" on the line"
+        },
+        {
+          "id": "R083",
+          "repo": "apache/shiro",
+          "file": "crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java",
+          "line": 185,
+          "family": "AES-CBC",
+          "desc": "this.streamingModeName = OperationMode.CBC.name() (default CBC mode for streaming)",
+          "miss_detail": "enum CBC reference without quoted \"CBC\" on the line"
+        },
+        {
+          "id": "R086",
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3ABlockOutputStream.java",
+          "line": 1095,
+          "family": "SHA-1",
+          "desc": ".checksumSHA1(response.checksumSHA1()) (S3 SHA-1 checksum algorithm selection)",
+          "miss_detail": "checksumSHA1 method name; no SHA-1 rule pattern matches checksum-algorithm API names"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 381,
+          "family": "RSA",
+          "desc": "rsa = _lib.RSA_new() (OpenSSL RSA key object creation)",
+          "miss_detail": "OpenSSL FFI RSA_* API not matched (rules cover JCA/Python library forms)"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 383,
+          "family": "RSA",
+          "desc": "_lib.RSA_generate_key_ex(rsa, bits, exponent, _ffi.NULL) (RSA key generation)",
+          "miss_detail": "OpenSSL FFI RSA_* API not matched"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 386,
+          "family": "RSA",
+          "desc": "_lib.EVP_PKEY_assign_RSA(self._pkey, rsa) (assign RSA key to EVP_PKEY)",
+          "miss_detail": "OpenSSL FFI *_RSA API not matched"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 429,
+          "family": "RSA",
+          "desc": "_lib.EVP_PKEY_get1_RSA(self._pkey) (extract RSA key)",
+          "miss_detail": "OpenSSL FFI *_RSA API not matched"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 431,
+          "family": "RSA",
+          "desc": "_lib.RSA_check_key(rsa) (RSA key consistency check)",
+          "miss_detail": "OpenSSL FFI RSA_* API not matched"
+        },
+        {
+          "id": "R092",
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "line": 1792,
+          "family": "RSA",
+          "desc": "_lib.EVP_PKEY_get1_RSA(pkey._pkey) (extract RSA key for print)",
+          "miss_detail": "OpenSSL FFI *_RSA API not matched"
+        },
+        {
+          "id": "R094",
+          "repo": "blacklanternsecurity/badsecrets",
+          "file": "badsecrets/modules/passive/generic_jwt.py",
+          "line": 21,
+          "family": "ECDSA",
+          "desc": "xmldsig URI map \"...#ecdsa-sha256\": \"ES256\"",
+          "miss_detail": "ECDSA URI name form ecdsa-sha256 (lowercase, no with-/With- pattern) not matched"
+        },
+        {
+          "id": "R094",
+          "repo": "blacklanternsecurity/badsecrets",
+          "file": "badsecrets/modules/passive/generic_jwt.py",
+          "line": 22,
+          "family": "ECDSA",
+          "desc": "xmldsig URI map \"...#ecdsa-sha384\": \"ES384\"",
+          "miss_detail": "ECDSA URI name form ecdsa-sha256 not matched"
+        },
+        {
+          "id": "R094",
+          "repo": "blacklanternsecurity/badsecrets",
+          "file": "badsecrets/modules/passive/generic_jwt.py",
+          "line": 23,
+          "family": "ECDSA",
+          "desc": "xmldsig URI map \"...#ecdsa-sha512\": \"ES512\"",
+          "miss_detail": "ECDSA URI name form ecdsa-sha256 not matched"
+        }
+      ],
+      "sample_file": "recall_sample_validation.json / .csv",
+      "review_sheet": "recall_review_sheet_validation.md",
+      "per_file": [
+        {
+          "sample_no": 1,
+          "repo": "apache/camel",
+          "file": "components/camel-ftp/src/main/java/org/apache/camel/component/file/remote/SftpConfiguration.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 2,
+          "repo": "apache/camel",
+          "file": "components/camel-github2/src/main/java/org/apache/camel/component/github2/consumer/CommitConsumer.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 3,
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/crypto/secretkey/PasswordType.java",
+          "n_usages": 14,
+          "n_detected": 10
+        },
+        {
+          "sample_no": 4,
+          "repo": "Coldcard/firmware",
+          "file": "shared/hsm.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 5,
+          "repo": "apache/hadoop",
+          "file": "hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/NNStorage.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 6,
+          "repo": "apache/camel",
+          "file": "components/camel-crypto/src/main/java/org/apache/camel/converter/crypto/CryptoDataFormat.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 7,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/protocol_ao00.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 8,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/keyderive/mspdb.py",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 9,
+          "repo": "apache/camel",
+          "file": "components/camel-pqc/src/main/java/org/apache/camel/component/pqc/PQCComponent.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 10,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/memory/src/org/agentos/memory/Delta.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 11,
+          "repo": "OWASP/mastg",
+          "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0071/MastgTest_reversed.java",
+          "n_usages": 6,
+          "n_detected": 4
+        },
+        {
+          "sample_no": 12,
+          "repo": "M66B/FairEmail",
+          "file": "app/src/main/java/javax/mail/internet/MimePart.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 13,
+          "repo": "Coldcard/firmware",
+          "file": "shared/psbt.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 14,
+          "repo": "apache/camel",
+          "file": "components/camel-crypto/src/main/java/org/apache/camel/component/crypto/processor/DigitalSignatureProcessor.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 15,
+          "repo": "apache/camel",
+          "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/dataformat/xmlsecurity/XMLSecurityDataFormat.java",
+          "n_usages": 2,
+          "n_detected": 2
+        },
+        {
+          "sample_no": 16,
+          "repo": "apache/spark",
+          "file": "common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 17,
+          "repo": "apache/shiro",
+          "file": "crypto/hash/src/main/java/org/apache/shiro/crypto/hash/DefaultHashService.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 18,
+          "repo": "binref/refinery",
+          "file": "refinery/units/formats/archive/xtzpaq.py",
+          "n_usages": 2,
+          "n_detected": 2
+        },
+        {
+          "sample_no": 19,
+          "repo": "apache/camel",
+          "file": "components/camel-as2/camel-as2-api/src/main/java/org/apache/camel/component/as2/api/util/MicUtils.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 20,
+          "repo": "apache/camel",
+          "file": "components/camel-pqc/src/main/java/org/apache/camel/component/pqc/crypto/PQCDefaultSNOVAMaterial.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 21,
+          "repo": "apache/spark",
+          "file": "sql/catalyst/src/main/java/org/apache/spark/sql/connector/expressions/GeneralScalarExpression.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 22,
+          "repo": "M66B/FairEmail",
+          "file": "app/src/main/java/eu/faircode/email/ProtectedContent.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 23,
+          "repo": "binref/refinery",
+          "file": "refinery/lib/asn1/cms.py",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 24,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/assistant/broker/org/agentos/lab/NotebookBridge.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 25,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pksig/pksig_rsa_hw09.py",
+          "n_usages": 3,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 26,
+          "repo": "apache/shiro",
+          "file": "core/src/main/java/org/apache/shiro/mgt/AbstractRememberMeManager.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 27,
+          "repo": "OWASP/mastg",
+          "file": "demos/android/MASVS-CRYPTO/MASTG-DEMO-0075/MastgTest_reversed.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 28,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/assistant/broker/org/agentos/lab/SystemAiSettings.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 29,
+          "repo": "binref/refinery",
+          "file": "refinery/lib/fast/scramble.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 30,
+          "repo": "Coldcard/firmware",
+          "file": "shared/flow.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 31,
+          "repo": "apache/hadoop",
+          "file": "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/crypto/key/KeyShell.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 32,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/desktop-widgets/clock/src/org/taku/widgets/MusicShelfStore.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 33,
+          "repo": "Taku-OS/taku-os",
+          "file": "tooling/sticker-claw/app/src/Works.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 34,
+          "repo": "apache/camel",
+          "file": "core/camel-core-model/src/main/java/org/apache/camel/model/dataformat/CryptoDataFormat.java",
+          "n_usages": 3,
+          "n_detected": 3
+        },
+        {
+          "sample_no": 35,
+          "repo": "apache/camel",
+          "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlVerifierConfiguration.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 36,
+          "repo": "apache/camel",
+          "file": "components/camel-pqc/src/main/java/org/apache/camel/component/pqc/crypto/PQCDefaultMAYOMaterial.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 37,
+          "repo": "Coldcard/firmware",
+          "file": "shared/tapsigner.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 38,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/cipher/rc4.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 39,
+          "repo": "apache/camel",
+          "file": "components/camel-mina-sftp/src/main/java/org/apache/camel/component/file/remote/mina/MinaSftpConfiguration.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 40,
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/DViewCsr.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 41,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/plugins/host/org/taku/plugins/host/PluginManager.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 42,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pkenc/pkenc_paillier99.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 43,
+          "repo": "nucypher/nucypher",
+          "file": "nucypher/policy/conditions/lingo.py",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 44,
+          "repo": "dbeaver/dbeaver",
+          "file": "plugins/org.jkiss.dbeaver.model.security/src/org/jkiss/dbeaver/model/security/linux/LinuxKeyring.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 45,
+          "repo": "apache/camel",
+          "file": "core/camel-api/src/main/java/org/apache/camel/spi/OAuthTokenValidationConfig.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 46,
+          "repo": "apache/camel",
+          "file": "components/camel-ibm/camel-ibm-cos/src/main/java/org/apache/camel/component/ibm/cos/IBMCOSConstants.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 47,
+          "repo": "apache/camel",
+          "file": "components/camel-jsch/src/main/java/org/apache/camel/component/scp/ScpConfiguration.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 48,
+          "repo": "nucypher/nucypher",
+          "file": "nucypher/blockchain/eth/registry.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 49,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/keyderive/scrypt.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 50,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/cipher/twofish.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 51,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pksig/pksig_cl03.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 52,
+          "repo": "apache/camel",
+          "file": "components/camel-pqc/src/main/java/org/apache/camel/component/pqc/PQCConfiguration.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 53,
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-azure/src/main/java/org/apache/hadoop/fs/azurebfs/constants/HttpHeaderConfigurations.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 54,
+          "repo": "Coldcard/firmware",
+          "file": "shared/seed.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 55,
+          "repo": "KnifeXRage/Godot-Secure",
+          "file": "Godot Secure Scripts/universal/Godot Secure AES-256 Universal v6.py",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 56,
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/sign/DSignCrl.java",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 57,
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/DViewPem.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 58,
+          "repo": "XTraceAI/cuhepy",
+          "file": "src/cuhepy/hamming/bfv_attested.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 59,
+          "repo": "apache/hadoop",
+          "file": "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-core/src/main/java/org/apache/hadoop/mapreduce/lib/input/SequenceFileInputFilter.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 60,
+          "repo": "apache/camel",
+          "file": "components/camel-ai/camel-a2a/src/main/java/org/apache/camel/component/a2a/auth/BearerTokenExtractor.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 61,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/latenc/lattice_ibe_abb10.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 62,
+          "repo": "Coldcard/firmware",
+          "file": "stm32/mk4-bootloader/keylayout.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 63,
+          "repo": "apache/hadoop",
+          "file": "hadoop-mapreduce-project/hadoop-mapreduce-client/hadoop-mapreduce-client-common/src/main/java/org/apache/hadoop/mapred/LocalJobRunner.java",
+          "n_usages": 1,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 64,
+          "repo": "M66B/FairEmail",
+          "file": "app/src/main/java/eu/faircode/email/DebugHelper.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 65,
+          "repo": "apache/spark",
+          "file": "sql/catalyst/src/main/java/org/apache/spark/sql/catalyst/expressions/ExpressionImplUtils.java",
+          "n_usages": 6,
+          "n_detected": 3
+        },
+        {
+          "sample_no": 66,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/assistant/broker/org/agentos/lab/ProactiveEventSources.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 67,
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/AWSHeaders.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 68,
+          "repo": "apache/camel",
+          "file": "components/camel-xmlsecurity/src/main/java/org/apache/camel/component/xmlsecurity/processor/XmlSignerProcessor.java",
+          "n_usages": 3,
+          "n_detected": 2
+        },
+        {
+          "sample_no": 69,
+          "repo": "Coldcard/firmware",
+          "file": "shared/usb.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 70,
+          "repo": "apache/camel",
+          "file": "components/camel-shiro/src/main/java/org/apache/camel/component/shiro/security/ShiroSecurityPolicy.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 71,
+          "repo": "dbeaver/dbeaver",
+          "file": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultValueEncryptor.java",
+          "n_usages": 2,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 72,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/assistant/src/org/agentos/assistant/NotificationAccessService.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 73,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/cipher/salsa.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 74,
+          "repo": "apache/camel",
+          "file": "components/camel-http/src/main/java/org/apache/camel/component/http/HttpProducer.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 75,
+          "repo": "kaikramer/keystore-explorer",
+          "file": "kse/src/main/java/org/kse/gui/dialogs/DGenerateKeyPairCert.java",
+          "n_usages": 2,
+          "n_detected": 1
+        },
+        {
+          "sample_no": 76,
+          "repo": "binref/refinery",
+          "file": "refinery/units/crypto/cipher/simon.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 77,
+          "repo": "apache/camel",
+          "file": "components/camel-google/camel-google-storage/src/main/java/org/apache/camel/component/google/storage/GoogleCloudStorageProducer.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 78,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/assistant/src/org/agentos/assistant/DeviceEventSources.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 79,
+          "repo": "dbeaver/dbeaver",
+          "file": "plugins/org.jkiss.dbeaver.registry/src/org/jkiss/dbeaver/registry/storage/H2Migrator.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 80,
+          "repo": "apache/spark",
+          "file": "common/utils-java/src/main/java/org/apache/spark/network/util/JavaUtils.java",
+          "n_usages": 2,
+          "n_detected": 2
+        },
+        {
+          "sample_no": 81,
+          "repo": "apache/camel",
+          "file": "components/camel-ftp/src/main/java/org/apache/camel/component/file/remote/SftpOperations.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 82,
+          "repo": "JHUISI/charm",
+          "file": "setup.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 83,
+          "repo": "apache/shiro",
+          "file": "crypto/cipher/src/main/java/org/apache/shiro/crypto/cipher/DefaultBlockCipherService.java",
+          "n_usages": 2,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 84,
+          "repo": "binref/refinery",
+          "file": "refinery/units/formats/pdfcrypt.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 85,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/camera-pipeline/ai-effect/java/org/taku/camera/effect/RecipeDeviceCheck.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 86,
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3ABlockOutputStream.java",
+          "n_usages": 1,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 87,
+          "repo": "Coldcard/firmware",
+          "file": "misc/obsolete-code/ds28c36b.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 88,
+          "repo": "Taku-OS/taku-os",
+          "file": "system/localapp-installer/src/org/agentos/localinstaller/InstallProvider.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 89,
+          "repo": "Coldcard/firmware",
+          "file": "shared/stash.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 90,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/threshold/gg18_sign.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 91,
+          "repo": "apache/camel",
+          "file": "components/camel-pqc/src/main/java/org/apache/camel/component/pqc/crypto/kem/PQCDefaultFRODOMaterial.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 92,
+          "repo": "pyca/pyopenssl",
+          "file": "src/OpenSSL/crypto.py",
+          "n_usages": 6,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 93,
+          "repo": "binref/refinery",
+          "file": "refinery/lib/wallets.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 94,
+          "repo": "blacklanternsecurity/badsecrets",
+          "file": "badsecrets/modules/passive/generic_jwt.py",
+          "n_usages": 9,
+          "n_detected": 6
+        },
+        {
+          "sample_no": 95,
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/DefaultS3ClientFactory.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 96,
+          "repo": "apache/hadoop",
+          "file": "hadoop-tools/hadoop-fs2img/src/main/java/org/apache/hadoop/hdfs/server/namenode/ImageWriter.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 97,
+          "repo": "Taku-OS/taku-os",
+          "file": "tooling/sticker-claw/app/src/ImportActivity.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 98,
+          "repo": "apache/hadoop",
+          "file": "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/crypto/JceSm4CtrCryptoCodec.java",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 99,
+          "repo": "JHUISI/charm",
+          "file": "charm/schemes/pksig/pksig_ecdsa.py",
+          "n_usages": 0,
+          "n_detected": 0
+        },
+        {
+          "sample_no": 100,
+          "repo": "apache/camel",
+          "file": "components/camel-file/src/main/java/org/apache/camel/component/file/GenericFileProducer.java",
+          "n_usages": 0,
+          "n_detected": 0
+        }
+      ]
+    }
+  },
+  "development_corpus_reference_only": {
+    "note": "E4-P1's 20 repos were used to design the extended rules; these numbers are reference only and were NOT used for the pass/fail verdict.",
+    "before_e4p1": {
+      "occurrences_total": 175,
+      "components_total": 74,
+      "precision": 0.78,
+      "precision_wilson95": [
+        0.6893,
+        0.85
+      ],
+      "recall": 0.0,
+      "recall_detected": 0,
+      "recall_usages_total": 96,
+      "recall_wilson95": [
+        0.0,
+        0.0385
+      ],
+      "by_rule": {
+        "QMIG-R01": 2,
+        "QMIG-R02": 148,
+        "QMIG-R03": 8,
+        "QMIG-R04": 15,
+        "QMIG-R05": 0,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 2,
+        "QMIG-R09": 0,
+        "QMIG-R10": 0,
+        "QMIG-R11": 0
+      }
+    },
+    "after_extended_rules": {
+      "occurrences_total": 3060,
+      "by_rule": {
+        "QMIG-R09": 378,
+        "QMIG-R12": 295,
+        "QMIG-R05": 265,
+        "QMIG-R04": 789,
+        "QMIG-R02": 120,
+        "QMIG-R08": 858,
+        "QMIG-R10": 347,
+        "QMIG-R03": 8
+      },
+      "dev_recall_proxy_on_e4p1_96_sites": "96/96",
+      "note": "dev recall proxy re-checks how many of the 96 E4-P1 usage sites now receive a finding on the same line (same family). Formal precision adjudication was done on the validation corpus only; dev precision after was not re-adjudicated."
+    }
+  }
+}

@@ -1,0 +1,544 @@
+{
+ "R001": [],
+ "R002": [],
+ "R003": [
+  {
+   "line": 34,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHHMACSHA1 (PBE with HMAC-SHA1)"
+  },
+  {
+   "line": 49,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND128BITAES-CBC-OPENSSL (PBE with MD5)"
+  },
+  {
+   "line": 50,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND192BITAES-CBC-OPENSSL (PBE with MD5)"
+  },
+  {
+   "line": 51,
+   "family": "MD5",
+   "desc": "PasswordType enum PBEWITHMD5AND256BITAES-CBC-OPENSSL (PBE with MD5)"
+  },
+  {
+   "line": 55,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAAND2-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+   "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token; SHA-1 rule patterns require SHA-1/SHA1 spelling"
+  },
+  {
+   "line": 56,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAAND3-KEYTRIPLEDES-CBC (PBEWithSHA = SHA-1 PBE)",
+   "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+  },
+  {
+   "line": 57,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND128BITAES-CBC-BC (AES-CBC PBE name)"
+  },
+  {
+   "line": 58,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND192BITAES-CBC-BC (AES-CBC PBE name)"
+  },
+  {
+   "line": 59,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHAAND256BITAES-CBC-BC (AES-CBC PBE name)"
+  },
+  {
+   "line": 62,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAANDIDEA-CBC (PBEWithSHA = SHA-1 PBE)",
+   "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+  },
+  {
+   "line": 69,
+   "family": "SHA-1",
+   "desc": "PasswordType enum PBEWITHSHAANDTWOFISH-CBC (PBEWithSHA = SHA-1 PBE)",
+   "miss_detail": "PBEWithSHA name has no explicit SHA1/SHA-1 token"
+  },
+  {
+   "line": 70,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND128BITAES-CBC-BC (AES-CBC PBE name)"
+  },
+  {
+   "line": 71,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND192BITAES-CBC-BC (AES-CBC PBE name)"
+  },
+  {
+   "line": 72,
+   "family": "AES-CBC",
+   "desc": "PasswordType enum PBEWITHSHA256AND256BITAES-CBC-BC (AES-CBC PBE name)"
+  }
+ ],
+ "R004": [],
+ "R005": [],
+ "R006": [
+  {
+   "line": 105,
+   "family": "SHA-1",
+   "desc": "CryptoDataFormat macAlgorithm default \"HmacSHA1\" (SHA-1 MAC algorithm)"
+  }
+ ],
+ "R007": [],
+ "R008": [
+  {
+   "line": 12,
+   "family": "SHA-1",
+   "desc": "MSPDB __init__ default hash='SHA1' (SHA-1 key-derivation parameter)"
+  }
+ ],
+ "R009": [],
+ "R010": [
+  {
+   "line": 68,
+   "family": "SHA-1",
+   "desc": "MessageDigest.getInstance(\"SHA-1\")"
+  }
+ ],
+ "R011": [
+  {
+   "line": 40,
+   "family": "RSA",
+   "desc": "this.ALGORITHM = \"RSA\" (JCA transformation component)"
+  },
+  {
+   "line": 81,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", this.ANDROID_KEYSTORE)"
+  },
+  {
+   "line": 104,
+   "family": "RSA",
+   "desc": "Cipher.getInstance(this.TRANSFORMATION) where TRANSFORMATION is built as ALGORITHM+'/'+BLOCK_MODE+'/'+PADDING = RSA/ECB/PKCS1Padding",
+   "miss_detail": "constant/field-indirected transformation (built from ALGORITHM=\"RSA\" fields); no RSA token on the getInstance line"
+  },
+  {
+   "line": 120,
+   "family": "RSA",
+   "desc": "Cipher.getInstance(this.TRANSFORMATION) (RSA/ECB/PKCS1Padding decrypt path)",
+   "miss_detail": "constant/field-indirected transformation; no RSA token on the getInstance line"
+  },
+  {
+   "line": 136,
+   "family": "RSA",
+   "desc": "Signature.getInstance(\"SHA256withRSA\")"
+  },
+  {
+   "line": 147,
+   "family": "RSA",
+   "desc": "Signature.getInstance(\"SHA256withRSA\")"
+  }
+ ],
+ "R012": [],
+ "R013": [],
+ "R014": [],
+ "R015": [
+  {
+   "line": 120,
+   "family": "SHA-1",
+   "desc": "Map.entry(\"SHA1\", XMLCipher.SHA1) algorithm-name/URI map"
+  },
+  {
+   "line": 124,
+   "family": "SHA-1",
+   "desc": "Map.entry(\"MGF1_SHA1\", EncryptionConstants.MGF1_SHA1) algorithm-name/URI map"
+  }
+ ],
+ "R016": [],
+ "R017": [],
+ "R018": [
+  {
+   "line": 1348,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1()"
+  },
+  {
+   "line": 1420,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1(fragment).digest()"
+  }
+ ],
+ "R019": [],
+ "R020": [],
+ "R021": [],
+ "R022": [],
+ "R023": [
+  {
+   "line": 93,
+   "family": "SHA-1",
+   "desc": "hashlib.sha1(item.view[...]).hexdigest() certificate fingerprint"
+  }
+ ],
+ "R024": [],
+ "R025": [
+  {
+   "line": 33,
+   "family": "SHA-1",
+   "desc": "hashlib.new('sha1')"
+  },
+  {
+   "line": 63,
+   "family": "SHA-1",
+   "desc": "hmac.new(serialize(k), b'', hashlib.sha1) (SHA-1 digestmod reference)",
+   "miss_detail": "hashlib.sha1 passed as a digestmod reference without call parentheses; rule pattern requires hashlib.sha1("
+  },
+  {
+   "line": 65,
+   "family": "SHA-1",
+   "desc": "hmac.new(..., hashlib.sha1) (SHA-1 digestmod reference)",
+   "miss_detail": "hashlib.sha1 passed as a digestmod reference without call parentheses"
+  }
+ ],
+ "R026": [],
+ "R027": [
+  {
+   "line": 85,
+   "family": "AES-CBC",
+   "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\", \"CustomProvider\")"
+  }
+ ],
+ "R028": [],
+ "R029": [],
+ "R030": [],
+ "R031": [],
+ "R032": [],
+ "R033": [],
+ "R034": [
+  {
+   "line": 60,
+   "family": "SHA-1",
+   "desc": "@Metadata(defaultValue = \"HmacSHA1\") MAC algorithm default"
+  },
+  {
+   "line": 62,
+   "family": "SHA-1",
+   "desc": "macAlgorithm = \"HmacSHA1\" default"
+  },
+  {
+   "line": 191,
+   "family": "SHA-1",
+   "desc": "macAlgorithm = \"HmacSHA1\" default (builder)"
+  }
+ ],
+ "R035": [],
+ "R036": [],
+ "R037": [],
+ "R038": [],
+ "R039": [],
+ "R040": [
+  {
+   "line": 455,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)"
+  }
+ ],
+ "R041": [],
+ "R042": [],
+ "R043": [
+  {
+   "line": 225,
+   "family": "MD5",
+   "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+   "miss_detail": "bare md5() call after `from hashlib import md5`; rule pattern requires hashlib.md5("
+  },
+  {
+   "line": 703,
+   "family": "MD5",
+   "desc": "self.id = md5(bytes(self)).hexdigest()[:6] (hashlib.md5 imported as md5)",
+   "miss_detail": "bare md5() call after `from hashlib import md5`"
+  }
+ ],
+ "R044": [],
+ "R045": [],
+ "R046": [],
+ "R047": [],
+ "R048": [],
+ "R049": [],
+ "R050": [],
+ "R051": [],
+ "R052": [],
+ "R053": [],
+ "R054": [],
+ "R055": [
+  {
+   "line": 148,
+   "family": "MD5",
+   "desc": "hashlib.md5(buffer_seed.encode()).hexdigest()"
+  }
+ ],
+ "R056": [
+  {
+   "line": 376,
+   "family": "RSA",
+   "desc": "KeyPairUtil.generateKeyPair(KeyPairType.RSA, 1024, KSE.BC) (RSA key generation)",
+   "miss_detail": "unquoted enum constant KeyPairType.RSA; RSA rule patterns require a quoted \"RSA\", getInstance(...RSA...) or RSA_* API call"
+  },
+  {
+   "line": 377,
+   "family": "RSA",
+   "desc": "new DSignCrl(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+   "miss_detail": "unquoted enum constant KeyPairType.RSA"
+  }
+ ],
+ "R057": [
+  {
+   "line": 348,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)"
+  }
+ ],
+ "R058": [],
+ "R059": [
+  {
+   "line": 211,
+   "family": "MD5",
+   "desc": "MessageDigest.getInstance(\"MD5\")"
+  }
+ ],
+ "R060": [],
+ "R061": [],
+ "R062": [],
+ "R063": [
+  {
+   "line": 93,
+   "family": "SHA-1",
+   "desc": "INTERMEDIATE_DATA_ENCRYPTION_ALGO = \"HmacSHA1\" (MapReduce intermediate data MAC algorithm)"
+  }
+ ],
+ "R064": [],
+ "R065": [
+  {
+   "line": 63,
+   "family": "AES-CBC",
+   "desc": "CipherMode enum CBC(\"CBC\", ..., \"AES/CBC/PKCS5Padding\", ...)"
+  },
+  {
+   "line": 93,
+   "family": "AES-CBC",
+   "desc": "modeName.equalsIgnoreCase(CBC.name) branch selecting the CBC mode",
+   "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+  },
+  {
+   "line": 94,
+   "family": "AES-CBC",
+   "desc": "return CBC (CBC mode selection)",
+   "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+  },
+  {
+   "line": 258,
+   "family": "SHA-1",
+   "desc": "case \"SHA-1\", \"SHA1\" -> \"HmacSHA1\" (HMAC-SHA1 mapping)"
+  },
+  {
+   "line": 259,
+   "family": "MD5",
+   "desc": "case \"MD5\" -> \"HmacMD5\" (HMAC-MD5 mapping)"
+  },
+  {
+   "line": 290,
+   "family": "AES-CBC",
+   "desc": "case CBC -> new IvParameterSpec(...) (CBC mode IV parameter)",
+   "miss_detail": "enum CBC reference without quoted \"CBC\"/\"AES/CBC\" on the line"
+  }
+ ],
+ "R066": [],
+ "R067": [],
+ "R068": [
+  {
+   "line": 177,
+   "family": "SHA-1",
+   "desc": "private static final String SHA1 = \"sha1\" (SHA-1 algorithm name constant)"
+  },
+  {
+   "line": 844,
+   "family": "SHA-1",
+   "desc": "if (signatureAlgorithm.contains(SHA1)) branch selecting SHA-1 digest method"
+  },
+  {
+   "line": 845,
+   "family": "SHA-1",
+   "desc": "result = DigestMethod.SHA1 (SHA-1 digest method selection)",
+   "miss_detail": "unquoted enum reference DigestMethod.SHA1 not matched"
+  }
+ ],
+ "R069": [],
+ "R070": [],
+ "R071": [
+  {
+   "line": 43,
+   "family": "AES-CBC",
+   "desc": "CIPHER_NAME = \"AES/CBC/PKCS5Padding\""
+  },
+  {
+   "line": 52,
+   "family": "AES-CBC",
+   "desc": "Cipher.getInstance(CIPHER_NAME) (transformation constant = AES/CBC/PKCS5Padding)",
+   "miss_detail": "constant-indirected transformation; no CBC token on the getInstance line"
+  }
+ ],
+ "R072": [],
+ "R073": [],
+ "R074": [],
+ "R075": [
+  {
+   "line": 498,
+   "family": "RSA",
+   "desc": "KeyPairGenerator.getInstance(\"RSA\", KSE.BC)"
+  },
+  {
+   "line": 503,
+   "family": "RSA",
+   "desc": "new DGenerateKeyPairCert(..., KeyPairType.RSA, ...) (RSA key pair type selection)",
+   "miss_detail": "unquoted enum constant KeyPairType.RSA"
+  }
+ ],
+ "R076": [],
+ "R077": [],
+ "R078": [],
+ "R079": [],
+ "R080": [
+  {
+   "line": 805,
+   "family": "MD5",
+   "desc": "digestToHexString(\"MD5\", input)"
+  },
+  {
+   "line": 813,
+   "family": "MD5",
+   "desc": "digestToHexString(\"MD5\", input)"
+  }
+ ],
+ "R081": [],
+ "R082": [],
+ "R083": [
+  {
+   "line": 180,
+   "family": "AES-CBC",
+   "desc": "this.modeName = OperationMode.CBC.name() (default CBC mode for block cipher services)",
+   "miss_detail": "enum CBC reference without quoted \"CBC\" on the line"
+  },
+  {
+   "line": 185,
+   "family": "AES-CBC",
+   "desc": "this.streamingModeName = OperationMode.CBC.name() (default CBC mode for streaming)",
+   "miss_detail": "enum CBC reference without quoted \"CBC\" on the line"
+  }
+ ],
+ "R084": [],
+ "R085": [],
+ "R086": [
+  {
+   "line": 1095,
+   "family": "SHA-1",
+   "desc": ".checksumSHA1(response.checksumSHA1()) (S3 SHA-1 checksum algorithm selection)",
+   "miss_detail": "checksumSHA1 method name; no SHA-1 rule pattern matches checksum-algorithm API names"
+  }
+ ],
+ "R087": [],
+ "R088": [],
+ "R089": [],
+ "R090": [],
+ "R091": [],
+ "R092": [
+  {
+   "line": 381,
+   "family": "RSA",
+   "desc": "rsa = _lib.RSA_new() (OpenSSL RSA key object creation)",
+   "miss_detail": "OpenSSL FFI RSA_* API not matched (rules cover JCA/Python library forms)"
+  },
+  {
+   "line": 383,
+   "family": "RSA",
+   "desc": "_lib.RSA_generate_key_ex(rsa, bits, exponent, _ffi.NULL) (RSA key generation)",
+   "miss_detail": "OpenSSL FFI RSA_* API not matched"
+  },
+  {
+   "line": 386,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_assign_RSA(self._pkey, rsa) (assign RSA key to EVP_PKEY)",
+   "miss_detail": "OpenSSL FFI *_RSA API not matched"
+  },
+  {
+   "line": 429,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_get1_RSA(self._pkey) (extract RSA key)",
+   "miss_detail": "OpenSSL FFI *_RSA API not matched"
+  },
+  {
+   "line": 431,
+   "family": "RSA",
+   "desc": "_lib.RSA_check_key(rsa) (RSA key consistency check)",
+   "miss_detail": "OpenSSL FFI RSA_* API not matched"
+  },
+  {
+   "line": 1792,
+   "family": "RSA",
+   "desc": "_lib.EVP_PKEY_get1_RSA(pkey._pkey) (extract RSA key for print)",
+   "miss_detail": "OpenSSL FFI *_RSA API not matched"
+  }
+ ],
+ "R093": [],
+ "R094": [
+  {
+   "line": 18,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha256\": \"RS256\""
+  },
+  {
+   "line": 19,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha384\": \"RS384\""
+  },
+  {
+   "line": 20,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#rsa-sha512\": \"RS512\""
+  },
+  {
+   "line": 21,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha256\": \"ES256\"",
+   "miss_detail": "ECDSA URI name form ecdsa-sha256 (lowercase, no with-/With- pattern) not matched"
+  },
+  {
+   "line": 22,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha384\": \"ES384\"",
+   "miss_detail": "ECDSA URI name form ecdsa-sha256 not matched"
+  },
+  {
+   "line": 23,
+   "family": "ECDSA",
+   "desc": "xmldsig URI map \"...#ecdsa-sha512\": \"ES512\"",
+   "miss_detail": "ECDSA URI name form ecdsa-sha256 not matched"
+  },
+  {
+   "line": 24,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha256-rsa-MGF1\": \"PS256\""
+  },
+  {
+   "line": 25,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha384-rsa-MGF1\": \"PS384\""
+  },
+  {
+   "line": 26,
+   "family": "RSA",
+   "desc": "xmldsig URI map \"...#sha512-rsa-MGF1\": \"PS512\""
+  }
+ ],
+ "R095": [],
+ "R096": [],
+ "R097": [],
+ "R098": [],
+ "R099": [],
+ "R100": []
+}
