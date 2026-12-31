@@ -287,47 +287,65 @@ _EXT_R02 = _ext(
 _EXT_R04 = _ext(
     "QMIG-R04",
     code_patterns=(
-        r"hashlib\.sha1\s*\(",
-        r"hashes\.SHA1\s*\(",
+        # E4-P1c: hashlib.sha1 as a call OR as a reference (e.g. hmac.new(..., hashlib.sha1))
+        r"\bhashlib\.sha1\b",
+        r"\bhashes\.SHA1\s*\(",
         r"\bSHA1\s*\.\s*new\s*\(",
         r"\bSHA1Digest\s*\(",
         r"MessageDigest\.getInstance\s*\(\s*[\"']SHA-?1[\"']",
-        r'(?i)["\'][^"\'\s]{0,60}?sha-?1(?!prng)[^"\'\s]{0,60}?["\']',
+        # quoted algorithm-name token; E4-P1c: exclude header/manifest/extension-shaped identifiers
+        r'(?i)["\'](?!(?:\.[A-Za-z0-9]+|midlet|manifest|header|x-ms|content))[^"\'\s]{0,60}?sha-?1(?!prng)[^"\'\s]{0,60}?["\']',
         r"\b(?:idSHA1|id_sha1|id_hmacWithSHA1|id_dsa_with_sha1|dsaWithSHA1|ecdsa_with_SHA1|dsa_with_sha1)\b",
         r"\b(?:SHA1withRSA|HMACSHA1|PBKDF2WITHHMACSHA1)\b",
         r"CryptoHashAlgorithm\.(?:sha1|SHA1)\b",
         r"[(,]\s*SHA1\s*[,)]",
         r"\bnew\s+SHA1\s*\(",
+        # E4-P1c additions
+        r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*SHA1\b(?!\s*\()",  # Java enum/constant: DigestMethod.SHA1
+        r"(?i)\bPBEWithSHA(?![-_]?\d)[A-Za-z0-9_-]*",  # PKCS#12 PBEWithSHA[And...] (SHA-1, no SHA1 token)
+        r'(?i)["\'][^"\'\s]{0,80}?pbewithsha(?![-_]?\d)[^"\'\s]{0,80}?["\']',
+        r"\bchecksumSHA1\s*\(",  # AWS S3 SDK checksum API
     ),
 )
 
 _EXT_R05 = _ext(
     "QMIG-R05",
     code_patterns=(
-        r"hashlib\.md5\s*\(",
-        r"hashes\.MD5\s*\(",
+        # E4-P1c: call OR reference (from hashlib import md5 is handled file-level in _code_context_hits)
+        r"\bhashlib\.md5\b",
+        r"\bhashes\.MD5\s*\(",
         r"\bMD5\s*\.\s*new\s*\(",
         r"\bMD5Digest\s*\(",
         r"MessageDigest\.getInstance\s*\(\s*[\"']MD5[\"']",
-        r'(?i)["\'][^"\'\s]{0,60}?md5[^"\'\s]{0,60}?["\']',
+        # E4-P1c: algorithm-shaped quoted tokens only (drops Content-MD5 headers, md5OfBody, ".md5" ...)
+        r'(?i)["\'](?:md5|hmac[-_]?md5|md5[-_]?hmac|md5withrsa(?:encryption)?|md5withecdsa|rsa[-_]with[-_]md5|ecdsa[-_]with[-_]md5|pbe[-_]?with[-_]?md5[a-z0-9_-]*|pbe[-_]?md5[a-z0-9_-]*|md5[-_]?prng)["\']',
         r"\b(?:MD5withRSA|HMACMD5|id_md5)\b",
-        r"\.\s*md5\b",
+        # E4-P1c: OID/helper member ``X.md5`` on a class (PKCSObjectIdentifiers.md5, DigestUtils.md5); field access ``bs.md5`` is not a usage
+        r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*md5\b",
         r"CryptoHashAlgorithm\.(?:md5|MD5)\b",
         r"[(,]\s*MD5\s*[,)]",
         r"\bnew\s+MD5\s*\(",
+        # E4-P1c additions
+        r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*MD5\b(?!\s*\()",  # Java enum/constant: DigestMethod.MD5
+        r"(?i)\bPBEWithMD5[A-Za-z0-9_-]*",
     ),
 )
 
 _EXT_R08 = _ext(
     "QMIG-R08",
     code_patterns=(
-        r'(?i)["\'][^"\'\s]{0,60}?(?:(?<=with)rsa|(?<![a-z])rsa)(?:ssa)?(?![a-z])[^"\'\s]{0,60}?["\']',
-        r"getInstance\s*\(\s*(?:[A-Za-z_][\w.]*\.)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
-        r"createCipher\s*\(\s*(?:[A-Za-z_][\w.]*\.)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
+        # E4-P1c: algorithm-shaped quoted tokens only (drops "OP_EPHEMERAL_RSA", ".RSA", resource keys ...)
+        r'(?i)["\'](?:rsa|rsa/[a-z0-9/_-]+|rsa(?:es|ssa)?[-_][a-z0-9][a-z0-9_-]*|(?:sha-?\d*|md5|ecdsa|dsa)?withrsa[a-z0-9]*|sha-?\d+[-_]?with[-_]?rsa[a-z0-9]*|(?:sha-?\d+|md5)[-_]rsa(?:[-_][a-z0-9]+)*|ssh-rsa[a-z0-9-]*|rsaencryption|[^"\'\s]*(?:#|/)(?:rsa[-_]sha\d*|sha-?\d+[-_]rsa[a-z0-9_-]*))["\']',
+        r"getInstance\s*\(\s*(?:[A-Za-z_][\w.]*\s*\.\s*)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
+        r"createCipher\s*\(\s*(?:[A-Za-z_][\w.]*\s*\.\s*)?[A-Za-z0-9_]*RSA[A-Za-z0-9_]*\s*[,)]",
         r"\b(?:RSA|rsa)\s*\.\s*(?:construct|generate|generate_private_key|newkeys|import_key|importKey)\s*\(",
         r"\bRSAKeyPairGenerator\s*\(",
         r"\.\s*rsaEncryption\b",
         r"\bTYPE_RSA\b",
+        # E4-P1c additions: OpenSSL FFI API names and unquoted Java enum/constant references
+        r"\bRSA_[a-z][a-z0-9_]*\s*\(",
+        r"\bEVP_PKEY_(?:assign|get1|set1|get0)_RSA\s*\(",
+        r"\b[A-Z][A-Za-z0-9_]*\s*\.\s*RSA\b(?!\s*\()",  # KeyPairType.RSA
     ),
 )
 
@@ -341,7 +359,7 @@ _EXT_R09 = _ext(
         r"\bec\.SECP(?:384R1|521R1)\b",
         r"\bec\.(?:generate_private_key|derive_private_key)\s*\(",
         r"\bTYPE_EC\b",
-        r"(?<![A-Za-z0-9])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9])",
+        r"(?<![A-Za-z0-9_])secp(?:384r1|521r1|256k1)(?![A-Za-z0-9_])",
         r"(?<![A-Za-z0-9_])SECP(?:256K1|384R1|521R1)(?![A-Za-z0-9_])",
         r"(?<![A-Za-z0-9_])SECP256k1(?![A-Za-z0-9_])",
         r'["\'][^"\'\s]{0,60}?secp(?:384r1|521r1|256k1)[^"\'\s]{0,60}?["\']',
@@ -356,6 +374,7 @@ _EXT_R10 = _ext(
     code_patterns=(
         r'Signature\.getInstance\s*\(\s*["\']SHA256withECDSA["\']',
         r'(?i)["\'][^"\'\s]{0,60}?(?:SHA\d*withECDSA|ECDSAwithSHA\d*)[^"\'\s]{0,60}?["\']',
+        r'(?i)["\'][^"\'\s]{0,80}?ecdsa[-_]sha\d+[^"\'\s]{0,40}?["\']',  # xmldsig URI ecdsa-sha256 / SSH ecdsa-sha2-…
         r"\becdsa_with_[A-Za-z0-9_]+\b",
         r"\bid_ecdsa_with_[A-Za-z0-9_]+\b",
         r"\bec\.ECDSA\s*\(",
@@ -379,7 +398,13 @@ R12_AES_CBC = Rule(
     code_patterns=(
         r'(?i)["\'][^"\'\s]{0,60}?aes[^"\'\s]{0,60}?cbc[^"\'\s]{0,60}?["\']',
         r'(?i)["\']\s*cbc\s*["\']',
-        r"\.\s*MODE_CBC\b",
+        # E4-P1c: MODE_CBC on a cipher module/class, excluding non-AES ciphers (DES.MODE_CBC is DES-CBC)
+        r"(?<![A-Za-z0-9_])(?!(?:DES|DES3|Blowfish|ARC2|ARC4|CAST|IDEA|Camellia|SEED|SM4|ChaCha20|Salsa20|Twofish|RC2)\s*\.)(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*\s*\.\s*MODE_CBC\b",
+        # E4-P1c: unquoted enum references (OperationMode.CBC, CipherMode.CBC, CBC.name, return CBC, case CBC)
+        r"\b(?:OperationMode|CipherMode|BlockCipherMode|BlockMode|AESMode|Mode)\s*\.\s*CBC\b",
+        r"\bCBC\s*\.\s*name\b",
+        r"\breturn\s+CBC\s*;",
+        r"\bcase\s+CBC\b",
     ),
 )
 
@@ -598,6 +623,219 @@ def _mask_code_comments(rel: str, text: str) -> tuple[str, str]:
     return text, text
 
 
+def _python_import_lines(text: str) -> set[int]:
+    """Line numbers that are part of a Python import statement (E4-P1c: import lines are not usages)."""
+    lines: set[int] = set()
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        for i, line in enumerate(text.splitlines(), start=1):
+            if re.match(r"^\s*(?:import\s+\S|from\s+\S+\s+import\b)", line):
+                lines.add(i)
+        return lines
+    at_start = True
+    in_import = False
+    for tok in toks:
+        if tok.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT, tokenize.ENCODING, tokenize.ENDMARKER):
+            at_start = True
+            in_import = False
+            continue
+        if tok.type in (tokenize.NL, tokenize.COMMENT):
+            continue
+        if at_start:
+            at_start = False
+            if tok.type == tokenize.NAME and tok.string in ("import", "from"):
+                in_import = True
+        if in_import:
+            for row in range(tok.start[0], tok.end[0] + 1):
+                lines.add(row)
+    return lines
+
+
+def _clike_import_lines(keep_lines: list[str]) -> set[int]:
+    """Import/using lines (Java ``import ...;`` or C# ``using X;``)."""
+    out: set[int] = set()
+    for i, line in enumerate(keep_lines, start=1):
+        if re.match(r"^\s*import\s+(?:static\s+)?[\w.*]+\s*;\s*$", line):
+            out.add(i)
+        elif re.match(r"^\s*using\s+(?:static\s+)?[A-Za-z_][\w.]*\s*;\s*$", line):
+            out.add(i)
+    return out
+
+
+def _python_alias_hits(text: str, nostr_lines: list[str]) -> dict[int, set[str]]:
+    """E4-P1c: ``from hashlib import md5`` / ``sha1`` (or aliases) then a bare call on another line."""
+    md5_aliases: set[str] = set()
+    sha1_aliases: set[str] = set()
+    module_aliases: set[str] = set()
+    for m in re.finditer(r"\bfrom\s+hashlib\s+import\s+(?:\(([^)]*)\)|([^\n;]+))", text, re.S):
+        block = m.group(1) if m.group(1) is not None else (m.group(2) or "")
+        for item in block.split(","):
+            mm = re.match(r"^\s*([A-Za-z_]\w*)(?:\s+as\s+([A-Za-z_]\w*))?\s*$", item)
+            if not mm:
+                continue
+            orig, alias = mm.group(1), mm.group(2) or mm.group(1)
+            if orig == "md5":
+                md5_aliases.add(alias)
+            elif orig == "sha1":
+                sha1_aliases.add(alias)
+    for m in re.finditer(r"\bimport\s+hashlib\s+as\s+([A-Za-z_]\w*)", text):
+        module_aliases.add(m.group(1))
+    if not (md5_aliases or sha1_aliases or module_aliases):
+        return {}
+    mod = "|".join(re.escape(a) for a in sorted(module_aliases)) if module_aliases else None
+    md5_rx = [r"(?<![.\w])(?:" + "|".join(re.escape(a) for a in sorted(md5_aliases)) + r")\s*\("] if md5_aliases else []
+    sha1_rx = [r"(?<![.\w])(?:" + "|".join(re.escape(a) for a in sorted(sha1_aliases)) + r")\s*\("] if sha1_aliases else []
+    if mod:
+        md5_rx.append(r"(?<![.\w])(?:" + mod + r")\s*\.\s*md5\s*\(")
+        sha1_rx.append(r"(?<![.\w])(?:" + mod + r")\s*\.\s*sha1\s*\(")
+    hits: dict[int, set[str]] = {}
+    for idx, line in enumerate(nostr_lines, start=1):
+        if md5_rx and any(re.search(p, line) for p in md5_rx):
+            hits.setdefault(idx, set()).add("QMIG-R05")
+        if sha1_rx and any(re.search(p, line) for p in sha1_rx):
+            hits.setdefault(idx, set()).add("QMIG-R04")
+    return hits
+
+
+def _split_java_concat(expr: str) -> list[tuple[str, str]] | None:
+    """Split a Java string expression into ('lit', text) / ('id', identifier) parts; None if not simple."""
+    parts: list[tuple[str, str]] = []
+    i, n = 0, len(expr)
+    while i < n:
+        c = expr[i]
+        if c == '"':
+            j = i + 1
+            buf: list[str] = []
+            while j < n and expr[j] != '"':
+                if expr[j] == "\\" and j + 1 < n:
+                    esc = expr[j + 1]
+                    buf.append({"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f", '"': '"', "'": "'", "\\": "\\", "0": "\0"}.get(esc, esc))
+                    j += 2
+                else:
+                    buf.append(expr[j])
+                    j += 1
+            if j >= n:
+                return None
+            parts.append(("lit", "".join(buf)))
+            i = j + 1
+            continue
+        if c == "'":
+            if i + 2 < n and expr[i + 1] != "\\" and expr[i + 2] == "'":
+                parts.append(("lit", expr[i + 1]))
+                i += 3
+                continue
+            if i + 3 < n and expr[i + 1] == "\\" and expr[i + 3] == "'":
+                parts.append(("lit", expr[i + 2]))
+                i += 4
+                continue
+            return None
+        if c in "+ \t":
+            i += 1
+            continue
+        m = re.match(r"[A-Za-z_][\w.]*", expr[i:])
+        if m:
+            ident = m.group(0)
+            if ident.startswith("this."):
+                ident = ident[5:]
+            elif "." in ident:
+                ident = ident.split(".")[-1]
+            parts.append(("id", ident))
+            i += len(m.group(0))
+            continue
+        return None
+    return parts
+
+
+def _resolve_java_constants(keep_lines: list[str]) -> dict[str, str]:
+    """E4-P1c: simple constant propagation for Java/C# string constants and fields."""
+    assigns: list[tuple[str, list[tuple[str, str]]]] = []
+    for line in keep_lines:
+        for m in re.finditer(r"(?:String\s+)?(?:this\.)?([A-Za-z_]\w*)\s*=\s*([^;]+);", line):
+            name, rhs = m.group(1), m.group(2)
+            if '"' not in rhs and "'" not in rhs:
+                continue
+            parts = _split_java_concat(rhs)
+            if parts is None:
+                continue
+            assigns.append((name, parts))
+    env: dict[str, str] = {}
+    ambiguous: set[str] = set()
+    for _ in range(6):
+        changed = False
+        for name, parts in assigns:
+            if name in ambiguous:
+                continue
+            vals: list[str] = []
+            ok = True
+            for kind, val in parts:
+                if kind == "lit":
+                    vals.append(val)
+                elif val in env:
+                    vals.append(env[val])
+                else:
+                    ok = False
+                    break
+            if not ok:
+                continue
+            value = "".join(vals)
+            if name not in env:
+                env[name] = value
+                changed = True
+            elif env[name] != value:
+                ambiguous.add(name)
+        if not changed:
+            break
+    for name in ambiguous:
+        env.pop(name, None)
+    return env
+
+
+_INDIRECT_ARG = re.compile(
+    r"\b(?:getInstance|createCipher)\s*\(\s*((?:this\s*\.\s*)?[A-Za-z_]\w*(?:\s*\.\s*[A-Za-z_]\w*)?)\s*[,)]"
+)
+
+
+def _java_constant_hits(keep_lines: list[str], nostr_lines: list[str], rules: list[Rule]) -> dict[int, set[str]]:
+    """E4-P1c: resolve ``Cipher.getInstance(CIPHER_NAME)`` / ``this.TRANSFORMATION`` to its constant value."""
+    env = _resolve_java_constants(keep_lines)
+    if not env:
+        return {}
+    quote_pats = [(r.rule_id, [p for p in r.code_patterns if ('"' in p or "'" in p)]) for r in rules]
+    hits: dict[int, set[str]] = {}
+    for idx, line in enumerate(nostr_lines, start=1):
+        for m in _INDIRECT_ARG.finditer(line):
+            raw = re.sub(r"\s+", "", m.group(1))
+            name = raw.split(".")[-1]
+            val = env.get(name)
+            if not val:
+                continue
+            syn = '"' + val + '"'
+            for rid, pats in quote_pats:
+                if any(re.search(p, syn) for p in pats):
+                    hits.setdefault(idx, set()).add(rid)
+    return hits
+
+
+def _code_context_hits(
+    rel: str, text: str, keep_lines: list[str], nostr_lines: list[str], rules: list[Rule]
+) -> tuple[dict[int, set[str]], set[int]]:
+    """File-level extra hits (import aliases, constant-indirected transformations) and import lines."""
+    lower = rel.lower()
+    extra: dict[int, set[str]] = {}
+    if lower.endswith(".py"):
+        import_lines = _python_import_lines(text)
+        for idx, rids in _python_alias_hits(text, nostr_lines).items():
+            extra.setdefault(idx, set()).update(rids)
+        return extra, import_lines
+    if lower.endswith((".java", ".cs")):
+        import_lines = _clike_import_lines(keep_lines)
+        for idx, rids in _java_constant_hits(keep_lines, nostr_lines, rules).items():
+            extra.setdefault(idx, set()).update(rids)
+        return extra, import_lines
+    return extra, set()
+
+
 @dataclass
 class Occurrence:
     file: str
@@ -625,17 +863,27 @@ def _line_scan(
     orig_lines = text.splitlines()
     keep_lines: list[str] = orig_lines
     nostr_lines: list[str] = orig_lines
+    extra_hits: dict[int, set[str]] = {}
+    import_lines: set[int] = set()
     if mask_comments and source_type == "code":
         keep_text, nostr_text = _mask_code_comments(rel, text)
         keep_split = keep_text.splitlines()
         nostr_split = nostr_text.splitlines()
         if len(keep_split) == len(orig_lines) and len(nostr_split) == len(orig_lines):
             keep_lines, nostr_lines = keep_split, nostr_split
+            extra_hits, import_lines = _code_context_hits(rel, text, keep_lines, nostr_lines, rules)
     for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
         stripped = orig_line.strip()
         for rule in rules:
             if matcher == "code":
-                ok = rule.matches_code_extended(keep_line, nostr_line) if mask_comments else rule.matches_code(orig_line)
+                if import_lines and idx in import_lines:
+                    ok = False
+                else:
+                    ok = (
+                        rule.matches_code_extended(keep_line, nostr_line)
+                        if mask_comments
+                        else rule.matches_code(orig_line)
+                    ) or rule.rule_id in extra_hits.get(idx, ())
             else:
                 ok = rule.matches_token(orig_line)
             if ok:

@@ -1,0 +1,9 @@
+{
+ "experiment": "E4-P1c rule freeze",
+ "frozen_at_utc": "2026-12-31T01:00:21Z",
+ "base_commit": "c150d38ccb09c566e5e27c920d48b1901c5831ea",
+ "branch": "exp/e4-p1c-rule-expansion-2",
+ "scanner_file": "poc/src/scanner.py",
+ "scanner_sha256": "041209b57be3559d7a8bdcc75a222306afa218e080e6893018fb89c9bc0f5e79",
+ "note": "Rules frozen before the E4-P1c validation corpus was collected; scanner.py was not modified after this point."
+}
