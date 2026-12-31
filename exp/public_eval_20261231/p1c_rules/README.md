@@ -164,7 +164,7 @@ besu `EvpSignature`/`NativeRequirement`, asn1crypto OID/이름 맵, Bytecoder JD
 ## 5. 재현율 (검증 코퍼스, seed 20261231)
 
 - **파일 풀**: 스캔 파일 22,348개 중 E4-P1/P1b와 같은 광범위 키워드 정규식(`recall_sample_validation2.json`의 `keyword_regex`)에 걸린 **564개 파일**.
-- `random.Random(20261231).sample(pool, 100)` → 표본 파일 100개 (Bytecoder 49, milo 10, mateclaw 8, besu 6, StegoForge 5, badkeys 4, teku 3, asn1crypto 3, mpyc 2, xsime 2, python-hdwallet 2, blade-tool 2, 나머지 5개 저장소 각 1).
+- `random.Random(20261231).sample(pool, 100)` → 표본 파일 100개 (Bytecoder 49, milo 10, mateclaw 8, besu 6, StegoForge 5, badkeys 4, teku 3, asn1crypto 3, mpyc 2, xsime 2, python-hdwallet 2, blade-tool 2, 나머지 4개 저장소 각 1).
 - **검수 방법·사용 지점 정의는 E4-P1 README 6절 및 E4-P1b와 동일**: 키워드 일치 줄을 줄별로 판정(① 암호 API 호출·파라미터(상수 전달 포함) ② 변환·알고리즘 이름 문자열 등록/맵/enum 항목 ③ OID·enum 상수·AlgorithmIdentifier 분기; 주석·docstring, import, 식별자/클래스·메서드 이름, 오류·로그·설명 메시지, 변수로 넘기는 제네릭 래퍼, 모드 미명시 평문 `AES`, 스코프 밖 알고리즘(SHA-2/3, GCM/CTR/ECB/OFB/CFB, Ed25519, X25519/X448, DH, DSA, RC2/RC4/DES/Blowfish/ChaCha20 등), 헤더·프로퍼티·파일확장자·옵션 문자열 제외).
   - E4-P1b과 같은 해석: 따옴표 없는 enum 상수(`KeyPairType.RSA`, `OperationMode.CBC` 등), 상수 전달 변환(`SIGNATURE_ECDSA` 등), `PBEWithSHA`=SHA-1, S3 `checksumSHA1`을 사용 지점으로 셈. `MessageDigest.getInstance("SHA")`는 JDK에서 SHA-1의 별칭이므로 SHA-1로 셈.
   - 이번에 명시한 해석: ECDSA는 `<digest>_ecdsa` 꼴 OID/이름 맵 항목(`'sha256_ecdsa': …`, `'ecdsa': …`)과 `sigName.contains("ECDSA")` 같은 이름 분기도 ECDSA 사용 지점으로 셈(알고리즘 이름 맵·분기). OID 문자열만 있고 이름이 없는 `'1.2.840.113549.1.1.1'`(rsaEncryption)·`'1.3.14.3.2.26'`(id-sha1) 항목도 ③으로 셈.
@@ -188,7 +188,7 @@ besu `EvpSignature`/`NativeRequirement`, asn1crypto OID/이름 맵, Bytecoder JD
 ## 6. 한계
 
 - **단일 검수자**: 정밀도·재현율 판정 모두 작성자 1인 수행, 검수자 간 일치도 없음. 판정 기준과 표본별 사유는 `precision_verdicts_validation2.json`·`recall_verdicts_validation2.json`에 남겼다.
-- **검증 코퍼스 쏠림**: findings 1,380건 중 Bytecoder 508(JDK 클래스 소스 사본)·besu 441(그중 409가 Wycheproof 파일명)·asn1crypto 159·jwcrypto 132로 84%가 4개 저장소에서 나왔다. 정밀도 표본의 68%가 Bytecoder+besu, 재현율 표본 파일의 49%가 Bytecoder다. 저장소별·규칙별 정밀도·재현율은 표본이 적어 불확실하다.
+- **검증 코퍼스 쏠림**: findings 1,380건 중 Bytecoder 508(JDK 클래스 소스 사본)·besu 441(그중 409가 Wycheproof 파일명)·asn1crypto 159·jwcrypto 132로 90%(1,240/1,380)가 4개 저장소에서 나왔다. 정밀도 표본의 68%가 Bytecoder+besu, 재현율 표본 파일의 49%가 Bytecoder다. 저장소별·규칙별 정밀도·재현율은 표본이 적어 불확실하다.
 - **재현율 표본의 키워드 의존(E4-P1·P1b와 동일)**: 사용 지점은 키워드 일치 줄에서만 열거했다. 키워드가 닿지 않는 형태(예: `algos.py`의 `'sha1_rsa'` 같은 `_` 붙은 이름은 `sha1\b` 경계와 어긋나 풀에서 빠짐)는 분모에서 빠질 수 있다. 반대로 `'sha256_ecdsa'` 꼴 ECDSA 맵 항목을 ECDSA 사용 지점으로 세는 해석이 이번 재현율을 크게 낮췄다(한 파일에서 67건).
 - **테스트 파일 제외 규칙의 구멍**: E4-P1부터 쓴 제외 규칙은 `test_*.py`, `*_test.py`, `conftest.py`만 빼므로 `jwcrypto/tests.py`(10건 표본 중 5건 FP)나 besu `src/test-support`(1건)는 남는다. 규칙 동결 후에는 바꾸지 않았다.
 - **규칙 동결 후 미수정 원칙**: besu의 Wycheproof 파일명(409건)과 asn1crypto ECDSA 맵(67건 미검출)은 규칙만 고치면 해소되는 유형이지만, 검증 결과를 본 뒤에는 고치지 않았다(브리프).
