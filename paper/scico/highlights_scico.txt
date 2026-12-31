@@ -1,0 +1,7 @@
+Highlights
+
+- Offline four-stage pipeline automates post-quantum migration of air-gapped artifacts
+- Invariant checks preserved all 30,000 public UCI records (SHA-256)
+- 4,759 public CA certificates scanned; 74.5% match a legacy rule
+- Runtime scales linearly from 1k to 100k records (245–275 rec/s)
+- Public-code scanner precision/recall below target; accuracy claim withdrawn

@@ -1,0 +1,402 @@
+{
+ "source_artifacts": {
+  "poc/audit_report.json": "sha256 sealed in poc/audit_manifest.sha256",
+  "poc/cbom.json": "sha256 sealed in poc/audit_manifest.sha256",
+  "poc/src/scanner.py": "recomputed extended-language scan"
+ },
+ "A_prioritisation_sensitivity": {
+  "units": 9,
+  "p_est_ms": {
+   "mode_A": 0.95,
+   "mode_B": 1.05
+  },
+  "baseline_order": [
+   "POL-2019-000412",
+   "POL-2016-003118",
+   "POL-2023-001775",
+   "POL-2025-000903",
+   "CLM-2021-002907",
+   "CLM-2024-005512",
+   "PAY-2024-001022",
+   "AGT-2025-000233",
+   "MKT-2024-000587"
+  ],
+  "baseline_weighted_completion_seconds": 0.030231,
+  "baseline_weighted_completion_weight_ms": 30.2309,
+  "variants": [
+   {
+    "variant": "V0 WSPT (committed)",
+    "order": [
+     "POL-2019-000412",
+     "POL-2016-003118",
+     "POL-2023-001775",
+     "POL-2025-000903",
+     "CLM-2021-002907",
+     "CLM-2024-005512",
+     "PAY-2024-001022",
+     "AGT-2025-000233",
+     "MKT-2024-000587"
+    ],
+    "weighted_completion_seconds": 0.030231,
+    "weighted_completion_weight_ms": 30.2309,
+    "ratio_vs_baseline": 1.0,
+    "kendall_tau_vs_baseline": 1.0,
+    "top3_overlap_with_baseline": 3,
+    "top3": [
+     "POL-2019-000412",
+     "POL-2016-003118",
+     "POL-2023-001775"
+    ]
+   },
+   {
+    "variant": "V1 weight only, p_est ignored",
+    "order": [
+     "POL-2019-000412",
+     "POL-2023-001775",
+     "POL-2016-003118",
+     "POL-2025-000903",
+     "CLM-2021-002907",
+     "CLM-2024-005512",
+     "PAY-2024-001022",
+     "AGT-2025-000233",
+     "MKT-2024-000587"
+    ],
+    "weighted_completion_seconds": 0.030299,
+    "weighted_completion_weight_ms": 30.2994,
+    "ratio_vs_baseline": 1.0023,
+    "kendall_tau_vs_baseline": 0.9444,
+    "top3_overlap_with_baseline": 3,
+    "top3": [
+     "POL-2019-000412",
+     "POL-2023-001775",
+     "POL-2016-003118"
+    ]
+   },
+   {
+    "variant": "V2 retention-only weight",
+    "order": [
+     "POL-2016-003118",
+     "POL-2019-000412",
+     "POL-2025-000903",
+     "POL-2023-001775",
+     "CLM-2021-002907",
+     "CLM-2024-005512",
+     "AGT-2025-000233",
+     "PAY-2024-001022",
+     "MKT-2024-000587"
+    ],
+    "weighted_completion_seconds": 0.030459,
+    "weighted_completion_weight_ms": 30.4594,
+    "ratio_vs_baseline": 1.0076,
+    "kendall_tau_vs_baseline": 0.8333,
+    "top3_overlap_with_baseline": 2,
+    "top3": [
+     "POL-2016-003118",
+     "POL-2019-000412",
+     "POL-2025-000903"
+    ]
+   },
+   {
+    "variant": "V3 equal component weights (0.25 each)",
+    "order": [
+     "POL-2019-000412",
+     "POL-2016-003118",
+     "POL-2023-001775",
+     "POL-2025-000903",
+     "PAY-2024-001022",
+     "CLM-2021-002907",
+     "CLM-2024-005512",
+     "MKT-2024-000587",
+     "AGT-2025-000233"
+    ],
+    "weighted_completion_seconds": 0.030411,
+    "weighted_completion_weight_ms": 30.4115,
+    "ratio_vs_baseline": 1.006,
+    "kendall_tau_vs_baseline": 0.8333,
+    "top3_overlap_with_baseline": 3,
+    "top3": [
+     "POL-2019-000412",
+     "POL-2016-003118",
+     "POL-2023-001775"
+    ]
+   },
+   {
+    "variant": "V4 identifier order (naive FIFO baseline)",
+    "order": [
+     "AGT-2025-000233",
+     "CLM-2021-002907",
+     "CLM-2024-005512",
+     "MKT-2024-000587",
+     "PAY-2024-001022",
+     "POL-2016-003118",
+     "POL-2019-000412",
+     "POL-2023-001775",
+     "POL-2025-000903"
+    ],
+    "weighted_completion_seconds": 0.037501,
+    "weighted_completion_weight_ms": 37.5014,
+    "ratio_vs_baseline": 1.2405,
+    "kendall_tau_vs_baseline": -0.3889,
+    "top3_overlap_with_baseline": 0,
+    "top3": [
+     "AGT-2025-000233",
+     "CLM-2021-002907",
+     "CLM-2024-005512"
+    ]
+   }
+  ]
+ },
+ "B_scanner_rule_channel_ablation": {
+  "total_components": 26,
+  "total_occurrences": 35,
+  "by_rule": [
+   {
+    "rule": "QMIG-R01",
+    "algorithm": "RSA-2048",
+    "components": 8,
+    "occurrences": 15,
+    "quantum_vulnerable": true,
+    "share_of_occurrences_pct": 42.86
+   },
+   {
+    "rule": "QMIG-R03",
+    "algorithm": "AES-128-CBC",
+    "components": 4,
+    "occurrences": 6,
+    "quantum_vulnerable": false,
+    "share_of_occurrences_pct": 17.14
+   },
+   {
+    "rule": "QMIG-R04",
+    "algorithm": "SHA-1",
+    "components": 5,
+    "occurrences": 5,
+    "quantum_vulnerable": false,
+    "share_of_occurrences_pct": 14.29
+   },
+   {
+    "rule": "QMIG-R02",
+    "algorithm": "ECDSA-P256",
+    "components": 4,
+    "occurrences": 4,
+    "quantum_vulnerable": true,
+    "share_of_occurrences_pct": 11.43
+   },
+   {
+    "rule": "QMIG-R05",
+    "algorithm": "MD5",
+    "components": 3,
+    "occurrences": 3,
+    "quantum_vulnerable": false,
+    "share_of_occurrences_pct": 8.57
+   },
+   {
+    "rule": "QMIG-R06",
+    "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+    "components": 1,
+    "occurrences": 1,
+    "quantum_vulnerable": true,
+    "share_of_occurrences_pct": 2.86
+   },
+   {
+    "rule": "QMIG-R07",
+    "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+    "components": 1,
+    "occurrences": 1,
+    "quantum_vulnerable": true,
+    "share_of_occurrences_pct": 2.86
+   }
+  ],
+  "by_channel": [
+   {
+    "channel": "db",
+    "occurrences": 16,
+    "components_touching_channel": 7,
+    "share_of_occurrences_pct": 45.71
+   },
+   {
+    "channel": "config",
+    "occurrences": 11,
+    "components_touching_channel": 11,
+    "share_of_occurrences_pct": 31.43
+   },
+   {
+    "channel": "certs",
+    "occurrences": 4,
+    "components_touching_channel": 4,
+    "share_of_occurrences_pct": 11.43
+   },
+   {
+    "channel": "legacy_code",
+    "occurrences": 4,
+    "components_touching_channel": 4,
+    "share_of_occurrences_pct": 11.43
+   }
+  ],
+  "default_scan": {
+   "files_scanned_count": 11,
+   "components_total": 26,
+   "occurrences_total": 35
+  },
+  "extended_scan": {
+   "files_scanned_count": 14,
+   "components_total": 33,
+   "occurrences_total": 42
+  },
+  "optin_delta": {
+   "components": 7,
+   "occurrences": 7,
+   "quantum_vulnerable_occurrences": 5,
+   "files_scanned": 3
+  }
+ },
+ "C_tamper_layer_attribution": {
+  "total": 12,
+  "all_detected": true,
+  "by_layer": {
+   "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)": 7,
+   "payload AEAD tag (AES-256-GCM)": 2,
+   "field AEAD tag (AES-256-GCM)": 1,
+   "structural length validation of wrapped DEK": 1,
+   "structural parse validation (zeroed/shredded wrapped DEK)": 1
+  },
+  "by_mode": {
+   "A": 9,
+   "B": 3
+  },
+  "by_suite": {
+   "ML-KEM-768": 8,
+   "X25519+ML-KEM-768": 4
+  },
+  "rows": [
+   {
+    "name": "tamper_mlkem_ciphertext",
+    "mode": "A",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in ML-KEM-768 kem_ct",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "tamper_mlkem_wrap_nonce",
+    "mode": "A",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in DEK-wrap GCM nonce",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "tamper_mlkem_wrap_tag",
+    "mode": "A",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in DEK-wrap GCM tag",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "tamper_mlkem_payload_ciphertext",
+    "mode": "A",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in AES-256-GCM payload ciphertext",
+    "detected": true,
+    "layer": "payload AEAD tag (AES-256-GCM)"
+   },
+   {
+    "name": "tamper_hybrid_ephemeral_public_key",
+    "mode": "A",
+    "suite": "X25519+ML-KEM-768",
+    "tamper": "flip 1 bit in X25519 ephemeral public key",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "tamper_hybrid_kem_ciphertext",
+    "mode": "A",
+    "suite": "X25519+ML-KEM-768",
+    "tamper": "flip 1 bit in hybrid ML-KEM ct",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "tamper_hybrid_payload_ciphertext",
+    "mode": "A",
+    "suite": "X25519+ML-KEM-768",
+    "tamper": "flip 1 bit in AES-256-GCM payload ciphertext",
+    "detected": true,
+    "layer": "payload AEAD tag (AES-256-GCM)"
+   },
+   {
+    "name": "tamper_mode_b_field_ciphertext",
+    "mode": "B",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in Mode B AES-256-GCM field ciphertext",
+    "detected": true,
+    "layer": "field AEAD tag (AES-256-GCM)"
+   },
+   {
+    "name": "tamper_mode_b_wrapped_dek",
+    "mode": "B",
+    "suite": "ML-KEM-768",
+    "tamper": "flip 1 bit in Mode B DEK-wrap tag",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "wrong_key_for_record",
+    "mode": "B",
+    "suite": "ML-KEM-768",
+    "tamper": "decrypt Mode B envelope with a different ML-KEM-768 key (pipeline-envelope v1)",
+    "detected": true,
+    "layer": "DEK-wrap AEAD tag (AES-256-GCM under the KEM-derived wrap key)"
+   },
+   {
+    "name": "truncated_wrapped_dek",
+    "mode": "A",
+    "suite": "ML-KEM-768",
+    "tamper": "drop last 5 bytes of wrapped DEK",
+    "detected": true,
+    "layer": "structural length validation of wrapped DEK"
+   },
+   {
+    "name": "zeroed_wrapped_dek_shred",
+    "mode": "A",
+    "suite": "X25519+ML-KEM-768",
+    "tamper": "replace wrapped DEK with zeros (crypto-shred simulation)",
+    "detected": true,
+    "layer": "structural parse validation (zeroed/shredded wrapped DEK)"
+   }
+  ]
+ },
+ "D_size_overhead_sensitivity": {
+  "formula": "relative overhead = delta / (plaintext_bytes + 272)",
+  "delta_mlkem_bytes": 892,
+  "delta_hybrid_bytes": 924,
+  "fixed_legacy_overhead_bytes": 272,
+  "records_verified_against_formula": [
+   "POL-2019-000412",
+   "POL-2016-003118",
+   "POL-2025-000903",
+   "PAY-2024-001022",
+   "AGT-2025-000233",
+   "MKT-2024-000587"
+  ],
+  "break_even_payload_bytes": {
+   "20pct": {
+    "mlkem_payload_bytes": 4188,
+    "hybrid_payload_bytes": 4348
+   },
+   "10pct": {
+    "mlkem_payload_bytes": 8648,
+    "hybrid_payload_bytes": 8968
+   },
+   "5pct": {
+    "mlkem_payload_bytes": 17568,
+    "hybrid_payload_bytes": 18208
+   },
+   "1pct": {
+    "mlkem_payload_bytes": 88928,
+    "hybrid_payload_bytes": 92128
+   }
+  }
+ }
+}
