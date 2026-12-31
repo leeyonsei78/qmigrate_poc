@@ -108,3 +108,5 @@ p50/p95/p99 **1.3433/43.5416/53.6192ms**, 최대 RSS **109.65MB**,
 | 에어갭 | 외부 네트워크 시도 **0건**, wheelhouse 9휠 |
 
 > 시장 규모·단가·매출·지원금은 모두 **목표/추정**이며, 논문(CSI) 수치는 다른 호스트 실측이므로 PoC 실측과 섞지 않았습니다.
+
+- E4-P1f(스캐너 정밀도·재현율): P1f 가드·래퍼 패턴 in-sample 재평가 `exp/public_eval_20261231/p1f_guards_v2/report.md`(전부 in-sample — v2 100.0%/100.0%) · 새 held-out v3 사전 등록 `exp/public_eval_20261231/p1f_holdout_v3/holdout_v3_protocol.md`(수집만, 스캔 전) · 노트북 런북 `docs/E4_P1F_RUNBOOK.md`

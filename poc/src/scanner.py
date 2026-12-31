@@ -1032,6 +1032,7 @@ def _line_scan(
     *,
     mask_comments: bool = False,
     p1e_guards: bool = False,
+    p1f_guards: bool = False,
     suppressed_out: list[dict[str, Any]] | None = None,
 ) -> list[tuple[Rule, Occurrence]]:
     out: list[tuple[Rule, Occurrence]] = []
@@ -1049,6 +1050,11 @@ def _line_scan(
             keep_lines, nostr_lines = keep_split, nostr_split
             literals_by_line = literal_map
             extra_hits, import_lines = _code_context_hits(rel, text, keep_lines, nostr_lines, rules)
+    p1f_ctx: _P1fFileContext | None = None
+    if p1f_guards and mask_comments and source_type == "code":
+        p1f_ctx = _p1f_build_file_context(rel, text, keep_lines, nostr_lines, rules)
+        for p1f_idx, p1f_rids in p1f_ctx.extra_hits.items():
+            extra_hits.setdefault(p1f_idx, set()).update(p1f_rids)
     guard_active = p1e_guards and mask_comments and source_type == "code"
     for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
         stripped = orig_line.strip()
@@ -1058,6 +1064,10 @@ def _line_scan(
         fired: set[str] = set()
         if guard_active:
             g_keep, g_nostr, g_lits, fired = _apply_p1e_line_guards(rel, keep_line, nostr_line, list(line_literals))
+            guard_changed = bool(fired)
+        if p1f_ctx is not None:
+            g_keep, g_nostr, g_lits, p1f_fired = _apply_p1f_line_guards(p1f_ctx, idx, g_keep, g_nostr, list(g_lits))
+            fired |= p1f_fired
             guard_changed = bool(fired)
         for rule in rules:
             if matcher == "code":
@@ -1611,6 +1621,440 @@ def _apply_p1e_line_guards(
     return keep, nostr, lits, fired
 
 
+# ---------------------------------------------------------------------------
+# E4-P1f — opt-in generic refinement (include_p1f_guards=True, requires P1e)
+# ---------------------------------------------------------------------------
+# Grounded in the E4-P1e held-out v2 error analysis (precision 70.0%, recall 62.3%).
+# Every guard/pattern below is generic: no repository, package, file or class name is
+# hard-coded.  The flag is opt-in; with it off the P1d and P1e paths are byte-for-byte
+# unchanged.  P1f does two things on top of P1e:
+#
+#   FP guards (only remove matches; a line is masked and re-matched, so a real call on
+#   the same line is still reported):
+#     F1  parser-generator output files (ANTLR/JavaCC/JFlex/... header, or generated-parser
+#         runtime structure) — file-level exclusion, recorded in the CBOM summary.
+#     F2  parser plumbing structure in hand-written token tables: numeric token-ID constant
+#         tables, literal-name vocabulary arrays, TerminalNode accessors, boolean token-flag
+#         tables and grammar case labels inside parser-structure files.
+#     F3  display-name accessor strings (String Name() { return "MD5"; }) and Java/C# method
+#         declaration lines whose algorithm token is only the declared method name.
+#     F4  wrong-algorithm cross-check: a CBC mode enum beside a non-AES cipher token (e.g.
+#         TRIPLE_DES + BlockCipherMode.CBC) is not AES-CBC.
+#     F5  string literals that are file-name/path arguments of path APIs (resolve("rsa_id")).
+#     F6  Python ``__all__`` export-name string lists.
+#
+#   Recall wrapper patterns (extra code patterns on existing rules):
+#     R02  curve helper names carrying the curve (secp256r1*Params...)
+#     R04/R05  ``<hashvar>.digest(...)`` calls where the variable name carries the hash
+#     R08  Android KeyPairGeneratorSpec / RSAKeyGenParameterSpec key-spec builders; a
+#          ``cipher.init(Cipher.*_MODE, ...)`` line inside a file with RSA algorithm context;
+#          a multi-line ``getInstance(`` call whose algorithm literal is on a later line
+#     R10  ECDSA key-helper calls (<verb>ECDSA...Key...( ...)) and JWT
+#          ``signWith/verifyWith(...ecdsa...)`` calls
+
+P1F_GUARDS_VERSION = "e4-p1f-v1"
+
+_F1_GENERATED_PARSER = "F1_generated_parser_file"
+_F2_TOKEN_ID_CONSTANT = "F2_parser_token_id_constant"
+_F2_VOCABULARY_ARRAY = "F2_parser_vocabulary_array"
+_F2_TERMINALNODE_ACCESSOR = "F2_terminalnode_accessor"
+_F2_TOKEN_FLAG_TABLE = "F2_parser_token_flag_table"
+_F2_GRAMMAR_CASE_LABEL = "F2_parser_grammar_case_label"
+_F3_DISPLAY_NAME_STRING = "F3_display_name_accessor_string"
+_F3_METHOD_DECLARATION = "F3_method_declaration_name"
+_F4_NON_AES_CBC = "F4_non_aes_cbc_context"
+_F5_PATH_ARGUMENT_LITERAL = "F5_path_argument_literal"
+_F6_PY_ALL_EXPORT = "F6_python_all_export_string"
+
+P1F_GUARD_IDS: tuple[str, ...] = (
+    _F1_GENERATED_PARSER, _F2_TOKEN_ID_CONSTANT, _F2_VOCABULARY_ARRAY, _F2_TERMINALNODE_ACCESSOR,
+    _F2_TOKEN_FLAG_TABLE, _F2_GRAMMAR_CASE_LABEL, _F3_DISPLAY_NAME_STRING, _F3_METHOD_DECLARATION,
+    _F4_NON_AES_CBC, _F5_PATH_ARGUMENT_LITERAL, _F6_PY_ALL_EXPORT,
+)
+
+# --- F1: parser-generator output files -------------------------------------
+
+_P1F_PARSER_GENERATORS = (
+    r"(?:ANTLR|JavaCC|JJTree|JFlex|SableCC|CUP|Bison|Yacc|Flex|re2c|Ragel|Pest|LALRPOP|Goyacc|Tree-sitter)"
+)
+_P1F_PARSER_GEN_HEADER_RX = re.compile(
+    r"(?:Generated\s+from\s+\S+.*\s+by\s+" + _P1F_PARSER_GENERATORS + r"\b"
+    r"|Generated\s+by\s+" + _P1F_PARSER_GENERATORS + r"\b"
+    r"|Code\s+generated\s+by\s+" + _P1F_PARSER_GENERATORS + r"\b)",
+    re.I,
+)
+_P1F_PARSER_CLASS_RX = re.compile(
+    r"(?:\bextends\s+(?:Parser|Lexer)\b|\bclass\s+\w+\s*\(\s*(?:Parser|Lexer)\s*\)"
+    r"|\bclass\s+\w+\s*:\s*(?:Parser|Lexer)\b)"
+)
+
+
+def _p1f_is_generated_parser_file(rel: str, text: str) -> bool:
+    """F1: True when a code file is generated parser/lexer output."""
+    lower = rel.lower()
+    if not lower.endswith((".java", ".cs", ".py")):
+        return False
+    head = "\n".join(text.splitlines()[:40])
+    if _P1F_PARSER_GEN_HEADER_RX.search(head):
+        return True
+    probe = text[:6000].lower()
+    if ("antlr" in probe) and _P1F_PARSER_CLASS_RX.search(text):
+        return True
+    return False
+
+
+# --- F2: parser plumbing structure ------------------------------------------
+
+_P1F_PARSER_SUPPORT_RX = re.compile(
+    r"\b_LITERAL_NAMES\b|\b_SYMBOLIC_NAMES\b|\bgetVocabulary\s*\(|\bTerminalNode\b|\bVocabularyImpl\b|org\.antlr\.|Antlr4\.Runtime"
+)
+_P1F_GENERATED_HEADER_RX = re.compile(
+    r"<auto-generated>|@generated|DO NOT EDIT|Code generated by|Automatically generated"
+    r"|This file (?:was|is) (?:auto)?generated|Generated by|Generated from",
+    re.I,
+)
+_P1F_TOKEN_ID_TOKEN_RX = re.compile(r"\b[A-Z][A-Z0-9_]*\s*=\s*-?\d+")
+
+
+def _p1f_is_parser_support_file(text: str) -> bool:
+    """F2: True when a file is parser-structure code (generated parser runtime or token table).
+
+    Either an ANTLR/parser-generator runtime structure is present, or the file carries a
+    generated-file header AND defines a token-ID table (>= 20 numeric uppercase constants).
+    A plain file that merely has a few ``static final int`` constants is NOT parser support.
+    """
+    if _P1F_PARSER_SUPPORT_RX.search(text):
+        return True
+    head = "\n".join(text.splitlines()[:20])
+    if _P1F_GENERATED_HEADER_RX.search(head):
+        return len(_P1F_TOKEN_ID_TOKEN_RX.findall(text)) >= 20
+    return False
+_P1F_TOKEN_ID_LINE_RX = re.compile(
+    r"^\s*(?:(?:public|private|protected|static|final|internal)\s+)*(?:int\s+)?"
+    r"[A-Z][A-Z0-9_]*\s*=\s*-?\d+\s*(?:,\s*[A-Z][A-Z0-9_]*\s*=\s*-?\d+\s*)*(?:,|;)?\s*$"
+)
+_P1F_TERMINALNODE_RX = re.compile(
+    r"^\s*(?:(?:public|protected|private|static|final)\s+)*TerminalNode\s+[A-Za-z_]\w*\s*\(\s*\)\s*\{\s*return\s+getToken\s*\("
+)
+_P1F_TOKEN_FLAG_TABLE_RX = re.compile(
+    r"^\s*[A-Za-z_]\w*\s*\[\s*([A-Z][A-Z0-9_]*)\s*\]\s*=\s*(?:true|false)\s*;\s*$"
+)
+_P1F_GRAMMAR_CASE_RX = re.compile(r"^\s*case\s+([A-Z][A-Z0-9_]*)\s*:\s*$")
+_P1F_QUOTED_LITERAL_RX = re.compile(r'"[^"\n]*"|\'[^\'\n]*\'')
+
+
+def _p1f_is_vocabulary_array_line(keep_line: str) -> bool:
+    """True when a line is only a comma-separated list of quoted string literals (>=2)."""
+    s = keep_line.strip()
+    if s.startswith("{"):
+        s = s[1:]
+    if s.endswith("},") or s.endswith("}"):
+        s = s[:-2] if s.endswith("} ,") else s.rstrip(",")[:-1]
+    parts = [p.strip() for p in s.split(",") if p.strip()]
+    if len(parts) < 2:
+        return False
+    for p in parts:
+        if not re.fullmatch(r'"[^"\n]*"|\'[^\'\n]*\'', p):
+            return False
+    return True
+
+
+# --- F3: display-name accessor strings / method declaration names -----------
+
+_P1F_BARE_ALG_NAME_RX = re.compile(r"^(?:hmac[-_]?)?(?:md5|sha-?\d+|rsa|dsa|ecdsa|aes\d*)$", re.I)
+_P1F_DISPLAY_ACCESSOR_RX = re.compile(
+    r"\b(?:String|CharSequence|string)\s+(?:Name|getName|DisplayName|getDisplayName|Title|getTitle|Label|getLabel"
+    r"|Description|getDescription|Alias|getAlias)\s*\(\s*\)\s*(?:throws\s+[\w.,\s]+)?\{?\s*$"
+)
+_P1F_METHOD_MODS_RX = re.compile(
+    r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*"
+    r"(?:(?:public|protected|private|static|final|abstract|synchronized|native|default|internal|virtual|override|async|extern|unsafe|new)\s+)*"
+)
+# A method declaration has a return type before the name (constructors are handled by the P1e
+# constructor guard; on purpose they are NOT masked here).
+_P1F_METHOD_DECL_REST_RX = re.compile(
+    r"^(?:[\w.$<>\[\],?]+\s+)+"
+    r"([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:throws\s+[\w.,\s]+)?\{\s*$"
+)
+_P1F_CONTROL_LINE_RX = re.compile(r"^\s*(?:if|for|while|switch|catch|else|try|do|return|throw|new|case|synchronized)\b")
+
+
+def _p1f_method_decl_name_span(nostr: str) -> tuple[int, int] | None:
+    """(start, end) of the declared method-name identifier on a Java/C# method declaration line."""
+    if _P1F_CONTROL_LINE_RX.match(nostr):
+        return None
+    m_mods = _P1F_METHOD_MODS_RX.match(nostr)
+    rest_start = m_mods.end() if m_mods else 0
+    m = _P1F_METHOD_DECL_REST_RX.match(nostr[rest_start:])
+    if not m:
+        return None
+    return rest_start + m.start(1), rest_start + m.end(1)
+
+
+# --- F4: non-AES cipher context for CBC mode enums --------------------------
+
+_P1F_NON_AES_CIPHER_RX = re.compile(
+    r"\b(?:TRIPLE_?DES\w*|3DES\w*|DESede\w*|DES_?EDE\w*|DES\d*\b|BLOWFISH\w*|Blowfish\w*|RC2\w*|RC4\w*|ARC4\w*"
+    r"|CAST\d*\w*|IDEA\w*|CAMELLIA\w*|Camellia\w*|SM4\w*|CHACHA20\w*|ChaCha20\w*|SALSA20\w*|TWOFISH\w*|Twofish\w*)"
+)
+_P1F_AES_TOKEN_RX = re.compile(r"AES|Aes")
+
+
+# --- F5: path/file-name argument literals -----------------------------------
+
+_P1F_PATH_CALL_RX = re.compile(
+    r"(?:\.\s*)?\b(?:resolve|resolveSibling|getPath|Path\.of|Paths\.get|new\s+File|File|FileInputStream"
+    r"|FileOutputStream|open|join|joinpath|Path|path)\s*\(\s*$"
+)
+
+
+def _p1f_literal_in_path_call(keep_line: str, cand: str) -> bool:
+    """F5: True when the quoted literal candidate is a direct argument of a path-like call."""
+    if len(cand) < 2 or cand[0] not in "\"'":
+        return False
+    inner = cand[1:-1]
+    if not inner:
+        return False
+    rx = re.compile(r"[\"']" + re.escape(inner) + r"[\"']")
+    for m in rx.finditer(keep_line):
+        if _P1F_PATH_CALL_RX.search(keep_line[:m.start()]):
+            return True
+    return False
+
+
+# --- F6: Python __all__ export lists ----------------------------------------
+
+
+def _p1f_python_all_lines(lines: list[str]) -> set[int]:
+    """1-based line numbers covered by a module-level ``__all__ = [...]`` assignment."""
+    out: set[int] = set()
+    i, n = 0, len(lines)
+    while i < n:
+        if re.match(r"^\s*__all__\s*(?::\s*[^=]+)?=\s*[\[\(]", lines[i]):
+            depth = lines[i].count("[") + lines[i].count("(") - lines[i].count("]") - lines[i].count(")")
+            out.add(i + 1)
+            j = i
+            while depth > 0 and j + 1 < n:
+                j += 1
+                out.add(j + 1)
+                depth += lines[j].count("[") + lines[j].count("(") - lines[j].count("]") - lines[j].count(")")
+                if depth <= 0:
+                    break
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+# --- P1f recall wrapper patterns (extra code patterns on existing rules) ----
+
+P1F_EXTRA_CODE_PATTERNS: dict[str, tuple[str, ...]] = {
+    "QMIG-R02": (
+        r"\bsecp256r1[A-Za-z0-9_]*Param[A-Za-z0-9_]*\b",
+        r"\bSECP256R1[A-Za-z0-9_]*Param[A-Za-z0-9_]*\b",
+    ),
+    "QMIG-R04": (
+        r"(?i)\b[A-Za-z0-9_]*sha-?1[A-Za-z0-9_]*\s*\.\s*digest\s*\(",
+    ),
+    "QMIG-R05": (
+        r"(?i)\b[A-Za-z0-9_]*md5[A-Za-z0-9_]*\s*\.\s*digest\s*\(",
+    ),
+    "QMIG-R08": (
+        r"\bKeyPairGeneratorSpec\b",
+        r"\bRSAKeyGenParameterSpec\b",
+    ),
+    "QMIG-R10": (
+        # ECDSA key helper: <verb>ECDSA<...>Key<...>(  e.g. toPrivateECDSAKey(, genECDSAKeyPair(, newECDSAKeyFactory(
+        r"\b[A-Za-z_][A-Za-z0-9_]*ECDSA[A-Za-z0-9_]*Key[A-Za-z0-9_]*\s*\(",
+        r"(?i)\.\s*(?:signWith|verifyWith)\s*\([^)]*\becdsa\w*",
+    ),
+}
+
+
+# --- P1f file context (cross-line context, per-file precompute) -------------
+
+_P1F_CIPHER_INIT_RX = re.compile(
+    r"\b[A-Za-z_]\w*\s*\.\s*init\s*\(\s*(?:javax\.crypto\.)?Cipher\s*\.\s*"
+    r"(?:ENCRYPT|DECRYPT|WRAP|UNWRAP|PRIVATE|PUBLIC|SECRET)_MODE\b"
+)
+_P1F_GETINSTANCE_OPEN_RX = re.compile(r"\bgetInstance\s*\(\s*$")
+_P1F_RSA_TRANSFORMATION_RX = re.compile(r"(?i)[\"']RSA(?:/[A-Za-z0-9/._-]+)?[\"']")
+_P1F_CIPHER_ASSIGN_RX = re.compile(
+    r"([A-Za-z_]\w*)\s*=\s*(?:javax\.crypto\.)?Cipher\s*\.\s*getInstance\s*\(\s*([^)]*)\)"
+)
+_P1F_STRING_LITERAL_RX = re.compile(r'"((?:\\.|[^"\\])*)"')
+
+
+def _p1f_first_string_literal(expr: str) -> str | None:
+    m = re.search(r'"(?:\\.|[^"\\])*"', expr)
+    return m.group(0) if m else None
+
+
+@dataclass
+class _P1fFileContext:
+    clike: bool
+    parser_support: bool
+    display_accessor_lines: set[int]
+    python_all_lines: set[int]
+    extra_hits: dict[int, set[str]]
+
+
+def _p1f_build_file_context(
+    rel: str, text: str, keep_lines: list[str], nostr_lines: list[str], rules: list[Rule]
+) -> _P1fFileContext:
+    lower = rel.lower()
+    clike = lower.endswith((".java", ".cs"))
+    parser_support = _p1f_is_parser_support_file(text)
+    display_lines: set[int] = set()
+    extra: dict[int, set[str]] = {}
+    if clike:
+        n = len(nostr_lines)
+        for i, line in enumerate(nostr_lines):
+            if "{" in line and _P1F_DISPLAY_ACCESSOR_RX.search(line):
+                depth = 0
+                for j in range(i, min(n, i + 25)):
+                    depth += nostr_lines[j].count("{") - nostr_lines[j].count("}")
+                    display_lines.add(j + 1)
+                    if depth <= 0:
+                        break
+        # P1f context: cipher.init(Cipher.*_MODE, ...) on a Cipher variable created from an RSA
+        # transformation (the transformation literal is on the assignment line or a resolved constant)
+        env = _resolve_java_constants(keep_lines)
+        for i in range(n):
+            m_assign = _P1F_CIPHER_ASSIGN_RX.search(keep_lines[i])
+            if not m_assign:
+                continue
+            var, arg = m_assign.group(1), m_assign.group(2).strip()
+            lit = _p1f_first_string_literal(arg)
+            if lit is None:
+                ident = re.sub(r"\s+", "", arg).split(".")[-1]
+                val = env.get(ident)
+                if val is not None:
+                    lit = '"' + val + '"'
+            if not (lit and _P1F_RSA_TRANSFORMATION_RX.fullmatch(lit)):
+                continue
+            for j in range(i + 1, min(n, i + 25)):
+                if re.match(r"^\s*(?:[A-Za-z_][\w<>\[\],.]*\s+)?" + re.escape(var) + r"\s*=", nostr_lines[j]):
+                    break
+                if re.search(
+                    r"\b" + re.escape(var) + r"\s*\.\s*init\s*\(\s*(?:javax\.crypto\.)?Cipher\s*\.\s*"
+                    r"(?:ENCRYPT|DECRYPT|WRAP|UNWRAP|PRIVATE|PUBLIC|SECRET)_MODE\b",
+                    nostr_lines[j],
+                ):
+                    extra.setdefault(j + 1, set()).add("QMIG-R08")
+        # P1f context: multi-line getInstance( ... ) call whose algorithm literal is on a later line
+        for i, line in enumerate(nostr_lines):
+            if not _P1F_GETINSTANCE_OPEN_RX.search(line):
+                continue
+            hits: set[str] = set()
+            for j in range(i + 1, min(n, i + 7)):
+                for m in _P1F_STRING_LITERAL_RX.finditer(keep_lines[j]):
+                    lit = '"' + m.group(1) + '"'
+                    if _looks_like_file_reference(lit):
+                        continue
+                    for rule in rules:
+                        if any(re.fullmatch(p, lit) for p in rule.literal_patterns):
+                            hits.add(rule.rule_id)
+                if ")" in nostr_lines[j]:
+                    break
+            if hits:
+                extra.setdefault(i + 1, set()).update(hits)
+    py_all = _p1f_python_all_lines(text.splitlines()) if lower.endswith(".py") else set()
+    return _P1fFileContext(
+        clike=clike, parser_support=parser_support, display_accessor_lines=display_lines,
+        python_all_lines=py_all, extra_hits=extra,
+    )
+
+
+def _p1f_blank_out(kchars: list[str], nchars: list[str], start: int, end: int) -> None:
+    for chars in (kchars, nchars):
+        for i in range(max(0, start), min(end, len(chars))):
+            if chars[i] not in ("\n", "\r"):
+                chars[i] = " "
+
+
+def _apply_p1f_line_guards(
+    ctx: _P1fFileContext | None, idx: int, keep_line: str, nostr_line: str, literals: list[str]
+) -> tuple[str, str, list[str], set[str]]:
+    """Return (guarded keep line, guarded nostr line, remaining literals, fired guard ids)."""
+    fired: set[str] = set()
+    if ctx is None:
+        return keep_line, nostr_line, list(literals), fired
+    keep, nostr, lits = keep_line, nostr_line, list(literals)
+    kchars, nchars = list(keep), list(nostr)
+    # F6: Python __all__ export-name string list
+    if idx in ctx.python_all_lines and lits:
+        for m in _LITERAL_IN_SPAN_RX.finditer(keep):
+            _p1f_blank_out(kchars, nchars, m.start(), m.end())
+        lits = []
+        fired.add(_F6_PY_ALL_EXPORT)
+        keep, nostr = "".join(kchars), "".join(nchars)
+        kchars, nchars = list(keep), list(nostr)
+    # F3: display-name accessor returning a bare algorithm name string
+    if idx in ctx.display_accessor_lines and lits:
+        kept: list[str] = []
+        for cand in lits:
+            inner = cand[1:-1] if len(cand) >= 2 else cand
+            if _P1F_BARE_ALG_NAME_RX.match(inner):
+                fired.add(_F3_DISPLAY_NAME_STRING)
+            else:
+                kept.append(cand)
+        lits = kept
+    # F2: TerminalNode accessor (self-identifying generated-parser plumbing)
+    blank_line = bool(_P1F_TERMINALNODE_RX.match(nostr))
+    if blank_line:
+        fired.add(_F2_TERMINALNODE_ACCESSOR)
+    elif ctx.parser_support:
+        if _P1F_TOKEN_ID_LINE_RX.match(nostr) and _p1e_has_alg_token(nostr):
+            blank_line = True
+            fired.add(_F2_TOKEN_ID_CONSTANT)
+        else:
+            m_flag = _P1F_TOKEN_FLAG_TABLE_RX.match(nostr)
+            m_case = _P1F_GRAMMAR_CASE_RX.match(nostr)
+            if m_flag and _p1e_has_alg_token(m_flag.group(1)):
+                blank_line = True
+                fired.add(_F2_TOKEN_FLAG_TABLE)
+            elif m_case and _p1e_has_alg_token(m_case.group(1)):
+                blank_line = True
+                fired.add(_F2_GRAMMAR_CASE_LABEL)
+            elif _p1e_has_alg_token(keep) and _p1f_is_vocabulary_array_line(keep):
+                blank_line = True
+                fired.add(_F2_VOCABULARY_ARRAY)
+    if blank_line:
+        _p1f_blank_out(kchars, nchars, 0, len(keep))
+        return "".join(kchars), "".join(nchars), [], fired
+    # F3: Java/C# method declaration (return type + name): the declared name is masked
+    # unconditionally and the line is re-matched afterwards, so a real call in the same line's
+    # body is still reported.  Constructors are left to the P1e constructor guard.
+    if ctx.clike and idx not in ctx.display_accessor_lines:
+        span = _p1f_method_decl_name_span(nostr)
+        if span is not None:
+            _p1f_blank_out(kchars, nchars, span[0], span[1])
+            fired.add(_F3_METHOD_DECLARATION)
+    # F4: CBC mode enum beside a non-AES cipher token (wrong-algorithm cross-check)
+    if _P1F_NON_AES_CIPHER_RX.search(nostr) and not _P1F_AES_TOKEN_RX.search(nostr):
+        hit = False
+        for i2 in range(len(nostr) - 2):
+            if nostr[i2:i2 + 3] == "CBC":
+                before = nostr[i2 - 1] if i2 > 0 else " "
+                after = nostr[i2 + 3] if i2 + 3 < len(nostr) else " "
+                if not (before.isalnum() or before == "_") and not (after.isalnum() or after == "_"):
+                    _p1f_blank_out(kchars, nchars, i2, i2 + 3)
+                    hit = True
+        if hit:
+            fired.add(_F4_NON_AES_CBC)
+    # F5: file-name / path argument string literals
+    if lits:
+        kept = []
+        for cand in lits:
+            if _p1f_literal_in_path_call(keep, cand):
+                fired.add(_F5_PATH_ARGUMENT_LITERAL)
+            else:
+                kept.append(cand)
+        lits = kept
+    return "".join(kchars), "".join(nchars), lits, fired
+
+
 def scan_fixtures(
     fixtures_dir: str | Path,
     application_name: str = "legacy-insurance-core-fixtures",
@@ -1618,6 +2062,7 @@ def scan_fixtures(
     include_extended_languages: bool = False,
     include_extended_rules: bool = False,
     include_p1e_guards: bool = False,
+    include_p1f_guards: bool = False,
 ) -> dict[str, Any]:
     """Scan fixtures and return a deterministic CBOM document.
 
@@ -1635,11 +2080,23 @@ def scan_fixtures(
     E4-P1e generic false-positive guards (development-support path exclusion,
     declaration/type-context masking and non-crypto string-identifier filtering).
     With the flag off, scanning behaviour is identical to E4-P1d.
+
+    ``include_p1f_guards`` (requires ``include_p1e_guards=True``) adds the E4-P1f
+    opt-in refinement: parser-generator / parser-plumbing / display-string / wrong-
+    algorithm / path-literal / ``__all__`` guards and the generic wrapper-recall
+    patterns.  With the flag off, P1d and P1e behaviour is unchanged.
     """
     if include_p1e_guards and not include_extended_rules:
         raise ValueError("include_p1e_guards=True requires include_extended_rules=True")
+    if include_p1f_guards and not include_p1e_guards:
+        raise ValueError("include_p1f_guards=True requires include_p1e_guards=True")
     rules = list(EXTENDED_RULES) if include_extended_rules else list(RULES)
-    rules_by_id = EXTENDED_RULES_BY_ID if include_extended_rules else RULES_BY_ID
+    if include_p1f_guards:
+        rules = [
+            replace(rule, code_patterns=rule.code_patterns + P1F_EXTRA_CODE_PATTERNS.get(rule.rule_id, ()))
+            for rule in rules
+        ]
+    rules_by_id = {r.rule_id: r for r in rules} if include_extended_rules else RULES_BY_ID
     root = Path(fixtures_dir)
     if not root.is_dir():
         raise FileNotFoundError(f"fixtures directory not found: {root}")
@@ -1648,6 +2105,7 @@ def scan_fixtures(
     files_scanned: list[str] = []
     p1e_path_excluded: list[dict[str, str]] = []
     p1e_suppressed: list[dict[str, Any]] = []
+    p1f_path_excluded: list[dict[str, str]] = []
 
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -1668,6 +2126,12 @@ def scan_fixtures(
                 p1e_path_excluded.append({"file": rel_path.as_posix(), "guard": guard_reason})
                 continue
         rel = rel_path.as_posix()
+        file_text: str | None = None
+        if include_p1f_guards and source_type == "code":
+            file_text = path.read_text(encoding="utf-8")
+            if _p1f_is_generated_parser_file(rel, file_text):
+                p1f_path_excluded.append({"file": rel, "guard": _F1_GENERATED_PARSER})
+                continue
         files_scanned.append(rel)
 
         if source_type == "certificate":
@@ -1675,12 +2139,13 @@ def scan_fixtures(
         elif source_type == "code":
             pairs = _line_scan(
                 rel,
-                path.read_text(encoding="utf-8"),
+                file_text if file_text is not None else path.read_text(encoding="utf-8"),
                 source_type,
                 rules,
                 "code",
                 mask_comments=include_extended_rules,
                 p1e_guards=include_p1e_guards,
+                p1f_guards=include_p1f_guards,
                 suppressed_out=p1e_suppressed,
             )
         else:
@@ -1808,17 +2273,36 @@ def scan_fixtures(
         },
     }
     if include_p1e_guards:
+        p1e_only = p1e_suppressed
+        if include_p1f_guards:
+            p1e_only = [s for s in p1e_suppressed if any(g.startswith("G") for g in s["guards"])]
         by_guard: dict[str, int] = {}
-        for s in p1e_suppressed:
+        for s in p1e_only:
             for g in s["guards"]:
-                by_guard[g] = by_guard.get(g, 0) + 1
+                if g.startswith("G"):
+                    by_guard[g] = by_guard.get(g, 0) + 1
         cbom["qmigrate_summary"]["p1e_guards"] = {
             "version": P1E_GUARDS_VERSION,
             "path_excluded_files": p1e_path_excluded,
             "path_excluded_count": len(p1e_path_excluded),
-            "suppressed_occurrences": p1e_suppressed,
-            "suppressed_count": len(p1e_suppressed),
+            "suppressed_occurrences": p1e_only,
+            "suppressed_count": len(p1e_only),
             "suppressed_by_guard": dict(sorted(by_guard.items())),
+        }
+    if include_p1f_guards:
+        p1f_only = [s for s in p1e_suppressed if any(g.startswith("F") for g in s["guards"])]
+        p1f_by_guard: dict[str, int] = {}
+        for s in p1f_only:
+            for g in s["guards"]:
+                if g.startswith("F"):
+                    p1f_by_guard[g] = p1f_by_guard.get(g, 0) + 1
+        cbom["qmigrate_summary"]["p1f_guards"] = {
+            "version": P1F_GUARDS_VERSION,
+            "path_excluded_files": p1f_path_excluded,
+            "path_excluded_count": len(p1f_path_excluded),
+            "suppressed_occurrences": p1f_only,
+            "suppressed_count": len(p1f_only),
+            "suppressed_by_guard": dict(sorted(p1f_by_guard.items())),
         }
     return cbom
 

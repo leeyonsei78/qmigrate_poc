@@ -29,6 +29,9 @@ P1E_DIR = REPO_ROOT / "exp" / "public_eval_20261231" / "p1e_guards"
 P1D_HOLDOUT_DIR = REPO_ROOT / "exp" / "public_eval_20261231" / "p1d_holdout"
 
 P1D_FROZEN_SCANNER_SHA256 = "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da"
+# E4-P1e was evaluated on the P1e-only scanner file (before the opt-in P1f block was added).
+# The P1f addition is opt-in; with include_p1f_guards=False the P1e path is unchanged.
+P1E_FROZEN_SCANNER_SHA256 = "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f"
 
 
 def _scan(tmp_path: Path, files: dict[str, str], *, p1e: bool = True) -> tuple[list[dict], dict]:
@@ -422,7 +425,7 @@ def test_committed_p1e_results_are_internally_consistent():
         json.dumps(s, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
     assert digest == res["deterministic_summary_sha256"]
-    assert res["meta"]["scanner_sha256"] == hashlib.sha256((REPO_ROOT / "poc/src/scanner.py").read_bytes()).hexdigest()
+    assert res["meta"]["scanner_sha256"] == P1E_FROZEN_SCANNER_SHA256
     assert s["scanner_sha256"] == res["meta"]["scanner_sha256"]
     assert res["meta"]["p1e_guards_version"] == scanner.P1E_GUARDS_VERSION
     assert "IN-SAMPLE" in res["meta"]["in_sample_warning"]
