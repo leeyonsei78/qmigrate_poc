@@ -1,0 +1,5 @@
+# 합성 예제 의존성 — 데모용
+cryptography==44.0.0
+pycryptodome==3.21.0
+PyJWT==2.9.0
+bcrypt==4.2.0

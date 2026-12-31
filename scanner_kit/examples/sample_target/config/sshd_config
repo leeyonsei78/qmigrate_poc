@@ -1,0 +1,5 @@
+# 합성 예제 설정 — 데모용
+KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha1
+Ciphers aes256-gcm@openssh.com,aes128-ctr,3des-cbc
+MACs hmac-sha2-256,hmac-sha1
+HostKeyAlgorithms ssh-ed25519,rsa-sha2-512,ssh-rsa

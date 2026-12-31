@@ -93,6 +93,20 @@ X25519+ML-KEM-768 Hybrid로 전환하고, 전수 복호화 후 SHA-256 일치를
 p50/p95/p99 **1.3433/43.5416/53.6192ms**, 최대 RSS **109.65MB**,
 저장공간 증가 **3,504,235B (2.73%)**, 네트워크 시도 0건이었습니다.
 
+### 스캐너 키트 · 워크벤치 (`scanner_kit/`)
+
+현장 반입용 **읽기 전용** 스캐너 키트입니다. Python 표준 라이브러리만 쓰는(pip 0, 네트워크 모듈 import 없음)
+`scan_crypto_cli.py`(S1 정적 코드 · S2 설정·인증서 · 값 판정 · CycloneDX 1.6 CBOM 초안), DB 메타데이터 조회
+`s3_db_meta_scan.sql`(PostgreSQL/MySQL/Oracle), TLS·SSH 협상 점검 `s4_runtime_probe.sh`, 그리고 브라우저에서
+바로 여는 단일 HTML 화면 `workbench/index.html`(4단 스캐너·값 판정 / 탐지 결과·CBOM 검수 / 현장 명령어)이
+들어 있습니다. 사용법·한계·보안 체크리스트는 `scanner_kit/README.md`를 참고하세요.
+
+```bash
+cd scanner_kit
+python3 scan_crypto_cli.py --self-test
+python3 scan_crypto_cli.py --path examples/sample_target --out cbom_demo.json
+```
+
 ## 핵심 실측 (2026-12-19, 이 호스트)
 
 | 항목 | 값 |

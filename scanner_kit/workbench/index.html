@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>🔍 Q-Migrate 스캐너 워크벤치</title>
+<style>
+  :root {
+    --ground: #F6F5F1;
+    --card: #FFFFFF;
+    --fill: #F1EFE9;
+    --fill-2: #E9E6DE;
+    --text: #1B1A17;
+    --quiet: #65615A;
+    --faint: #98938A;
+    --key: #1B1A17;
+    --on-key: #FFFFFF;
+    --ok: #15803D;
+    --ok-fill: #DCFCE7;
+    --warn: #9A4A07;
+    --warn-fill: #FEF3C7;
+    --bad: #B91C1C;
+    --bad-fill: #FEE2E2;
+    --info: #1D4ED8;
+    --info-fill: #DBEAFE;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #131210;
+      --card: #1D1C18;
+      --fill: rgb(255 255 255 / .07);
+      --fill-2: rgb(255 255 255 / .12);
+      --text: #F3F1EB;
+      --quiet: #B8B2A7;
+      --faint: #858077;
+      --key: #F3F1EB;
+      --on-key: #131210;
+      --ok: #4ADE80;
+      --ok-fill: rgb(74 222 128 / .16);
+      --warn: #FBBF24;
+      --warn-fill: rgb(251 191 36 / .16);
+      --bad: #F87171;
+      --bad-fill: rgb(248 113 113 / .16);
+      --info: #93C5FD;
+      --info-fill: rgb(147 197 253 / .16);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .mono { font-family: var(--mono); }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  header { margin-bottom: 14px; }
+  h1 {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .sub { margin: 6px 0 0; color: var(--quiet); font-size: 13px; }
+  h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--fill);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .tab {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+  .tab-count { font-family: var(--mono); font-size: 12px; opacity: .8; margin-left: 2px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    min-width: 0;
+  }
+  .card + .card { margin-top: 12px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+
+  .layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .layer { background: var(--card); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
+  .layer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .layer-id { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .layer-name { font-size: 15px; font-weight: 700; }
+  .layer-desc { margin-top: 2px; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .layer-note { margin: 8px 2px 14px; font-size: 12px; color: var(--quiet); }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+  }
+  .badge.ok { background: var(--ok-fill); color: var(--ok); }
+  .badge.warn { background: var(--warn-fill); color: var(--warn); }
+  .badge.bad { background: var(--bad-fill); color: var(--bad); }
+  .badge.info { background: var(--info-fill); color: var(--info); }
+
+  .work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .work2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 860px) {
+    .layers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .work2 { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; }
+  }
+
+  .label { display: block; font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
+  .field {
+    display: block; width: 100%;
+    background: var(--fill); border: 0; border-radius: var(--radius-sm);
+    padding: 12px; color: var(--text); font: inherit;
+    min-height: 132px; resize: vertical;
+    outline: none;
+  }
+  .field.mono { font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+  .field:focus { box-shadow: 0 0 0 2px var(--key); }
+  .field::placeholder { color: var(--faint); }
+
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    min-height: 40px; padding: 6px 12px;
+    border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip:hover { background: var(--fill-2); }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .btn {
+    min-height: 44px; padding: 8px 16px;
+    border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: transform 120ms ease-out, opacity 120ms ease-out, background 120ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.key { background: var(--key); color: var(--on-key); }
+  .btn.small { min-height: 36px; padding: 5px 12px; font-size: 12.5px; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .hint { margin: 10px 0 0; font-size: 12px; color: var(--quiet); }
+
+  .result-card .empty { color: var(--quiet); font-size: 13.5px; padding: 6px 2px; }
+  .verdict-scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; }
+  .vs-cell {
+    border-radius: 10px; padding: 8px 6px; text-align: center;
+    font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    background: var(--fill); color: var(--faint);
+  }
+  .vs-cell.active.ok { background: var(--ok-fill); color: var(--ok); }
+  .vs-cell.active.warn { background: var(--warn-fill); color: var(--warn); }
+  .vs-cell.active.bad { background: var(--bad-fill); color: var(--bad); }
+
+  .verdict-row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--faint); }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .dot.bad { background: var(--bad); }
+  .verdict-label { font-size: 13px; font-weight: 700; }
+  .verdict-label.ok { color: var(--ok); }
+  .verdict-label.warn { color: var(--warn); }
+  .verdict-label.bad { color: var(--bad); }
+  .algo { margin: 8px 0 2px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+  .meta-line { font-size: 12px; color: var(--quiet); }
+  .reason { margin: 10px 0 0; font-size: 13.5px; }
+  .notes { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .notes li { position: relative; padding-left: 14px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .notes li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+  .ev { margin-top: 12px; background: var(--fill); border-radius: var(--radius-sm); padding: 10px 12px; display: grid; gap: 4px; }
+  .ev-row { display: flex; gap: 10px; font-size: 12px; }
+  .ev-k { color: var(--quiet); min-width: 112px; flex: 0 0 auto; }
+  .ev-v { font-family: var(--mono); font-size: 11.5px; word-break: break-word; }
+  .cross { margin-top: 12px; background: var(--warn-fill); color: var(--warn); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+  .added-msg { font-size: 12.5px; color: var(--ok); font-weight: 700; }
+
+  .counts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--quiet); margin-bottom: 10px; }
+  .counts b { font-family: var(--mono); color: var(--text); font-size: 14px; margin-left: 3px; }
+
+  .items { display: grid; gap: 8px; }
+  .item { background: var(--fill); border-radius: var(--radius-sm); padding: 12px; }
+  .item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--fill-2); color: var(--quiet); }
+  .tag.s1 { background: var(--info-fill); color: var(--info); }
+  .tag.s2 { background: var(--warn-fill); color: var(--warn); }
+  .tag.vc { background: var(--ok-fill); color: var(--ok); }
+  .item-name { font-size: 14px; font-weight: 700; }
+  .item-meta { margin-top: 3px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .item-meta .loc { font-family: var(--mono); font-size: 11px; }
+  .item-reason { margin-top: 5px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .item-reason b { color: var(--text); font-weight: 600; }
+
+  .seg { display: inline-flex; gap: 4px; background: var(--card); border-radius: 999px; padding: 4px; margin-top: 10px; flex-wrap: wrap; }
+  .seg-btn {
+    min-height: 38px; padding: 6px 12px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--quiet);
+    font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .seg-btn:active { transform: scale(.97); }
+  .seg-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .seg-btn[data-val="확정"][aria-pressed="true"] { background: var(--ok); color: #fff; }
+  .seg-btn[data-val="수정 필요"][aria-pressed="true"] { background: var(--warn); color: #fff; }
+  .seg-btn[data-val="제외"][aria-pressed="true"] { background: var(--bad); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .seg-btn[data-val="확정"][aria-pressed="true"],
+    .seg-btn[data-val="수정 필요"][aria-pressed="true"],
+    .seg-btn[data-val="제외"][aria-pressed="true"] { color: #131210; }
+  }
+
+  .code {
+    margin: 0;
+    user-select: text;
+    -webkit-user-select: text;
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow: auto;
+    max-height: 420px;
+    min-width: 0;
+    tab-size: 2;
+  }
+  .cmd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  @media (min-width: 860px) { .cmd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .cmd .code { max-height: 240px; white-space: pre-wrap; word-break: break-all; }
+  .cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cmd-note { margin: 8px 0 0; font-size: 12px; color: var(--quiet); }
+
+  .check-list { display: grid; gap: 4px; margin-top: 4px; }
+  .check-row { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 2px; cursor: pointer; }
+  .check-row input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; margin: 2px 0 0; flex: 0 0 auto;
+    width: 22px; height: 22px; border-radius: 7px;
+    border: 1.5px solid var(--quiet); background: transparent;
+    display: inline-grid; place-content: center; cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+  }
+  .check-row input[type="checkbox"]:active { transform: scale(.94); }
+  .check-row input[type="checkbox"]::after {
+    content: ""; width: 6px; height: 12px;
+    border: solid var(--on-key); border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0); transition: transform 120ms ease-out;
+    margin-top: -3px;
+  }
+  .check-row input[type="checkbox"]:checked { background: var(--key); border-color: var(--key); }
+  .check-row input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+  .check-text { font-size: 13.5px; line-height: 1.5; }
+  .check-text small { display: block; color: var(--quiet); font-size: 12px; }
+
+  .kit-list { display: grid; gap: 8px; }
+  .kit-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .kit-name { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .kit-desc { font-size: 12.5px; color: var(--quiet); }
+
+  details { background: var(--card); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 14px; min-height: 24px; }
+  details .rule-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  details .rule-list li { font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+  details .rule-list b { color: var(--text); }
+
+  footer { margin-top: 18px; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Q-Migrate 스캐너 워크벤치</h1>
+    <p class="sub">값 판정 · 탐지 결과 사람 검수 · CycloneDX 1.6 CBOM 초안 — 읽기 전용, 외부 전송 0</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="워크벤치 화면">
+    <button class="tab" role="tab" id="tab-btn-1" data-tab="1" aria-selected="true" aria-controls="panel-1">🔍 4단 스캐너·값 판정</button>
+    <button class="tab" role="tab" id="tab-btn-2" data-tab="2" aria-selected="false" aria-controls="panel-2">📋 탐지 결과·CBOM<span class="tab-count" id="tabCount"></span></button>
+    <button class="tab" role="tab" id="tab-btn-3" data-tab="3" aria-selected="false" aria-controls="panel-3">⌨️ 현장 명령어</button>
+  </nav>
+
+  <main>
+    <!-- ================= TAB 1 ================= -->
+    <section id="panel-1" class="panel active" role="tabpanel" aria-labelledby="tab-btn-1">
+      <div class="layers" aria-label="4단 스캐너 계층">
+        <div class="layer">
+          <div class="layer-top"><span class="layer-id">S1</span><span class="badge ok">보유</span></div>
+          <div class="layer-name">정적 코드</div>
+          <div class="layer-desc">소스·의존성(pom.xml·requirements.txt·*.csproj…)의 암호 API·라이브러리 — CLI <span class="mono">--path</span></div>
+        </div>
+        <div class="layer">
+          <div class="layer-top"><span class="layer-id">S2</span><span class="badge ok">보유</span></div>
+          <div class="layer-name">설정·인증서</div>
+          <div class="layer-desc">nginx·sshd·openssl·Java 정책, <span class="mono">.pem/.crt</span> OID — CLI <span class="mono">--path</span></div>
+        </div>
+        <div class="layer">
+          <div class="layer-top"><span class="layer-id">S3</span><span class="badge warn">보강</span></div>
+          <div class="layer-name">DB 메타데이터</div>
+          <div class="layer-desc">컬럼·프로시저·트리거 흔적 — <span class="mono">s3_db_meta_scan.sql</span> 읽기 전용 수동 실행</div>
+        </div>
+        <div class="layer">
+          <div class="layer-top"><span class="layer-id">S4</span><span class="badge">수동</span></div>
+          <div class="layer-name">런타임 협상</div>
+          <div class="layer-desc">TLS·SSH 실제 협상 — <span class="mono">s4_runtime_probe.sh</span> (openssl·ssh)</div>
+        </div>
+      </div>
+      <p class="layer-note">로드맵 — S3·S4 상시 자동 수집 에이전트. 규칙 기반 자동 탐지는 E4-P1c 63.0%/51.9%로 기준(85/70) 미달 — 모든 결과는 사람 검수 전 초안입니다.</p>
+
+      <div class="work">
+        <div class="card">
+          <label class="label" for="valInput">판정할 값 · 해시 · JWT · PEM · 봉투 · SQL/코드 스니펫</label>
+          <textarea id="valInput" class="field mono" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기에 붙여넣고 '판정하기'를 누르세요.&#10;예: $2b$12$… / 40자 hex / eyJ… / -----BEGIN CERTIFICATE----- / {&quot;fmt&quot;:&quot;qmigrate-db-envelope/1&quot;,…}"></textarea>
+          <div class="examples" id="examples" aria-label="원클릭 예시">
+            <button class="chip" type="button" data-ex="bcrypt">bcrypt</button>
+            <button class="chip" type="button" data-ex="sha1">SHA-1 hex</button>
+            <button class="chip" type="button" data-ex="jwt">JWT RS256</button>
+            <button class="chip" type="button" data-ex="envelope">Q-Migrate 봉투</button>
+            <button class="chip" type="button" data-ex="random">랜덤 Base64 암호문</button>
+            <button class="chip" type="button" data-ex="oracle">Oracle DBMS_CRYPTO SQL</button>
+          </div>
+          <div class="actions">
+            <button class="btn key" type="button" id="runBtn">판정하기</button>
+            <button class="btn" type="button" id="clearBtn">지우기</button>
+          </div>
+          <p class="hint">입력한 원문은 저장·전송하지 않습니다. 결과에는 원문 대신 길이와 지문만 남아요. 합성 예시 값만 들어 있습니다.</p>
+        </div>
+
+        <div class="card result-card" id="result" aria-live="polite">
+          <div class="empty">값을 붙여넣고 <b>판정하기</b>를 누르거나, 위의 예시 버튼을 눌러 보세요. 판정 결과가 여기에 나타납니다.</div>
+        </div>
+      </div>
+
+      <details>
+        <summary>판정 규칙 한눈에 보기 (값만으로 판정 가능 vs 불가)</summary>
+        <ul class="rule-list">
+          <li><b>판정 가능 — 이름표·규칙</b>: <span class="mono">$2a$/$2b$/$2y$</span> bcrypt · <span class="mono">$argon2id$</span> Argon2 · <span class="mono">$6$</span> SHA-512 crypt · 16진수 32자(MD5 후보)/40자(SHA-1 후보)/64자(SHA-256 후보) · JWT(<span class="mono">eyJ…</span> 헤더의 <span class="mono">alg</span>) · PEM(<span class="mono">-----BEGIN …-----</span>) · Q-Migrate 봉투(<span class="mono">suite</span>/<span class="mono">key_version</span>/<span class="mono">fmt</span>) · SQL·코드 스니펫(규칙 기반)</li>
+          <li><b>후보 — 확정 아님</b>: hex 길이는 해시와 랜덤 128/160/256비트 값·대칭키를 구별하지 못합니다. 반드시 교차 확인.</li>
+          <li><b>판정 불가 — 교차 매핑 필요</b>: 레이블 없는 랜덤 암호문(Base64/Hex, 고엔트로피)은 AES-128/256, ARIA, SEED, ChaCha20 중 무엇인지 값만으로 <b>확정 불가</b>. 16바이트 배수면 블록 암호 힌트만 가능 → S3 DB 컬럼·S1 코드·S2 키 관리 설정과 교차 매핑.</li>
+          <li><b>판정하지 않음</b>: 주민등록번호·카드번호(Luhn) 형식은 개인정보로 보고 폐기 안내만 출력합니다.</li>
+          <li><b>모든 결과</b>: <span class="mono">needs_human_review=true</span> — 탐지 결과 탭에서 확정/수정 필요/제외로 사람이 검수합니다.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ================= TAB 2 ================= -->
+    <section id="panel-2" class="panel" role="tabpanel" aria-labelledby="tab-btn-2">
+      <div class="counts" id="reviewCounts" aria-live="polite"></div>
+      <div class="work2">
+        <div class="card">
+          <div class="card-head">
+            <h2>탐지 항목 — 사람 검수</h2>
+            <span class="badge">읽기 전용 · 외부 전송 0</span>
+          </div>
+          <div class="items" id="itemList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>CycloneDX 1.6 CBOM 초안</h2>
+            <button class="btn small" type="button" id="copyCbom">복사</button>
+          </div>
+          <p class="hint" style="margin-top:0">복사 버튼이 안 되면 코드를 길게 눌러 선택한 뒤 복사하세요.<br>'제외'한 항목은 빠지고, 확정/수정 필요/미검토는 <span class="mono">reviewStatus</span>로 들어갑니다. 모든 항목 <span class="mono">needs_human_review: true</span>, 컴포넌트 최상위 <span class="mono">layer</span>·<span class="mono">confidence</span>는 초안 확장 필드입니다.</p>
+          <pre id="cbomPre" class="code" tabindex="0" style="margin-top:10px"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3 ================= -->
+    <section id="panel-3" class="panel" role="tabpanel" aria-labelledby="tab-btn-3">
+      <div class="card">
+        <h2>보안 체크리스트</h2>
+        <div class="check-list" id="checklist"></div>
+        <p class="hint">아래 명령어·스니펫은 '복사' 버튼을 누르면 복사됩니다. 화면에서 복사가 막히면 코드를 길게 눌러 선택한 뒤 복사하세요.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>키트 구성 — <span class="mono" style="font-size:12.5px;font-weight:500">downloads/qmigrate-scanner-kit/</span></h2>
+        <div class="kit-list" style="margin-top:10px">
+          <div class="kit-row"><span class="kit-name">scan_crypto_cli.py</span><span class="kit-desc">S1·S2 정적 스캔 + 값 판정 + CBOM 초안 (Python 3 표준 라이브러리만, pip 0)</span></div>
+          <div class="kit-row"><span class="kit-name">s3_db_meta_scan.sql</span><span class="kit-desc">PostgreSQL·MySQL·Oracle 읽기 전용 메타데이터·프로시저 조회 (엔진별 <span class="mono">awk</span> 추출)</span></div>
+          <div class="kit-row"><span class="kit-name">s4_runtime_probe.sh</span><span class="kit-desc">TLS·SSH 런타임 협상 점검 (openssl <span class="mono">-brief</span>, ssh <span class="mono">-vvv</span> · 인증 없음)</span></div>
+          <div class="kit-row"><span class="kit-name">README.md · SHA256SUMS</span><span class="kit-desc">실행법·한계·무결성 확인</span></div>
+        </div>
+      </div>
+
+      <div class="cmd-grid" id="cmdGrid"></div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>핵심 스니펫</h2>
+        <div class="cmd-grid" id="snippetGrid" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Q-Migrate 스캐너 워크벤치 · 값 판정·CBOM 미리보기는 이 화면 안에서만 계산되며 아무것도 외부로 보내지 않습니다. ·
+    CLI 키트: <span class="mono">downloads/qmigrate-scanner-kit/</span> · 규칙 기반 참조 구현(사람 검수 전제)
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // -------------------------------------------------------------------------
+  // 공통 유틸
+  // -------------------------------------------------------------------------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function storeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function selectNodeText(el) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) { return false; }
+  }
+  // 이 화면(안드로이드·아이폰 웹뷰)에서는 브라우저 클립보드 API가 동작하지 않는다.
+  // 1) 임시 textarea를 선택해 execCommand('copy') 시도, 2) 실패하면 대상 글자를 화면에서 선택해 주어
+  //    사용자가 길게 눌러 복사할 수 있게 한다.
+  function copyFromElement(el, text, cb) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (!ok && el) selectNodeText(el);
+    cb(ok);
+  }
+
+  // -------------------------------------------------------------------------
+  // 값 판정기 (CLI와 같은 규칙의 브라우저 포팅)
+  // -------------------------------------------------------------------------
+  var VERDICT_LABELS = {
+    decidable: '값만으로 판정 가능',
+    candidate: '후보 판정(형식·길이 기반) — 확정 아님',
+    undecidable: '값만으로 판정 불가 — 교차 매핑 필요',
+    not_crypto: '암호값 아님 / 판정 대상 아님'
+  };
+
+  function b64ToBytes(b64) {
+    var norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+    var pad = norm + '='.repeat((4 - norm.length % 4) % 4);
+    var bin = atob(pad);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToText(bytes) {
+    try {
+      if (typeof TextDecoder !== 'undefined') return new TextDecoder('utf-8').decode(bytes);
+    } catch (e) {}
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return s;
+  }
+  function b64urlJson(seg) {
+    try {
+      var o = JSON.parse(bytesToText(b64ToBytes(seg)));
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+    } catch (e) { return null; }
+  }
+  function entropy(bytes) {
+    var counts = new Array(256);
+    for (var i = 0; i < 256; i++) counts[i] = 0;
+    for (var j = 0; j < bytes.length; j++) counts[bytes[j]]++;
+    var e = 0, n = bytes.length;
+    for (var c = 0; c < 256; c++) {
+      if (counts[c]) { var p = counts[c] / n; e -= p * Math.log2(p); }
+    }
+    return Math.round(e * 100) / 100;
+  }
+  function bytesInclude(hay, needle) {
+    outer: for (var i = 0; i + needle.length <= hay.length; i++) {
+      for (var j = 0; j < needle.length; j++) {
+        if (hay[i + j] !== needle[j]) continue outer;
+      }
+      return true;
+    }
+    return false;
+  }
+  function luhn(digits) {
+    var total = 0;
+    for (var i = 0; i < digits.length; i++) {
+      var d = digits.charCodeAt(digits.length - 1 - i) - 48;
+      if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
+      total += d;
+    }
+    return total % 10 === 0;
+  }
+  // DER OID 바이트열(앞 2바이트 40a+b 인코딩 포함)
+  var OID = {
+    RSA: [0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01],
+    EC: [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x02, 0x01],
+    P256: [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x03, 0x01, 0x07],
+    P384: [0x2b, 0x81, 0x04, 0x00, 0x22],
+    P521: [0x2b, 0x81, 0x04, 0x00, 0x23],
+    ED25519: [0x2b, 0x65, 0x70],
+    X25519: [0x2b, 0x65, 0x6e],
+    SHA1_RSA: [0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x05],
+    MD5_RSA: [0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x04],
+    ECDSA_SHA1: [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x01],
+    MLDSA65: [0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x12],
+    MLKEM768: [0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x04, 0x02]
+  };
+
+  var QM_SUITES = {
+    'RSA-2048-OAEP': { gen: 'legacy', qv: true, desc: 'RSA-2048-OAEP (HNDL 취약)', wrapBytes: 256 },
+    'ML-KEM-768': { gen: 'pqc', qv: false, desc: 'ML-KEM-768 (FIPS 203)', wrapBytes: 1148 },
+    'X25519+ML-KEM-768': { gen: 'pqc-hybrid', qv: false, desc: 'X25519+ML-KEM-768 하이브리드', wrapBytes: 1180 }
+  };
+
+  function baseResult(verdict, algo, extra) {
+    var r = {
+      kind: 'unknown', verdict: verdict, verdictLabel: VERDICT_LABELS[verdict],
+      algorithm: algo, primitive: 'other', parameterSet: '',
+      quantum_vulnerable: null, classical_status: 'unknown', classical_security_level: null,
+      nist_quantum_security_level: null, confidence: 'low', replacement: '', reason: '',
+      notes: [], evidence: {}, needs_human_review: true
+    };
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) r[k] = extra[k];
+    return r;
+  }
+
+  function classifyPem(v) {
+    var m = v.match(/-----BEGIN ([A-Z0-9 ]+)-----/);
+    if (!m) return null;
+    var label = m[1].trim();
+    var bm = v.match(/-----BEGIN [A-Z0-9 ]+-----([\s\S]*?)-----END [A-Z0-9 ]+-----/);
+    var bytes = null;
+    if (bm) {
+      var body = bm[1].replace(/[^A-Za-z0-9+/=]/g, '');
+      if (body) { try { bytes = b64ToBytes(body); } catch (e) { bytes = null; } }
+    }
+    var isPrivate = /PRIVATE KEY/.test(label) && !/PUBLIC/.test(label);
+    var isCert = /CERTIFICATE/.test(label) && !/REQUEST/.test(label);
+    var isCsr = /CERTIFICATE REQUEST/.test(label);
+    var has = function (a) { return bytes ? bytesInclude(bytes, a) : false; };
+    var notes = [];
+    var alg = '', prim = 'other', qv = null, status = 'unknown', level = null, nist = null;
+    var conf = 'medium';
+    var repl = 'openssl로 세부 알고리즘 확인(s4_runtime_probe.sh)';
+    var reason = 'PEM(' + label + ') 형식은 값만으로 식별 가능.';
+    if (has(OID.MLDSA65)) {
+      alg = 'ML-DSA-65'; prim = 'signature'; qv = false; status = 'ok'; nist = 3; conf = 'medium';
+      repl = '유지 (이미 양자 내성 — FIPS 204)'; reason = 'PQC 서명 공개키·인증서 — 양자 내성.';
+    } else if (has(OID.MLKEM768)) {
+      alg = 'ML-KEM-768'; prim = 'kem'; qv = false; status = 'ok'; nist = 3; conf = 'medium';
+      repl = '유지 (이미 양자 내성 — FIPS 203)'; reason = 'PQC 키 캡슐화 공개키 — 양자 내성.';
+    } else if (has(OID.RSA) || /^RSA /.test(label)) {
+      alg = 'RSA (키 길이 미상 — CLI에서 비트 수 확인)'; prim = 'pke'; qv = true; status = 'quantum-vulnerable'; level = 112; nist = 0;
+      repl = 'ML-KEM-768(키 캡슐화) / ML-DSA-65(서명), 전환기 하이브리드 오프';
+      reason = 'RSA는 샤르 알고리즘으로 붕괴 — 오늘 수확한 암호문도 HNDL 노출.';
+    } else if (has(OID.EC) || label === 'EC PRIVATE KEY') {
+      var curve = has(OID.P256) ? 'P-256' : (has(OID.P384) ? 'P-384' : (has(OID.P521) ? 'P-521' : null));
+      alg = 'ECDSA/ECDH ' + (curve || '(곡선 미상)'); prim = 'signature'; qv = true; status = 'quantum-vulnerable'; level = 128; nist = 0;
+      conf = curve ? 'high' : 'medium';
+      repl = 'ML-DSA-65(서명) / ML-KEM-768(키 합의)'; reason = '타원곡선 이산로그는 샤르 알고리즘으로 붕괴.';
+    } else if (has(OID.ED25519)) {
+      alg = 'Ed25519'; prim = 'signature'; qv = true; status = 'quantum-vulnerable'; level = 128; nist = 0; conf = 'high';
+      repl = 'ML-DSA-65'; reason = 'Ed25519는 샤르 취약.';
+    } else if (has(OID.X25519)) {
+      alg = 'X25519'; prim = 'key-agree'; qv = true; status = 'quantum-vulnerable'; level = 128; nist = 0; conf = 'high';
+      repl = 'ML-KEM-768 / 하이브리드 X25519+ML-KEM-768'; reason = 'X25519 키 합의는 샤르 취약.';
+    } else {
+      alg = 'PEM ' + label + ' (알고리즘 미상)'; conf = 'low';
+      notes.push('OID에서 키·서명 알고리즘을 식별하지 못했다(비표준·잘림 DER 가능) — openssl로 확인.');
+    }
+    if (has(OID.SHA1_RSA) || has(OID.ECDSA_SHA1)) notes.push('서명 해시가 SHA-1 — 고전적으로도 폐기 대상.');
+    if (has(OID.MD5_RSA)) notes.push('서명 해시가 MD5 — 즉시 교체 대상.');
+    if (isPrivate) notes.push('개인키 본문은 판정 대상이며 출력에 기록하지 않았다. 이 파일 자체를 반출하지 말고, 노출이 의심되면 폐기·회전.');
+    if (isCert) notes.push('인증서 만료·체인·서명 검증은 s4_runtime_probe.sh의 openssl 명령으로 확인. 공개키 비트 수는 CLI(--value) 우선.');
+    if (isCsr) notes.push('CSR(인증서 서명 요청) — 서명 알고리즘이 곧 발급 인증서의 서명 키.');
+    notes.push('브라우저 판정은 OID 존재 기반 근사입니다. 정밀 비트 수·서명 알고리즘은 CLI 키트로 교차 확인.');
+    var kind = isPrivate ? 'pem_private_key' : (isCert ? 'pem_certificate' : (isCsr ? 'pem_csr' : 'pem_public_key'));
+    return baseResult('decidable', alg, {
+      kind: kind, primitive: prim, parameterSet: alg, quantum_vulnerable: qv, classical_status: status,
+      classical_security_level: level, nist_quantum_security_level: nist, confidence: conf,
+      replacement: repl, reason: reason, notes: notes,
+      evidence: { pem_label: label, key_hint: alg, body_bytes: bytes ? bytes.length : 0 }
+    });
+  }
+
+  function classifyEnvelope(v) {
+    var obj = null;
+    if (v.charAt(0) === '{' && v.charAt(v.length - 1) === '}') {
+      try { obj = JSON.parse(v); } catch (e) { obj = null; }
+    }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    var fmt = typeof obj.fmt === 'string' ? obj.fmt : null;
+    var suite = typeof obj.suite === 'string' ? obj.suite : null;
+    var keyVersion = obj.key_version;
+    if (!((fmt && fmt.toLowerCase().indexOf('qmigrate') >= 0) || (suite && QM_SUITES[suite]))) return null;
+    if (!suite || !QM_SUITES[suite]) {
+      return baseResult('decidable', 'Q-Migrate 봉투 (미등록 suite: ' + String(suite).slice(0, 40) + ')', {
+        kind: 'qmigrate_envelope_unknown_suite', parameterSet: 'fmt=' + fmt, confidence: 'medium',
+        reason: 'Q-Migrate 봉투 헤더는 읽혔으나 알려진 suite(RSA-2048-OAEP / ML-KEM-768 / X25519+ML-KEM-768)가 아니다.',
+        replacement: '헤더 suite 값과 SDK 버전 확인 필요',
+        evidence: { fmt: fmt, suite: suite, key_version: keyVersion },
+        notes: ['헤더는 값만으로 읽었다(복호화 없음).']
+      });
+    }
+    var info = QM_SUITES[suite];
+    var notes = [];
+    var qv = info.qv, status = qv ? 'quantum-vulnerable' : 'ok', level = qv ? 112 : 192, nist = qv ? 0 : 3;
+    var repl = suite === 'RSA-2048-OAEP'
+      ? 'Mode A/B 전환으로 ML-KEM-768 또는 하이브리드 X25519+ML-KEM-768 봉투로 재래핑(re-wrap)'
+      : '유지 (양자 내성' + (suite === 'X25519+ML-KEM-768' ? ' — 하이브리드 전환 세대' : '') + ')';
+    var reason = suite === 'RSA-2048-OAEP'
+      ? '구세대(0-legacy) 봉투: DEK가 RSA-2048-OAEP로 래핑되어 HNDL(수확 후 복호화) 노출.'
+      : (suite === 'ML-KEM-768' ? 'PQC 봉투: ML-KEM-768 + AES-256-GCM.' : '전환 세대 봉투: X25519+ML-KEM-768 결합 + AES-256-GCM.');
+    if (typeof obj.wrapped_dek_b64 === 'string' && obj.wrapped_dek_b64) {
+      var wd = obj.wrapped_dek_b64.replace(/\s/g, '');
+      var pad = (wd.match(/=+$/) || [''])[0].length;
+      var nbytes = Math.floor(wd.length * 3 / 4) - pad;
+      if (nbytes !== info.wrapBytes) notes.push('wrapped_dek 길이 ' + nbytes + 'B가 suite 기대값 ' + info.wrapBytes + 'B와 다르다 — 헤더와 본문 불일치, 사람 확인 필요.');
+      else notes.push('wrapped_dek 길이 ' + nbytes + 'B = ' + suite + ' 기대값 일치.');
+    }
+    if (obj.algorithms && typeof obj.algorithms === 'object' && obj.algorithms.data && obj.algorithms.data !== 'AES-256-GCM') {
+      notes.push('본문 암호가 AES-256-GCM이 아니다(' + String(obj.algorithms.data).slice(0, 30) + ').');
+    }
+    if (obj.aad_b64) notes.push('AAD가 바인딩된 봉투다(AES-GCM 태그가 fmt|key_id|key_version|suite를 덮음).');
+    notes.push('key_version=' + String(keyVersion) + ' · status=' + String(obj.status || '').slice(0, 20));
+    notes.push('헤더는 값만으로 읽었다(복호화·서명 검증 없음). 헤더 변조 여부는 SDK의 AAD 바인딩 구현으로 확인.');
+    return baseResult('decidable', suite + ' 봉투 (Q-Migrate ' + info.gen + ')', {
+      kind: 'qmigrate_envelope', primitive: suite.indexOf('KEM') >= 0 ? 'kem' : 'pke',
+      parameterSet: 'fmt=' + fmt + '; suite=' + suite + '; key_version=' + keyVersion,
+      quantum_vulnerable: qv, classical_status: status, classical_security_level: level,
+      nist_quantum_security_level: nist, confidence: 'high', replacement: repl, reason: reason,
+      notes: notes,
+      evidence: { fmt: fmt, suite: suite, key_version: keyVersion, key_id: String(obj.key_id == null ? '' : obj.key_id).slice(0, 48) }
+    });
+  }
+
+  var JWT_ALG = {
+    RS256: ['RSA + SHA-256 서명 (PKCS#1 v1.5)', 'signature', true, 'quantum-vulnerable', 112],
+    RS384: ['RSA + SHA-384 서명', 'signature', true, 'quantum-vulnerable', 128],
+    RS512: ['RSA + SHA-512 서명', 'signature', true, 'quantum-vulnerable', 128],
+    PS256: ['RSA-PSS + SHA-256 서명', 'signature', true, 'quantum-vulnerable', 112],
+    PS384: ['RSA-PSS + SHA-384 서명', 'signature', true, 'quantum-vulnerable', 128],
+    PS512: ['RSA-PSS + SHA-512 서명', 'signature', true, 'quantum-vulnerable', 128],
+    ES256: ['ECDSA P-256 + SHA-256 서명', 'signature', true, 'quantum-vulnerable', 128],
+    ES384: ['ECDSA P-384 + SHA-384 서명', 'signature', true, 'quantum-vulnerable', 192],
+    ES512: ['ECDSA P-521 + SHA-512 서명', 'signature', true, 'quantum-vulnerable', 256],
+    EdDSA: ['Ed25519/Ed448 서명', 'signature', true, 'quantum-vulnerable', 128],
+    HS256: ['HMAC-SHA256', 'mac', false, 'ok', 128],
+    HS384: ['HMAC-SHA384', 'mac', false, 'ok', 192],
+    HS512: ['HMAC-SHA512', 'mac', false, 'ok', 256],
+    none: ['서명 없음(alg=none)', 'other', false, 'broken', 0]
+  };
+
+  function classifyJwt(v) {
+    if (!/^eyJ[A-Za-z0-9_\-]*\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]*(\.[A-Za-z0-9_\-]*\.[A-Za-z0-9_\-]*)?$/.test(v)) return null;
+    var parts = v.split('.');
+    var header = b64urlJson(parts[0]);
+    if (!header) return null;
+    var alg = String(header.alg == null ? '' : header.alg).trim();
+    var notes = ['JWT 헤더의 alg는 서명 검증 없이 신뢰할 수 없다(alg 혼동·alg=none 공격) — 서버의 허용 alg 고정(allowlist)을 함께 확인.'];
+    if (parts.length === 5) {
+      var enc = String(header.enc == null ? '' : header.enc);
+      var qv, status, reason;
+      if (/^RSA|^ECDH/.test(alg)) { qv = true; status = 'quantum-vulnerable'; reason = 'JWE 키 래핑/합의가 RSA·ECDH — 샤르 취약.'; }
+      else if (/^A\d|^dir$/.test(alg)) { qv = false; status = 'ok'; reason = 'JWE 대칭 키 래핑 — 샤르 영향 없음(Grover로 키 길이 절반).'; }
+      else { qv = null; status = 'unknown'; reason = '알 수 없는 JWE alg.'; }
+      return baseResult('decidable', 'JWE (alg=' + alg.slice(0, 24) + '; enc=' + (enc.slice(0, 24) || '미상') + ')', {
+        kind: 'jwe', primitive: 'key-wrap', parameterSet: 'alg=' + alg.slice(0, 24) + '; enc=' + enc.slice(0, 24),
+        quantum_vulnerable: qv, classical_status: status, confidence: 'medium',
+        replacement: qv ? 'ML-KEM-768 키 래핑 또는 ML-DSA-65 서명(JWS 전환)' : '유지(대칭) — 키 길이 256 권장',
+        reason: reason, notes: notes.concat(['JWE는 암호화 토큰이다(5분절). 페이로드 내용은 읽지·기록하지 않았다.']),
+        evidence: { jwt_header_alg: alg.slice(0, 32), typ: String(header.typ || '').slice(0, 24), parts: 5 }
+      });
+    }
+    var ent = JWT_ALG[alg];
+    if (!ent) {
+      return baseResult('decidable', 'JWT (미등록 alg: ' + (alg.slice(0, 24) || '없음') + ')', {
+        kind: 'jwt', primitive: 'signature', parameterSet: 'alg=' + alg.slice(0, 24),
+        confidence: 'medium', replacement: 'alg를 JWS 등록 알고리즘으로 고정하고 ML-DSA-65 전환 검토',
+        reason: 'JWT 헤더는 읽혔으나 알려진 alg가 아니다.', notes: notes,
+        evidence: { jwt_header_alg: alg.slice(0, 32), parts: parts.length }
+      });
+    }
+    var desc = ent[0], prim = ent[1], qv2 = ent[2], status2 = ent[3], level = ent[4];
+    var repl, reason2;
+    if (alg === 'none') {
+      repl = '즉시 서명 필수로 변경 — alg=none 토큰 수용 금지';
+      reason2 = '서명 없는 JWT(alg=none) — 인증 우회 위험(취약).';
+    } else if (qv2) {
+      repl = 'ML-DSA-65 서명 JWS로 전환(전환기 하이브리드 ECDSA-P256+ML-DSA-65)';
+      reason2 = desc.split(' ')[0] + ' 서명은 샤르 알고리즘으로 위조 가능.';
+    } else {
+      repl = '유지(대칭 MAC) — 키 256비트 권장. 서명·부인방지가 필요하면 ML-DSA-65.';
+      reason2 = 'HMAC은 샤르의 직접 표적이 아니다(Grover로 유효 보안강도 절반).';
+    }
+    if (parts[1]) {
+      var payload = b64urlJson(parts[1]);
+      if (payload) notes.push('페이로드 필드 존재만 확인: exp=' + ('exp' in payload ? '있음' : '없음') + ', iat=' + ('iat' in payload ? '있음' : '없음') + ' (값은 읽지·기록하지 않음)');
+    }
+    return baseResult('decidable', 'JWT ' + alg + ' (' + desc + ')', {
+      kind: 'jwt', primitive: prim, parameterSet: 'alg=' + alg,
+      quantum_vulnerable: qv2, classical_status: status2, classical_security_level: level,
+      nist_quantum_security_level: qv2 ? 0 : (alg === 'HS256' ? 2 : 3), confidence: 'high',
+      replacement: repl, reason: reason2, notes: notes.concat(['서명은 검증하지 않았다(키·네트워크 없음).']),
+      evidence: { jwt_header_alg: alg, typ: String(header.typ || '').slice(0, 24), parts: parts.length }
+    });
+  }
+
+  function classifyPasswordHash(v) {
+    var m = v.match(/^\$2([abxy])\$(\d{2})\$[./A-Za-z0-9]{53}$/);
+    if (m) {
+      var cost = parseInt(m[2], 10);
+      var notes = ['비밀번호 해시는 일방향 KDF — 샤르 영향 없음(PQC 전환 대상 아님).'];
+      if (cost < 10) notes.push('bcrypt cost=' + cost + '는 낮다 — cost≥12 권장.');
+      return baseResult('decidable', 'bcrypt', {
+        kind: 'bcrypt', primitive: 'key-derivation', parameterSet: '$2' + m[1] + '$ cost=' + cost,
+        quantum_vulnerable: false, classical_status: cost >= 10 ? 'ok' : 'deprecated', confidence: 'high',
+        replacement: '유지 — cost≥12 권장(Argon2id 전환은 선택)',
+        reason: 'bcrypt 해시 식별자($2a$/$2b$/$2y$)와 cost로 값만 판정 가능.',
+        notes: notes, evidence: { prefix: '$2' + m[1] + '$' + m[2] + '$', 'hash_chars': 60 }
+      });
+    }
+    m = v.match(/^\$argon2(id|i|d)\$(v=\d+\$)?m=(\d+),t=(\d+),p=(\d+)\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/);
+    if (m) {
+      var variant = m[1], mkib = parseInt(m[3], 10), t = parseInt(m[4], 10), p = parseInt(m[5], 10);
+      var ok = mkib >= 19456 && t >= 2;
+      var anotes = ['Argon2 식별자($argon2id$ 등)와 파라미터는 값만 판정 가능. 비밀번호 KDF — PQC 전환 대상 아님.'];
+      if (!ok) anotes.push('파라미터가 OWASP 최소 권장(m≥19456KiB, t≥2) 미만 — 보강 권장.');
+      return baseResult('decidable', 'Argon2' + variant, {
+        kind: 'argon2', primitive: 'key-derivation', parameterSet: 'm=' + mkib + 'KiB t=' + t + ' p=' + p,
+        quantum_vulnerable: false, classical_status: ok ? 'ok' : 'deprecated', confidence: 'high',
+        replacement: '유지 — Argon2id, m≥19456KiB·t≥2 권장', reason: 'Argon2 해시 레이블로 값만 판정 가능.',
+        notes: anotes, evidence: { variant: variant, m_kib: mkib, t: t, p: p }
+      });
+    }
+    m = v.match(/^\$(1|5|6|7|y)\$(rounds=\d+\$)?[^\s$]+(\$[^\s]+)+$/);
+    if (m) {
+      var names = { '1': 'md5crypt ($1$)', '5': 'SHA-256 crypt ($5$)', '6': 'SHA-512 crypt ($6$)', '7': 'scrypt ($7$)', 'y': 'yescrypt ($y$)' };
+      var scheme = names[m[1]];
+      var broken = m[1] === '1';
+      return baseResult('decidable', scheme, {
+        kind: 'unix_crypt', primitive: 'key-derivation', parameterSet: scheme,
+        quantum_vulnerable: false, classical_status: broken ? 'broken' : 'deprecated',
+        classical_security_level: broken ? 0 : null, nist_quantum_security_level: broken ? null : 2, confidence: 'high',
+        replacement: 'Argon2id 또는 yescrypt(bcrypt 계열)로 교체 — 비밀번호 KDF는 PQC 전환 대상 아님',
+        reason: 'Unix crypt 식별자($1$/$5$/$6$/$7$/$y$)로 값만 판정 가능.',
+        notes: ['해시 레이블 판정이며 원문은 기록하지 않았다.', 'SHA-512 crypt($6$)는 고전적으로 폐기 추세(느린 KDF 권장), 샤르 영향은 아니다.'],
+        evidence: { prefix: '$' + m[1] + '$', rounds: m[2] ? m[2].replace(/\$$/, '') : null }
+      });
+    }
+    m = v.match(/^(pbkdf2_(sha1|sha256))\$(\d+)\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/);
+    if (m) {
+      var iters = parseInt(m[3], 10);
+      var weak = m[2] === 'sha1';
+      return baseResult('decidable', 'PBKDF2-HMAC-' + m[2].toUpperCase(), {
+        kind: 'pbkdf2', primitive: 'key-derivation', parameterSet: 'iterations=' + iters,
+        quantum_vulnerable: false, classical_status: weak ? 'deprecated' : 'ok', confidence: 'high',
+        replacement: 'Argon2id 권장, PBKDF2 유지 시 SHA-256 이상·반복≥600k',
+        reason: 'PBKDF2 해시 레이블로 값만 판정 가능.',
+        notes: [weak ? 'SHA-1 기반 PBKDF2는 폐기 권장.' : 'PBKDF2-HMAC-SHA256 확인.'],
+        evidence: { algorithm: m[1], iterations: iters }
+      });
+    }
+    return null;
+  }
+
+  // ---- 코드·설정 스니펫 규칙(CLI S1/S2의 축약본) ---------------------------
+  var SNIPPET_RULES = [
+    { id: 'QMIG-S1-RSA-API', layer: 'S1', test: function (l) { return /KeyPairGenerator\s*\.\s*getInstance\(\s*["']RSA["']|RSACryptoServiceProvider|RSA\.Create\s*\(|rsa\.generate_private_key\s*\(|RSA\.generate\s*\(/.test(l); },
+      algorithm: 'RSA (legacy API)', primitive: 'pke', parameterSet: '키 길이 코드에서 미확인', functions: ['keyencipher', 'decrypt', 'sign', 'verify'], level: 112, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'medium', replacement: 'ML-KEM-768 / ML-DSA-65 (하이브리드 X25519+ML-KEM-768)', reason: 'RSA 키 생성·사용 API — 샤르 알고리즘으로 붕괴(HNDL 노출).' },
+    { id: 'QMIG-S1-EC', layer: 'S1', test: function (l) { return /secp256r1|prime256v1|P-256|secp384r1|ECDsa\.Create\s*\(|ec\.generate_private_key\s*\(/.test(l); },
+      algorithm: 'ECDSA/ECDH (P-256/P-384/P-521)', primitive: 'signature', parameterSet: 'NIST P-256/384/521', functions: ['sign', 'verify', 'key-agree'], level: 128, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'medium', replacement: 'ML-DSA-65(서명) / ML-KEM-768(키 합의)', reason: '타원곡선 이산로그 — 샤르로 붕괴.' },
+    { id: 'QMIG-S1-AES-CBC', layer: 'S1', test: function (l) { return /modes\.CBC\s*\(|AES\/CBC\/|aes-\d+-cbc|CipherMode\.CBC|createCipheriv\(\s*["']aes-\d+-cbc/.test(l); },
+      algorithm: 'AES-CBC (비AEAD)', primitive: 'block-cipher', parameterSet: 'CBC 모드(키 길이 미확인)', functions: ['encrypt', 'decrypt'], level: 128, nist: 1, qv: false, status: 'deprecated', conf: 'high', replacement: 'AES-256-GCM (AEAD)', reason: 'CBC는 패딩 오라클에 취약하고 무결성(AEAD)이 없다.' },
+    { id: 'QMIG-S1-AES-ECB', layer: 'S1', test: function (l) { return /AES\/ECB\/|modes\.ECB\s*\(|aes-\d+-ecb|CipherMode\.ECB/.test(l); },
+      algorithm: 'AES-ECB', primitive: 'block-cipher', parameterSet: 'ECB 모드', functions: ['encrypt', 'decrypt'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: 'AES-256-GCM (AEAD)', reason: 'ECB는 패턴 누출 — 사용 금지.' },
+    { id: 'QMIG-S1-AES-GCM256', layer: 'S1', test: function (l) { return /aes-256-gcm|AES\/GCM\/|modes\.GCM\s*\(|AES256_GCM|aes_256_gcm/.test(l); },
+      algorithm: 'AES-256-GCM', primitive: 'block-cipher', parameterSet: '256-bit / GCM', functions: ['encrypt', 'decrypt'], level: 256, nist: 5, qv: false, status: 'ok', conf: 'high', replacement: '유지(대칭). 키 래핑을 PQC(ML-KEM-768)로 옮기는 것이 전환 핵심', reason: 'AEAD·256비트 키 — 양자 내성 목표에 부합.' },
+    { id: 'QMIG-S1-3DES', layer: 'S1', test: function (l) { return /\bDESede\b|\bTripleDES\b|\bDESCryptoServiceProvider\b|Cipher\.getInstance\(\s*["']DES\/|3des/.test(l); },
+      algorithm: '3DES/DES', primitive: 'block-cipher', parameterSet: '64-bit 블록', functions: ['encrypt', 'decrypt'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: 'AES-256-GCM (또는 ARIA-256-GCM)', reason: '3DES/DES — 고전적으로 붕괴.' },
+    { id: 'QMIG-S1-RC4', layer: 'S1', test: function (l) { return /\bRC4\b|ARCFOUR|arcfour|Blowfish/.test(l); },
+      algorithm: 'RC4/Blowfish', primitive: 'stream-cipher', parameterSet: '가변 키', functions: ['encrypt', 'decrypt'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: 'AES-256-GCM / ChaCha20-Poly1305', reason: 'RC4/Blowfish — 고전적으로 붕괴.' },
+    { id: 'QMIG-S1-MD5', layer: 'S1', test: function (l) { return /hashlib\.md5\s*\(|MessageDigest\.getInstance\(\s*["']MD5["']|MD5\.Create\s*\(|createHash\(\s*["']md5["']|\bMD5\s*\(/.test(l); },
+      algorithm: 'MD5', primitive: 'hash', parameterSet: '128-bit', functions: ['digest'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'medium', replacement: 'SHA-256+(무결성) / Argon2id·bcrypt(비밀번호)', reason: 'MD5 충돌 공격 자명 — 사용 금지.' },
+    { id: 'QMIG-S1-SHA1', layer: 'S1', test: function (l) { return /hashlib\.sha1\s*\(|MessageDigest\.getInstance\(\s*["']SHA-?1["']|SHA1\.Create\s*\(|createHash\(\s*["']sha1["']|SHA1withRSA|\bSHA1\s*\(/.test(l); },
+      algorithm: 'SHA-1', primitive: 'hash', parameterSet: '160-bit', functions: ['digest'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: 'SHA-256/384(무결성) / ML-DSA-65(서명)', reason: 'SHA-1 — 충돌 공격 실증(SHAttered).' },
+    { id: 'QMIG-S1-KDF-WEAK', layer: 'S1', test: function (l) { return /PBKDF2WithHmacSHA1|pbkdf2_hmac\(\s*["']sha1|pbkdf2_sha1|Rfc2898DeriveBytes/.test(l); },
+      algorithm: 'PBKDF2-HMAC-SHA1 / 레거시 PBKDF', primitive: 'key-derivation', parameterSet: 'iterations 미확인', functions: ['keyderive'], level: null, nist: null, qv: false, status: 'deprecated', conf: 'medium', replacement: 'Argon2id 또는 PBKDF2-HMAC-SHA256(반복≥600k)', reason: 'SHA-1 기반·레거시 PBKDF — 비밀번호 KDF는 양자 전환 대상은 아니나 보강 필요.' },
+    { id: 'QMIG-S1-JWT-ASYM', layer: 'S1', test: function (l) { return /["']?(?:alg|algorithm|Algorithm)Name?["']?\s*[:=]\s*["'](RS256|RS384|RS512|PS256|PS384|PS512|ES256|ES384|ES512|EdDSA)["']/.test(l); },
+      algorithm: 'JWT 비대칭 서명(RS/PS/ES/EdDSA)', primitive: 'signature', parameterSet: 'JWS alg', functions: ['sign', 'verify'], level: 128, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'high', replacement: 'ML-DSA-65 JWS(전환기 하이브리드)', reason: 'RSA/ECDSA 기반 JWS 서명 — 샤르 취약.' },
+    { id: 'QMIG-S1-JWT-SYM', layer: 'S1', test: function (l) { return /["']?(?:alg|algorithm|Algorithm)Name?["']?\s*[:=]\s*["'](HS256|HS384|HS512)["']/.test(l); },
+      algorithm: 'JWT 대칭 서명(HMAC)', primitive: 'mac', parameterSet: 'JWS alg', functions: ['sign', 'verify'], level: 128, nist: 2, qv: false, status: 'ok', conf: 'high', replacement: '유지(대칭, HS512 권장)', reason: 'HMAC JWS — 샤르 직접 표적 아님.' },
+    { id: 'QMIG-S1-JWT-NONE', layer: 'S1', test: function (l) { return /["']?(?:alg|algorithm)["']?\s*[:=]\s*["']none["']|VerifySignature\s*=\s*false/.test(l); },
+      algorithm: 'JWT alg=none / 서명 검증 비활성', primitive: 'other', parameterSet: 'alg=none', functions: ['verify'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: '즉시 서명 검증 필수로 변경', reason: '서명 검증 우회 — 인증 취약.' },
+    { id: 'QMIG-S1-TLS-OLD', layer: 'S1', test: function (l) { return /\bSSLv3\b|\bTLSv1_0\b|\bTLSv1_1\b|PROTOCOL_TLSv1\b|SslProtocols\.(Ssl3|Tls)\b/.test(l); },
+      algorithm: 'TLS 1.0/1.1 이하', primitive: 'other', parameterSet: 'TLS 프로토콜 버전', functions: ['key-agree', 'encrypt'], level: 0, nist: 0, qv: true, status: 'deprecated', conf: 'medium', replacement: 'TLS 1.2 최소 + TLS 1.3, 하이브리드 X25519MLKEM768', reason: '구 TLS 프로토콜 — 고전적으로도 폐기, 키교환은 양자 취약.' },
+    { id: 'QMIG-S1-PQC', layer: 'S1', test: function (l) { return /\bML-?KEM\b|\bML-?DSA\b|mlkem|ml_kem|ml_dsa|pqcrypto|dilithium|kyber|liboqs|SPHINCS|SLH-?DSA/.test(l); },
+      algorithm: 'PQC (ML-KEM / ML-DSA 등)', primitive: 'kem', parameterSet: 'FIPS 203/204 계열', functions: ['encapsulate', 'decapsulate', 'sign', 'verify'], level: null, nist: 3, qv: false, status: 'ok', conf: 'medium', replacement: '유지 — 이미 양자 내성', reason: 'PQC 알고리즘·라이브러리 사용 흔적.' },
+    { id: 'QMIG-S1-DB-CRYPTO', layer: 'S1', test: function (l) { return /AES_ENCRYPT\s*\(|AES_DECRYPT\s*\(|PGP_SYM_ENCRYPT|pgp_sym_encrypt\s*\(|DBMS_CRYPTO|DBMS_OBFUSCATION_TOOLKIT/i.test(l); },
+      algorithm: 'DB 내장 암호화 (DBMS_CRYPTO / AES_ENCRYPT / pgcrypto)', primitive: 'other', parameterSet: '알고리즘·모드 인자에서 확인', functions: ['encrypt', 'decrypt'], level: null, nist: null, qv: null, status: 'unknown', conf: 'medium', replacement: 'AES-256-GCM(또는 DB TDE·HSM 키관리)으로 정리 — MySQL AES_ENCRYPT 기본은 AES-128-ECB', reason: 'DB 함수 기반 암호화 — 모드·키 관리(키가 코드/설정에 상수인 경우 많음) 사람 확인 필요.' },
+    { id: 'QMIG-S1-DB-WEAKHASH', layer: 'S1', test: function (l) { return /HASHBYTES\(\s*["'](MD5|SHA1)["']|\bSHA1\s*\(/.test(l); },
+      algorithm: 'DB 해시 함수(SHA1/MD5)', primitive: 'hash', parameterSet: 'SQL', functions: ['digest'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'medium', replacement: "HASHBYTES('SHA2_256'+) / SHA-256", reason: 'SQL 내 취약 해시 — 무결성·비밀번호에 사용 금지.' },
+    { id: 'QMIG-S2-TLS-PROTO-OLD', layer: 'S2', test: function (l) { return /ssl_protocols|SSLProtocol|MinProtocol|enabled-protocols|tls_version/i.test(l) && /SSLv2|SSLv3|TLSv1\.0|TLSv1\.1|TLSv1_0|TLSv1_1|TLSv1(?![\._\d]);|TLSv1\s*;|TLSv1$/i.test(l); },
+      algorithm: 'TLS 1.1 이하 / SSLv3 허용', primitive: 'other', parameterSet: '프로토콜 정책', functions: ['key-agree', 'encrypt'], level: 0, nist: 0, qv: true, status: 'deprecated', conf: 'high', replacement: 'TLS 1.2 최소 + TLS 1.3, 하이브리드 키교환 X25519MLKEM768', reason: '구 TLS 프로토콜이 허용 목록에 있다.' },
+    { id: 'QMIG-S2-CIPHER-BROKEN', layer: 'S2', test: function (l) { return /ssl_ciphers|SSLCipherSuite|CipherString/i.test(l) && /3DES|DES-CBC3|RC4|NULL|MD5|EXPORT/i.test(l); },
+      algorithm: '취약 암호군 포함 (3DES/RC4/DES/NULL/MD5)', primitive: 'block-cipher', parameterSet: 'cipher list', functions: ['encrypt', 'decrypt'], level: 0, nist: 0, qv: false, status: 'broken', conf: 'high', replacement: 'RC4/3DES/DES/NULL/EXPORT/MD5 제거 — AES-GCM·ChaCha20만 허용', reason: '취약 토큰이 암호군 목록에 있다.' },
+    { id: 'QMIG-S2-CIPHER-CBC', layer: 'S2', test: function (l) { return /ssl_ciphers|SSLCipherSuite|CipherString/i.test(l) && /CBC/.test(l); },
+      algorithm: 'CBC 모드 암호군 허용', primitive: 'block-cipher', parameterSet: 'cipher list', functions: ['encrypt', 'decrypt'], level: 128, nist: 1, qv: false, status: 'deprecated', conf: 'high', replacement: 'CBC 제거 — AEAD(GCM/ChaCha20-Poly1305)만 허용', reason: 'CBC — 패딩 오라클·무결성 없음.' },
+    { id: 'QMIG-S2-KEX-CLASSIC', layer: 'S2', test: function (l) { return /ssl_ciphers|SSLCipherSuite/i.test(l) && /ECDHE|DHE/.test(l) && !/MLKEM|ML-KEM|Kyber/i.test(l); },
+      algorithm: '고전 키교환만 허용(ECDHE/DHE)', primitive: 'key-agree', parameterSet: 'cipher list', functions: ['key-agree'], level: 112, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'medium', replacement: 'TLS 1.3 + X25519MLKEM768(OpenSSL 3.5+/nginx 1.27+) 또는 하이브리드 KEM 그룹 추가', reason: '키교환이 전부 고전(ECDHE/DHE) — 샤르로 복호화 가능(HNDL).' },
+    { id: 'QMIG-S2-SSH-KEX-WEAK', layer: 'S2', test: function (l) { return /KexAlgorithms/i.test(l) && /group1-sha1|group14-sha1|group-exchange-sha1/i.test(l); },
+      algorithm: 'SSH 취약 KEX (group1/group14-sha1)', primitive: 'key-agree', parameterSet: 'ssh KexAlgorithms', functions: ['key-agree'], level: 0, nist: 0, qv: true, status: 'broken', conf: 'high', replacement: 'group1/group14-sha1 제거', reason: '1024/2048비트 DH + SHA-1 KEX — 취약.' },
+    { id: 'QMIG-S2-SSH-KEX-CLASSIC', layer: 'S2', test: function (l) { return /KexAlgorithms/i.test(l) && /curve25519|ecdh-sha2|diffie-hellman-group1[468]/i.test(l); },
+      algorithm: 'SSH 고전 키교환 허용(curve25519/ECDH/DH)', primitive: 'key-agree', parameterSet: 'ssh KexAlgorithms', functions: ['key-agree'], level: 128, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'medium', replacement: 'KexAlgorithms에 mlkem768x25519-sha256(OpenSSH 9.9+) / sntrup761x25519-sha512@openssh.com 우선 배치', reason: 'X25519/ECDH/DH 키교환 — 샤르 취약(HNDL).' },
+    { id: 'QMIG-S2-SSH-KEX-PQC', layer: 'S2', test: function (l) { return /KexAlgorithms/i.test(l) && /mlkem|sntrup|kyber/i.test(l); },
+      algorithm: 'SSH 하이브리드 PQC KEX 포함', primitive: 'key-agree', parameterSet: 'ssh KexAlgorithms', functions: ['key-agree', 'encapsulate'], level: null, nist: 3, qv: false, status: 'ok', conf: 'medium', replacement: '유지 — 클라이언트 우선순위·S4 협상 결과 확인', reason: '하이브리드 PQC KEX가 허용 목록에 있다.' },
+    { id: 'QMIG-S2-SSH-CIPHER-WEAK', layer: 'S2', test: function (l) { return /^\s*Ciphers\b/i.test(l) && /3des-cbc|arcfour|blowfish|aes\d+-cbc/i.test(l); },
+      algorithm: 'SSH 취약 암호(3DES/CBC/ARC4)', primitive: 'block-cipher', parameterSet: 'ssh Ciphers', functions: ['encrypt', 'decrypt'], level: 0, nist: 0, qv: false, status: 'deprecated', conf: 'high', replacement: 'chacha20-poly1305@openssh.com 또는 aes256-gcm@openssh.com', reason: 'SSH에서 취약·폐기 대칭 암호가 허용되어 있다.' },
+    { id: 'QMIG-S2-SSH-HOSTKEY-WEAK', layer: 'S2', test: function (l) { return /HostKeyAlgorithms/i.test(l) && /(^|[,\s])(ssh-rsa|ssh-dss)([,\s]|$)/i.test(l); },
+      algorithm: 'SSH 취약 호스트키(ssh-rsa/ssh-dss)', primitive: 'signature', parameterSet: 'ssh HostKeyAlgorithms', functions: ['sign', 'verify'], level: 0, nist: 0, qv: true, status: 'broken', conf: 'high', replacement: 'ssh-rsa(SHA-1)/ssh-dss 제거, rsa-sha2-256/512 또는 ML-DSA 호스트키로', reason: 'ssh-rsa는 SHA-1 서명 — 고전적으로 폐기·양자 취약.' },
+    { id: 'QMIG-S2-SSH-HOSTKEY-CLASSIC', layer: 'S2', test: function (l) { return /HostKeyAlgorithms/i.test(l) && /ssh-ed25519|ecdsa-sha2|rsa-sha2/i.test(l); },
+      algorithm: 'SSH 고전 호스트키(ECDSA/Ed25519/RSA)', primitive: 'signature', parameterSet: 'ssh HostKeyAlgorithms', functions: ['sign', 'verify'], level: 128, nist: 0, qv: true, status: 'quantum-vulnerable', conf: 'medium', replacement: 'ML-DSA 호스트키(ssh-mldsa*) 전환 준비 — rsa-sha2-*는 키 자체가 RSA라 HNDL 위험', reason: '호스트키 서명 알고리즘이 모두 고전(RSA/ECDSA/Ed25519) — 샤르 취약.' }
+  ];
+
+  function classifySnippet(v) {
+    if (!(v.length >= 8 && (v.indexOf('\n') >= 0 || /[();{}]/.test(v) || /ssl_|cipher|kex/i.test(v)))) return null;
+    var lines = v.split(/\r?\n/);
+    var hits = [];
+    var seen = {};
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line.trim()) continue;
+      for (var r = 0; r < SNIPPET_RULES.length; r++) {
+        var rule = SNIPPET_RULES[r];
+        if (rule.test(line) && !seen[rule.id]) {
+          seen[rule.id] = true;
+          hits.push({ rule: rule, line: i + 1 });
+        }
+      }
+    }
+    if (!hits.length) return null;
+    var prim = hits[0].rule;
+    var alg = prim.algorithm + (hits.length > 1 ? ' 외 ' + (hits.length - 1) + '건' : '');
+    var notes = hits.slice(0, 8).map(function (h) {
+      return '[' + h.rule.layer + '] ' + h.rule.id + ' (줄 ' + h.line + '): ' + h.rule.algorithm + ' → ' + h.rule.replacement.slice(0, 120);
+    });
+    notes.push('코드·설정 스니펫 판정은 규칙 기반 초안이다 — 사람 검수 필요.');
+    return baseResult('decidable', alg, {
+      kind: 'code_snippet', primitive: prim.primitive, parameterSet: prim.parameterSet,
+      quantum_vulnerable: prim.qv, classical_status: prim.status, classical_security_level: prim.level,
+      nist_quantum_security_level: prim.nist, confidence: prim.conf, replacement: prim.replacement,
+      reason: '코드·설정 스니펫에서 S1/S2 규칙에 걸린 암호 호출·설정을 찾았다(규칙 기반 초안).',
+      notes: notes,
+      evidence: { hit_count: hits.length, first_rule: prim.id }
+    });
+  }
+
+  function classifyValue(raw) {
+    var v = String(raw == null ? '' : raw).trim();
+    var fpSrc = 'qmigrate-value-check|' + v;
+    // 간단 지문(상관용): FNV-1a 32비트 x2
+    function fnv(str, seed) {
+      var h = seed >>> 0;
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      return ('00000000' + h.toString(16)).slice(-8);
+    }
+    var fingerprint = fnv(fpSrc, 2166136261) + fnv(fpSrc.split('').reverse().join(''), 16777619);
+    var length = v.length;
+    function finish(r) {
+      r.length = length;
+      r.fingerprint12 = fingerprint.slice(0, 12);
+      r.verdictLabel = VERDICT_LABELS[r.verdict] || r.verdict;
+      return r;
+    }
+    if (!v) return finish(baseResult('not_crypto', '빈 입력', { kind: 'empty', reason: '값이 비어 있다.' }));
+
+    // 개인정보 가드
+    var digits = v.replace(/[\s\-]/g, '');
+    if (/^\d{6}-?\d{7}$/.test(v) && digits.length === 13) {
+      return finish(baseResult('not_crypto', '주민등록번호 형식(개인정보)', { kind: 'pii_rrn_candidate', reason: '개인정보 형식으로 보여 판정하지 않았다. 기록·전송하지 말고 즉시 폐기.' }));
+    }
+    if (/^\d{13,19}$/.test(digits) && luhn(digits)) {
+      return finish(baseResult('not_crypto', '카드번호 형식(개인정보, Luhn 통과)', { kind: 'pii_card_candidate', reason: '개인정보 형식으로 보여 판정하지 않았다. 기록·전송하지 말고 즉시 폐기.' }));
+    }
+    if (/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(v)) {
+      return finish(baseResult('not_crypto', 'UUID', { kind: 'uuid', reason: 'UUID 형식 — 암호값이 아니다.' }));
+    }
+
+    // 1) PEM
+    if (v.indexOf('-----BEGIN ') >= 0) {
+      var pem = classifyPem(v);
+      if (pem) return finish(pem);
+    }
+    // 2) Q-Migrate 봉투
+    var envRes = classifyEnvelope(v);
+    if (envRes) return finish(envRes);
+    // 3) JWT / JWE
+    var jwt = classifyJwt(v);
+    if (jwt) return finish(jwt);
+    // 4) 비밀번호 해시
+    var pw = classifyPasswordHash(v);
+    if (pw) return finish(pw);
+
+    // 5) 16진수
+    var hexnorm = v.replace(/[\s:_\-]/g, '');
+    if (/^0x/i.test(v)) hexnorm = v.slice(2).replace(/[\s:_\-]/g, '');
+    if (/^[0-9a-fA-F]+$/.test(hexnorm) && hexnorm.length >= 16) {
+      var nHex = hexnorm.length;
+      var cand = {
+        32: ['MD5 후보', 'MD5', 'broken', 0, 0, 'MD5라면 SHA-256+로 교체(무결성) / Argon2id·bcrypt(비밀번호)'],
+        40: ['SHA-1 후보', 'SHA-1', 'broken', 0, 0, 'SHA-1이라면 SHA-256/384로 교체 — 서명·무결성에 사용 금지'],
+        64: ['SHA-256 후보', 'SHA-256', 'ok', 128, 2, 'SHA-256이라면 유지 가능(무결성). 양자 내성 해시(≥384) 권장, 서명엔 ML-DSA-65'],
+        96: ['SHA-384 후보', 'SHA-384', 'ok', 192, 4, '유지 가능 — 서명·무결성 용도 확인'],
+        128: ['SHA-512 후보', 'SHA-512', 'ok', 256, 5, '유지 가능 — 서명·무결성 용도 확인']
+      }[nHex];
+      if (cand) {
+        var hnotes = [];
+        if (nHex === 32) hnotes.push('32자 hex는 랜덤 128비트 값(AES-128 키·UUID 계열)·MD5 해시와 구별 불가 — 확정 아님.');
+        if (nHex === 40) hnotes.push('40자 hex는 랜덤 160비트 값·HMAC-SHA1과 구별 불가 — 확정 아님.');
+        if (nHex === 64) hnotes.push('64자 hex는 SHA-256 해시·HMAC-SHA256·256비트 랜덤 키(AES-256)와 구별 불가 — 확정 아님.');
+        hnotes.push('해시 후보 판정은 S1 코드·S3 컬럼명과 교차 확인 필요.');
+        return finish(baseResult('candidate', cand[0] + ' (' + nHex + '자 hex)', {
+          kind: 'hex_' + nHex, primitive: 'hash', parameterSet: nHex + ' hex chars (' + (nHex * 4) + ' bits)',
+          quantum_vulnerable: cand[1] ? false : null, classical_status: cand[2], classical_security_level: cand[3],
+          nist_quantum_security_level: cand[4], confidence: 'low', replacement: cand[5],
+          reason: '길이 규칙으로 해시 후보를 판정했다. 값만으로는 해시·랜덤·키를 확정할 수 없다.',
+          notes: hnotes, evidence: { hex_chars: nHex, alg_candidate: cand[1] }
+        }));
+      }
+      var nbytesHex = (nHex % 2 === 0) ? nHex / 2 : null;
+      var hnotes2 = [];
+      if (nbytesHex !== null) hnotes2.push('블록 암호 힌트: ' + (nbytesHex % 16 === 0 ? '16바이트 배수다.' : '16바이트 배수가 아니다(스트림·해시 가능).'));
+      if (nbytesHex === 16 || nbytesHex === 24 || nbytesHex === 32) hnotes2.push('대칭키(AES-128/192/256) 자체 길이와 일치할 수 있다 — 반출 금지.');
+      hnotes2.push('값만으로는 AES-128/256·ARIA·SEED·ChaCha20 확정 불가 → S3 DB 컬럼·S1 코드와 교차 매핑 필요.');
+      return finish(baseResult('undecidable', '미확정(고엔트로피 hex 값)', {
+        kind: 'hex_random', parameterSet: nHex + ' hex chars' + (nbytesHex ? ' (' + nbytesHex + 'B)' : ''),
+        confidence: 'low', replacement: 'S1 코드 호출부·S3 DB 컬럼명과 교차 매핑 후 판정',
+        reason: '표준 해시 길이(32/40/64/96/128자)가 아닌 hex 값 — 랜덤 값·암호문·대칭키 중 무엇인지 값만으로 확정 불가.',
+        notes: hnotes2, crossMapping: 'S3 DB 컬럼(substr/길이 분포)·S1 코드(cipher/enc 호출부)·S2 키관리 설정과 교차 매핑 필요',
+        evidence: { hex_chars: nHex, bytes: nbytesHex }
+      }));
+    }
+
+    // 6) Base64 고엔트로피
+    var b64 = v.replace(/\s/g, '');
+    if (b64.length >= 16 && /^[A-Za-z0-9+/_\-]+={0,2}$/.test(b64)) {
+      var bytes = null;
+      try { bytes = b64ToBytes(b64); } catch (e) { bytes = null; }
+      if (bytes && bytes.length >= 8) {
+        var ent = entropy(bytes);
+        var printable = 0;
+        for (var bi = 0; bi < bytes.length; bi++) {
+          var b = bytes[bi];
+          if ((b >= 32 && b < 127) || b === 9 || b === 10 || b === 13) printable++;
+        }
+        printable = printable / bytes.length;
+        if (printable > 0.95 && ent < 5.0) {
+          return finish(baseResult('not_crypto', 'Base64 인코딩 일반 텍스트', {
+            kind: 'base64_text', reason: '디코딩하면 사람이 읽는 텍스트다 — 암호값이 아니다.',
+            evidence: { bytes: bytes.length, entropy_bits_per_byte: ent }
+          }));
+        }
+        var n = bytes.length;
+        var block = (n % 16 === 0);
+        var cands = ['AES-128-CBC/GCM', 'AES-192/CBC/GCM', 'AES-256-CBC/GCM', 'ARIA-128/192/256', 'SEED-128', 'ChaCha20-Poly1305'];
+        var bnotes = [];
+        if (block) bnotes.push('길이 ' + n + 'B = 16바이트 배수 → 블록 암호(AES/ARIA/SEED, 128비트 블록) 힌트만 가능.');
+        else bnotes.push('길이 ' + n + 'B (16바이트 배수 아님) → 스트림형(AES-GCM·ChaCha20-Poly1305) 또는 인코딩된 토큰 가능.');
+        if (n === 16 || n === 24 || n === 32) bnotes.push(n + 'B는 대칭키(AES-' + (n === 16 ? '128' : (n === 24 ? '192' : '256')) + ') 자체 길이와 일치 — 키일 수 있으니 반출 금지.');
+        bnotes.push('값만으로는 알고리즘·키 길이·모드 확정 불가 → S3 DB 컬럼명(enc/cipher/…)·S1 코드 호출부와 교차 매핑 필요.');
+        return finish(baseResult('undecidable', '미확정(고엔트로피 Base64 값)', {
+          kind: 'base64_random', parameterSet: n + 'B (entropy ' + ent + ' bits/byte)', confidence: 'low',
+          replacement: 'S1 코드 호출부·S3 DB 컬럼명과 교차 매핑 후 판정 — 확정 전까지 AES-128/256·ARIA·SEED·ChaCha20 후보로 남김',
+          reason: '레이블 없는 랜덤 암호문은 값만으로 알고리즘을 확정할 수 없다. 16바이트 배수면 블록 암호 힌트만 가능.',
+          notes: bnotes, candidates: cands,
+          crossMapping: 'S3 DB 컬럼(substr/길이 분포)·S1 코드(cipher/enc 호출부)·S2 키관리 설정과 교차 매핑 필요',
+          evidence: { bytes: n, block_multiple_16: block, entropy_bits_per_byte: ent }
+        }));
+      }
+    }
+
+    // 7) 코드·설정 스니펫
+    var snip = classifySnippet(v);
+    if (snip) return finish(snip);
+
+    // 8) 일반 문자열
+    return finish(baseResult('not_crypto', '일반 문자열(암호값 아님)', {
+      kind: 'plain_text',
+      reason: '해시·JWT·PEM·Q-Migrate 봉투 등 알려진 암호 형식과 일치하지 않는다. 알고리즘 이름만 적힌 라벨이면 S1/S2 코드·설정 스캔으로 확인.',
+      notes: ['입력값 원문은 저장하지 않았다.']
+    }));
+  }
+
+  // -------------------------------------------------------------------------
+  // 원클릭 예시
+  // -------------------------------------------------------------------------
+  var EXAMPLES = {
+    bcrypt: '$2b$12$' + 'a'.repeat(53),
+    sha1: 'da39a3ee5e6b4b0d3255bfef95601890afd80709',
+    jwt: 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aGV0aWMtdXNlciIsImV4cCI6MH0.c3ludGhldGljLXNpZ25hdHVyZQ',
+    envelope: JSON.stringify({
+      fmt: 'qmigrate-db-envelope/0-legacy', envelope_id: 'env-synthetic-0001', key_id: 'appdb-policy',
+      key_version: 2, suite: 'RSA-2048-OAEP',
+      algorithms: { data: 'AES-256-GCM', key_wrap: 'RSA-2048-OAEP-SHA256' },
+      wrapped_dek_b64: btoa('0'.repeat(256)), nonce_b64: '', ciphertext_b64: '', status: 'legacy'
+    }),
+    random: 'nzp8QdLoW2ChxPfpPSi1YQfmyaL00bjjXHCSptTx6LI=',
+    oracle: "CREATE OR REPLACE PROCEDURE enc_card(p IN VARCHAR2) IS\nBEGIN\n  INSERT INTO customer_secret(card_cipher)\n  VALUES (DBMS_CRYPTO.ENCRYPT(UTL_I18N.STRING_TO_RAW(p, 'AL32UTF8'),\n          DBMS_CRYPTO.ENCRYPT_AES256 + DBMS_CRYPTO.CHAIN_CBC));\nEND;"
+  };
+
+  // -------------------------------------------------------------------------
+  // 상태: 탐지 항목 + 검수
+  // -------------------------------------------------------------------------
+  var SEED_ITEMS = [
+    { id: 'seed-aes-cbc', layer: 'S1', ruleId: 'QMIG-S1-AES-CBC', algorithm: 'AES-CBC (비AEAD)', location: 'src/LegacyPaymentCrypto.java:9', line: 9,
+      primitive: 'block-cipher', parameterSet: 'CBC 모드(키 길이 미확인)', cryptoFunctions: ['encrypt', 'decrypt'], classicalSecurityLevel: 128, nistQuantumSecurityLevel: 1,
+      quantumVulnerable: false, classicalStatus: 'deprecated', confidence: 'high', replacement: 'AES-256-GCM (AEAD)',
+      reason: 'CBC는 패딩 오라클에 취약하고 무결성(AEAD)이 없다. 128비트 키는 Grover 여유가 작다.', snippet: 'Cipher c = Cipher.getInstance("AES/CBC/PKCS5Padding");' },
+    { id: 'seed-rsa-api', layer: 'S1', ruleId: 'QMIG-S1-RSA-API', algorithm: 'RSA (legacy API)', location: 'src/LegacyPaymentCrypto.java:14', line: 14,
+      primitive: 'pke', parameterSet: '키 길이 코드에서 미확인', cryptoFunctions: ['keyencipher', 'decrypt', 'sign', 'verify'], classicalSecurityLevel: 112, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: true, classicalStatus: 'quantum-vulnerable', confidence: 'medium', replacement: 'ML-KEM-768 / ML-DSA-65 (하이브리드 X25519+ML-KEM-768)',
+      reason: 'RSA 키 생성·사용 API — 샤르 알고리즘으로 붕괴(HNDL 노출).', snippet: 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");' },
+    { id: 'seed-sha1', layer: 'S1', ruleId: 'QMIG-S1-SHA1', algorithm: 'SHA-1', location: 'src/LegacyPaymentCrypto.java:19', line: 19,
+      primitive: 'hash', parameterSet: '160-bit', cryptoFunctions: ['digest'], classicalSecurityLevel: 0, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: false, classicalStatus: 'broken', confidence: 'high', replacement: 'SHA-256/384(무결성) / ML-DSA-65(서명)',
+      reason: 'SHA-1 — 충돌 공격 실증(SHAttered).', snippet: 'MessageDigest.getInstance("SHA-1").digest(data)' },
+    { id: 'seed-cert-rsa', layer: 'S2', ruleId: 'QMIG-S2-PEM-CERTIFICATE', algorithm: 'RSA-2048 인증서 (합성 예제)', location: 'certs/synthetic_rsa2048.crt', line: 1,
+      primitive: 'pke', parameterSet: '2048-bit', cryptoFunctions: ['sign', 'verify'], classicalSecurityLevel: 112, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: true, classicalStatus: 'quantum-vulnerable', confidence: 'high', replacement: 'ML-DSA-65 인증서(서명) — 전환기 하이브리드',
+      reason: 'RSA 공개키 인증서 — 샤르 취약. 서명 해시 sha256WithRSAEncryption.', snippet: 'PEM CERTIFICATE: key=RSA-2048 sig=sha256WithRSAEncryption' },
+    { id: 'seed-nginx-proto', layer: 'S2', ruleId: 'QMIG-S2-TLS-PROTO-OLD', algorithm: 'TLS 1.1 이하 허용', location: 'config/nginx.conf:4', line: 4,
+      primitive: 'other', parameterSet: '프로토콜 정책', cryptoFunctions: ['key-agree', 'encrypt'], classicalSecurityLevel: 0, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: true, classicalStatus: 'deprecated', confidence: 'high', replacement: 'TLS 1.2 최소 + TLS 1.3, 하이브리드 키교환 X25519MLKEM768',
+      reason: '구 TLS 프로토콜이 허용 목록에 있다.', snippet: 'ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;' },
+    { id: 'seed-sshd-kex', layer: 'S2', ruleId: 'QMIG-S2-SSH-KEX-CLASSIC', algorithm: 'SSH 고전 키교환(curve25519-sha256)', location: 'config/sshd_config:2', line: 2,
+      primitive: 'key-agree', parameterSet: 'ssh KexAlgorithms', cryptoFunctions: ['key-agree'], classicalSecurityLevel: 128, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: true, classicalStatus: 'quantum-vulnerable', confidence: 'medium', replacement: 'KexAlgorithms에 mlkem768x25519-sha256(OpenSSH 9.9+) 우선 배치',
+      reason: 'X25519/ECDH/DH 키교환 — 샤르 취약(HNDL).', snippet: 'KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha1' },
+    { id: 'seed-jwt-rs256', layer: 'VALUE_CHECK', ruleId: 'QMIG-VC-JWT', algorithm: 'JWT RS256 (RSA + SHA-256 서명)', location: 'value:05ddcf23838d', line: null,
+      primitive: 'signature', parameterSet: 'alg=RS256', cryptoFunctions: ['sign', 'verify'], classicalSecurityLevel: 112, nistQuantumSecurityLevel: 0,
+      quantumVulnerable: true, classicalStatus: 'quantum-vulnerable', confidence: 'high', replacement: 'ML-DSA-65 서명 JWS로 전환(전환기 하이브리드 ECDSA-P256+ML-DSA-65)',
+      reason: 'RS256 서명은 샤르 알고리즘으로 위조 가능. 헤더 alg는 서명 검증 없이 신뢰 불가.', snippet: 'kind=jwt len=412 fingerprint=05ddcf23838d (원문 미기록)', verdict: 'decidable' },
+    { id: 'seed-random-b64', layer: 'VALUE_CHECK', ruleId: 'QMIG-VC-BASE64-RANDOM', algorithm: '미확정(고엔트로피 Base64 값)', location: 'value:3e99b41f8aef', line: null,
+      primitive: 'other', parameterSet: '32B (entropy 5.0 bits/byte)', cryptoFunctions: [], classicalSecurityLevel: null, nistQuantumSecurityLevel: null,
+      quantumVulnerable: null, classicalStatus: 'unknown', confidence: 'low',
+      replacement: 'S1 코드 호출부·S3 DB 컬럼명과 교차 매핑 후 판정 — 확정 전까지 AES-128/256·ARIA·SEED·ChaCha20 후보',
+      reason: '레이블 없는 랜덤 암호문은 값만으로 알고리즘을 확정할 수 없다. 16바이트 배수면 블록 암호 힌트만 가능.',
+      snippet: 'kind=base64_random len=44 fingerprint=3e99b41f8aef (원문 미기록)', verdict: 'undecidable',
+      candidates: 'AES-128-CBC/GCM, AES-192/CBC/GCM, AES-256-CBC/GCM, ARIA-128/192/256, SEED-128, ChaCha20-Poly1305',
+      crossMapping: 'S3 DB 컬럼(substr/길이 분포)·S1 코드(cipher/enc 호출부)·S2 키관리 설정과 교차 매핑 필요' }
+  ];
+
+  var items = SEED_ITEMS.slice();
+  var reviews = {};
+
+  // 추가된 항목 불러오기(키 per item)
+  try {
+    for (var li = 0; li < localStorage.length; li++) {
+      var lk = localStorage.key(li);
+      if (lk && lk.indexOf('ag_item:') === 0) {
+        try {
+          var obj = JSON.parse(localStorage.getItem(lk));
+          if (obj && obj.id) items.push(obj);
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  items.forEach(function (it) {
+    var rv = storeGet('review:' + it.id);
+    if (rv) reviews[it.id] = rv;
+  });
+
+  var REVIEW_STATES = ['확정', '수정 필요', '제외'];
+  var REVIEW_CODE = { '확정': 'confirmed', '수정 필요': 'needs_fix' };
+
+  var previewSerial = (function () {
+    try {
+      if (typeof crypto !== 'undefined' && crypto.randomUUID) return 'urn:uuid:' + crypto.randomUUID();
+    } catch (e) {}
+    var hex = 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); });
+    return 'urn:uuid:' + hex;
+  })();
+  var previewTimestamp = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+  var LIMITATIONS = [
+    '규칙 기반 참조 구현 초안이다 — 공개 데이터 E4-P1c 정밀도 63.0%·재현율 51.9%(P1b 83.0%/61.0%)로 사전 기준(85%/70%)에 미달. 모든 컴포넌트 needs_human_review=true.',
+    'S3(DB 메타데이터)는 s3_db_meta_scan.sql, S4(런타임 협상)는 s4_runtime_probe.sh로 별도 확인한다.',
+    '값 판정(VALUE_CHECK)은 형식·레이블 기반이며, 레이블 없는 랜덤 암호문은 값만으로 확정할 수 없어 교차 매핑이 필요하다.',
+    '외부 네트워크 통신 0건, 원본 파일 수정 없음(읽기 전용). 원문 값·개인정보는 기록하지 않는다.'
+  ];
+
+  function buildCbom() {
+    var comps = [];
+    var summary = { components_total: 0, excluded: 0, confirmed: 0, needs_fix: 0, unreviewed: 0, by_layer: { S1: 0, S2: 0, VALUE_CHECK: 0 } };
+    items.forEach(function (it) {
+      var rv = reviews[it.id] || '';
+      if (rv === '제외') { summary.excluded++; return; }
+      if (rv === '확정') summary.confirmed++;
+      else if (rv === '수정 필요') summary.needs_fix++;
+      else summary.unreviewed++;
+      summary.by_layer[it.layer] = (summary.by_layer[it.layer] || 0) + 1;
+      var n = comps.length + 1;
+      var prefix = it.layer === 'VALUE_CHECK' ? 'qmig-vc' : 'qmig-' + it.layer.toLowerCase();
+      var ap = {
+        primitive: it.primitive || 'other',
+        parameterSetIdentifier: it.parameterSet || '',
+        cryptoFunctions: it.cryptoFunctions || []
+      };
+      if (it.classicalSecurityLevel !== null && it.classicalSecurityLevel !== undefined) ap.classicalSecurityLevel = it.classicalSecurityLevel;
+      if (it.nistQuantumSecurityLevel !== null && it.nistQuantumSecurityLevel !== undefined) ap.nistQuantumSecurityLevel = it.nistQuantumSecurityLevel;
+      var qvStr = (it.quantumVulnerable === null || it.quantumVulnerable === undefined) ? 'unknown' : (it.quantumVulnerable ? 'true' : 'false');
+      var props = [
+        { name: 'qmigrate:ruleId', value: it.ruleId },
+        { name: 'qmigrate:layer', value: it.layer },
+        { name: 'qmigrate:confidence', value: it.confidence },
+        { name: 'qmigrate:needsHumanReview', value: 'true' },
+        { name: 'qmigrate:quantumVulnerable', value: qvStr },
+        { name: 'qmigrate:classicalStatus', value: it.classicalStatus || 'unknown' },
+        { name: 'qmigrate:recommendedReplacement', value: it.replacement || '' },
+        { name: 'qmigrate:reviewStatus', value: REVIEW_CODE[rv] || 'unreviewed' }
+      ];
+      if (it.verdict) {
+        props.push({ name: 'qmigrate:verdict', value: it.verdict });
+        props.push({ name: 'qmigrate:verdictLabel', value: VERDICT_LABELS[it.verdict] || it.verdict });
+      }
+      if (it.candidates) props.push({ name: 'qmigrate:candidates', value: it.candidates });
+      if (it.crossMapping) props.push({ name: 'qmigrate:crossMappingHint', value: it.crossMapping });
+      var occ = [{ location: it.location, line: (it.line === undefined ? null : it.line), snippet: it.snippet || '' }];
+      if (it.location.indexOf('value:') === 0) occ[0].location = 'value[' + n + ']';
+      comps.push({
+        type: 'cryptographic-asset',
+        'bom-ref': prefix + '-' + ('0000' + n).slice(-4),
+        name: it.algorithm + ' @ ' + it.location,
+        description: it.reason || '',
+        cryptoProperties: { assetType: 'algorithm', algorithmProperties: ap },
+        evidence: { occurrences: occ },
+        layer: it.layer,
+        confidence: it.confidence,
+        needs_human_review: true,
+        properties: props
+      });
+    });
+    summary.components_total = comps.length;
+    return {
+      bomFormat: 'CycloneDX',
+      specVersion: '1.6',
+      serialNumber: previewSerial,
+      version: 1,
+      metadata: {
+        timestamp: previewTimestamp,
+        tools: { components: [{ type: 'application', name: 'Q-Migrate Scanner Workbench (사람 검수)', version: 'draft' }] },
+        component: { type: 'application', name: 'qmigrate-scanner-workbench', version: 'draft' },
+        properties: [
+          { name: 'qmigrate:draft', value: 'true' },
+          { name: 'qmigrate:needsHumanReview', value: 'true' },
+          { name: 'qmigrate:offline', value: 'true' },
+          { name: 'qmigrate:readOnly', value: 'true' }
+        ]
+      },
+      components: comps,
+      dependencies: [],
+      qmigrate_scan: {
+        scan_mode: 'workbench-review',
+        summary: summary,
+        limitations: LIMITATIONS,
+        scanner: { name: 'Q-Migrate Scanner Workbench', version: '1.0.0', rule_based: true, offline: true, read_only: true, network_used: false },
+        draft_extensions: ['layer', 'confidence', 'needs_human_review (컴포넌트 최상위 3개 키 — CycloneDX 1.6 정식 스키마에는 properties로만 존재)']
+      }
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 렌더링: 탭 1 결과
+  // -------------------------------------------------------------------------
+  var lastResult = null;
+  var lastValue = '';
+
+  function statusLabel(st) {
+    return ({ 'quantum-vulnerable': '양자 취약', 'deprecated': '폐기 권장', 'broken': '취약(붕괴)', 'ok': '양호', 'unknown': '확인 필요' })[st] || st || '확인 필요';
+  }
+
+  function renderResult(res, value) {
+    lastResult = res;
+    var box = $('result');
+    var verdictClass = { decidable: 'ok', candidate: 'warn', undecidable: 'bad' }[res.verdict] || '';
+    var scaleIdx = { decidable: 0, candidate: 1, undecidable: 2 }[res.verdict];
+    function cell(i, cls, text) {
+      return '<div class="vs-cell' + (scaleIdx === i ? ' active ' + cls : '') + '">' + esc(text) + '</div>';
+    }
+    var html = '';
+    html += '<div class="verdict-scale" aria-hidden="true">' +
+      cell(0, 'ok', '값만으로<br>판정 가능') +
+      cell(1, 'warn', '후보<br>확정 아님') +
+      cell(2, 'bad', '판정 불가<br>교차 매핑') +
+      '</div>';
+    html += '<div class="verdict-row"><span class="dot ' + verdictClass + '"></span><span class="verdict-label ' + verdictClass + '">' + esc(res.verdictLabel) + '</span></div>';
+    html += '<div class="algo">' + esc(res.algorithm) + '</div>';
+    var qvTxt = res.quantum_vulnerable === true ? '양자 취약 예' : (res.quantum_vulnerable === false ? '양자 취약 아님' : '양자 취약 여부 미상');
+    html += '<div class="meta-line">confidence ' + esc(res.confidence) + ' · ' + esc(statusLabel(res.classical_status)) + ' · ' + esc(qvTxt) + ' · 길이 ' + esc(res.length) + '자 · 지문 ' + esc(res.fingerprint12) + '</div>';
+    if (res.reason) html += '<p class="reason">' + esc(res.reason) + '</p>';
+    if (res.notes && res.notes.length) {
+      html += '<ul class="notes">' + res.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+    }
+    var evRows = '';
+    var ev = res.evidence || {};
+    Object.keys(ev).forEach(function (k) {
+      var val = ev[k];
+      if (val === null || val === undefined || val === '') return;
+      if (typeof val === 'object') val = JSON.stringify(val);
+      evRows += '<div class="ev-row"><span class="ev-k">' + esc(k) + '</span><span class="ev-v">' + esc(String(val).slice(0, 220)) + '</span></div>';
+    });
+    if (evRows) html += '<div class="ev">' + evRows + '</div>';
+    if (res.replacement) html += '<div class="ev" style="margin-top:8px"><div class="ev-row"><span class="ev-k">권고 대체</span><span class="ev-v" style="font-family:inherit;font-size:12.5px">' + esc(res.replacement) + '</span></div></div>';
+    if (res.crossMapping) html += '<div class="cross">↳ ' + esc(res.crossMapping) + '</div>';
+    html += '<div class="actions">';
+    if (res.verdict === 'not_crypto') {
+      html += '<span class="hint" style="margin:0">암호값이 아니므로 탐지 결과에 추가할 수 없어요.</span>';
+    } else {
+      html += '<button class="btn key" type="button" id="addBtn">탐지 결과에 추가</button><span class="added-msg" id="addMsg"></span>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+    var addBtn = $('addBtn');
+    if (addBtn) addBtn.addEventListener('click', function () { addResultToItems(res, value); });
+  }
+
+  function addResultToItems(res, value) {
+    var id = 'vc-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36);
+    var verdictName = { decidable: 'decidable', candidate: 'candidate', undecidable: 'undecidable' }[res.verdict] || res.verdict;
+    var location = 'value:' + res.fingerprint12;
+    var item = {
+      id: id, layer: 'VALUE_CHECK',
+      ruleId: 'QMIG-VC-' + String(res.kind || 'value').toUpperCase().replace(/[^A-Z0-9]+/g, '-'),
+      algorithm: res.algorithm, location: location, line: null,
+      primitive: res.primitive || 'other', parameterSet: res.parameter_set || '',
+      cryptoFunctions: [], classicalSecurityLevel: res.classical_security_level,
+      nistQuantumSecurityLevel: res.nist_quantum_security_level,
+      quantumVulnerable: res.quantum_vulnerable, classicalStatus: res.classical_status || 'unknown',
+      confidence: res.confidence || 'low', replacement: res.replacement || '',
+      reason: res.reason || '', snippet: 'kind=' + res.kind + ' len=' + res.length + ' fingerprint=' + res.fingerprint12 + ' (원문 미기록)',
+      verdict: verdictName
+    };
+    if (res.candidates) item.candidates = res.candidates.join(', ');
+    if (res.crossMapping) item.crossMapping = res.crossMapping;
+    storeSet('ag_item:' + id, JSON.stringify(item));
+    items.push(item);
+    var msg = $('addMsg');
+    var btn = $('addBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '추가됨'; }
+    if (msg) msg.textContent = '✓ 탐지 결과 탭에 추가 — 검수 대기';
+    renderTabCount();
+    renderItems();
+    renderCbom();
+  }
+
+  // -------------------------------------------------------------------------
+  // 렌더링: 탭 2 목록·CBOM
+  // -------------------------------------------------------------------------
+  function layerTag(layer) {
+    var cls = layer === 'S1' ? 's1' : (layer === 'S2' ? 's2' : 'vc');
+    return '<span class="tag ' + cls + '">' + esc(layer) + '</span>';
+  }
+  function renderItems() {
+    var host = $('itemList');
+    var html = '';
+    items.forEach(function (it) {
+      var rv = reviews[it.id] || '';
+      var qvTxt = it.quantumVulnerable === true ? '양자취약 true' : (it.quantumVulnerable === false ? '양자취약 false' : '양자취약 unknown');
+      html += '<div class="item" data-id="' + esc(it.id) + '">';
+      html += '<div class="item-head">' + layerTag(it.layer) + '<span class="item-name">' + esc(it.algorithm) + '</span></div>';
+      html += '<div class="item-meta"><span class="loc">' + esc(it.location) + '</span> · confidence ' + esc(it.confidence) + ' · ' + esc(statusLabel(it.classicalStatus)) + ' · ' + esc(qvTxt) + '</div>';
+      html += '<div class="item-reason">' + esc(it.reason || '') + (it.replacement ? ' <b>→ ' + esc(String(it.replacement).split(' — ')[0].slice(0, 90)) + '</b>' : '') + '</div>';
+      if (it.crossMapping) html += '<div class="item-reason">↳ ' + esc(it.crossMapping) + '</div>';
+      html += '<div class="seg" role="group" aria-label="검수 상태">';
+      REVIEW_STATES.forEach(function (st) {
+        html += '<button class="seg-btn" type="button" data-act="review" data-id="' + esc(it.id) + '" data-val="' + esc(st) + '" aria-pressed="' + (rv === st ? 'true' : 'false') + '">' + esc(st) + '</button>';
+      });
+      html += '</div></div>';
+    });
+    host.innerHTML = html;
+  }
+
+  function renderCounts() {
+    var total = items.length, c = 0, f = 0, x = 0;
+    items.forEach(function (it) {
+      var rv = reviews[it.id];
+      if (rv === '확정') c++; else if (rv === '수정 필요') f++; else if (rv === '제외') x++;
+    });
+    $('reviewCounts').innerHTML = '<span>전체<b>' + total + '</b></span><span>확정<b style="color:var(--ok)">' + c + '</b></span><span>수정 필요<b style="color:var(--warn)">' + f + '</b></span><span>제외<b style="color:var(--bad)">' + x + '</b></span><span>미검토<b>' + (total - c - f - x) + '</b></span>';
+  }
+
+  function renderCbom() {
+    var doc = buildCbom();
+    $('cbomPre').textContent = JSON.stringify(doc, null, 2);
+  }
+
+  function renderTabCount() {
+    $('tabCount').textContent = '(' + items.length + ')';
+  }
+
+  function onReviewClick(e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act="review"]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var val = btn.getAttribute('data-val');
+    if (!id || !val) return;
+    var cur = reviews[id] || '';
+    if (cur === val) { delete reviews[id]; storeDel('review:' + id); }
+    else { reviews[id] = val; storeSet('review:' + id, val); }
+    renderItems();
+    renderCounts();
+    renderCbom();
+  }
+
+  // -------------------------------------------------------------------------
+  // 탭 3: 체크리스트·명령어·스니펫
+  // -------------------------------------------------------------------------
+  var CHECKLIST = [
+    { id: 'c1', text: '읽기 전용', sub: '대상 파일을 수정하지 않고, DB는 SELECT + READ ONLY 세션으로만 조회한다.' },
+    { id: 'c2', text: '외부 전송 0', sub: 'Python 표준 라이브러리만(pip 0, 네트워크 모듈 없음). S4는 승인 호스트와의 협상 연결 외 아무것도 보내지 않는다.' },
+    { id: 'c3', text: '실운영 값·개인정보 금지', sub: '값은 --value-prompt로 가려 입력. 샘플이 필요하면 마스킹. 주민번호·카드번호는 기록 즉시 폐기.' },
+    { id: 'c4', text: '승인 범위 안에서만', sub: '승인받은 호스트·폴더·스키마에만 실행하고, 결과 파일 반출은 고객 승인 후.' },
+    { id: 'c5', text: '사람 검수 완료', sub: '모든 CBOM 항목을 확정/수정 필요/제외로 검수하고, 미검수는 unreviewed로 남긴다.' }
+  ];
+
+  var COMMANDS = [
+    { title: '1. 자체 점검 (합성 샘플)', note: '합성 값 17종 판정 + 합성 폴더 스캔 + CBOM 구조·비밀값 마스킹 확인. 모두 PASS면 정상.',
+      code: 'python3 scan_crypto_cli.py --self-test' },
+    { title: '2. S1·S2 정적 스캔', note: '읽기 전용. --path는 반복 가능. --out에 CycloneDX 1.6 CBOM 초안 JSON 저장.',
+      code: 'python3 scan_crypto_cli.py --path ./src --path ./config --out cbom_draft.json\n\n# 예제로 연습\npython3 scan_crypto_cli.py --path examples/sample_target --out cbom_demo.json' },
+    { title: '3. 값 판정 (가려서 입력)', note: '셸 히스토리·프로세스 목록에 값이 남지 않게 프롬프트로 받는다. 한 줄 판정은 --value(작은따옴표).',
+      code: 'python3 scan_crypto_cli.py --value-prompt --out value_check.json\n\n# 한 줄 판정(합성 예시)\npython3 scan_crypto_cli.py --value \'da39a3ee5e6b4b0d3255bfef95601890afd80709\'\n\n# 경로와 함께\npython3 scan_crypto_cli.py --path ./src --value-prompt --out cbom_draft.json' },
+    { title: '4. S3 PostgreSQL', note: '읽기 전용 계정으로 접속. 엔진별 섹션만 awk로 추출.',
+      code: 'awk \'/^-- @engine:postgresql/{f=1;next} /^-- @engine:/{f=0} f\' s3_db_meta_scan.sql \\\n  | psql "postgresql://ro_user@db-host:5432/dbname?sslmode=require" -v ON_ERROR_STOP=1 -o s3_pg.txt' },
+    { title: '5. S3 MySQL 8', note: 'block_encryption_mode(기본 aes-128-ecb)·루틴·트리거·TDE 확인.',
+      code: 'awk \'/^-- @engine:mysql/{f=1;next} /^-- @engine:/{f=0} f\' s3_db_meta_scan.sql \\\n  | mysql -h db-host -u ro_user -p --database dbname --table > s3_mysql.txt' },
+    { title: '6. S3 Oracle', note: 'ALL_DEPENDENCIES(DBMS_CRYPTO)·ALL_SOURCE·TDE 지갑 확인.',
+      code: 'awk \'/^-- @engine:oracle/{f=1;next} /^-- @engine:/{f=0} f\' s3_db_meta_scan.sql \\\n  | sqlplus -S ro_user@//db-host:1521/SERVICE_NAME > s3_oracle.txt' },
+    { title: '7. S4 런타임 협상 (TLS·SSH)', note: '인증·공격 없음. 더미 SSH 사용자(qmigrate-probe). 하이브리드 협상 확인은 openssl 3.5+ / OpenSSH 9.9+.',
+      code: 'chmod +x s4_runtime_probe.sh\n./s4_runtime_probe.sh -o ./probe_out <host> 443 22\n\n# 키트 무결성\nsha256sum -c SHA256SUMS' }
+  ];
+
+  var SNIPPETS = [
+    { title: 'S3 · PostgreSQL 컬럼 후보', note: '컬럼명·주석 패턴(enc/cipher/hash/jumin/card/pw …)으로 후보 추출. 원문 값은 조회하지 않는다.',
+      code: "SELECT n.nspname AS schema_name, c.relname AS table_name, a.attname AS column_name,\n       format_type(a.atttypid, a.atttypmod) AS data_type\nFROM pg_attribute a\nJOIN pg_class c ON c.oid = a.attrelid\nJOIN pg_namespace n ON n.oid = c.relnamespace\nWHERE a.attnum > 0 AND NOT a.attisdropped\n  AND c.relkind IN ('r','p','v','m')\n  AND n.nspname NOT IN ('pg_catalog','information_schema')\n  AND a.attname ~* '(enc$|_enc|cipher|crypt|hash|digest|salt|secret|token|jumin|rrn|ssn|card|acct|account|pw|passwd|pwd)'\nORDER BY 1,2,3;" },
+    { title: 'S3 · Oracle DBMS_CRYPTO 의존 객체', note: 'DBMS_CRYPTO / DBMS_OBFUSCATION_TOOLKIT을 쓰는 프로시저·패키지·뷰.',
+      code: "SELECT OWNER, NAME, TYPE, REFERENCED_OWNER, REFERENCED_NAME\nFROM ALL_DEPENDENCIES\nWHERE REFERENCED_NAME IN ('DBMS_CRYPTO', 'DBMS_OBFUSCATION_TOOLKIT')\nORDER BY OWNER, NAME, REFERENCED_NAME;" },
+    { title: 'S4 · TLS 1.3 하이브리드 PQC 그룹 시험', note: 'openssl 3.5+에서 X25519MLKEM768 협상 확인(-brief). 서버가 거부하면 다른 클래식 그룹으로 폴백된다.',
+      code: 'openssl s_client -connect <host>:443 -servername <host> -tls1_3 \\\n  -groups X25519MLKEM768 -brief </dev/null' },
+    { title: 'S4 · SSH 협상 결과 읽기 (인증 없음)', note: 'PreferredAuthentications=none + 더미 사용자 + known_hosts 미기록. kex·호스트키·암호·MAC 줄만 추출.',
+      code: "ssh -vvv -n -T -o BatchMode=yes -o PreferredAuthentications=none -o PubkeyAuthentication=no \\\n  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22 qmigrate-probe@<host> true 2>&1 \\\n  | grep -E 'remote software version|kex: algorithm|kex: host key algorithm|kex: server->client cipher|kex: server->client MAC'" }
+  ];
+
+  function renderChecklist() {
+    var host = $('checklist');
+    host.innerHTML = CHECKLIST.map(function (c) {
+      return '<label class="check-row"><input type="checkbox" id="chk-' + esc(c.id) + '" data-chk="' + esc(c.id) + '">' +
+        '<span class="check-text"><b>' + esc(c.text) + '</b><small>' + esc(c.sub) + '</small></span></label>';
+    }).join('');
+    CHECKLIST.forEach(function (c) {
+      var input = $('chk-' + c.id);
+      if (!input) return;
+      input.checked = storeGet('chk:' + c.id) === '1';
+      input.addEventListener('change', function () {
+        if (input.checked) storeSet('chk:' + c.id, '1'); else storeDel('chk:' + c.id);
+      });
+    });
+  }
+
+  function cmdCard(block) {
+    return '<div class="card cmd"><div class="cmd-head"><h3>' + esc(block.title) + '</h3>' +
+      '<button class="btn small" type="button" data-act="copy">복사</button></div>' +
+      '<pre class="code">' + esc(block.code) + '</pre>' +
+      (block.note ? '<p class="cmd-note">' + esc(block.note) + '</p>' : '') + '</div>';
+  }
+
+  function renderCommands() {
+    $('cmdGrid').innerHTML = COMMANDS.map(cmdCard).join('');
+    $('snippetGrid').innerHTML = SNIPPETS.map(cmdCard).join('');
+  }
+
+  function onCopyClick(e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act="copy"]') : null;
+    if (!btn) return;
+    var card = btn.closest ? btn.closest('.cmd') : null;
+    var pre = card ? card.querySelector('pre') : null;
+    if (!pre) return;
+    var original = btn.textContent;
+    copyFromElement(pre, pre.textContent, function (ok) {
+      btn.textContent = ok ? '복사됨 ✓' : '선택됨 — 길게 눌러 복사';
+      setTimeout(function () { btn.textContent = original; }, ok ? 1500 : 2600);
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 탭 전환·이벤트 배선
+  // -------------------------------------------------------------------------
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function switchTab(n) {
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === String(n);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    [1, 2, 3].forEach(function (i) {
+      var p = $('panel-' + i);
+      if (p) p.classList.toggle('active', i === n);
+    });
+    try { sessionStorage.setItem('qmig_tab', String(n)); } catch (e) {}
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+
+  $('runBtn').addEventListener('click', function () {
+    var v = $('valInput').value;
+    lastValue = v;
+    if (!v.trim()) {
+      $('result').innerHTML = '<div class="empty">판정할 값을 먼저 입력하거나 위의 예시 버튼을 눌러 주세요.</div>';
+      return;
+    }
+    renderResult(classifyValue(v), v);
+  });
+  $('clearBtn').addEventListener('click', function () {
+    $('valInput').value = '';
+    $('result').innerHTML = '<div class="empty">값을 붙여넣고 <b>판정하기</b>를 누르거나, 위의 예시 버튼을 눌러 보세요. 판정 결과가 여기에 나타납니다.</div>';
+    lastResult = null;
+  });
+  $('examples').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('button[data-ex]') : null;
+    if (!chip) return;
+    var key = chip.getAttribute('data-ex');
+    var val = EXAMPLES[key];
+    if (!val) return;
+    $('valInput').value = val;
+    lastValue = val;
+    renderResult(classifyValue(val), val);
+  });
+
+  $('itemList').addEventListener('click', onReviewClick);
+  $('cmdGrid').addEventListener('click', onCopyClick);
+  $('snippetGrid').addEventListener('click', onCopyClick);
+  $('copyCbom').addEventListener('click', function () {
+    var btn = $('copyCbom');
+    var pre = $('cbomPre');
+    copyFromElement(pre, pre.textContent, function (ok) {
+      btn.textContent = ok ? '복사됨 ✓' : '선택됨 — 길게 눌러 복사';
+      setTimeout(function () { btn.textContent = '복사'; }, ok ? 1500 : 2600);
+    });
+  });
+
+  // 초기 렌더
+  renderChecklist();
+  renderCommands();
+  renderItems();
+  renderCounts();
+  renderCbom();
+  renderTabCount();
+  try {
+    var savedTab = sessionStorage.getItem('qmig_tab');
+    if (savedTab === '2' || savedTab === '3') switchTab(savedTab);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
