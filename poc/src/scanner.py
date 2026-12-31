@@ -1031,6 +1031,8 @@ def _line_scan(
     matcher: str,
     *,
     mask_comments: bool = False,
+    p1e_guards: bool = False,
+    suppressed_out: list[dict[str, Any]] | None = None,
 ) -> list[tuple[Rule, Occurrence]]:
     out: list[tuple[Rule, Occurrence]] = []
     orig_lines = text.splitlines()
@@ -1047,19 +1049,35 @@ def _line_scan(
             keep_lines, nostr_lines = keep_split, nostr_split
             literals_by_line = literal_map
             extra_hits, import_lines = _code_context_hits(rel, text, keep_lines, nostr_lines, rules)
+    guard_active = p1e_guards and mask_comments and source_type == "code"
     for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
         stripped = orig_line.strip()
         line_literals = literals_by_line.get(idx, ())
+        guard_changed = False
+        g_keep, g_nostr, g_lits = keep_line, nostr_line, line_literals
+        fired: set[str] = set()
+        if guard_active:
+            g_keep, g_nostr, g_lits, fired = _apply_p1e_line_guards(rel, keep_line, nostr_line, list(line_literals))
+            guard_changed = bool(fired)
         for rule in rules:
             if matcher == "code":
                 if import_lines and idx in import_lines:
                     ok = False
+                elif mask_comments:
+                    extra = rule.rule_id in extra_hits.get(idx, ())
+                    if guard_changed and not extra:
+                        # P1e: match the guarded (masked) line only; a hit that disappears was suppressed
+                        ok = rule.matches_code_extended(g_keep, g_nostr, g_lits)
+                        if not ok and rule.matches_code_extended(keep_line, nostr_line, line_literals):
+                            if suppressed_out is not None:
+                                suppressed_out.append({
+                                    "file": rel, "line": idx, "rule_id": rule.rule_id,
+                                    "guards": sorted(fired),
+                                })
+                    else:
+                        ok = rule.matches_code_extended(keep_line, nostr_line, line_literals) or extra
                 else:
-                    ok = (
-                        rule.matches_code_extended(keep_line, nostr_line, line_literals)
-                        if mask_comments
-                        else rule.matches_code(orig_line)
-                    ) or rule.rule_id in extra_hits.get(idx, ())
+                    ok = rule.matches_code(orig_line)
             else:
                 ok = rule.matches_token(orig_line)
             if ok:
@@ -1220,12 +1238,386 @@ def _is_test_path(rel_path: Path) -> bool:
     return False
 
 
+# ---------------------------------------------------------------------------
+# E4-P1e — opt-in generic false-positive guards (include_p1e_guards=True)
+# ---------------------------------------------------------------------------
+# Grounded in the E4-P1d held-out error analysis (precision 81.0%; 19 FP of 100 in three
+# families).  Every guard is a generic pattern; no repository, package or class name is
+# hard-coded.  Guards only REMOVE matches: a line is re-matched after the non-semantic span
+# is blanked, so a real operation on the same line (e.g. Cipher.getInstance(...) beside a
+# declaration, hashes.SHA1() beside a type hint) is still reported.
+#
+#   G1  development-support paths (file-level exclusion, recorded in the CBOM summary)
+#         devscripts/ trees, fixture directories, fixture / test-data generator scripts,
+#         bundled test vectors (Wycheproof ...), scripts/.../evaluation/ trees and
+#         test trees inside a vendored third-party directory.
+#   G2  declaration / type context (line-level, masked then re-matched)
+#         Java/C# constructor declarations whose class name carries the algorithm token,
+#         Python typing.Literal[...] annotations, isinstance()/issubclass() type checks,
+#         and string literals shaped like a class name (PascalCase + class suffix).
+#   G3  non-crypto string identifiers / metadata (line-level)
+#         serialization annotations (@SerializedName("md5"), @JsonProperty("md5") ...),
+#         HTTP header names (Wechatpay-Statement-Sha1), kebab-case CLI option names
+#         (allow-sha1-signature-for-...) and metadata field getters (getImageMd5()).
+
+P1E_GUARDS_VERSION = "e4-p1e-v1"
+
+_G1_DEVSCRIPTS = "G1_devscripts_dir"
+_G1_FIXTURE_DIR = "G1_fixture_dir"
+_G1_FIXTURE_GEN = "G1_fixture_testdata_generator"
+_G1_TEST_VECTOR = "G1_test_vector_wycheproof"
+_G1_SCRIPTS_EVAL = "G1_scripts_evaluation"
+_G1_THIRDPARTY_TEST = "G1_thirdparty_test"
+_G2_PY_LITERAL = "G2_python_typing_literal"
+_G2_PY_ISINSTANCE = "G2_python_isinstance_typecheck"
+_G2_CLIKE_CTOR = "G2_clike_constructor_declaration"
+_G2_CLASS_LITERAL = "G2_class_name_literal"
+_G3_SER_ANNOT = "G3_serialization_annotation"
+_G3_HEADER_LITERAL = "G3_http_header_name_literal"
+_G3_KEBAB_FLAG = "G3_kebab_cli_option_literal"
+_G3_META_GETTER = "G3_metadata_field_getter"
+
+P1E_GUARD_IDS: tuple[str, ...] = (
+    _G1_DEVSCRIPTS, _G1_FIXTURE_DIR, _G1_FIXTURE_GEN, _G1_TEST_VECTOR, _G1_SCRIPTS_EVAL,
+    _G1_THIRDPARTY_TEST, _G2_PY_LITERAL, _G2_PY_ISINSTANCE, _G2_CLIKE_CTOR, _G2_CLASS_LITERAL,
+    _G3_SER_ANNOT, _G3_HEADER_LITERAL, _G3_KEBAB_FLAG, _G3_META_GETTER,
+)
+
+_P1E_ALG_TOKEN_RX = re.compile(r"(?:md5|sha-?1|sha_1|rsa|dsa|ecdsa|aes|cbc|hmac)", re.I)
+
+
+def _p1e_has_alg_token(text: str) -> bool:
+    return _P1E_ALG_TOKEN_RX.search(text) is not None
+
+
+# --- G1: development-support path guard ------------------------------------
+
+_P1E_DEVSCRIPT_DIRS = frozenset({"devscripts", "dev_scripts", "dev-scripts"})
+_P1E_FIXTURE_DIRS = frozenset({"fixtures", "fixture"})
+_P1E_TEST_VECTOR_DIRS = frozenset(
+    {"wycheproof", "testvectors", "test_vectors", "test-vectors", "testvector", "test_vector"}
+)
+_P1E_EVAL_DIRS = frozenset({"evaluation", "evaluations", "eval", "evals"})
+_P1E_THIRDPARTY_DIRS = frozenset(
+    {"3rd", "3rdparty", "3rd-party", "3rd_party", "thirdparty", "third-party", "third_party",
+     "vendor", "vendored", "extern", "external", "deps", "submodules"}
+)
+_P1E_FIXTURE_GEN_RX = re.compile(
+    r"^(?:(?:re-?)?creat(?:e|ing)|mak(?:e|ing)|generat(?:e|ing)|gen|build(?:ing)?|updat(?:e|ing)|refresh(?:ing)?)"
+    r"[-_]?(?:test[-_]?data|fixtures?)(?:[-_].*)?$"
+)
+_P1E_FIXTURE_SUFFIX_RX = re.compile(
+    r"^(?:.*[-_])?(?:test[-_]?data|fixtures?)[-_]?(?:factory|generator|builder|helper|helpers|creator|maker)$"
+)
+
+
+def _p1e_repo_relative_parts(rel_path: Path) -> tuple[list[str], str]:
+    """Split a fixture-relative path into (repo-relative directory components, file name).
+
+    Fixture layout is ``legacy_code/<owner__name>/<repo-relative path>``; a single
+    application slug (component containing ``__``) directly below ``legacy_code`` is skipped.
+    """
+    parts = list(rel_path.parts)
+    if "legacy_code" in parts:
+        parts = parts[parts.index("legacy_code") + 1:]
+        if parts and "__" in parts[0]:
+            parts = parts[1:]
+    if not parts:
+        return [], ""
+    return parts[:-1], parts[-1]
+
+
+def _p1e_path_guard_reason(rel_path: Path) -> str | None:
+    """G1: reason id when a fixture-relative path is development-support / fixture code."""
+    dirs, name = _p1e_repo_relative_parts(rel_path)
+    if not name:
+        return None
+    low_dirs = [d.lower() for d in dirs]
+    low_name = name.lower()
+    stem = low_name.rsplit(".", 1)[0] if "." in low_name else low_name
+    if any(d in _P1E_DEVSCRIPT_DIRS for d in low_dirs):
+        return _G1_DEVSCRIPTS
+    if any(d in _P1E_FIXTURE_DIRS for d in low_dirs):
+        return _G1_FIXTURE_DIR
+    if any(d in _P1E_TEST_VECTOR_DIRS for d in low_dirs) or "wycheproof" in low_name:
+        return _G1_TEST_VECTOR
+    if "scripts" in low_dirs:
+        k = low_dirs.index("scripts")
+        if any(d in _P1E_EVAL_DIRS for d in low_dirs[k + 1:]):
+            return _G1_SCRIPTS_EVAL
+    for k, d in enumerate(low_dirs):
+        if d in _P1E_THIRDPARTY_DIRS:
+            tail = low_dirs[k + 1:]
+            if any(t in _P1E_TEST_VECTOR_DIRS or _is_test_component(t) for t in tail):
+                return _G1_THIRDPARTY_TEST
+            break
+    if _P1E_FIXTURE_GEN_RX.match(stem) or _P1E_FIXTURE_SUFFIX_RX.match(stem):
+        return _G1_FIXTURE_GEN
+    return None
+
+
+# --- G2/G3: line-level guards ----------------------------------------------
+
+_LITERAL_IN_SPAN_RX = re.compile(r'"((?:\\.|[^"\\])*)"|\'((?:\\.|[^\'\\])*)\'')
+
+
+def _p1e_find_close(text: str, i: int, open_ch: str, close_ch: str) -> int:
+    """Index of the bracket matching ``text[i]`` (quoting-aware); -1 when unbalanced."""
+    depth = 0
+    quote = ""
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if quote:
+            if c == "\\":
+                i += 2
+                continue
+            if c == quote:
+                quote = ""
+            i += 1
+            continue
+        if c in ('"', "'"):
+            quote = c
+            i += 1
+            continue
+        if c == open_ch:
+            depth += 1
+        elif c == close_ch:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def _p1e_blank(chars_keep: list[str], chars_nostr: list[str], start: int, end: int) -> None:
+    for chars in (chars_keep, chars_nostr):
+        for i in range(max(0, start), min(end, len(chars))):
+            if chars[i] not in ("\n", "\r"):
+                chars[i] = " "
+
+
+def _p1e_remove_literals_in_spans(literals: list[str], keep_line: str, spans: list[tuple[int, int]]) -> list[str]:
+    """Drop literal candidates whose text lies inside a blanked span."""
+    drop: list[str] = []
+    for s, e in spans:
+        for m in _LITERAL_IN_SPAN_RX.finditer(keep_line[s:e]):
+            content = m.group(1) if m.group(1) is not None else m.group(2)
+            drop.append('"' + content.replace('"', "") + '"')
+    if not drop:
+        return literals
+    out = list(literals)
+    for d in drop:
+        try:
+            out.remove(d)
+        except ValueError:
+            pass
+    return out
+
+
+_P1E_PY_LITERAL_RX = re.compile(r"\bLiteral\s*\[")
+_P1E_PY_ISINSTANCE_RX = re.compile(r"\b(?:isinstance|issubclass)\s*\(")
+
+
+def _p1e_guard_python_typing(keep: str, nostr: str, lits: list[str]) -> tuple[str, str, list[str], set[str]]:
+    """G2: mask Python typing.Literal[...] annotations and isinstance()/issubclass() type args."""
+    fired: set[str] = set()
+    spans: list[tuple[int, int]] = []
+    kchars, nchars = list(keep), list(nostr)
+    for m in _P1E_PY_LITERAL_RX.finditer(nostr):
+        open_idx = m.end() - 1
+        close = _p1e_find_close(nostr, open_idx, "[", "]")
+        if close < 0:
+            continue
+        spans.append((m.start(), close + 1))
+        _p1e_blank(kchars, nchars, m.start(), close + 1)
+        fired.add(_G2_PY_LITERAL)
+    for m in _P1E_PY_ISINSTANCE_RX.finditer(nostr):
+        open_idx = m.end() - 1
+        close = _p1e_find_close(nostr, open_idx, "(", ")")
+        if close < 0:
+            continue
+        depth = 0
+        comma = -1
+        for i in range(open_idx + 1, close):
+            c = nostr[i]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            elif c == "," and depth == 0:
+                comma = i
+                break
+        if comma < 0:
+            continue
+        spans.append((comma + 1, close))
+        _p1e_blank(kchars, nchars, comma + 1, close)
+        fired.add(_G2_PY_ISINSTANCE)
+    if spans:
+        lits = _p1e_remove_literals_in_spans(lits, keep, spans)
+    return "".join(kchars), "".join(nchars), lits, fired
+
+
+# Java/C# constructor declaration: modifiers directly followed by the class identifier and '('.
+# A method declaration has a return type before the name, so it is NOT matched (e.g.
+# "private static String md5Hex(...)" stays reported: helper methods are real usages).
+_P1E_CLIKE_CTOR_RX = re.compile(
+    r"^\s*(?:@[A-Za-z_]\w*(?:\s*\([^)]*\))?\s+)*"
+    r"(?:(?:public|protected|private)\s+)+"
+    r"([A-Z][A-Za-z0-9_]*)\s*\("
+)
+
+_P1E_SER_ANNOT_RX = re.compile(
+    r"@(?:SerializedName|JsonProperty|JsonAlias|JsonField|JSONField|JsonName|JsonGetter|JsonSetter|"
+    r"XmlElement|XmlAttribute|XmlElementRef|XmlValue|XmlAccessorType|Column)\b"
+)
+
+
+def _p1e_guard_clike_constructor(keep: str, nostr: str, lits: list[str]) -> tuple[str, str, list[str], set[str]]:
+    """G2: mask the class identifier of a Java/C# constructor declaration line."""
+    fired: set[str] = set()
+    m = _P1E_CLIKE_CTOR_RX.match(nostr)
+    if not m or not _p1e_has_alg_token(m.group(1)):
+        return keep, nostr, lits, fired
+    kchars, nchars = list(keep), list(nostr)
+    _p1e_blank(kchars, nchars, m.start(1), m.end(1))
+    fired.add(_G2_CLIKE_CTOR)
+    return "".join(kchars), "".join(nchars), lits, fired
+
+
+def _p1e_guard_serialization_annotations(keep: str, nostr: str, lits: list[str]) -> tuple[str, str, list[str], set[str]]:
+    """G3: mask serialization/binding annotation arguments (@SerializedName("md5") ...)."""
+    fired: set[str] = set()
+    spans: list[tuple[int, int]] = []
+    kchars, nchars = list(keep), list(nostr)
+    for m in _P1E_SER_ANNOT_RX.finditer(nostr):
+        j = m.end()
+        while j < len(nostr) and nostr[j] in " \t":
+            j += 1
+        if j >= len(nostr) or nostr[j] != "(":
+            continue
+        close = _p1e_find_close(nostr, j, "(", ")")
+        if close < 0:
+            continue
+        spans.append((m.start(), close + 1))
+        _p1e_blank(kchars, nchars, m.start(), close + 1)
+        fired.add(_G3_SER_ANNOT)
+    if spans:
+        lits = _p1e_remove_literals_in_spans(lits, keep, spans)
+    return "".join(kchars), "".join(nchars), lits, fired
+
+
+# String-literal guards ------------------------------------------------------
+
+_P1E_CLASS_LITERAL_RX = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+_P1E_CLASS_SUFFIXES = (
+    "Request", "RequestProperties", "Properties", "Exception", "Error", "Handler", "Factory",
+    "Builder", "Helper", "Helpers", "Util", "Utils", "Client", "Service", "ServiceImpl", "Config",
+    "Configuration", "Context", "Provider", "Manager", "Codec", "Token", "Payload", "Header",
+    "Entry", "Item", "Info", "Result", "Response", "Event", "Listener", "Filter", "Validator",
+    "Verifier", "Signer", "Generator", "Processor", "Converter", "Translator", "Mapper",
+    "Source", "Sink", "Tester", "Fixture",
+)
+# HTTP header name: >=3 hyphen-separated tokens, starts upper-case, ends with -Sha1/-Md5.
+_P1E_HEADER_LITERAL_RX = re.compile(
+    r"^[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+-(?:Sha-?1|SHA-?1|Md5|MD5)$"
+)
+# kebab-case CLI option: lower-case tokens, >=3 of them, begins with a flag verb/word.
+_P1E_KEBAB_RX = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+){2,}$")
+_P1E_FLAG_WORDS = frozenset(
+    "allow disallow enable disable enabled disabled forbid force permit deny require prefer skip ignore "
+    "insecure legacy strict verbose use no non min max".split()
+)
+
+
+def _p1e_literal_guard_reason(cand: str) -> str | None:
+    """G2/G3 guards on a whole string literal candidate (quotes included)."""
+    if len(cand) < 2 or cand[0] not in "\"'" or cand[-1] != cand[0]:
+        return None
+    inner = cand[1:-1]
+    if not inner:
+        return None
+    # G2 class-name-shaped literal: PascalCase identifier ending in a class-like suffix
+    # (e.g. "SCRAMSHA1BindRequest", "CRAMMD5BindRequest").  Algorithm names such as
+    # "SHA256withECDSA" / "MD5withRSA" / "HmacSHA1" do not end in one of these suffixes.
+    if _P1E_CLASS_LITERAL_RX.match(inner) and any(c.islower() for c in inner) and any(c.isupper() for c in inner):
+        if inner.endswith(_P1E_CLASS_SUFFIXES) and _p1e_has_alg_token(inner):
+            return _G2_CLASS_LITERAL
+    # G3 HTTP header name (mixed case, >=3 hyphenated tokens, -Sha1/-Md5 suffix)
+    if inner != inner.upper() and _P1E_HEADER_LITERAL_RX.match(inner) and _p1e_has_alg_token(inner):
+        return _G3_HEADER_LITERAL
+    # G3 kebab-case CLI option name (lower-case, >=3 tokens, starts with a flag word)
+    if _P1E_KEBAB_RX.match(inner) and inner.split("-", 1)[0] in _P1E_FLAG_WORDS and _p1e_has_alg_token(inner):
+        return _G3_KEBAB_FLAG
+    return None
+
+
+def _p1e_guard_literal_candidates(lits: list[str]) -> tuple[list[str], set[str]]:
+    fired: set[str] = set()
+    if not lits:
+        return lits, fired
+    out: list[str] = []
+    for cand in lits:
+        reason = _p1e_literal_guard_reason(cand)
+        if reason is None:
+            out.append(cand)
+        else:
+            fired.add(reason)
+    return out, fired
+
+
+# Metadata field getter: JavaBean getter / Python snake getter whose name ends in the
+# algorithm token after another word (getImageMd5(), getContentMD5() ...).  A helper whose
+# whole name after the prefix is the algorithm token (getMD5(), getMD5(x)) is NOT matched.
+_P1E_META_GETTER_JAVA_RX = re.compile(r"\b((?:get|is|has|set)[A-Z][A-Za-z0-9_]*?(?:Md5|MD5))\s*\(")
+_P1E_META_GETTER_PY_RX = re.compile(r"\b((?:get|is|has|set)_[a-z0-9_]+_md5)\s*\(")
+
+
+def _p1e_guard_metadata_getters(keep: str, nostr: str) -> tuple[str, str, set[str]]:
+    """G3: mask metadata field getter identifiers (imageMd5, contentMD5 ...)."""
+    fired: set[str] = set()
+    spans: list[tuple[int, int]] = []
+    for rx in (_P1E_META_GETTER_JAVA_RX, _P1E_META_GETTER_PY_RX):
+        for m in rx.finditer(nostr):
+            spans.append((m.start(1), m.end(1)))
+            fired.add(_G3_META_GETTER)
+    if not spans:
+        return keep, nostr, fired
+    kchars, nchars = list(keep), list(nostr)
+    for s, e in spans:
+        _p1e_blank(kchars, nchars, s, e)
+    return "".join(kchars), "".join(nchars), fired
+
+
+def _apply_p1e_line_guards(
+    rel: str, keep_line: str, nostr_line: str, literals: list[str]
+) -> tuple[str, str, list[str], set[str]]:
+    """Return (guarded keep line, guarded nostr line, remaining literals, fired guard ids)."""
+    fired: set[str] = set()
+    keep, nostr, lits = keep_line, nostr_line, list(literals)
+    lower = rel.lower()
+    if lower.endswith(".py"):
+        keep, nostr, lits, f = _p1e_guard_python_typing(keep, nostr, lits)
+        fired |= f
+    elif lower.endswith((".java", ".cs")):
+        keep, nostr, lits, f = _p1e_guard_clike_constructor(keep, nostr, lits)
+        fired |= f
+        keep, nostr, lits, f = _p1e_guard_serialization_annotations(keep, nostr, lits)
+        fired |= f
+    lits, f = _p1e_guard_literal_candidates(lits)
+    fired |= f
+    keep, nostr, f = _p1e_guard_metadata_getters(keep, nostr)
+    fired |= f
+    return keep, nostr, lits, fired
+
+
 def scan_fixtures(
     fixtures_dir: str | Path,
     application_name: str = "legacy-insurance-core-fixtures",
     *,
     include_extended_languages: bool = False,
     include_extended_rules: bool = False,
+    include_p1e_guards: bool = False,
 ) -> dict[str, Any]:
     """Scan fixtures and return a deterministic CBOM document.
 
@@ -1238,7 +1630,14 @@ def scan_fixtures(
     (broadened algorithm-name/OID/transformation matching plus comment and
     docstring masking).  It is also opt-in so the default fixture CBOM stays
     byte-for-byte reproducible.
+
+    ``include_p1e_guards`` (requires ``include_extended_rules=True``) adds the
+    E4-P1e generic false-positive guards (development-support path exclusion,
+    declaration/type-context masking and non-crypto string-identifier filtering).
+    With the flag off, scanning behaviour is identical to E4-P1d.
     """
+    if include_p1e_guards and not include_extended_rules:
+        raise ValueError("include_p1e_guards=True requires include_extended_rules=True")
     rules = list(EXTENDED_RULES) if include_extended_rules else list(RULES)
     rules_by_id = EXTENDED_RULES_BY_ID if include_extended_rules else RULES_BY_ID
     root = Path(fixtures_dir)
@@ -1247,6 +1646,8 @@ def scan_fixtures(
 
     findings: dict[tuple[str, str], list[Occurrence]] = {}
     files_scanned: list[str] = []
+    p1e_path_excluded: list[dict[str, str]] = []
+    p1e_suppressed: list[dict[str, Any]] = []
 
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -1261,6 +1662,11 @@ def scan_fixtures(
         source_type = _source_type_for(rel_path, include_extended_languages)
         if source_type is None:
             continue
+        if include_p1e_guards:
+            guard_reason = _p1e_path_guard_reason(rel_path)
+            if guard_reason is not None:
+                p1e_path_excluded.append({"file": rel_path.as_posix(), "guard": guard_reason})
+                continue
         rel = rel_path.as_posix()
         files_scanned.append(rel)
 
@@ -1274,6 +1680,8 @@ def scan_fixtures(
                 rules,
                 "code",
                 mask_comments=include_extended_rules,
+                p1e_guards=include_p1e_guards,
+                suppressed_out=p1e_suppressed,
             )
         else:
             pairs = _line_scan(rel, path.read_text(encoding="utf-8"), source_type, rules, "token")
@@ -1399,6 +1807,19 @@ def scan_fixtures(
             "by_rule": dict(sorted(by_rule.items())),
         },
     }
+    if include_p1e_guards:
+        by_guard: dict[str, int] = {}
+        for s in p1e_suppressed:
+            for g in s["guards"]:
+                by_guard[g] = by_guard.get(g, 0) + 1
+        cbom["qmigrate_summary"]["p1e_guards"] = {
+            "version": P1E_GUARDS_VERSION,
+            "path_excluded_files": p1e_path_excluded,
+            "path_excluded_count": len(p1e_path_excluded),
+            "suppressed_occurrences": p1e_suppressed,
+            "suppressed_count": len(p1e_suppressed),
+            "suppressed_by_guard": dict(sorted(by_guard.items())),
+        }
     return cbom
 
 

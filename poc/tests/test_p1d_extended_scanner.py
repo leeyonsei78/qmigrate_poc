@@ -284,6 +284,10 @@ def test_eval_taxonomy_matches_p1c_labels():
 
 
 def test_committed_p1d_results_are_internally_consistent():
+    # E4-P1d results are the record of the frozen P1d scanner.  E4-P1e (opt-in
+    # include_p1e_guards=True, default off) changed poc/src/scanner.py afterwards, so the
+    # committed P1d scanner SHA is a fixed constant rather than the live file hash.
+    p1d_frozen_scanner_sha256 = "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da"
     full = json.loads((P1D_DIR / "results.json").read_text(encoding="utf-8"))
     smoke = json.loads((P1D_DIR / "results_smoke.json").read_text(encoding="utf-8"))
     for res in (full, smoke):
@@ -292,7 +296,7 @@ def test_committed_p1d_results_are_internally_consistent():
             json.dumps(s, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
         assert digest == res["deterministic_summary_sha256"]
-        assert s["scanner_sha256"] == hashlib.sha256((REPO_ROOT / "poc" / "src" / "scanner.py").read_bytes()).hexdigest()
+        assert s["scanner_sha256"] == p1d_frozen_scanner_sha256
         p = s["precision_same_label_sample"]
         assert p["TP_kept"] + p["FP_kept"] + p["FP_resolved"] + p["TP_lost"] == 100
         r = s["recall_same_labels"]

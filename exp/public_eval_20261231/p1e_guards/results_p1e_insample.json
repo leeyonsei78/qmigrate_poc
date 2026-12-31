@@ -1,0 +1,3192 @@
+{
+  "meta": {
+    "experiment": "E4-P1e — generic FP guards (opt-in include_p1e_guards=True), evaluated IN-SAMPLE on the P1d held-out corpus and the P1d development corpus",
+    "date": "2026-12-31",
+    "branch": "exp/e4-p1e-fp-guards",
+    "base_commit": "7b8fa43f6842eb0140110c19844be52d3e50b687",
+    "scanner_source": "poc/src/scanner.py (EXTENDED_RULES + P1e guards; include_extended_rules=True, include_p1e_guards=True)",
+    "scanner_sha256": "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f",
+    "p1e_guards_version": "e4-p1e-v1",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1e-<corpus>-<owner__name>-c<chunk>', include_extended_languages=<group=='java'>, include_extended_rules=True, include_p1e_guards=True)",
+    "in_sample_warning": "The P1d held-out labels (16 repos) were used to design the P1e guards; held-out figures here are IN-SAMPLE. Validation requires one single-shot run on a new held-out v2 corpus disjoint from the 76 repos used so far (60 + 16).",
+    "seeds": {
+      "holdout_precision": 20270101,
+      "holdout_recall": 20270102,
+      "dev": 20261231
+    },
+    "chunk_files": 1500,
+    "chunking_note": "Each repo's file list is scanned in chunks of chunk_files; the scanner has no cross-file state so the union of chunk occurrences equals a one-shot scan of the repo. Per-repo scan time is recorded; deterministic_summary excludes all timings and absolute paths."
+  },
+  "holdout_insample": {
+    "corpus": {
+      "repos": 16,
+      "commits": {
+        "dhondta/python-codext": "10bff205dc59010393e64afad922599c63f2b168",
+        "m32/endesive": "77b38207729b741c926048ea32ef836386a1c267",
+        "priyansh-anand/steganographer": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd",
+        "kpdyer/fteproxy": "eb5c80e3a49cb7757c281fc51e654d43e95b9536",
+        "mathiasertl/django-ca": "1f62ad9b144102b9bc9e3e05df7097432417e2ec",
+        "izcoser/stegpy": "b98b44b820a40e0225b4ffb3955deb358c587b0a",
+        "GianisTsol/python-p2p": "6c9d5edbd52dd718ff9176b99dbe7428eba47ffd",
+        "katvio/fractum": "b34670d2f84ab442762f60a66f34ac35dce7cf6a",
+        "binarywang/WxJava": "79373278f03694905f7723feb10686b93d814844",
+        "skydeadpeng/hongguo-android-cast": "445e14348f19f08e1aa9ce2b8e02990208f9bc1b",
+        "huahua132/skynet_fly": "616fc16cb450f8bc3cb8be68cfeab552a355e37f",
+        "scalar-labs/btm": "385b9a9af2663dc9baaa16e0d5141bbdb17d108e",
+        "pingidentity/ldapsdk": "36f7cd639a8ef3936458fa879efd7c42b6c152b9",
+        "binjr/binjr": "67d5da280c2d37b3edbdfce6e7d7e9178b3fb675",
+        "HoloInsight/holoinsight": "aac23b0c2b0994964ec07dbf8f9881619fba20a0",
+        "neo4j/neo4j-java-driver": "3b3fcfa01b35f00206a16c47161f3f00657ae1ea"
+      },
+      "files_in_scope": 11151,
+      "bytes_in_scope": 65042081,
+      "files_staged_p1e": 11151,
+      "files_scanned_p1e": 10833,
+      "p1d_files_scanned": 10994,
+      "p1e_path_excluded_files": 161,
+      "p1d_occurrences": 474,
+      "p1e_occurrences": 403,
+      "removed": 71,
+      "added": 0,
+      "by_rule_p1d": {
+        "QMIG-R01": 2,
+        "QMIG-R02": 10,
+        "QMIG-R03": 0,
+        "QMIG-R04": 62,
+        "QMIG-R05": 195,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 97,
+        "QMIG-R09": 28,
+        "QMIG-R10": 20,
+        "QMIG-R11": 0,
+        "QMIG-R12": 60
+      },
+      "by_rule_p1e": {
+        "QMIG-R01": 0,
+        "QMIG-R02": 7,
+        "QMIG-R03": 0,
+        "QMIG-R04": 47,
+        "QMIG-R05": 168,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 83,
+        "QMIG-R09": 20,
+        "QMIG-R10": 18,
+        "QMIG-R11": 0,
+        "QMIG-R12": 60
+      },
+      "removed_by_guard": {
+        "G1_devscripts_dir": 18,
+        "G1_scripts_evaluation": 6,
+        "G1_test_vector_wycheproof": 9,
+        "G2_class_name_literal": 1,
+        "G2_clike_constructor_declaration": 16,
+        "G2_python_isinstance_typecheck": 2,
+        "G2_python_typing_literal": 6,
+        "G3_http_header_name_literal": 1,
+        "G3_kebab_cli_option_literal": 3,
+        "G3_metadata_field_getter": 2,
+        "G3_serialization_annotation": 7
+      },
+      "removed_by_cause": {
+        "path": 33,
+        "line": 38
+      },
+      "occurrences_digest_p1e": "efeac727fc4fec9af4861067fafe287ffee513c879e740e6cc41d4d5f914bf46"
+    },
+    "precision_insample": {
+      "note": "P1d held-out labels were used to design the P1e guards: this is an IN-SAMPLE paired estimate, not a held-out result.",
+      "seed": 20270101,
+      "baseline_p1d": {
+        "TP": 81,
+        "FP": 19,
+        "precision": 0.81,
+        "wilson95": [
+          0.7222,
+          0.8749
+        ]
+      },
+      "after_p1e": {
+        "TP_kept": 81,
+        "FP_kept": 0,
+        "FP_resolved": 19,
+        "TP_lost": 0,
+        "n_scored": 81,
+        "precision": 1.0,
+        "wilson95": [
+          0.9547,
+          1.0
+        ]
+      },
+      "fp_resolved_ids": [
+        "S008",
+        "S017",
+        "S019",
+        "S020",
+        "S025",
+        "S029",
+        "S031",
+        "S035",
+        "S039",
+        "S045",
+        "S046",
+        "S047",
+        "S050",
+        "S052",
+        "S055",
+        "S075",
+        "S079",
+        "S090",
+        "S095"
+      ],
+      "fp_kept_ids": [],
+      "tp_lost_items": [],
+      "resolved_by_guard": {
+        "G1_devscripts_dir": 5,
+        "G1_scripts_evaluation": 1,
+        "G1_test_vector_wycheproof": 2,
+        "G2_class_name_literal": 1,
+        "G2_clike_constructor_declaration": 3,
+        "G2_python_isinstance_typecheck": 1,
+        "G2_python_typing_literal": 2,
+        "G3_http_header_name_literal": 1,
+        "G3_kebab_cli_option_literal": 1,
+        "G3_metadata_field_getter": 1,
+        "G3_serialization_annotation": 1
+      },
+      "by_rule": {
+        "QMIG-R02": {
+          "TP": 2,
+          "FP": 1,
+          "TP_kept": 2,
+          "FP_kept": 0,
+          "FP_resolved": 1,
+          "TP_lost": 0
+        },
+        "QMIG-R04": {
+          "TP": 10,
+          "FP": 5,
+          "TP_kept": 10,
+          "FP_kept": 0,
+          "FP_resolved": 5,
+          "TP_lost": 0
+        },
+        "QMIG-R05": {
+          "TP": 38,
+          "FP": 6,
+          "TP_kept": 38,
+          "FP_kept": 0,
+          "FP_resolved": 6,
+          "TP_lost": 0
+        },
+        "QMIG-R08": {
+          "TP": 13,
+          "FP": 4,
+          "TP_kept": 13,
+          "FP_kept": 0,
+          "FP_resolved": 4,
+          "TP_lost": 0
+        },
+        "QMIG-R09": {
+          "TP": 4,
+          "FP": 2,
+          "TP_kept": 4,
+          "FP_kept": 0,
+          "FP_resolved": 2,
+          "TP_lost": 0
+        },
+        "QMIG-R10": {
+          "TP": 2,
+          "FP": 1,
+          "TP_kept": 2,
+          "FP_kept": 0,
+          "FP_resolved": 1,
+          "TP_lost": 0
+        },
+        "QMIG-R12": {
+          "TP": 12,
+          "FP": 0,
+          "TP_kept": 12,
+          "FP_kept": 0,
+          "FP_resolved": 0,
+          "TP_lost": 0
+        }
+      },
+      "sample_total": {
+        "TP": 81,
+        "FP": 19
+      }
+    },
+    "recall_insample": {
+      "note": "same sealing-time usage labels; detected_after = P1e still detects a same-family finding on the site's line",
+      "seed": 20270102,
+      "usage_sites": 97,
+      "detected_before_p1d": 78,
+      "detected_after_p1e": 78,
+      "recall_before": 0.8041,
+      "recall_after": 0.8041,
+      "wilson95_after": [
+        0.7142,
+        0.8709
+      ],
+      "lost_sites": [],
+      "by_family": {
+        "AES-CBC": {
+          "usages": 19,
+          "detected_before": 19,
+          "detected_after": 19
+        },
+        "EC": {
+          "usages": 5,
+          "detected_before": 5,
+          "detected_after": 5
+        },
+        "ECDSA": {
+          "usages": 2,
+          "detected_before": 2,
+          "detected_after": 2
+        },
+        "MD5": {
+          "usages": 28,
+          "detected_before": 22,
+          "detected_after": 22
+        },
+        "RSA": {
+          "usages": 22,
+          "detected_before": 21,
+          "detected_after": 21
+        },
+        "SHA-1": {
+          "usages": 21,
+          "detected_before": 9,
+          "detected_after": 9
+        }
+      }
+    },
+    "removed_occurrences": [
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 42,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 95,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 136,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 169,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAdapter.java",
+        "line": 29,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAdapter.java",
+        "line": 35,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+        "line": 1672,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_metadata_field_getter"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+        "line": 1673,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_metadata_field_getter"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/doc/WxCpDocImageUploadResult.java",
+        "line": 32,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileInfo.java",
+        "line": 68,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileList.java",
+        "line": 110,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileMove.java",
+        "line": 101,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileRename.java",
+        "line": 71,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/tcbComponent/WxOpenTcbGetBucketResult.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/tcbComponent/WxOpenTcbStaticFileListResult.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/WxPayValidator.java",
+        "line": 85,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_http_header_name_literal"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 44,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 71,
+        "rule_id": "QMIG-R02",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 73,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 75,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 77,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 111,
+        "rule_id": "QMIG-R02",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 113,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 115,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 492,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/typehints.py",
+        "line": 18,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/pydantic/certificate.py",
+        "line": 55,
+        "rule_id": "QMIG-R10",
+        "cause": "line",
+        "guards": [
+          "G2_python_isinstance_typecheck"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/pydantic/ec.py",
+        "line": 35,
+        "rule_id": "QMIG-R10",
+        "cause": "line",
+        "guards": [
+          "G2_python_isinstance_typecheck"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 81,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 95,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 95,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 358,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 472,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/recreate_fixtures.py",
+        "line": 647,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/recreate_fixtures.py",
+        "line": 648,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/update_ca_data.py",
+        "line": 40,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 94,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 95,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 101,
+        "rule_id": "QMIG-R02",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 101,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 122,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 208,
+        "rule_id": "QMIG-R05",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 209,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 235,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 264,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 530,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 112,
+        "rule_id": "QMIG-R01",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 112,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 142,
+        "rule_id": "QMIG-R01",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 142,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 160,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 153,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 172,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 191,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 209,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 230,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 251,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 176,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 197,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 218,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 241,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 270,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 299,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 328,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 101,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 119,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 137,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/SCRAMSHA1BindRequest.java",
+        "line": 246,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_class_name_literal"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 4403,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_kebab_cli_option_literal"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 4407,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_kebab_cli_option_literal"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 10061,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_kebab_cli_option_literal"
+        ]
+      }
+    ],
+    "unsampled_removed": [
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 42,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 95,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 136,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAdapter.java",
+        "line": 29,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAdapter.java",
+        "line": 35,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_scripts_evaluation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+        "line": 1673,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_metadata_field_getter"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/doc/WxCpDocImageUploadResult.java",
+        "line": 32,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileInfo.java",
+        "line": 68,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileMove.java",
+        "line": 101,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileRename.java",
+        "line": 71,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/tcbComponent/WxOpenTcbGetBucketResult.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/tcbComponent/WxOpenTcbStaticFileListResult.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_serialization_annotation"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 71,
+        "rule_id": "QMIG-R02",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 73,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 75,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 77,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 111,
+        "rule_id": "QMIG-R02",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 113,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 115,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_test_vector_wycheproof"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/typehints.py",
+        "line": 18,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/pydantic/ec.py",
+        "line": 35,
+        "rule_id": "QMIG-R10",
+        "cause": "line",
+        "guards": [
+          "G2_python_isinstance_typecheck"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 81,
+        "rule_id": "QMIG-R08",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 95,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 95,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_python_typing_literal"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/recreate_fixtures.py",
+        "line": 647,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/recreate_fixtures.py",
+        "line": 648,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/commands/update_ca_data.py",
+        "line": 40,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 94,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 95,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 101,
+        "rule_id": "QMIG-R09",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 122,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 209,
+        "rule_id": "QMIG-R04",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 264,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 112,
+        "rule_id": "QMIG-R01",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 112,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 142,
+        "rule_id": "QMIG-R01",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 142,
+        "rule_id": "QMIG-R08",
+        "cause": "path",
+        "guards": [
+          "G1_devscripts_dir"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 153,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 191,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 209,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 251,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 176,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 197,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 218,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 241,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 270,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 299,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequest.java",
+        "line": 328,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 101,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 119,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 4403,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_kebab_cli_option_literal"
+        ]
+      },
+      {
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 10061,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G3_kebab_cli_option_literal"
+        ]
+      }
+    ],
+    "path_excluded_files": [
+      {
+        "file": "scripts/ai-docs/evaluation/AccountAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/AccountAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/AppCheckoutAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/AppCheckoutAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/BillImports.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Bindings.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/BrowserLoginChecks.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/BrowserSessions.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Cases.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CatalogItems.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CheckoutAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CheckoutAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CodeGrants.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CodeStore.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ConfigurationAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CustomerLinksAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/CustomerLinksAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DelegatedCodeAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DelegatedCodeAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DelegatedMenuAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DelegatedMenuAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Deliveries.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Departments.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DirectoryAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DirectoryAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DispatchAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/DispatchAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Drafts.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/GroupNoticeAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/GroupNoticeAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/GroupOutbox.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/IdentityAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/IdentityAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Inbox.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/LegacyNotifyAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/LoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/LoginAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MenuAccess.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MenuChanges.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MenuReleaseAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MenuReleaseAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MerchantTransferAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MerchantTransferAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MessageAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MessageAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MiniCodeAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MiniCodeAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MockMvcChecks.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ModerationAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ModerationAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpAccount.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpLoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpLoginAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpProxyAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpProxyAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpSubscribeAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpSubscribeAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpTemplateAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MpTemplateAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/MultiConfigurationAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/NativeCheckoutAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/NativeCheckoutAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/NotificationChecks.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Notifications.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/NotifyAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/NotifyAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Order.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/OrderQueryAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/OrderQueryAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PageConfig.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PageSignAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PageSignAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Parcels.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PayoutLedger.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PlatformAuthAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/PlatformAuthAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ProxySettings.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Refund.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/RefundAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/RefundAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/RefundFollowupAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/RefundFollowupAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Relations.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SaleReviewAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SaleReviewAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SecureInbox.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SecureMessageAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SecureMessageAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SessionBridge.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Sessions.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SharedTokensAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SharedTokensAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SharingQueryAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SharingQueryAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Shipments.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ShopApplication.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ShopOrderAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ShopOrderAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ShopProductAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/ShopProductAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SingleConfigurationAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/Snapshots.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SubscribeAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SubscribeAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/SubscriptionQueue.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TagJobs.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TaggingAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TaggingAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TemplateOutbox.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TenantApprovals.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TenantLoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TenantLoginAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TenantSessions.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TrackingAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TrackingAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/TradeBillAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WapCheckoutAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WapCheckoutAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WebLoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WebsiteLoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WebsiteLoginAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WorkLoginAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WorkLoginAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WorkMessageAcceptance.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WorkMessageAdapter.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "scripts/ai-docs/evaluation/WorkSessions.java",
+        "guard": "G1_scripts_evaluation",
+        "repo": "binarywang/WxJava"
+      },
+      {
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "guard": "G1_test_vector_wycheproof",
+        "repo": "huahua132/skynet_fly"
+      },
+      {
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/JsonUtil.java",
+        "guard": "G1_test_vector_wycheproof",
+        "repo": "huahua132/skynet_fly"
+      },
+      {
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/RandomUtil.java",
+        "guard": "G1_test_vector_wycheproof",
+        "repo": "huahua132/skynet_fly"
+      },
+      {
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/WycheproofRunner.java",
+        "guard": "G1_test_vector_wycheproof",
+        "repo": "huahua132/skynet_fly"
+      },
+      {
+        "file": "devscripts/__init__.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/build/__init__.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/build/docker.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/__init__.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/build.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/clean.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/code_quality.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/init_demo.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/recreate_fixtures.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/release.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/tutorial_helpers.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/update_ca_data.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/commands/validate.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/config.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/docker.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/files/django-ca-dns-auth.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/files/django-ca-dns-clean.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/out.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/standalone/check-clean-docker.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/standalone/clean.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/standalone/create-testdata.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/standalone/validate-testdata.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/utils.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/validation/__init__.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/validation/docker.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/validation/docker_compose.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/validation/license_headers.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/validation/state.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      },
+      {
+        "file": "devscripts/versions.py",
+        "guard": "G1_devscripts_dir",
+        "repo": "mathiasertl/django-ca"
+      }
+    ],
+    "added_occurrences": []
+  },
+  "dev_corpus": {
+    "corpus": {
+      "repos": 20,
+      "files_in_scope": 22348,
+      "bytes_in_scope": 207919286,
+      "files_staged_p1e": 22348,
+      "files_scanned_p1e": 21807,
+      "p1d_files_scanned": 21807,
+      "p1e_path_excluded_files": 0,
+      "p1d_occurrences": 1214,
+      "p1e_occurrences": 1199,
+      "removed": 15,
+      "added": 0,
+      "by_rule_p1d": {
+        "QMIG-R01": 1,
+        "QMIG-R02": 37,
+        "QMIG-R03": 2,
+        "QMIG-R04": 294,
+        "QMIG-R05": 125,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 283,
+        "QMIG-R09": 118,
+        "QMIG-R10": 243,
+        "QMIG-R11": 0,
+        "QMIG-R12": 111
+      },
+      "by_rule_p1e": {
+        "QMIG-R01": 1,
+        "QMIG-R02": 37,
+        "QMIG-R03": 2,
+        "QMIG-R04": 290,
+        "QMIG-R05": 114,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 283,
+        "QMIG-R09": 118,
+        "QMIG-R10": 243,
+        "QMIG-R11": 0,
+        "QMIG-R12": 111
+      },
+      "removed_by_guard": {
+        "G2_clike_constructor_declaration": 13,
+        "G3_metadata_field_getter": 2
+      },
+      "removed_by_cause": {
+        "line": 15
+      },
+      "occurrences_digest_p1e": "d5ab93298d9f6e3ea88719053a465e06d7903c3976a1b7f82ba249dec92e2caa"
+    },
+    "precision_p1c_paired": {
+      "note": "same P1c sample and P1c verdicts as E4-P1d precision_same_label_sample",
+      "baseline_p1d": {
+        "TP_called_by_p1c": 63,
+        "FP_called_by_p1c": 37,
+        "TP_kept": 62,
+        "FP_kept": 0,
+        "FP_resolved": 37,
+        "TP_lost": 1,
+        "precision_paired": 1.0
+      },
+      "p1e": {
+        "TP_kept": 62,
+        "FP_kept": 0,
+        "FP_resolved": 37,
+        "TP_lost": 1,
+        "precision_paired": 1.0
+      },
+      "changed_vs_p1d": false,
+      "fp_resolved_items": [
+        {
+          "sample_no": 3,
+          "rule_id": "QMIG-R08",
+          "repo": "wbond/asn1crypto",
+          "file": "asn1crypto/keys.py",
+          "line": 790
+        },
+        {
+          "sample_no": 7,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 309
+        },
+        {
+          "sample_no": 9,
+          "rule_id": "QMIG-R09",
+          "repo": "latchset/jwcrypto",
+          "file": "jwcrypto/tests.py",
+          "line": 278
+        },
+        {
+          "sample_no": 10,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1385
+        },
+        {
+          "sample_no": 11,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 893
+        },
+        {
+          "sample_no": 12,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 841
+        },
+        {
+          "sample_no": 20,
+          "rule_id": "QMIG-R02",
+          "repo": "latchset/jwcrypto",
+          "file": "jwcrypto/tests.py",
+          "line": 673
+        },
+        {
+          "sample_no": 22,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 797
+        },
+        {
+          "sample_no": 24,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 997
+        },
+        {
+          "sample_no": 25,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 293
+        },
+        {
+          "sample_no": 27,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 901
+        },
+        {
+          "sample_no": 28,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1065
+        },
+        {
+          "sample_no": 32,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1341
+        },
+        {
+          "sample_no": 33,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1553
+        },
+        {
+          "sample_no": 36,
+          "rule_id": "QMIG-R09",
+          "repo": "latchset/jwcrypto",
+          "file": "jwcrypto/tests.py",
+          "line": 504
+        },
+        {
+          "sample_no": 40,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1429
+        },
+        {
+          "sample_no": 41,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 229
+        },
+        {
+          "sample_no": 42,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 313
+        },
+        {
+          "sample_no": 49,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 249
+        },
+        {
+          "sample_no": 50,
+          "rule_id": "QMIG-R02",
+          "repo": "latchset/jwcrypto",
+          "file": "jwcrypto/tests.py",
+          "line": 396
+        },
+        {
+          "sample_no": 53,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 549
+        },
+        {
+          "sample_no": 54,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1345
+        },
+        {
+          "sample_no": 55,
+          "rule_id": "QMIG-R09",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSEntry.java",
+          "line": 203
+        },
+        {
+          "sample_no": 58,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 213
+        },
+        {
+          "sample_no": 59,
+          "rule_id": "QMIG-R08",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/api/src/test-support/java/org/hyperledger/besu/ethereum/api/tls/SelfSignedP12Certificate.java",
+          "line": 135
+        },
+        {
+          "sample_no": 61,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 705
+        },
+        {
+          "sample_no": 64,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1041
+        },
+        {
+          "sample_no": 67,
+          "rule_id": "QMIG-R09",
+          "repo": "besu-eth/besu",
+          "file": "app/src/main/java/org/hyperledger/besu/cli/options/NativeLibraryOptions.java",
+          "line": 24
+        },
+        {
+          "sample_no": 70,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1249
+        },
+        {
+          "sample_no": 76,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1169
+        },
+        {
+          "sample_no": 80,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 541
+        },
+        {
+          "sample_no": 83,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1329
+        },
+        {
+          "sample_no": 87,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1373
+        },
+        {
+          "sample_no": 89,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 393
+        },
+        {
+          "sample_no": 90,
+          "rule_id": "QMIG-R09",
+          "repo": "latchset/jwcrypto",
+          "file": "jwcrypto/tests.py",
+          "line": 1229
+        },
+        {
+          "sample_no": 96,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 1533
+        },
+        {
+          "sample_no": 98,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "ethereum/evmtool/src/main/java/org/hyperledger/besu/evmtool/benchmarks/P256VerifyBenchmark.java",
+          "line": 257
+        }
+      ],
+      "tp_lost_items": [
+        {
+          "sample_no": 57,
+          "rule_id": "QMIG-R02",
+          "repo": "besu-eth/besu",
+          "file": "testfuzz/src/main/java/org/hyperledger/besu/testfuzz/P256VerifyFuzzTarget.java",
+          "line": 80,
+          "reason": "SECNamedCurves.getByName(\"secp256r1\") curve parameter fetch in p256verify fuzz target"
+        }
+      ]
+    },
+    "precision_p1d_fresh_population_sample": {
+      "note": "P1d fresh sample (1,214 occurrences, seed 20261231; TP 98 / FP 2) re-scored against P1e detections",
+      "seed": 20261231,
+      "baseline_p1d": {
+        "TP": 98,
+        "FP": 2,
+        "precision": 0.98,
+        "wilson95": [
+          0.93,
+          0.9945
+        ]
+      },
+      "p1e": {
+        "TP_kept": 97,
+        "FP_kept": 1,
+        "FP_resolved": 1,
+        "TP_lost": 1,
+        "n_scored": 98,
+        "precision": 0.9898,
+        "wilson95": [
+          0.9444,
+          0.9982
+        ]
+      },
+      "fp_resolved_items": [
+        {
+          "sample_no": "S047",
+          "rule_id": "QMIG-R05",
+          "repo": "chillzhuang/blade-tool",
+          "file": "blade-starter-oss/src/main/java/org/springblade/core/oss/AliossTemplate.java",
+          "line": 103,
+          "reason": "getContentMD5() is an OSS object metadata getter (Content-MD5 of the stored object, like a header value); the line sets hash metadata and performs no MD5 operation - md5-helper-name regex false match"
+        }
+      ],
+      "tp_lost_items": [
+        {
+          "sample_no": "S032",
+          "rule_id": "QMIG-R04",
+          "repo": "mirkosertic/Bytecoder",
+          "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBKDF2Core.java",
+          "line": 168,
+          "reason": "PBKDF2Core.HmacSHA1 inner class constructor super(\"HmacSHA1\")"
+        }
+      ]
+    },
+    "recall_p1c_labels": {
+      "note": "185 usage sites (recall_verdicts_validation2) re-scored against P1e detections",
+      "usages_total": 185,
+      "detected_before_p1d": 185,
+      "detected_after_p1e": 185,
+      "recall_before": 1.0,
+      "recall_after": 1.0,
+      "lost_sites": []
+    },
+    "removed_occurrences": [
+      {
+        "repo": "chillzhuang/blade-tool",
+        "file": "blade-starter-oss/src/main/java/org/springblade/core/oss/AliossTemplate.java",
+        "line": 103,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_metadata_field_getter"
+        ]
+      },
+      {
+        "repo": "chillzhuang/blade-tool",
+        "file": "blade-starter-oss/src/main/java/org/springblade/core/oss/TencentCosTemplate.java",
+        "line": 110,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G3_metadata_field_getter"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacMD5.java",
+        "line": 44,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacMD5KeyGenerator.java",
+        "line": 52,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/HmacSHA1.java",
+        "line": 44,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+        "line": 82,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEKeyFactory.java",
+        "line": 127,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEWithMD5AndDESCipher.java",
+        "line": 57,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBEWithMD5AndTripleDESCipher.java",
+        "line": 67,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBKDF2Core.java",
+        "line": 168,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/PBMAC1Core.java",
+        "line": 196,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/com/sun/crypto/provider/SslMacCore.java",
+        "line": 201,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/provider/MD5.java",
+        "line": 68,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/RSASignature.java",
+        "line": 274,
+        "rule_id": "QMIG-R05",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      },
+      {
+        "repo": "mirkosertic/Bytecoder",
+        "file": "classlib/java.base/src/main/resources/META-INF/modules/java.base/classes/sun/security/rsa/RSASignature.java",
+        "line": 281,
+        "rule_id": "QMIG-R04",
+        "cause": "line",
+        "guards": [
+          "G2_clike_constructor_declaration"
+        ]
+      }
+    ],
+    "path_excluded_files": [],
+    "added_occurrences": []
+  },
+  "deterministic_summary": {
+    "experiment": "E4-P1e in-sample guard impact (guards designed from the P1d held-out FP analysis)",
+    "scanner_sha256": "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f",
+    "p1e_guards_version": "e4-p1e-v1",
+    "holdout_insample": {
+      "repos": 16,
+      "files_in_scope": 11151,
+      "files_scanned_p1e": 10833,
+      "path_excluded_files": 161,
+      "bytes_in_scope": 65042081,
+      "p1d_occurrences": 474,
+      "p1e_occurrences": 403,
+      "removed": 71,
+      "added": 0,
+      "by_rule_p1d": {
+        "QMIG-R01": 2,
+        "QMIG-R02": 10,
+        "QMIG-R03": 0,
+        "QMIG-R04": 62,
+        "QMIG-R05": 195,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 97,
+        "QMIG-R09": 28,
+        "QMIG-R10": 20,
+        "QMIG-R11": 0,
+        "QMIG-R12": 60
+      },
+      "by_rule_p1e": {
+        "QMIG-R01": 0,
+        "QMIG-R02": 7,
+        "QMIG-R03": 0,
+        "QMIG-R04": 47,
+        "QMIG-R05": 168,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 83,
+        "QMIG-R09": 20,
+        "QMIG-R10": 18,
+        "QMIG-R11": 0,
+        "QMIG-R12": 60
+      },
+      "removed_by_guard": {
+        "G1_devscripts_dir": 18,
+        "G1_scripts_evaluation": 6,
+        "G1_test_vector_wycheproof": 9,
+        "G2_class_name_literal": 1,
+        "G2_clike_constructor_declaration": 16,
+        "G2_python_isinstance_typecheck": 2,
+        "G2_python_typing_literal": 6,
+        "G3_http_header_name_literal": 1,
+        "G3_kebab_cli_option_literal": 3,
+        "G3_metadata_field_getter": 2,
+        "G3_serialization_annotation": 7
+      },
+      "removed_by_cause": {
+        "path": 33,
+        "line": 38
+      },
+      "occurrences_digest_p1e": "efeac727fc4fec9af4861067fafe287ffee513c879e740e6cc41d4d5f914bf46",
+      "commits": {
+        "dhondta/python-codext": "10bff205dc59010393e64afad922599c63f2b168",
+        "m32/endesive": "77b38207729b741c926048ea32ef836386a1c267",
+        "priyansh-anand/steganographer": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd",
+        "kpdyer/fteproxy": "eb5c80e3a49cb7757c281fc51e654d43e95b9536",
+        "mathiasertl/django-ca": "1f62ad9b144102b9bc9e3e05df7097432417e2ec",
+        "izcoser/stegpy": "b98b44b820a40e0225b4ffb3955deb358c587b0a",
+        "GianisTsol/python-p2p": "6c9d5edbd52dd718ff9176b99dbe7428eba47ffd",
+        "katvio/fractum": "b34670d2f84ab442762f60a66f34ac35dce7cf6a",
+        "binarywang/WxJava": "79373278f03694905f7723feb10686b93d814844",
+        "skydeadpeng/hongguo-android-cast": "445e14348f19f08e1aa9ce2b8e02990208f9bc1b",
+        "huahua132/skynet_fly": "616fc16cb450f8bc3cb8be68cfeab552a355e37f",
+        "scalar-labs/btm": "385b9a9af2663dc9baaa16e0d5141bbdb17d108e",
+        "pingidentity/ldapsdk": "36f7cd639a8ef3936458fa879efd7c42b6c152b9",
+        "binjr/binjr": "67d5da280c2d37b3edbdfce6e7d7e9178b3fb675",
+        "HoloInsight/holoinsight": "aac23b0c2b0994964ec07dbf8f9881619fba20a0",
+        "neo4j/neo4j-java-driver": "3b3fcfa01b35f00206a16c47161f3f00657ae1ea"
+      },
+      "precision": {
+        "seed": 20270101,
+        "baseline_TP": 81,
+        "baseline_FP": 19,
+        "TP_kept": 81,
+        "FP_kept": 0,
+        "FP_resolved": 19,
+        "TP_lost": 0,
+        "n_scored": 81,
+        "precision_after": 1.0,
+        "wilson95_after": [
+          0.9547,
+          1.0
+        ],
+        "fp_resolved_ids": [
+          "S008",
+          "S017",
+          "S019",
+          "S020",
+          "S025",
+          "S029",
+          "S031",
+          "S035",
+          "S039",
+          "S045",
+          "S046",
+          "S047",
+          "S050",
+          "S052",
+          "S055",
+          "S075",
+          "S079",
+          "S090",
+          "S095"
+        ],
+        "fp_kept_ids": [],
+        "tp_lost_ids": [],
+        "resolved_by_guard": {
+          "G1_devscripts_dir": 5,
+          "G1_scripts_evaluation": 1,
+          "G1_test_vector_wycheproof": 2,
+          "G2_class_name_literal": 1,
+          "G2_clike_constructor_declaration": 3,
+          "G2_python_isinstance_typecheck": 1,
+          "G2_python_typing_literal": 2,
+          "G3_http_header_name_literal": 1,
+          "G3_kebab_cli_option_literal": 1,
+          "G3_metadata_field_getter": 1,
+          "G3_serialization_annotation": 1
+        },
+        "by_rule": {
+          "QMIG-R02": {
+            "TP": 2,
+            "FP": 1,
+            "TP_kept": 2,
+            "FP_kept": 0,
+            "FP_resolved": 1,
+            "TP_lost": 0
+          },
+          "QMIG-R04": {
+            "TP": 10,
+            "FP": 5,
+            "TP_kept": 10,
+            "FP_kept": 0,
+            "FP_resolved": 5,
+            "TP_lost": 0
+          },
+          "QMIG-R05": {
+            "TP": 38,
+            "FP": 6,
+            "TP_kept": 38,
+            "FP_kept": 0,
+            "FP_resolved": 6,
+            "TP_lost": 0
+          },
+          "QMIG-R08": {
+            "TP": 13,
+            "FP": 4,
+            "TP_kept": 13,
+            "FP_kept": 0,
+            "FP_resolved": 4,
+            "TP_lost": 0
+          },
+          "QMIG-R09": {
+            "TP": 4,
+            "FP": 2,
+            "TP_kept": 4,
+            "FP_kept": 0,
+            "FP_resolved": 2,
+            "TP_lost": 0
+          },
+          "QMIG-R10": {
+            "TP": 2,
+            "FP": 1,
+            "TP_kept": 2,
+            "FP_kept": 0,
+            "FP_resolved": 1,
+            "TP_lost": 0
+          },
+          "QMIG-R12": {
+            "TP": 12,
+            "FP": 0,
+            "TP_kept": 12,
+            "FP_kept": 0,
+            "FP_resolved": 0,
+            "TP_lost": 0
+          }
+        }
+      },
+      "recall": {
+        "seed": 20270102,
+        "usage_sites": 97,
+        "detected_before_p1d": 78,
+        "detected_after_p1e": 78,
+        "recall_before": 0.8041,
+        "recall_after": 0.8041,
+        "wilson95_after": [
+          0.7142,
+          0.8709
+        ],
+        "lost_sites": [],
+        "by_family": {
+          "AES-CBC": {
+            "usages": 19,
+            "detected_before": 19,
+            "detected_after": 19
+          },
+          "EC": {
+            "usages": 5,
+            "detected_before": 5,
+            "detected_after": 5
+          },
+          "ECDSA": {
+            "usages": 2,
+            "detected_before": 2,
+            "detected_after": 2
+          },
+          "MD5": {
+            "usages": 28,
+            "detected_before": 22,
+            "detected_after": 22
+          },
+          "RSA": {
+            "usages": 22,
+            "detected_before": 21,
+            "detected_after": 21
+          },
+          "SHA-1": {
+            "usages": 21,
+            "detected_before": 9,
+            "detected_after": 9
+          }
+        }
+      }
+    },
+    "dev_corpus": {
+      "repos": 20,
+      "files_in_scope": 22348,
+      "files_scanned_p1e": 21807,
+      "path_excluded_files": 0,
+      "bytes_in_scope": 207919286,
+      "p1d_occurrences": 1214,
+      "p1e_occurrences": 1199,
+      "removed": 15,
+      "added": 0,
+      "by_rule_p1d": {
+        "QMIG-R01": 1,
+        "QMIG-R02": 37,
+        "QMIG-R03": 2,
+        "QMIG-R04": 294,
+        "QMIG-R05": 125,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 283,
+        "QMIG-R09": 118,
+        "QMIG-R10": 243,
+        "QMIG-R11": 0,
+        "QMIG-R12": 111
+      },
+      "by_rule_p1e": {
+        "QMIG-R01": 1,
+        "QMIG-R02": 37,
+        "QMIG-R03": 2,
+        "QMIG-R04": 290,
+        "QMIG-R05": 114,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 283,
+        "QMIG-R09": 118,
+        "QMIG-R10": 243,
+        "QMIG-R11": 0,
+        "QMIG-R12": 111
+      },
+      "removed_by_guard": {
+        "G2_clike_constructor_declaration": 13,
+        "G3_metadata_field_getter": 2
+      },
+      "removed_by_cause": {
+        "line": 15
+      },
+      "occurrences_digest_p1e": "d5ab93298d9f6e3ea88719053a465e06d7903c3976a1b7f82ba249dec92e2caa",
+      "precision_p1c_paired": {
+        "TP_kept": 62,
+        "FP_kept": 0,
+        "FP_resolved": 37,
+        "TP_lost": 1,
+        "precision_paired": 1.0
+      },
+      "precision_p1c_paired_baseline_p1d": {
+        "TP_called_by_p1c": 63,
+        "FP_called_by_p1c": 37,
+        "TP_kept": 62,
+        "FP_kept": 0,
+        "FP_resolved": 37,
+        "TP_lost": 1,
+        "precision_paired": 1.0
+      },
+      "precision_p1c_paired_changed_vs_p1d": false,
+      "precision_p1d_fresh_sample": {
+        "TP_kept": 97,
+        "FP_kept": 1,
+        "FP_resolved": 1,
+        "TP_lost": 1,
+        "n_scored": 98,
+        "precision": 0.9898,
+        "wilson95": [
+          0.9444,
+          0.9982
+        ]
+      },
+      "precision_p1d_fresh_sample_baseline": {
+        "TP": 98,
+        "FP": 2,
+        "precision": 0.98,
+        "wilson95": [
+          0.93,
+          0.9945
+        ]
+      },
+      "precision_p1d_fresh_tp_lost_ids": [
+        "S032"
+      ],
+      "precision_p1d_fresh_fp_resolved_ids": [
+        "S047"
+      ],
+      "recall": {
+        "usages_total": 185,
+        "detected_before_p1d": 185,
+        "detected_after_p1e": 185,
+        "lost_sites": []
+      }
+    }
+  },
+  "deterministic_summary_sha256": "ff907f6d6d1769a49c8b92f8353893f721338a72d4098c23909dfe912e88acdd"
+}
