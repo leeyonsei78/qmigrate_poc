@@ -189,6 +189,35 @@ python exp\public_eval_20261231\p1f_holdout_v3\06_seal_holdout_v3_blind.py
 
 `sealed_blind_manifest_v3.json`의 해시와 판정 파일 머리의 `sample_sha256`이 맞지 않으면 멈춘다.
 
+판정 파일은 PowerShell 히어스트링(`@'...'@ | Set-Content -Encoding UTF8`)으로 쓴다 — `python -c`
+인라인 따옴표는 쓰지 않는다:
+
+```powershell
+@'
+{
+  "run_tag": "p1f_holdout_v3",
+  "sample_sha256": "<위에서 구한 precision_sample_holdout_v3.json 의 sha256>",
+  "verdicts": {
+    "S001": ["TP", "reason written from the review sheet only"],
+    "S002": ["FP", "reason written from the review sheet only"]
+  }
+}
+'@ | Set-Content -Encoding UTF8 exp\public_eval_20261231\p1f_holdout_v3\precision_verdicts_holdout_v3_blind.json
+```
+
+```powershell
+@'
+{
+  "run_tag": "p1f_holdout_v3",
+  "sample_sha256": "<위에서 구한 recall_candidates_holdout_v3_blind.json 의 sha256>",
+  "verdicts": {
+    "R001": [{"line": 10, "family": "RSA", "desc": "written from the blind sheet only"}]
+  }
+}
+'@ | Set-Content -Encoding UTF8 exp\public_eval_20261231\p1f_holdout_v3\recall_verdicts_holdout_v3_blind.json
+```
+
+
 ### 5.6 채점 · 리포트
 
 `p1e_holdout_v2\06_finalize_holdout_v2.py`를 복사해 v3용(`06_finalize_holdout_v3.py`)으로
