@@ -20,11 +20,11 @@
 
 ## Manuscript metrics
 
-- Abstract: 248 words (journal requirement: 150 to 250 words)
+- Abstract: 245 words (journal requirement: 150 to 250 words)
 - Keywords: 6 (journal requirement: 4 to 6)
-- PDF: 31 pages (A4), including 15 tables and 1 figure
-- References: 59 (Springer author–date, alphabetical, DOI links)
-- Main text: 16,066 words by whitespace count from Sections 1–8 including tables and captions, excluding the reference list (total 18,053 words including references and appendices)
+- PDF: 37 pages (A4), including 16 tables and 1 figure
+- References: 61 (Springer author–date, alphabetical, DOI links)
+- Main text: 19,396 words by whitespace count from Sections 1–8 including tables and captions, excluding the reference list (total 21,744 words including references and appendices)
 - ASE journal papers cited: 5 (Dakhama et al. 2025; Cai 2025; Lano and Siala 2024; Ayub et al. 2024; Sarkar 2024)
 
 ## Review model

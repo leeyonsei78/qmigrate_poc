@@ -195,7 +195,7 @@ def main() -> int:
 
     # 3. captions / figure
     caps = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", manuscript)]
-    check("table captions 1..15 in order", caps == list(range(1, 16)), f"{caps}")
+    check("table captions 1..16 in order", caps == list(range(1, 17)), f"{caps}")
     figs = [int(x) for x in re.findall(r"\*\*Fig\. (\d+)\*\*", manuscript)]
     check("Fig. 1 caption present (Springer style)", figs == [1], f"{figs}")
     check("Figure 1 (planned) removed", "Figure 1 (planned)" not in manuscript)
@@ -213,14 +213,14 @@ def main() -> int:
         pages = len(PdfReader(str(ASE_DIR / "manuscript_ase.pdf")).pages)
         apages = len(PdfReader(str(ASE_DIR / "manuscript_ase_anonymised.pdf")).pages)
         print(f"INFO  PDF pages: full = {pages}, anonymised = {apages}")
-        check("PDF page count matches title page claim (31)", pages == 31, f"{pages} pages")
+        check("PDF page count matches title page claim (37)", pages == 37, f"{pages} pages")
     except Exception as exc:  # noqa: BLE001
         check("PDF readable", False, repr(exc))
     try:
         from docx import Document
         d = Document(str(ASE_DIR / "manuscript_ase.docx"))
         ntab = len(d.tables)
-        check("DOCX has 19 tables (15 numbered captions incl. 4 Table 13 panels + Appendix A map)", ntab == 19, f"{ntab} tables")
+        check("DOCX has 24 tables (16 numbered captions incl. 4 Table 13 and 4 Table 14 panels + Appendix A map + Appendix C provenance)", ntab == 24, f"{ntab} tables")
         xml = d.element.xml
         check("DOCX embeds an image", "<w:drawing>" in xml or "graphicData" in xml)
         docx_text = "\n".join(p.text for p in d.paragraphs) + "\n" + "\n".join(
@@ -280,7 +280,7 @@ def main() -> int:
     refs_json = json.loads((ASE_DIR / "references_ase.json").read_text(encoding="utf-8"))["refs"]
     by_entry = {v["entry"]: v for v in refs_json.values()}
     entries_match = all(e in by_entry for e in ref_entries)
-    check("every reference entry matches references_ase.json (59 entries)", len(ref_entries) == 59 and entries_match,
+    check("every reference entry matches references_ase.json (61 entries)", len(ref_entries) == 61 and entries_match,
           f"{len(ref_entries)} entries")
     expected_order = sorted(ref_entries, key=lambda e: (by_entry[e]["sort"].lower(), by_entry[e]["year"], e)) if entries_match else []
     check("reference list alphabetised by first author (Springer author-date)", ref_entries == expected_order)
@@ -370,7 +370,7 @@ def main() -> int:
     check("anonymised manuscript has no identifying strings (md + docx + pdf)", not anon_hits,
           ", ".join(anon_hits[:10]) or "clean")
     anon_refs = [p.strip() for p in anon_manuscript[anon_manuscript.index("## References") + len("## References"):anon_manuscript.index("## Appendix A")].split("\n\n") if p.strip()]
-    check("anonymised reference list has 57 entries (companion manuscripts excluded)", len(anon_refs) == 57, f"{len(anon_refs)}")
+    check("anonymised reference list has 59 entries (companion manuscripts excluded)", len(anon_refs) == 59, f"{len(anon_refs)}")
 
     # 9. AI tool statement
     check("Use of AI tools section present in Section 5.5",
@@ -380,7 +380,7 @@ def main() -> int:
           "## Statements and Declarations" in manuscript and "Declaration of generative AI" in manuscript)
     check("title page has author, ORCID, e-mail, keywords, word count",
           all(s in (ASE_DIR / "title_page_ase.md").read_text(encoding="utf-8")
-              for s in ["Jongjae Lee", "0009-0001-2693-1482", "privat@naver.com", "Keywords", "248 words"]))
+              for s in ["Jongjae Lee", "0009-0001-2693-1482", "privat@naver.com", "Keywords", "245 words"]))
 
     # 10. word counts
     word_total = len(manuscript.split())
@@ -388,6 +388,47 @@ def main() -> int:
     print(f"INFO  words: total = {word_total}, excluding references = {word_norefs}")
     check("word counts reported (total / excluding references)", word_total > 15000 and word_norefs > 14000,
           f"{word_total} / {word_norefs}")
+
+    # 10b. E4 public-data evaluation values (Section 6.5, Table 13) and scanner-claim withdrawal
+    e4_tokens = [
+        "6.5 Public-data evaluation (E4)", "Table 13. Public-data evaluation (E4",
+        "d4f92f34a1114cf876f2821c18b67d00f1fe67ae76d329cc6e804cfe93e5d42f",
+        "30f6c8db28e7df5bc32dcce30cbec87d4e560b1822da2990622b29f6a6a5f095",
+        "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+        "4,759", "74.5%", "67.4%", "20.9%", "4.7%", "99.81%", "28,489",
+        "10,000/10,000", "30,000/30,000", "+124.44%", "4.7878 s", "0.0283 s", "0.64%", "0.479 ms", "363.3 MB",
+        "3.967 s", "36.323 s", "375.319 s", "245–275 records/s", "47–50 MB",
+        "78.0%", "83.0%", "63.0%", "61.0%", "51.9%", "0/96", "47 of 77", "96 of 185",
+        "68.9–85.0%", "74.5–89.1%", "53.2–71.8%", "44.7–59.0%",
+        "did not meet pre-registered thresholds", "rule-based reference implementation",
+        "CCADB 2026", "Chen 2015",
+    ]
+    miss_e4 = [s for s in e4_tokens if s not in manuscript]
+    check("E4 public-data values and scanner-withdrawal wording present (Section 6.5, Table 13)", not miss_e4,
+          f"missing={miss_e4}" if miss_e4 else f"{len(e4_tokens)} tokens")
+    e4_dir = root.parent / "documents" / "qmigrate_public_eval_20261231"
+    if e4_dir.is_dir():
+        try:
+            p1 = json.loads((e4_dir / "p1_code_summary.json").read_text(encoding="utf-8"))
+            p1b = json.loads((e4_dir / "p1b_rules_summary.json").read_text(encoding="utf-8"))
+            p1c = json.loads((e4_dir / "p1c_rules_summary.json").read_text(encoding="utf-8"))
+            expect = {
+                "P1 precision %": (f"{p1['primary']['precision']['precision'] * 100:.1f}%", "78.0%"),
+                "P1 recall": (f"{p1['primary']['recall']['detected']}/{p1['primary']['recall']['usages_total']}", "0/96"),
+                "P1b precision %": (f"{p1b['validation']['precision']['precision'] * 100:.1f}%", "83.0%"),
+                "P1b recall %": (f"{p1b['validation']['recall']['recall'] * 100:.1f}%", "61.0%"),
+                "P1c precision %": (f"{p1c['validation']['precision']['precision'] * 100:.1f}%", "63.0%"),
+                "P1c recall %": (f"{p1c['validation']['recall']['recall'] * 100:.1f}%", "51.9%"),
+                "P1b recall wilson": ("{:.1f}–{:.1f}%".format(p1b['validation']['recall']['recall_wilson95'][0] * 100, p1b['validation']['recall']['recall_wilson95'][1] * 100), "49.9–71.2%"),
+                "P1c precision wilson": ("{:.1f}–{:.1f}%".format(p1c['validation']['precision']['precision_wilson95'][0] * 100, p1c['validation']['precision']['precision_wilson95'][1] * 100), "53.2–71.8%"),
+            }
+            bad_e4 = [k for k, (got, want) in expect.items() if got != want or want not in manuscript]
+            check("E4 scanner summary JSON matches the manuscript values (P1/P1b/P1c)", not bad_e4,
+                  f"mismatch={bad_e4}" if bad_e4 else f"{len(expect)} values")
+        except Exception as exc:  # noqa: BLE001
+            check("E4 scanner summary JSON matches the manuscript values (P1/P1b/P1c)", False, repr(exc))
+    else:
+        print(f"INFO  E4 summary directory not found at {e4_dir}; JSON cross-check skipped")
 
     # 11. recomputed scan / pytest collection
     if str(poc) not in sys.path:

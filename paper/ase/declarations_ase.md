@@ -17,7 +17,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 ## Ethics approval and consent to participate
 
-Not applicable. The study uses synthetic fixtures only and involves no human participants or real customer data.
+Not applicable. The study uses synthetic fixtures and two public research datasets (the CCADB certificate list and the UCI Online Retail dataset, CC BY 4.0); it involves no human participants and no real customer, policy or credential data.
 
 ## Related manuscripts
 
@@ -25,7 +25,7 @@ Two companion manuscripts are under review elsewhere: one on guarded, auditable 
 
 ## Data and code availability
 
-Code, run scripts, tests, fixtures, result files and SHA-256 manifests are available at https://github.com/leeyonsei78/qmigrate_poc, frozen at tag `artifact-v1` (artifact snapshot commit `8973691`); the manuscript package and the three-repeat benchmark outputs are in `paper/ase/` on branch `paper/ase-submission`. All data are synthetic; no real customer, policy or credential data are included. The PoC code and artifacts are released under the MIT License; the business-plan documents in the repository are internal planning documents and are not part of the research data.
+Code, run scripts, tests, fixtures, result files and SHA-256 manifests are available at https://github.com/leeyonsei78/qmigrate_poc, frozen at tag `artifact-v1` (artifact snapshot commit `8973691`); the manuscript package, the three-repeat benchmark outputs and the public-data revision are in `paper/ase/` on branch `paper/q3-submission`. The first-party fixtures and results are synthetic; no real customer, policy or credential data are included. The public-data evaluation used the CCADB certificate list (CCADB Data Usage Terms / CDLA-Permissive-2.0, attribution) and the UCI Online Retail dataset (DOI 10.24432/C5BW33, CC BY 4.0); the raw downloads are not redistributed, and their source URLs, byte sizes, row counts and SHA-256 digests are recorded in the provenance manifest `documents/qmigrate_public_eval_data_provenance_20261231.md`, together with the pre-registered protocol (SHA-256 `d4f92f34a1114cf876f2821c18b67d00f1fe67ae76d329cc6e804cfe93e5d42f`). All public-data result files are committed on the `exp/e4-*` branches listed in Appendix C of the manuscript. The PoC code and artifacts are released under the MIT License; the business-plan documents in the repository are internal planning documents and are not part of the research data.
 
 ## Use of AI tools (documented in Section 5.5 of the manuscript)
 

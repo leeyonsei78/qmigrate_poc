@@ -1,5 +1,7 @@
 # ASE 투고 전 체크리스트 자체 점검 (R-S1~R-P4)
 
+> **갱신 알림 (2026-12-31 Q3 revision).** 이 문서는 ASE 게이트 시점(`paper/ase-submission` @ `cd57f5a`)의 자체 점검 기록이다. Q3 revision 브랜치(`paper/q3-submission`)에서는 E4 공개 데이터 절(§6.5·Table 13)이 추가되어 초록 245단어·표 16개·참고문헌 61편·PDF 37쪽이 되었고 스캐너 정확도 주장은 철회되었다. 이 체크리스트의 수치(248단어·31쪽·표 1~15·59편)는 Q3 저널 확정 후 별도 단계에서 다시 작성한다.
+
 - **대상**: *"Automating Post-Quantum Migration of Legacy Software Artifacts: Design and Implementation of the Q-Migrate Four-Stage Pipeline for Air-Gapped Enterprises"* — `qmigrate_poc` `paper/ase-submission` (artifact snapshot `8973691`, tag `artifact-v1`)
 - **저널**: Automated Software Engineering (Springer, ISSN 0928-8910 / 1573-7535), JCR 2025 IF 3.9 · COMPUTER SCIENCE, SOFTWARE ENGINEERING 37/128 **Q2** · JCI Q1, 하이브리드 **구독형 `$0`** (OA APC $3,390 선택)
 - **점검일**: 2026-12-31 · 보강 후 재게이트(self-check)

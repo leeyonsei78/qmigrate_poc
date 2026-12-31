@@ -354,6 +354,18 @@
       "intext": "M. Zhang et al.",
       "year": "2026",
       "entry": "Zhang, M., Peng, H., Zhang, Y., Zhang, Y., Yang, K., He, S.: S-CAG: a service-mesh-based crypto-agility governance framework for 5G/6G service-based architectures. IEEE Trans. Netw. Serv. Manag. (2026). https://doi.org/10.1109/TNSM.2026.3763052"
+    },
+    "ccadb": {
+      "sort": "Common CA Database",
+      "intext": "CCADB",
+      "year": "2026",
+      "entry": "Common CA Database (CCADB): AllCertificatePEMsCSVFormat?NotBeforeDecade=2010 [data set]. Mozilla / Linux Foundation, https://ccadb.my.salesforce-sites.com/ccadb/AllCertificatePEMsCSVFormat?NotBeforeDecade=2010 (2026). Accessed 31 December 2026. Data usage terms: CCADB Data Usage Terms / CDLA-Permissive-2.0"
+    },
+    "uci_retail": {
+      "sort": "Chen",
+      "intext": "Chen",
+      "year": "2015",
+      "entry": "Chen, D.: Online Retail [data set]. UCI Machine Learning Repository (2015). https://doi.org/10.24432/C5BW33"
     }
   }
 }
