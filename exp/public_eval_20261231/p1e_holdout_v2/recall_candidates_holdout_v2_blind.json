@@ -1,0 +1,1431 @@
+{
+ "run_tag": "p1e_holdout_v2",
+ "seed": 20270202,
+ "universe_files": 4592,
+ "pool_size": 185,
+ "sample_size": 100,
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "random.Random(seed).sample(pool, min(100, len(pool))); pool sorted by (repo, path); sampled file list then sorted by (repo, path) for numbering",
+ "blinding": "no scanner occurrences are included in this file or in the review sheet",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "benchmarks/experiments/exp5_rigor_manifest.py",
+   "n_lines": 158,
+   "keyword_lines": [
+    10,
+    89
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "benchmarks/run_phase2_soak.py",
+   "n_lines": 565,
+   "keyword_lines": [
+    18,
+    411
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "benchmarks/stage_c/run_c5_soak.py",
+   "n_lines": 641,
+   "keyword_lines": [
+    18,
+    450,
+    590
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 4,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "packages/mdrap-analytics/mdrap_analytics/__init__.py",
+   "n_lines": 474,
+   "keyword_lines": [
+    16,
+    262,
+    371
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 5,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "packages/mdrap-audit/mdrap_audit/__init__.py",
+   "n_lines": 456,
+   "keyword_lines": [
+    9,
+    23,
+    28,
+    439,
+    455
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 6,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "packages/mdrap-strategies/mdrap_strategies/backends/testnet.py",
+   "n_lines": 251,
+   "keyword_lines": [
+    16,
+    93
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 7,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "packages/mdrap-strategies/mdrap_strategies/risk_engine.py",
+   "n_lines": 353,
+   "keyword_lines": [
+    23
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 8,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "scripts/gen_claims.py",
+   "n_lines": 592,
+   "keyword_lines": [
+    44,
+    51,
+    379
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/cli/operations.py",
+   "n_lines": 2355,
+   "keyword_lines": [
+    688,
+    823
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/config_loader.py",
+   "n_lines": 484,
+   "keyword_lines": [
+    10,
+    300
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/databento_feed.py",
+   "n_lines": 654,
+   "keyword_lines": [
+    17,
+    602
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/demo_runner.py",
+   "n_lines": 360,
+   "keyword_lines": [
+    14,
+    148,
+    151,
+    155
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 13,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/engine.py",
+   "n_lines": 3137,
+   "keyword_lines": [
+    15,
+    618,
+    2812,
+    2848,
+    3002,
+    3040
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/historical_verifier.py",
+   "n_lines": 341,
+   "keyword_lines": [
+    14,
+    167,
+    228,
+    284,
+    291
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 15,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/incidents.py",
+   "n_lines": 488,
+   "keyword_lines": [
+    10
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 16,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/ingestlog.py",
+   "n_lines": 2231,
+   "keyword_lines": [
+    12,
+    1356,
+    1400,
+    1589
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/provenance.py",
+   "n_lines": 933,
+   "keyword_lines": [
+    20,
+    62,
+    71,
+    104,
+    846,
+    917,
+    921,
+    925
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/replay.py",
+   "n_lines": 844,
+   "keyword_lines": [
+    17,
+    553,
+    554,
+    570,
+    607,
+    826
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 19,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/security.py",
+   "n_lines": 1338,
+   "keyword_lines": [
+    16,
+    62,
+    206,
+    211,
+    219,
+    506,
+    554
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 20,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/shm.py",
+   "n_lines": 1342,
+   "keyword_lines": [
+    21,
+    59
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 21,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "src/mdrap/storage_audit.py",
+   "n_lines": 549,
+   "keyword_lines": [
+    8,
+    131,
+    350,
+    368
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 22,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "tools/demo/run_demo.py",
+   "n_lines": 456,
+   "keyword_lines": [
+    30
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 23,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "tools/replay_l2.py",
+   "n_lines": 2889,
+   "keyword_lines": [
+    31,
+    1711
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "Aryan-20-04/mdrap",
+   "group": "python",
+   "file": "tools/run_live_observation.py",
+   "n_lines": 242,
+   "keyword_lines": [
+    23,
+    96
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 25,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/events/request/GetPublicKeyRequestEvent.java",
+   "n_lines": 26,
+   "keyword_lines": [
+    10,
+    12,
+    14,
+    17,
+    19
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 26,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/request/RequestFeatureHttpAPIImpl.java",
+   "n_lines": 558,
+   "keyword_lines": [
+    265,
+    266
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 27,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-client/src/main/java/pro/gravit/launcher/client/ClientLauncherEntryPoint.java",
+   "n_lines": 331,
+   "keyword_lines": [
+    171
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/core/openid/OpenIDAuthCoreProvider.java",
+   "n_lines": 183,
+   "keyword_lines": [
+    120,
+    128
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 29,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/SignerJar.java",
+   "n_lines": 278,
+   "keyword_lines": [
+    262
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/command/hash/IndexAssetCommand.java",
+   "n_lines": 115,
+   "keyword_lines": [
+    106
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 31,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/config/LaunchServerConfig.java",
+   "n_lines": 321,
+   "keyword_lines": [
+    229
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/helper/SignHelper.java",
+   "n_lines": 165,
+   "keyword_lines": [
+    99,
+    101,
+    112,
+    114,
+    156
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 33,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+   "n_lines": 79,
+   "keyword_lines": [
+    20,
+    21,
+    27,
+    28,
+    29,
+    38,
+    40,
+    41,
+    42,
+    43,
+    45,
+    47,
+    48,
+    51,
+    52,
+    53,
+    57,
+    61,
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/socket/response/management/GetPublicKeyResponse.java",
+   "n_lines": 18,
+   "keyword_lines": [
+    16
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/socket/response/update/LauncherResponse.java",
+   "n_lines": 104,
+   "keyword_lines": [
+    69,
+    79
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/serverwrapper/src/main/java/pro/gravit/launcher/server/setup/ServerWrapperSetup.java",
+   "n_lines": 163,
+   "keyword_lines": [
+    99
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "Hamidooh/witness-vault",
+   "group": "python",
+   "file": "src/witness_vault/cli.py",
+   "n_lines": 291,
+   "keyword_lines": [
+    180
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 38,
+   "repo": "Hamidooh/witness-vault",
+   "group": "python",
+   "file": "src/witness_vault/template.py",
+   "n_lines": 815,
+   "keyword_lines": [
+    449,
+    622,
+    628
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 39,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/__init__.py",
+   "n_lines": 67,
+   "keyword_lines": [
+    31,
+    64
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 40,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/consensus/poa/poa.py",
+   "n_lines": 96,
+   "keyword_lines": [
+    6,
+    31,
+    89
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 41,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/nanocontracts/execution/block_executor.py",
+   "n_lines": 376,
+   "keyword_lines": [
+    8,
+    225
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/nanocontracts/utils.py",
+   "n_lines": 102,
+   "keyword_lines": [
+    6,
+    26,
+    60,
+    75,
+    100
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 43,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/p2p/peer.py",
+   "n_lines": 565,
+   "keyword_lines": [
+    26,
+    38,
+    67,
+    75,
+    83,
+    89,
+    90,
+    265,
+    389,
+    401,
+    469,
+    470
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/p2p/utils.py",
+   "n_lines": 250,
+   "keyword_lines": [
+    13
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 45,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/stratum/stratum.py",
+   "n_lines": 962,
+   "keyword_lines": [
+    5
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 46,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/transaction/base_transaction.py",
+   "n_lines": 1069,
+   "keyword_lines": [
+    8,
+    34,
+    536,
+    546,
+    565,
+    567,
+    577,
+    584
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/transaction/scripts/opcode.py",
+   "n_lines": 665,
+   "keyword_lines": [
+    255,
+    308
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/wallet/hd_wallet.py",
+   "n_lines": 323,
+   "keyword_lines": [
+    4,
+    18,
+    321
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 49,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/wallet/util.py",
+   "n_lines": 98,
+   "keyword_lines": [
+    4,
+    72,
+    96,
+    97
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/wallet/wallet.py",
+   "n_lines": 212,
+   "keyword_lines": [
+    4,
+    210,
+    211
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 51,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor_cli/events_simulator/external_scenario.py",
+   "n_lines": 54,
+   "keyword_lines": [
+    4,
+    40
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor_cli/oracle_encode_data.py",
+   "n_lines": 60,
+   "keyword_lines": [
+    40
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 53,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/base_transaction.py",
+   "n_lines": 790,
+   "keyword_lines": [
+    6,
+    13,
+    381,
+    391,
+    410,
+    412,
+    422,
+    429
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/nanocontracts/rng.py",
+   "n_lines": 79,
+   "keyword_lines": [
+    8,
+    35
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 55,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/nanocontracts/simulator/simulator.py",
+   "n_lines": 624,
+   "keyword_lines": [
+    9,
+    116
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/nanocontracts/utils.py",
+   "n_lines": 112,
+   "keyword_lines": [
+    6,
+    45,
+    55,
+    65,
+    68,
+    80
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/utils/address.py",
+   "n_lines": 212,
+   "keyword_lines": [
+    4,
+    24,
+    196,
+    204,
+    209,
+    210
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 58,
+   "repo": "Kyros-494/kyros-ai",
+   "group": "python",
+   "file": "server/kyros/intelligence/integrity.py",
+   "n_lines": 299,
+   "keyword_lines": [
+    20,
+    76,
+    112
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "Kyros-494/kyros-ai",
+   "group": "python",
+   "file": "server/kyros/middleware/auth.py",
+   "n_lines": 247,
+   "keyword_lines": [
+    21,
+    62
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-",
+   "group": "python",
+   "file": "sccs-ace-platform/sccs_core/chronos_logos.py",
+   "n_lines": 101,
+   "keyword_lines": [
+    5,
+    57,
+    65,
+    89
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-",
+   "group": "python",
+   "file": "sccs-ace-platform/sccs_core/posp_consensus.py",
+   "n_lines": 75,
+   "keyword_lines": [
+    53,
+    54
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-",
+   "group": "python",
+   "file": "services/system1_hypothesis_generator/src/generator.py",
+   "n_lines": 62,
+   "keyword_lines": [
+    12,
+    45
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-",
+   "group": "python",
+   "file": "services/system2_chronos_verifier/src/server.py",
+   "n_lines": 232,
+   "keyword_lines": [
+    12,
+    61
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 64,
+   "repo": "SimpleLegal/pocket_protector",
+   "group": "python",
+   "file": "pocket_protector/file_keys.py",
+   "n_lines": 614,
+   "keyword_lines": [
+    12,
+    91,
+    96
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 65,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/common/vulnerability.py",
+   "n_lines": 222,
+   "keyword_lines": [
+    131,
+    133,
+    134
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/all.py",
+   "n_lines": 99,
+   "keyword_lines": [
+    40
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 67,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/ciphers.py",
+   "n_lines": 867,
+   "keyword_lines": [
+    139
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 68,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "n_lines": 224,
+   "keyword_lines": [
+    89,
+    91,
+    93,
+    95,
+    96,
+    99,
+    101,
+    102
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 69,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/server.py",
+   "n_lines": 333,
+   "keyword_lines": [
+    41
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 70,
+   "repo": "cojen/TuplDB",
+   "group": "java",
+   "file": "src/main/java/org/cojen/tupl/ext/CipherCrypto.java",
+   "n_lines": 548,
+   "keyword_lines": [
+    35,
+    51,
+    76,
+    77,
+    87,
+    96,
+    105,
+    114,
+    123,
+    178,
+    180,
+    181,
+    184,
+    216,
+    218,
+    220,
+    258,
+    260,
+    261,
+    283,
+    285,
+    289,
+    302,
+    308,
+    318,
+    319,
+    337,
+    338,
+    366,
+    369,
+    384,
+    386,
+    387,
+    391,
+    395,
+    400,
+    404,
+    409,
+    412,
+    419,
+    422,
+    429,
+    431,
+    440,
+    442,
+    477,
+    493,
+    497
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 71,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit-amber/src/darnit_amber/run.py",
+   "n_lines": 545,
+   "keyword_lines": [
+    22,
+    126,
+    226
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit-baseline/src/darnit_baseline/attestation/signing.py",
+   "n_lines": 120,
+   "keyword_lines": [
+    16,
+    82
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit-baseline/src/darnit_baseline/formatters/sarif.py",
+   "n_lines": 579,
+   "keyword_lines": [
+    11,
+    538
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 74,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit-baseline/src/darnit_baseline/pending_data.py",
+   "n_lines": 106,
+   "keyword_lines": [
+    3,
+    20,
+    46
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 75,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/config/context_keys.py",
+   "n_lines": 117,
+   "keyword_lines": [
+    10,
+    117
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 76,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/config/merger.py",
+   "n_lines": 796,
+   "keyword_lines": [
+    22,
+    375
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/config/operator/loader.py",
+   "n_lines": 211,
+   "keyword_lines": [
+    13,
+    196
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/core/audit_cache.py",
+   "n_lines": 401,
+   "keyword_lines": [
+    42,
+    100
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/remediation/manifest.py",
+   "n_lines": 293,
+   "keyword_lines": [
+    13,
+    107
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 80,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/server/tools/judgments.py",
+   "n_lines": 693,
+   "keyword_lines": [
+    152,
+    238
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/sieve/mcp_trust.py",
+   "n_lines": 223,
+   "keyword_lines": [
+    47,
+    109
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 82,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/stores/selection.py",
+   "n_lines": 231,
+   "keyword_lines": [
+    27,
+    156
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "darnitdevorg/darnit",
+   "group": "python",
+   "file": "packages/darnit/src/darnit/trust/assertions.py",
+   "n_lines": 350,
+   "keyword_lines": [
+    15,
+    237
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "mhoeher/opentodolist",
+   "group": "java",
+   "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+   "n_lines": 229,
+   "keyword_lines": [
+    4,
+    12,
+    22,
+    102,
+    103,
+    171,
+    177,
+    179,
+    180,
+    204,
+    205
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 85,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/Bip32ECKeyPair.java",
+   "n_lines": 184,
+   "keyword_lines": [
+    131
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 86,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+   "n_lines": 487,
+   "keyword_lines": [
+    25,
+    28,
+    103,
+    158,
+    168,
+    178,
+    195,
+    197,
+    317,
+    331,
+    342,
+    347,
+    424,
+    432
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 87,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/Hash.java",
+   "n_lines": 189,
+   "keyword_lines": [
+    6,
+    60,
+    138
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 88,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/NEP2.java",
+   "n_lines": 207,
+   "keyword_lines": [
+    10,
+    90,
+    124,
+    140,
+    153,
+    158,
+    190,
+    192
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 89,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/exceptions/CipherException.java",
+   "n_lines": 20,
+   "keyword_lines": [
+    4
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 90,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "devpack/src/main/java/io/neow3j/devpack/Crypto.java",
+   "n_lines": 39,
+   "keyword_lines": [
+    16,
+    30
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 91,
+   "repo": "pgcodekeeper/pgcodekeeper",
+   "group": "java",
+   "file": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/xmlstore/DbXmlStore.java",
+   "n_lines": 491,
+   "keyword_lines": [
+    38,
+    73,
+    74,
+    418,
+    460,
+    470,
+    478
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 92,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+   "n_lines": 312,
+   "keyword_lines": [
+    146,
+    190,
+    250
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 93,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+   "n_lines": 694,
+   "keyword_lines": [
+    37,
+    46,
+    57,
+    175,
+    176,
+    296,
+    378,
+    379,
+    568,
+    569,
+    573
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 94,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "n_lines": 66,
+   "keyword_lines": [
+    4,
+    26,
+    41,
+    42
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 95,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA256.java",
+   "n_lines": 66,
+   "keyword_lines": [
+    4,
+    41
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 96,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA512.java",
+   "n_lines": 66,
+   "keyword_lines": [
+    4,
+    41
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 97,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "n_lines": 77,
+   "keyword_lines": [
+    18,
+    19,
+    28,
+    49,
+    50
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 98,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "n_lines": 66,
+   "keyword_lines": [
+    4,
+    26,
+    41,
+    42
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 99,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+   "n_lines": 66,
+   "keyword_lines": [
+    4,
+    16,
+    17,
+    26,
+    41,
+    42
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 100,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "n_lines": 2149,
+   "keyword_lines": [
+    39,
+    47,
+    56,
+    95,
+    101,
+    109,
+    144,
+    150,
+    159,
+    191,
+    198,
+    206
+   ],
+   "usages": []
+  }
+ ]
+}

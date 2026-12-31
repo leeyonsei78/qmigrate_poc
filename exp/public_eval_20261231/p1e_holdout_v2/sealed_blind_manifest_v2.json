@@ -1,0 +1,17 @@
+{
+ "precision_verdicts": {
+  "file": "precision_verdicts_holdout_v2_blind.json",
+  "sha256": "7961f810af465d0b25e4084b774583793ff7b3ba8a8cea4877c793209b423463",
+  "sealed_at_utc": "2026-12-31T12:26:22Z",
+  "n_tp": 70,
+  "n_fp": 30
+ },
+ "recall_verdicts": {
+  "file": "recall_verdicts_holdout_v2_blind.json",
+  "sha256": "a6d78151b3626098117608ffde0678a881103cb6fddad604292a978a8bbda53c",
+  "sealed_at_utc": "2026-12-31T12:29:56Z",
+  "usage_sites": 53,
+  "files_with_usages": 23
+ },
+ "note": "Both blind verdict files were written from the review sheets only and hashed here before 06_finalize compared them with the frozen scanner's occurrences. The single-judge (rules-aware LLM) limitation is stated in the protocol and report."
+}

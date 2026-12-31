@@ -1,0 +1,5004 @@
+{
+ "run_tag": "p1e_holdout_v2",
+ "seed": 20270201,
+ "population_size": 195,
+ "sample_size": 100,
+ "draw": "random.Random(seed).sample(range(population_size), sample_size); population order = occurrences_holdout_v2.json order (repo, file, line, rule_id)",
+ "records": [
+  {
+   "sample_no": 1,
+   "population_index": 136,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+   "line": 295,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "IsFunctionHead[HMACMD5] = true;",
+   "context": [
+    {
+     "lineno": 292,
+     "text": "        IsFunctionHead[TINV] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 293,
+     "text": "        IsFunctionHead[REGEX] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 294,
+     "text": "        IsFunctionHead[ISREGEX] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 295,
+     "text": "        IsFunctionHead[HMACMD5] = true;",
+     "is_match": true
+    },
+    {
+     "lineno": 296,
+     "text": "        IsFunctionHead[HMACSHA1] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 297,
+     "text": "        IsFunctionHead[HMACSHA256] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 298,
+     "text": "        IsFunctionHead[HMACSHA512] = true;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 2,
+   "population_index": 123,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+   "line": 266,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSASignature sig = new ECDSASignature(",
+   "context": [
+    {
+     "lineno": 263,
+     "text": "            throw new SignatureException(\"Header byte out of range: \" + header);",
+     "is_match": false
+    },
+    {
+     "lineno": 264,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "        ECDSASignature sig = new ECDSASignature(",
+     "is_match": true
+    },
+    {
+     "lineno": 267,
+     "text": "                new BigInteger(1, signatureData.getR()),",
+     "is_match": false
+    },
+    {
+     "lineno": 268,
+     "text": "                new BigInteger(1, signatureData.getS()));",
+     "is_match": false
+    },
+    {
+     "lineno": 269,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 3,
+   "population_index": 42,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor_cli/events_simulator/external_scenario.py",
+   "line": 40,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "module_name = '_hathor_external_' + hashlib.md5(str(file_path).encode()).hexdigest()[:8]",
+   "context": [
+    {
+     "lineno": 37,
+     "text": "    def _load_module(self, file_path: Path) -> ModuleType:",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "        if not file_path.is_file():",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "            raise ValueError(f'External scenario file not found: {file_path}')",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "        module_name = '_hathor_external_' + hashlib.md5(str(file_path).encode()).hexdigest()[:8]",
+     "is_match": true
+    },
+    {
+     "lineno": 41,
+     "text": "        spec = importlib.util.spec_from_file_location(module_name, file_path)",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "        if spec is None:",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "            raise ValueError(f'Could not load module spec from: {file_path}')",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 4,
+   "population_index": 28,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/__init__.py",
+   "line": 64,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "'verify_ecdsa',",
+   "context": [
+    {
+     "lineno": 61,
+     "text": "    'TxOutputScript',",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "    'VertexId',",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    'sha3',",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    'verify_ecdsa',",
+     "is_match": true
+    },
+    {
+     "lineno": 65,
+     "text": "    'json_dumps',",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    '__version__',",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "]",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 5,
+   "population_index": 192,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 1825,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public TerminalNode MD5() { return getToken(mathParser.MD5, 0); }",
+   "context": [
+    {
+     "lineno": 1822,
+     "text": "\t\tpublic TerminalNode REGEX() { return getToken(mathParser.REGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1823,
+     "text": "\t\tpublic TerminalNode REGEXREPLACE() { return getToken(mathParser.REGEXREPLACE, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1824,
+     "text": "\t\tpublic TerminalNode ISREGEX() { return getToken(mathParser.ISREGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1825,
+     "text": "\t\tpublic TerminalNode MD5() { return getToken(mathParser.MD5, 0); }",
+     "is_match": true
+    },
+    {
+     "lineno": 1826,
+     "text": "\t\tpublic TerminalNode SHA1() { return getToken(mathParser.SHA1, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1827,
+     "text": "\t\tpublic TerminalNode SHA256() { return getToken(mathParser.SHA256, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1828,
+     "text": "\t\tpublic TerminalNode SHA512() { return getToken(mathParser.SHA512, 0); }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 6,
+   "population_index": 174,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "line": 95,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"HEX2OCT\", \"HMACMD5\", \"HMACSHA1\", \"HMACSHA256\", \"HMACSHA512\", \"HOUR\",",
+   "context": [
+    {
+     "lineno": 92,
+     "text": "\t\t\t\"FACTDOUBLE\", \"FDIST\", \"FIND\", \"FINV\", \"FISHER\", \"FISHERINV\", \"FIXED\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "\t\t\t\"FLOOR\", \"FORECAST\", \"FV\", \"GAMMADIST\", \"GAMMAINV\", \"GAMMALN\", \"GCD\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "\t\t\t\"GEOMEAN\", \"GESTEP\", \"HARMEAN\", \"HAS\", \"HASVALUE\", \"HEX2BIN\", \"HEX2DEC\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "\t\t\t\"HEX2OCT\", \"HMACMD5\", \"HMACSHA1\", \"HMACSHA256\", \"HMACSHA512\", \"HOUR\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 96,
+     "text": "\t\t\t\"HTMLDECODE\", \"HTMLENCODE\", \"HYPGEOMDIST\", \"IF\", \"IFERROR\", \"IFS\", \"INDEXOF\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "\t\t\t\"INT\", \"INTERCEPT\", \"IPMT\", \"IRR\", \"ISERROR\", \"ISEVEN\", \"ISLOGICAL\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "\t\t\t\"ISNONTEXT\", \"ISNULL\", \"ISNULLOREMPTY\", \"ISNULLORERROR\", \"ISNULLORWHITESPACE\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 7,
+   "population_index": 94,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/client.py",
+   "line": 235,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "SshX509CertificateChain, Authentication.RSA",
+   "context": [
+    {
+     "lineno": 232,
+     "text": "class SshKeyExchangeInitX509CertificateChainRSA(SshKeyExchangeInitX509CertificateBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 233,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 234,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 235,
+     "text": "            SshX509CertificateChain, Authentication.RSA",
+     "is_match": true
+    },
+    {
+     "lineno": 236,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 237,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 238,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 8,
+   "population_index": 158,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 50,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "Mac hmacMd5 = Mac.getInstance(\"HmacMD5\");",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacMd5 = Mac.getInstance(\"HmacMD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacMd5.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacMd5.doFinal(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "\t\t\treturn bytesToHex(hashMessage);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 9,
+   "population_index": 90,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/client.py",
+   "line": 172,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA",
+   "context": [
+    {
+     "lineno": 169,
+     "text": "class SshKeyExchangeInitHostCertificateV01RSA(SshKeyExchangeInitHostKeyBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "            SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA",
+     "is_match": true
+    },
+    {
+     "lineno": 173,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 174,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 10,
+   "population_index": 140,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 28,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return \"HmacMD5\";",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "\t@Override",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "\tpublic String Name() {",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "\t\treturn \"HmacMD5\";",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "\t@Override",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 11,
+   "population_index": 49,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "tools/speed-check.py",
+   "line": 20,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "priv_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 17,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "data = bytes(32)",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "priv_key = ec.generate_private_key(ec.SECP256K1(), default_backend())",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "priv_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 21,
+     "text": "dt = timeit.timeit('priv_key.sign(data, ec.ECDSA(hashes.SHA256()))', number=number, globals=globals())",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "print('Generation of digital signatures per second: {:.1f}'.format(number / dt))",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 12,
+   "population_index": 172,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "line": 39,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "HEX2BIN=134, HEX2DEC=135, HEX2OCT=136, HMACMD5=137, HMACSHA1=138, HMACSHA256=139,",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "\t\tFACT=114, FACTDOUBLE=115, FDIST=116, FIND=117, FINV=118, FISHER=119, FISHERINV=120, ",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "\t\tFIXED=121, FLOOR=122, FORECAST=123, FV=124, GAMMADIST=125, GAMMAINV=126, ",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "\t\tGAMMALN=127, GCD=128, GEOMEAN=129, GESTEP=130, HARMEAN=131, HAS=132, HASVALUE=133, ",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\t\tHEX2BIN=134, HEX2DEC=135, HEX2OCT=136, HMACMD5=137, HMACSHA1=138, HMACSHA256=139, ",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "\t\tHMACSHA512=140, HOUR=141, HTMLDECODE=142, HTMLENCODE=143, HYPGEOMDIST=144, ",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\tIF=145, IFERROR=146, IFS=147, INDEXOF=148, INT=149, INTERCEPT=150, IPMT=151, ",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\tIRR=152, ISERROR=153, ISEVEN=154, ISLOGICAL=155, ISNONTEXT=156, ISNULL=157, ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 13,
+   "population_index": 86,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/pubkey.py",
+   "line": 102,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521,",
+   "context": [
+    {
+     "lineno": 99,
+     "text": "    Ikev2AuthenticationMethod.DSS_DIGITAL_SIGNATURE,",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256,",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_384_P_384,",
+     "is_match": false
+    },
+    {
+     "lineno": 102,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521,",
+     "is_match": true
+    },
+    {
+     "lineno": 103,
+     "text": "    Ikev2AuthenticationMethod.DIGITAL_SIGNATURE,",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": ")",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "_IKEV2_PROBE_CERTREQ_ENCODINGS: tuple[Ikev2CertificateType, ...] = (",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 14,
+   "population_index": 77,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1715,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "bulk_cipher=BlockCipher.AES_128, block_cipher_mode=BlockCipherMode.CBC,",
+   "context": [
+    {
+     "lineno": 1712,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1713,
+     "text": "AeadBulkCipherDescriptor._ENCR_MAP = {  # pylint: disable=protected-access",
+     "is_match": false
+    },
+    {
+     "lineno": 1714,
+     "text": "    (Ikev2EncryptionAlgorithm.ENCR_AES_CBC, 128): AeadBulkCipherDescriptor(",
+     "is_match": false
+    },
+    {
+     "lineno": 1715,
+     "text": "        bulk_cipher=BlockCipher.AES_128, block_cipher_mode=BlockCipherMode.CBC,",
+     "is_match": true
+    },
+    {
+     "lineno": 1716,
+     "text": "    ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1717,
+     "text": "    (Ikev2EncryptionAlgorithm.ENCR_AES_CBC, 192): AeadBulkCipherDescriptor(",
+     "is_match": false
+    },
+    {
+     "lineno": 1718,
+     "text": "        bulk_cipher=BlockCipher.AES_192, block_cipher_mode=BlockCipherMode.CBC,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 15,
+   "population_index": 46,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/nanocontracts/utils.py",
+   "line": 80,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "pubkey.verify(signature, data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 77,
+     "text": "        raise NCFail('public_key is invalid') from e",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "    try:",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "        pubkey.verify(signature, data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 81,
+     "text": "        return True",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "    except InvalidSignature:",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "        return False",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 16,
+   "population_index": 164,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "line": 39,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private String GetMd5String(byte[] buffer) {",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "\t\treturn Operand.Create(t);",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\tprivate String GetMd5String(byte[] buffer) {",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\t\tMessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\t\tbyte[] retVal = md5.digest(buffer);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 17,
+   "population_index": 194,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 1830,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "public TerminalNode HMACSHA1() { return getToken(mathParser.HMACSHA1, 0); }",
+   "context": [
+    {
+     "lineno": 1827,
+     "text": "\t\tpublic TerminalNode SHA256() { return getToken(mathParser.SHA256, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1828,
+     "text": "\t\tpublic TerminalNode SHA512() { return getToken(mathParser.SHA512, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1829,
+     "text": "\t\tpublic TerminalNode HMACMD5() { return getToken(mathParser.HMACMD5, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1830,
+     "text": "\t\tpublic TerminalNode HMACSHA1() { return getToken(mathParser.HMACSHA1, 0); }",
+     "is_match": true
+    },
+    {
+     "lineno": 1831,
+     "text": "\t\tpublic TerminalNode HMACSHA256() { return getToken(mathParser.HMACSHA256, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1832,
+     "text": "\t\tpublic TerminalNode HMACSHA512() { return getToken(mathParser.HMACSHA512, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 1833,
+     "text": "\t\tpublic TerminalNode DATEVALUE() { return getToken(mathParser.DATEVALUE, 0); }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 18,
+   "population_index": 8,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 29,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "public static final String EC_SIGN_ALGO = \"SHA256withECDSA\";",
+   "context": [
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    // EC Algorithm constants",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    public static final String EC_CURVE = \"secp256r1\";",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    public static final String EC_SIGN_ALGO = \"SHA256withECDSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 30,
+     "text": "    public static final int TOKEN_LENGTH = 16;",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    // RSA Algorithm constants",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 19,
+   "population_index": 156,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 46,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private String GetHmacMd5String(byte[] buffer, String secret) {",
+   "context": [
+    {
+     "lineno": 43,
+     "text": "\t\treturn Operand.Create(t);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "\tprivate String GetHmacMd5String(byte[] buffer, String secret) {",
+     "is_match": true
+    },
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 20,
+   "population_index": 189,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 486,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "public TerminalNode HMACSHA1() { return getToken(mathParser.HMACSHA1, 0); }",
+   "context": [
+    {
+     "lineno": 483,
+     "text": "\t\tpublic TerminalNode REGEX() { return getToken(mathParser.REGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 484,
+     "text": "\t\tpublic TerminalNode ISREGEX() { return getToken(mathParser.ISREGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 485,
+     "text": "\t\tpublic TerminalNode HMACMD5() { return getToken(mathParser.HMACMD5, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 486,
+     "text": "\t\tpublic TerminalNode HMACSHA1() { return getToken(mathParser.HMACSHA1, 0); }",
+     "is_match": true
+    },
+    {
+     "lineno": 487,
+     "text": "\t\tpublic TerminalNode HMACSHA256() { return getToken(mathParser.HMACSHA256, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 488,
+     "text": "\t\tpublic TerminalNode HMACSHA512() { return getToken(mathParser.HMACSHA512, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 489,
+     "text": "\t\tpublic TerminalNode SPLIT() { return getToken(mathParser.SPLIT, 0); }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 21,
+   "population_index": 65,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/client.py",
+   "line": 737,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "Ikev1AuthenticationMethod.ECDSA,",
+   "context": [
+    {
+     "lineno": 734,
+     "text": "            ],",
+     "is_match": false
+    },
+    {
+     "lineno": 735,
+     "text": "            authentication_methods=[",
+     "is_match": false
+    },
+    {
+     "lineno": 736,
+     "text": "                Ikev1AuthenticationMethod.RSA_SIGNATURES,",
+     "is_match": false
+    },
+    {
+     "lineno": 737,
+     "text": "                Ikev1AuthenticationMethod.ECDSA,",
+     "is_match": true
+    },
+    {
+     "lineno": 738,
+     "text": "                Ikev1AuthenticationMethod.ECDSA_SHA_256_P_256,",
+     "is_match": false
+    },
+    {
+     "lineno": 739,
+     "text": "            ],",
+     "is_match": false
+    },
+    {
+     "lineno": 740,
+     "text": "        )",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 22,
+   "population_index": 168,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+   "line": 362,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "case mathParser.HMACMD5: return new Function_HMACMD5(funcs);",
+   "context": [
+    {
+     "lineno": 359,
+     "text": "            case mathParser.HEX2BIN: return new Function_HEX2BIN(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 360,
+     "text": "            case mathParser.HEX2DEC: return new Function_HEX2DEC(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 361,
+     "text": "            case mathParser.HEX2OCT: return new Function_HEX2OCT(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 362,
+     "text": "            case mathParser.HMACMD5: return new Function_HMACMD5(funcs);",
+     "is_match": true
+    },
+    {
+     "lineno": 363,
+     "text": "            case mathParser.HMACSHA1: return new Function_HMACSHA1(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 364,
+     "text": "            case mathParser.HMACSHA256: return new Function_HMACSHA256(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 365,
+     "text": "            case mathParser.HMACSHA512: return new Function_HMACSHA512(funcs);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 23,
+   "population_index": 169,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+   "line": 363,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "case mathParser.HMACSHA1: return new Function_HMACSHA1(funcs);",
+   "context": [
+    {
+     "lineno": 360,
+     "text": "            case mathParser.HEX2DEC: return new Function_HEX2DEC(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 361,
+     "text": "            case mathParser.HEX2OCT: return new Function_HEX2OCT(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 362,
+     "text": "            case mathParser.HMACMD5: return new Function_HMACMD5(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 363,
+     "text": "            case mathParser.HMACSHA1: return new Function_HMACSHA1(funcs);",
+     "is_match": true
+    },
+    {
+     "lineno": 364,
+     "text": "            case mathParser.HMACSHA256: return new Function_HMACSHA256(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 365,
+     "text": "            case mathParser.HMACSHA512: return new Function_HMACSHA512(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 366,
+     "text": "            case mathParser.HOUR: return new Function_HOUR(funcs);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 24,
+   "population_index": 96,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "line": 91,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "((SshHostKeyType.HOST_KEY, Authentication.RSA), SshKeyExchangeInitHostKeyRSA()),",
+   "context": [
+    {
+     "lineno": 88,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.DSS), SshKeyExchangeInitHostKeyDSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.ECDSA), SshKeyExchangeInitHostKeyECDSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.EDDSA), SshKeyExchangeInitHostKeyED25519()),",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.RSA), SshKeyExchangeInitHostKeyRSA()),",
+     "is_match": true
+    },
+    {
+     "lineno": 92,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV00DSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV00RSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV01DSS()),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 25,
+   "population_index": 18,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/BuildContext.java",
+   "line": 185,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "hashs.put(fileName, SecurityHelper.digest(SecurityHelper.DigestAlgorithm.MD5, file));",
+   "context": [
+    {
+     "lineno": 182,
+     "text": "        public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "            String fileName = IOHelper.toString(sourceDir.relativize(file));",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "            if (hashs != null)",
+     "is_match": false
+    },
+    {
+     "lineno": 185,
+     "text": "                hashs.put(fileName, SecurityHelper.digest(SecurityHelper.DigestAlgorithm.MD5, file));",
+     "is_match": true
+    },
+    {
+     "lineno": 186,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "            // Create zip entry and transfer contents",
+     "is_match": false
+    },
+    {
+     "lineno": 188,
+     "text": "            output.putNextEntry(newEntry(fileName));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 26,
+   "population_index": 132,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+   "line": 218,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "put(\"MD5\", FastToken.MD5);",
+   "context": [
+    {
+     "lineno": 215,
+     "text": "        put(\"LOWER\", FastToken.LOWER);",
+     "is_match": false
+    },
+    {
+     "lineno": 216,
+     "text": "        put(\"TOLOWER\", FastToken.LOWER);",
+     "is_match": false
+    },
+    {
+     "lineno": 217,
+     "text": "        put(\"MAX\", FastToken.MAX);",
+     "is_match": false
+    },
+    {
+     "lineno": 218,
+     "text": "        put(\"MD5\", FastToken.MD5);",
+     "is_match": true
+    },
+    {
+     "lineno": 219,
+     "text": "        put(\"MEDIAN\", FastToken.MEDIAN);",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "        put(\"MID\", FastToken.MID);",
+     "is_match": false
+    },
+    {
+     "lineno": 221,
+     "text": "        put(\"MIN\", FastToken.MIN);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 27,
+   "population_index": 87,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/client.py",
+   "line": 130,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "SshHostKeyType.HOST_KEY, Authentication.RSA",
+   "context": [
+    {
+     "lineno": 127,
+     "text": "class SshKeyExchangeInitHostKeyRSA(SshKeyExchangeInitHostKeyBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 129,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "            SshHostKeyType.HOST_KEY, Authentication.RSA",
+     "is_match": true
+    },
+    {
+     "lineno": 131,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 28,
+   "population_index": 107,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/tls/crypto.py",
+   "line": 228,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "TlsNamedCurve.SECP384R1,",
+   "context": [
+    {
+     "lineno": 225,
+     "text": "        TlsNamedCurve.X25519,",
+     "is_match": false
+    },
+    {
+     "lineno": 226,
+     "text": "        TlsNamedCurve.X448,",
+     "is_match": false
+    },
+    {
+     "lineno": 227,
+     "text": "        TlsNamedCurve.SECP256R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 228,
+     "text": "        TlsNamedCurve.SECP384R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 229,
+     "text": "        TlsNamedCurve.SECP521R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 230,
+     "text": "        TlsNamedCurve.FFDHE2048,",
+     "is_match": false
+    },
+    {
+     "lineno": 231,
+     "text": "        TlsNamedCurve.FFDHE3072,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 29,
+   "population_index": 135,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+   "line": 37,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public static final int HEX2DEC = 135, HEX2OCT = 136, HMACMD5 = 137, HMACSHA1 = 138;",
+   "context": [
+    {
+     "lineno": 34,
+     "text": "    public static final int FIND = 117, FINV = 118, FISHER = 119, FISHERINV = 120, FIXED = 121, FLOOR = 122;",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "    public static final int FORECAST = 123, FV = 124, GAMMADIST = 125, GAMMAINV = 126, GAMMALN = 127, GCD = 128;",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "    public static final int GEOMEAN = 129, GESTEP = 130, HARMEAN = 131, HAS = 132, HASVALUE = 133, HEX2BIN = 134;",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    public static final int HEX2DEC = 135, HEX2OCT = 136, HMACMD5 = 137, HMACSHA1 = 138;",
+     "is_match": true
+    },
+    {
+     "lineno": 38,
+     "text": "    public static final int HMACSHA256 = 139, HMACSHA512 = 140, HOUR = 141, HTMLDECODE = 142;",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    public static final int HTMLENCODE = 143, HYPGEOMDIST = 144, IF = 145, IFERROR = 146, IFS = 147, INDEXOF = 148;",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "    public static final int INT = 149, INTERCEPT = 150, IPMT = 151, IRR = 152, ISERROR = 153, ISEVEN = 154;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 30,
+   "population_index": 185,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 151,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"MAX\", \"MD5\", \"MEDIAN\", \"MID\", \"MIN\", \"MINUTE\", \"MIRR\", \"MOD\", \"MODE\",",
+   "context": [
+    {
+     "lineno": 148,
+     "text": "\t\t\t\"ISNULLORWHITESPACE\", \"ISNUMBER\", \"ISODD\", \"ISREGEX\", \"ISTEXT\", \"JIS\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "\t\t\t\"JOIN\", \"JSON\", \"LARGE\", \"LASTINDEXOF\", \"LCM\", \"LEFT\", \"LEN\", \"LN\", \"LOG\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "\t\t\t\"LOG10\", \"LOGINV\", \"LOGNORMDIST\", \"LOOKCEILING\", \"LOOKFLOOR\", \"LOWER\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "\t\t\t\"MAX\", \"MD5\", \"MEDIAN\", \"MID\", \"MIN\", \"MINUTE\", \"MIRR\", \"MOD\", \"MODE\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 152,
+     "text": "\t\t\t\"MONTH\", \"MROUND\", \"MULTINOMIAL\", \"NEGBINOMDIST\", \"NETWORKDAYS\", \"NORMDIST\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "\t\t\t\"NORMINV\", \"NORMSDIST\", \"NORMSINV\", \"NOT\", \"NPER\", \"NPV\", \"OCT2BIN\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "\t\t\t\"OCT2DEC\", \"OCT2HEX\", \"ODD\", \"OR\", \"PARAM\", \"PEARSON\", \"PERCENTILE\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 31,
+   "population_index": 9,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 34,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "public static final String RSA_ALGO = \"RSA\";",
+   "context": [
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    // RSA Algorithm constants",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "    public static final String RSA_ALGO = \"RSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 35,
+     "text": "    public static final String RSA_SIGN_ALGO = \"SHA256withRSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "    public static final String RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    public static final String AES_CIPHER_ALGO = \"AES/ECB/PKCS5Padding\";",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 32,
+   "population_index": 29,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/consensus/poa/poa.py",
+   "line": 89,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "public_key.verify(block.signature, hashed_poa_data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 86,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "        public_key = get_public_key_from_bytes_compressed(public_key_bytes)",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "        try:",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "            public_key.verify(block.signature, hashed_poa_data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 90,
+     "text": "        except CryptographyInvalidSignature:",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "            # the signer_id is correct, but not the signature",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "            continue",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 33,
+   "population_index": 55,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/common/crypto.py",
+   "line": 275,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "BlockCipherMode.CBC,",
+   "context": [
+    {
+     "lineno": 272,
+     "text": "    })",
+     "is_match": false
+    },
+    {
+     "lineno": 273,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 274,
+     "text": "    _BLOCK_SIZED_NONCE_MODES: typing.ClassVar[frozenset[BlockCipherMode]] = frozenset({",
+     "is_match": false
+    },
+    {
+     "lineno": 275,
+     "text": "        BlockCipherMode.CBC,",
+     "is_match": true
+    },
+    {
+     "lineno": 276,
+     "text": "    })",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "    mac_len: int | None = attr.ib(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 34,
+   "population_index": 24,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/command/hash/IndexAssetCommand.java",
+   "line": 106,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "String digest = SecurityHelper.toHex(SecurityHelper.digest(DigestAlgorithm.SHA1, file));",
+   "context": [
+    {
+     "lineno": 103,
+     "text": "            logger.info(\"Indexing: '{}'\", name);",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "            // Add to index and copy file",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "            String digest = SecurityHelper.toHex(SecurityHelper.digest(DigestAlgorithm.SHA1, file));",
+     "is_match": true
+    },
+    {
+     "lineno": 107,
+     "text": "            IndexObject obj = new IndexObject(attrs.size(), digest);",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "            objects.add(name, Launcher.gsonManager.gson.toJsonTree(obj));",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "            uploadMap.put(resolveObjectFile(Path.of(\"\"), digest).toString(), file);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 35,
+   "population_index": 181,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 39,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "HEX2BIN=134, HEX2DEC=135, HEX2OCT=136, HMACMD5=137, HMACSHA1=138, HMACSHA256=139,",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "\t\tFACT=114, FACTDOUBLE=115, FDIST=116, FIND=117, FINV=118, FISHER=119, FISHERINV=120, ",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "\t\tFIXED=121, FLOOR=122, FORECAST=123, FV=124, GAMMADIST=125, GAMMAINV=126, ",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "\t\tGAMMALN=127, GCD=128, GEOMEAN=129, GESTEP=130, HARMEAN=131, HAS=132, HASVALUE=133, ",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\t\tHEX2BIN=134, HEX2DEC=135, HEX2OCT=136, HMACMD5=137, HMACSHA1=138, HMACSHA256=139, ",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "\t\tHMACSHA512=140, HOUR=141, HTMLDECODE=142, HTMLENCODE=143, HYPGEOMDIST=144, ",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\tIF=145, IFERROR=146, IFS=147, INDEXOF=148, INT=149, INTERCEPT=150, IPMT=151, ",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\tIRR=152, ISERROR=153, ISEVEN=154, ISLOGICAL=155, ISNONTEXT=156, ISNULL=157, ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 36,
+   "population_index": 63,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/fingerprint/decode.py",
+   "line": 77,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "tag_hash = hashlib.md5()",
+   "context": [
+    {
+     "lineno": 74,
+     "text": "    target_hash = attr.ib(init=False)",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    def __attrs_post_init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "        tag_hash = hashlib.md5()",
+     "is_match": true
+    },
+    {
+     "lineno": 78,
+     "text": "        tag_hash.update(self.target.encode('ascii'))",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        self.target_hash = tag_hash.hexdigest()",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 37,
+   "population_index": 35,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/transaction/scripts/opcode.py",
+   "line": 255,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "public_key.verify(signature, context.extras.tx.get_sighash_all_data(), ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 252,
+     "text": "        # pubkey is not compressed public key",
+     "is_match": false
+    },
+    {
+     "lineno": 253,
+     "text": "        raise ScriptError('OP_CHECKSIG: pubkey is not a public key') from e",
+     "is_match": false
+    },
+    {
+     "lineno": 254,
+     "text": "    try:",
+     "is_match": false
+    },
+    {
+     "lineno": 255,
+     "text": "        public_key.verify(signature, context.extras.tx.get_sighash_all_data(), ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 256,
+     "text": "        # valid, push true to stack",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "        context.stack.append(1)",
+     "is_match": false
+    },
+    {
+     "lineno": 258,
+     "text": "    except InvalidSignature:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 38,
+   "population_index": 143,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 49,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "SecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "\tprivate String GetHmacMd5String(byte[] buffer, String secret) {",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacMd5 = Mac.getInstance(\"HmacMD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacMd5.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacMd5.doFinal(buffer);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 39,
+   "population_index": 133,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+   "line": 288,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "put(\"SHA1\", FastToken.SHA1);",
+   "context": [
+    {
+     "lineno": 285,
+     "text": "        put(\"SECH\", FastToken.SECH);",
+     "is_match": false
+    },
+    {
+     "lineno": 286,
+     "text": "        put(\"SECOND\", FastToken.SECOND);",
+     "is_match": false
+    },
+    {
+     "lineno": 287,
+     "text": "        put(\"SERIESSUM\", FastToken.SERIESSUM);",
+     "is_match": false
+    },
+    {
+     "lineno": 288,
+     "text": "        put(\"SHA1\", FastToken.SHA1);",
+     "is_match": true
+    },
+    {
+     "lineno": 289,
+     "text": "        put(\"SHA256\", FastToken.SHA256);",
+     "is_match": false
+    },
+    {
+     "lineno": 290,
+     "text": "        put(\"SHA512\", FastToken.SHA512);",
+     "is_match": false
+    },
+    {
+     "lineno": 291,
+     "text": "        put(\"SIGN\", FastToken.SIGN);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 40,
+   "population_index": 129,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+   "line": 250,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "case FastToken.SHA1: return new Function_SHA1(funcs);",
+   "context": [
+    {
+     "lineno": 247,
+     "text": "            case FastToken.SECH: return new Function_SECH(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "            case FastToken.SECOND: return new Function_SECOND(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "            case FastToken.SERIESSUM: return new Function_SERIESSUM(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 250,
+     "text": "            case FastToken.SHA1: return new Function_SHA1(funcs);",
+     "is_match": true
+    },
+    {
+     "lineno": 251,
+     "text": "            case FastToken.SHA256: return new Function_SHA256(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 252,
+     "text": "            case FastToken.SHA512: return new Function_SHA512(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 253,
+     "text": "            case FastToken.SIGN: return new Function_SIGN(funcs);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 41,
+   "population_index": 10,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 35,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "public static final String RSA_SIGN_ALGO = \"SHA256withRSA\";",
+   "context": [
+    {
+     "lineno": 32,
+     "text": "    // RSA Algorithm constants",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "    public static final String RSA_ALGO = \"RSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "    public static final String RSA_SIGN_ALGO = \"SHA256withRSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 36,
+     "text": "    public static final String RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "    public static final String AES_CIPHER_ALGO = \"AES/ECB/PKCS5Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 42,
+   "population_index": 186,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 159,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"SEC\", \"SECH\", \"SECOND\", \"SERIESSUM\", \"SHA1\", \"SHA256\", \"SHA512\", \"SIGN\",",
+   "context": [
+    {
+     "lineno": 156,
+     "text": "\t\t\t\"PROPER\", \"PV\", \"QUARTILE\", \"QUOTIENT\", \"RADIANS\", \"RANDBETWEEN\", \"RANK\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 157,
+     "text": "\t\t\t\"RATE\", \"REGEX\", \"REGEXREPLACE\", \"REMOVEEND\", \"REMOVESTART\", \"REPLACE\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 158,
+     "text": "\t\t\t\"REPT\", \"RIGHT\", \"RMB\", \"ROMAN\", \"ROUND\", \"ROUNDDOWN\", \"ROUNDUP\", \"SEARCH\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 159,
+     "text": "\t\t\t\"SEC\", \"SECH\", \"SECOND\", \"SERIESSUM\", \"SHA1\", \"SHA256\", \"SHA512\", \"SIGN\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 160,
+     "text": "\t\t\t\"SIN\", \"SINH\", \"SLN\", \"SLOPE\", \"SMALL\", \"SPLIT\", \"SQRT\", \"SQRTPI\", \"STARTSWITH\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 161,
+     "text": "\t\t\t\"STDEV\", \"STDEVP\", \"SUBSTITUTE\", \"SUBSTRING\", \"SUM\", \"SUMIF\", \"SUMPRODUCT\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "\t\t\t\"SUMSQ\", \"SUMX2MY2\", \"SUMX2PY2\", \"SUMXMY2\", \"SWITCH\", \"SYD\", \"T\", \"TAN\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 43,
+   "population_index": 154,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 28,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return \"HmacMD5\";",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "\t@Override",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "\tpublic String Name() {",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "\t\treturn \"HmacMD5\";",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "\t@Override",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 44,
+   "population_index": 179,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "line": 198,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"MAX\", \"MD5\", \"MEDIAN\", \"MID\", \"MIN\", \"MINUTE\", \"MIRR\", \"MOD\", \"MODE\",",
+   "context": [
+    {
+     "lineno": 195,
+     "text": "\t\t\t\"ISNULLORWHITESPACE\", \"ISNUMBER\", \"ISODD\", \"ISREGEX\", \"ISTEXT\", \"JIS\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 196,
+     "text": "\t\t\t\"JOIN\", \"JSON\", \"LARGE\", \"LASTINDEXOF\", \"LCM\", \"LEFT\", \"LEN\", \"LN\", \"LOG\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 197,
+     "text": "\t\t\t\"LOG10\", \"LOGINV\", \"LOGNORMDIST\", \"LOOKCEILING\", \"LOOKFLOOR\", \"LOWER\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 198,
+     "text": "\t\t\t\"MAX\", \"MD5\", \"MEDIAN\", \"MID\", \"MIN\", \"MINUTE\", \"MIRR\", \"MOD\", \"MODE\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 199,
+     "text": "\t\t\t\"MONTH\", \"MROUND\", \"MULTINOMIAL\", \"NEGBINOMDIST\", \"NETWORKDAYS\", \"NORMDIST\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 200,
+     "text": "\t\t\t\"NORMINV\", \"NORMSDIST\", \"NORMSINV\", \"NOT\", \"NPER\", \"NPV\", \"OCT2BIN\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 201,
+     "text": "\t\t\t\"OCT2DEC\", \"OCT2HEX\", \"ODD\", \"OR\", \"PARAM\", \"PEARSON\", \"PERCENTILE\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 45,
+   "population_index": 146,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "line": 49,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "\tprivate String GetHmacSha1String(byte[] buffer, String secret) {",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacSha1.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacSha1.doFinal(buffer);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 46,
+   "population_index": 175,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "line": 101,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"LOGNORMDIST\", \"LOOKCEILING\", \"LOOKFLOOR\", \"LOWER\", \"MAX\", \"MD5\", \"MEDIAN\",",
+   "context": [
+    {
+     "lineno": 98,
+     "text": "\t\t\t\"ISNONTEXT\", \"ISNULL\", \"ISNULLOREMPTY\", \"ISNULLORERROR\", \"ISNULLORWHITESPACE\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "\t\t\t\"ISNUMBER\", \"ISODD\", \"ISREGEX\", \"ISTEXT\", \"JIS\", \"JOIN\", \"JSON\", \"LARGE\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "\t\t\t\"LASTINDEXOF\", \"LCM\", \"LEFT\", \"LEN\", \"LN\", \"LOG\", \"LOG10\", \"LOGINV\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "\t\t\t\"LOGNORMDIST\", \"LOOKCEILING\", \"LOOKFLOOR\", \"LOWER\", \"MAX\", \"MD5\", \"MEDIAN\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 102,
+     "text": "\t\t\t\"MID\", \"MIN\", \"MINUTE\", \"MIRR\", \"MOD\", \"MODE\", \"MONTH\", \"MROUND\", \"MULTINOMIAL\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "\t\t\t\"NEGBINOMDIST\", \"NETWORKDAYS\", \"NORMDIST\", \"NORMINV\", \"NORMSDIST\", \"NORMSINV\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "\t\t\t\"NOT\", \"NPER\", \"NPV\", \"OCT2BIN\", \"OCT2DEC\", \"OCT2HEX\", \"ODD\", \"OR\", \"PARAM\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 47,
+   "population_index": 11,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 36,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "public static final String RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\";",
+   "context": [
+    {
+     "lineno": 33,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "    public static final String RSA_ALGO = \"RSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "    public static final String RSA_SIGN_ALGO = \"SHA256withRSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "    public static final String RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\";",
+     "is_match": true
+    },
+    {
+     "lineno": 37,
+     "text": "    public static final String AES_CIPHER_ALGO = \"AES/ECB/PKCS5Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    // Algorithm size constants",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 48,
+   "population_index": 88,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/client.py",
+   "line": 137,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "SshHostKeyType.HOST_KEY, Authentication.ECDSA",
+   "context": [
+    {
+     "lineno": 134,
+     "text": "class SshKeyExchangeInitHostKeyECDSA(SshKeyExchangeInitHostKeyBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 136,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "            SshHostKeyType.HOST_KEY, Authentication.ECDSA",
+     "is_match": true
+    },
+    {
+     "lineno": 138,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 49,
+   "population_index": 101,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "line": 101,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "((SshHostKeyType.X509_CERTIFICATE_CHAIN, Authentication.ECDSA), SshKeyExchangeInitX509CertificateChainECDSA()),",
+   "context": [
+    {
+     "lineno": 98,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitX509CertificateDSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitX509CertificateRSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE_CHAIN, Authentication.DSS), SshKeyExchangeInitX509CertificateChainDSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE_CHAIN, Authentication.ECDSA), SshKeyExchangeInitX509CertificateChainECDSA()),",
+     "is_match": true
+    },
+    {
+     "lineno": 102,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE_CHAIN, Authentication.RSA), SshKeyExchangeInitX509CertificateChainRSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "    ])",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 50,
+   "population_index": 119,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+   "line": 117,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "return new ECDSASignature(components[0], components[1]);",
+   "context": [
+    {
+     "lineno": 114,
+     "text": "    public ECDSASignature signAndGetECDSASignature(byte[] messageHash) {",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "        BigInteger[] components = sign(messageHash);",
+     "is_match": false
+    },
+    {
+     "lineno": 116,
+     "text": "        // in bitcoin and ethereum we would/could use .toCanonicalised(), but not in NEO, AFAIK",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "        return new ECDSASignature(components[0], components[1]);",
+     "is_match": true
+    },
+    {
+     "lineno": 118,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "    /**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 51,
+   "population_index": 161,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "line": 50,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "Mac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacSha1.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacSha1.doFinal(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "\t\t\treturn bytesToHex(hashMessage);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 52,
+   "population_index": 99,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "line": 96,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "((SshHostKeyType.HOST_CERTIFICATE, Authentication.ECDSA), SshKeyExchangeInitHostCertificateV01ECDSA()),",
+   "context": [
+    {
+     "lineno": 93,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV00RSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV01DSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV01RSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.ECDSA), SshKeyExchangeInitHostCertificateV01ECDSA()),",
+     "is_match": true
+    },
+    {
+     "lineno": 97,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.EDDSA), SshKeyExchangeInitHostCertificateV01ED25519()),",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitX509CertificateDSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitX509CertificateRSA()),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 53,
+   "population_index": 71,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1106,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "bulk_cipher=BlockCipher.AES_256, block_cipher_mode=BlockCipherMode.CBC,",
+   "context": [
+    {
+     "lineno": 1103,
+     "text": "            salt_length_bytes=0, authentication_tag_length_bytes=0,",
+     "is_match": false
+    },
+    {
+     "lineno": 1104,
+     "text": "        ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1105,
+     "text": "        AeadBulkCipherDescriptor(",
+     "is_match": false
+    },
+    {
+     "lineno": 1106,
+     "text": "            bulk_cipher=BlockCipher.AES_256, block_cipher_mode=BlockCipherMode.CBC,",
+     "is_match": true
+    },
+    {
+     "lineno": 1107,
+     "text": "        ): Ikev2EncryptionTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1108,
+     "text": "            write_key_length_bytes=32, on_wire_initialization_vector_length_bytes=16,",
+     "is_match": false
+    },
+    {
+     "lineno": 1109,
+     "text": "            salt_length_bytes=0, authentication_tag_length_bytes=0,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 54,
+   "population_index": 165,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "line": 41,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+   "context": [
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\tprivate String GetMd5String(byte[] buffer) {",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\t\tMessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 42,
+     "text": "\t\t\tbyte[] retVal = md5.digest(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "\t\t\treturn bytesToHex(retVal);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "\t\t} catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 55,
+   "population_index": 151,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "line": 41,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+   "context": [
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\tprivate String GetMd5String(byte[] buffer) {",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\t\tMessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 42,
+     "text": "\t\t\tbyte[] retVal = md5.digest(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "\t\t\treturn bytesToHex(retVal);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "\t\t} catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 56,
+   "population_index": 188,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 485,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public TerminalNode HMACMD5() { return getToken(mathParser.HMACMD5, 0); }",
+   "context": [
+    {
+     "lineno": 482,
+     "text": "\t\tpublic TerminalNode TINV() { return getToken(mathParser.TINV, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 483,
+     "text": "\t\tpublic TerminalNode REGEX() { return getToken(mathParser.REGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 484,
+     "text": "\t\tpublic TerminalNode ISREGEX() { return getToken(mathParser.ISREGEX, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 485,
+     "text": "\t\tpublic TerminalNode HMACMD5() { return getToken(mathParser.HMACMD5, 0); }",
+     "is_match": true
+    },
+    {
+     "lineno": 486,
+     "text": "\t\tpublic TerminalNode HMACSHA1() { return getToken(mathParser.HMACSHA1, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 487,
+     "text": "\t\tpublic TerminalNode HMACSHA256() { return getToken(mathParser.HMACSHA256, 0); }",
+     "is_match": false
+    },
+    {
+     "lineno": 488,
+     "text": "\t\tpublic TerminalNode HMACSHA512() { return getToken(mathParser.HMACSHA512, 0); }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 57,
+   "population_index": 138,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+   "line": 572,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "IsParameter2[HMACMD5] = true;",
+   "context": [
+    {
+     "lineno": 569,
+     "text": "        IsParameter2[SHA1] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 570,
+     "text": "        IsParameter2[SHA256] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 571,
+     "text": "        IsParameter2[SHA512] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "        IsParameter2[HMACMD5] = true;",
+     "is_match": true
+    },
+    {
+     "lineno": 573,
+     "text": "        IsParameter2[HMACSHA1] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 574,
+     "text": "        IsParameter2[HMACSHA256] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 575,
+     "text": "        IsParameter2[HMACSHA512] = true;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 58,
+   "population_index": 47,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathorlib/hathorlib/utils/address.py",
+   "line": 161,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "return ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256K1(), public_key_bytes)",
+   "context": [
+    {
+     "lineno": 158,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 159,
+     "text": "def get_public_key_from_bytes_compressed(public_key_bytes: bytes) -> ec.EllipticCurvePublicKey:",
+     "is_match": false
+    },
+    {
+     "lineno": 160,
+     "text": "    \"\"\"Return the cryptography public key from the compressed bytes format.\"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 161,
+     "text": "    return ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256K1(), public_key_bytes)",
+     "is_match": true
+    },
+    {
+     "lineno": 162,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 164,
+     "text": "def get_address_b58_from_public_key(public_key: ec.EllipticCurvePublicKey) -> str:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 59,
+   "population_index": 14,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 202,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "return Signature.getInstance(EC_SIGN_ALGO);",
+   "context": [
+    {
+     "lineno": 199,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 200,
+     "text": "    private static Signature newECSignature() {",
+     "is_match": false
+    },
+    {
+     "lineno": 201,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 202,
+     "text": "            return Signature.getInstance(EC_SIGN_ALGO);",
+     "is_match": true
+    },
+    {
+     "lineno": 203,
+     "text": "        } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "            throw new InternalError(e);",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 60,
+   "population_index": 111,
+   "repo": "inspectIT/inspectit-ocelot",
+   "group": "java",
+   "file": "components/inspectit-ocelot-configurationserver/src/main/java/rocks/inspectit/ocelot/agentconfiguration/AgentConfiguration.java",
+   "line": 88,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "String hash = DigestUtils.md5DigestAsHex(configYaml.getBytes(Charset.defaultCharset()));",
+   "context": [
+    {
+     "lineno": 85,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "        String configYaml = yamlResult == null ? \"\" : new Yaml().dump(yamlResult);",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "        String hash = DigestUtils.md5DigestAsHex(configYaml.getBytes(Charset.defaultCharset()));",
+     "is_match": true
+    },
+    {
+     "lineno": 89,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "        return new AgentConfiguration(mapping, documentationSuppliers, configYaml, hash);",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 61,
+   "population_index": 60,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/common/x509.py",
+   "line": 206,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "whitelisted_certs=[item.fingerprints[Hash.SHA1] for item in self._validated.items],",
+   "context": [
+    {
+     "lineno": 203,
+     "text": "        for trust_store_owner in Entity.get_items_by_role(EntityRole.CA_TRUST_STORE_OWNER):",
+     "is_match": false
+    },
+    {
+     "lineno": 204,
+     "text": "            context = certvalidator.context.ValidationContext(",
+     "is_match": false
+    },
+    {
+     "lineno": 205,
+     "text": "                weak_hash_algos=set(),",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "                whitelisted_certs=[item.fingerprints[Hash.SHA1] for item in self._validated.items],",
+     "is_match": true
+    },
+    {
+     "lineno": 207,
+     "text": "                trust_roots=list(map(",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "                    lambda root_certificate: self._get_asn1crypto_certificate(root_certificate.value.certificate),",
+     "is_match": false
+    },
+    {
+     "lineno": 209,
+     "text": "                    RootCertificate.get_items_by_trust_owner(trust_store_owner),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 62,
+   "population_index": 144,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 50,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "Mac hmacMd5 = Mac.getInstance(\"HmacMD5\");",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacMd5 = Mac.getInstance(\"HmacMD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacMd5.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacMd5.doFinal(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "\t\t\treturn bytesToHex(hashMessage);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 63,
+   "population_index": 120,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+   "line": 195,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider.PROVIDER_NAME);",
+   "context": [
+    {
+     "lineno": 192,
+     "text": "    private static KeyPair createSecp256r1KeyPair() throws NoSuchProviderException, NoSuchAlgorithmException,",
+     "is_match": false
+    },
+    {
+     "lineno": 193,
+     "text": "            InvalidAlgorithmParameterException {",
+     "is_match": false
+    },
+    {
+     "lineno": 194,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 195,
+     "text": "        KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider.PROVIDER_NAME);",
+     "is_match": true
+    },
+    {
+     "lineno": 196,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 197,
+     "text": "        ECGenParameterSpec ecGenParameterSpec = new ECGenParameterSpec(\"secp256r1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 198,
+     "text": "        keyPairGenerator.initialize(ecGenParameterSpec, SecureRandomUtils.secureRandom());",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 64,
+   "population_index": 84,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/pubkey.py",
+   "line": 100,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256,",
+   "context": [
+    {
+     "lineno": 97,
+     "text": "_IKEV2_PUBKEY_AUTH_METHODS: tuple[Ikev2AuthenticationMethod, ...] = (",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "    Ikev2AuthenticationMethod.RSA_DIGITAL_SIGNATURE,",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "    Ikev2AuthenticationMethod.DSS_DIGITAL_SIGNATURE,",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256,",
+     "is_match": true
+    },
+    {
+     "lineno": 101,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_384_P_384,",
+     "is_match": false
+    },
+    {
+     "lineno": 102,
+     "text": "    Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521,",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "    Ikev2AuthenticationMethod.DIGITAL_SIGNATURE,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 65,
+   "population_index": 27,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+   "line": 55,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "Path rsaPublicKeyPath = keyDirectory.resolve(\"rsa_id.pub\"), rsaPrivateKeyPath = keyDirectory.resolve(\"rsa_id\");",
+   "context": [
+    {
+     "lineno": 52,
+     "text": "            IOHelper.write(ecdsaPublicKeyPath, ecdsaPublicKey.getEncoded());",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "            IOHelper.write(ecdsaPrivateKeyPath, ecdsaPrivateKey.getEncoded());",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "        Path rsaPublicKeyPath = keyDirectory.resolve(\"rsa_id.pub\"), rsaPrivateKeyPath = keyDirectory.resolve(\"rsa_id\");",
+     "is_match": true
+    },
+    {
+     "lineno": 56,
+     "text": "        if (IOHelper.isFile(rsaPublicKeyPath) && IOHelper.isFile(rsaPrivateKeyPath)) {",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "            logger.info(\"Reading RSA keypair\");",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "            rsaPublicKey = SecurityHelper.toPublicRSAKey(IOHelper.read(rsaPublicKeyPath));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 66,
+   "population_index": 128,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+   "line": 190,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "case FastToken.MD5: return new Function_MD5(funcs);",
+   "context": [
+    {
+     "lineno": 187,
+     "text": "            case FastToken.LOOKFLOOR: return new Function_LOOKFLOOR(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 188,
+     "text": "            case FastToken.LOWER: return new Function_LOWER(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 189,
+     "text": "            case FastToken.MAX: return new Function_MAX(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 190,
+     "text": "            case FastToken.MD5: return new Function_MD5(funcs);",
+     "is_match": true
+    },
+    {
+     "lineno": 191,
+     "text": "            case FastToken.MEDIAN: return new Function_MEDIAN(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 192,
+     "text": "            case FastToken.MID: return new Function_MID(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 193,
+     "text": "            case FastToken.MIN: return new Function_MIN(funcs);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 67,
+   "population_index": 32,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/nanocontracts/utils.py",
+   "line": 60,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "signature = privkey.sign(data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 57,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "    assert isinstance(nano_header.tx, Transaction)",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "    data = nano_header.tx.get_sighash_all_data()",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "    signature = privkey.sign(data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 61,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "    nano_header.nc_script = P2PKH.create_input_data(public_key_bytes=pubkey_bytes, signature=signature)",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 68,
+   "population_index": 155,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 42,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "String t = GetHmacMd5String(args1.TextValue().getBytes(StandardCharsets.UTF_8), args2.TextValue());",
+   "context": [
+    {
+     "lineno": 39,
+     "text": "\t\tif (args2.IsErrorOrNone()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "\t\t\treturn args2;",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\tString t = GetHmacMd5String(args1.TextValue().getBytes(StandardCharsets.UTF_8), args2.TextValue());",
+     "is_match": true
+    },
+    {
+     "lineno": 43,
+     "text": "\t\treturn Operand.Create(t);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 69,
+   "population_index": 190,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 1486,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "case HMACMD5:",
+   "context": [
+    {
+     "lineno": 1483,
+     "text": "\t\t\tcase HEX2BIN:",
+     "is_match": false
+    },
+    {
+     "lineno": 1484,
+     "text": "\t\t\tcase HEX2DEC:",
+     "is_match": false
+    },
+    {
+     "lineno": 1485,
+     "text": "\t\t\tcase HEX2OCT:",
+     "is_match": false
+    },
+    {
+     "lineno": 1486,
+     "text": "\t\t\tcase HMACMD5:",
+     "is_match": true
+    },
+    {
+     "lineno": 1487,
+     "text": "\t\t\tcase HMACSHA1:",
+     "is_match": false
+    },
+    {
+     "lineno": 1488,
+     "text": "\t\t\tcase HMACSHA256:",
+     "is_match": false
+    },
+    {
+     "lineno": 1489,
+     "text": "\t\t\tcase HMACSHA512:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 70,
+   "population_index": 12,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 94,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "KeyPairGenerator generator = KeyPairGenerator.getInstance(RSA_ALGO);",
+   "context": [
+    {
+     "lineno": 91,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "    public static KeyPair genRSAKeyPair(SecureRandom random) {",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "            KeyPairGenerator generator = KeyPairGenerator.getInstance(RSA_ALGO);",
+     "is_match": true
+    },
+    {
+     "lineno": 95,
+     "text": "            generator.initialize(RSA_KEY_LENGTH_BITS, random);",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "            return generator.genKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 71,
+   "population_index": 50,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "tools/speed-check.py",
+   "line": 25,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "signature = priv_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 22,
+     "text": "print('Generation of digital signatures per second: {:.1f}'.format(number / dt))",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "pub_key = priv_key.public_key()",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "signature = priv_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 26,
+     "text": "dt = timeit.timeit('pub_key.verify(signature, data, ec.ECDSA(hashes.SHA256()))', number=number, globals=globals())",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "print('Verification of digital signatures per second: {:.1f}'.format(number / dt))",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 72,
+   "population_index": 20,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/BuildContext.java",
+   "line": 226,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "byte[] digest = SecurityHelper.digest(SecurityHelper.DigestAlgorithm.MD5, file);",
+   "context": [
+    {
+     "lineno": 223,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 224,
+     "text": "        @Override",
+     "is_match": false
+    },
+    {
+     "lineno": 225,
+     "text": "        public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {",
+     "is_match": false
+    },
+    {
+     "lineno": 226,
+     "text": "            byte[] digest = SecurityHelper.digest(SecurityHelper.DigestAlgorithm.MD5, file);",
+     "is_match": true
+    },
+    {
+     "lineno": 227,
+     "text": "            String fileName = IOHelper.toString(sourceDir.relativize(file));",
+     "is_match": false
+    },
+    {
+     "lineno": 228,
+     "text": "            if (hashs != null) {",
+     "is_match": false
+    },
+    {
+     "lineno": 229,
+     "text": "                hashs.put(fileName, digest);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 73,
+   "population_index": 76,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1160,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "mac_algorithm=MAC.SHA1, integrity_check_value_length_bytes=20,",
+   "context": [
+    {
+     "lineno": 1157,
+     "text": "            mac_algorithm=MAC.MD5, integrity_check_value_length_bytes=16,",
+     "is_match": false
+    },
+    {
+     "lineno": 1158,
+     "text": "        ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1159,
+     "text": "        Ikev2IntegrityAlgorithm.AUTH_HMAC_SHA1_160: Ikev2IntegrityTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1160,
+     "text": "            mac_algorithm=MAC.SHA1, integrity_check_value_length_bytes=20,",
+     "is_match": true
+    },
+    {
+     "lineno": 1161,
+     "text": "        ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1162,
+     "text": "        # RFC 4868 §2.1 — HMAC-SHA2. Transform IDs 12 (SHA2-256-128), 13",
+     "is_match": false
+    },
+    {
+     "lineno": 1163,
+     "text": "        # (SHA2-384-192), 14 (SHA2-512-256). Truncated ICV is standard.",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 74,
+   "population_index": 176,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+   "line": 109,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"ROUNDUP\", \"SEARCH\", \"SEC\", \"SECH\", \"SECOND\", \"SERIESSUM\", \"SHA1\", \"SHA256\",",
+   "context": [
+    {
+     "lineno": 106,
+     "text": "\t\t\t\"PPMT\", \"PRODUCT\", \"PROPER\", \"PV\", \"QUARTILE\", \"QUOTIENT\", \"RADIANS\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "\t\t\t\"RANDBETWEEN\", \"RANK\", \"RATE\", \"REGEX\", \"REGEXREPLACE\", \"REMOVEEND\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "\t\t\t\"REMOVESTART\", \"REPLACE\", \"REPT\", \"RIGHT\", \"RMB\", \"ROMAN\", \"ROUND\", \"ROUNDDOWN\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "\t\t\t\"ROUNDUP\", \"SEARCH\", \"SEC\", \"SECH\", \"SECOND\", \"SERIESSUM\", \"SHA1\", \"SHA256\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 110,
+     "text": "\t\t\t\"SHA512\", \"SIGN\", \"SIN\", \"SINH\", \"SLN\", \"SLOPE\", \"SMALL\", \"SPLIT\", \"SQRT\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "\t\t\t\"SQRTPI\", \"STARTSWITH\", \"STDEV\", \"STDEVP\", \"SUBSTITUTE\", \"SUBSTRING\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "\t\t\t\"SUM\", \"SUMIF\", \"SUMPRODUCT\", \"SUMSQ\", \"SUMX2MY2\", \"SUMX2PY2\", \"SUMXMY2\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 75,
+   "population_index": 184,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+   "line": 144,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"HEX2BIN\", \"HEX2DEC\", \"HEX2OCT\", \"HMACMD5\", \"HMACSHA1\", \"HMACSHA256\",",
+   "context": [
+    {
+     "lineno": 141,
+     "text": "\t\t\t\"EXP\", \"EXPONDIST\", \"FACT\", \"FACTDOUBLE\", \"FDIST\", \"FIND\", \"FINV\", \"FISHER\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "\t\t\t\"FISHERINV\", \"FIXED\", \"FLOOR\", \"FORECAST\", \"FV\", \"GAMMADIST\", \"GAMMAINV\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "\t\t\t\"GAMMALN\", \"GCD\", \"GEOMEAN\", \"GESTEP\", \"HARMEAN\", \"HAS\", \"HASVALUE\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "\t\t\t\"HEX2BIN\", \"HEX2DEC\", \"HEX2OCT\", \"HMACMD5\", \"HMACSHA1\", \"HMACSHA256\", ",
+     "is_match": true
+    },
+    {
+     "lineno": 145,
+     "text": "\t\t\t\"HMACSHA512\", \"HOUR\", \"HTMLDECODE\", \"HTMLENCODE\", \"HYPGEOMDIST\", \"IF\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 146,
+     "text": "\t\t\t\"IFERROR\", \"IFS\", \"INDEXOF\", \"INT\", \"INTERCEPT\", \"IPMT\", \"IRR\", \"ISERROR\", ",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "\t\t\t\"ISEVEN\", \"ISLOGICAL\", \"ISNONTEXT\", \"ISNULL\", \"ISNULLOREMPTY\", \"ISNULLORERROR\", ",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 76,
+   "population_index": 108,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/tls/crypto.py",
+   "line": 229,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "TlsNamedCurve.SECP521R1,",
+   "context": [
+    {
+     "lineno": 226,
+     "text": "        TlsNamedCurve.X448,",
+     "is_match": false
+    },
+    {
+     "lineno": 227,
+     "text": "        TlsNamedCurve.SECP256R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 228,
+     "text": "        TlsNamedCurve.SECP384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 229,
+     "text": "        TlsNamedCurve.SECP521R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 230,
+     "text": "        TlsNamedCurve.FFDHE2048,",
+     "is_match": false
+    },
+    {
+     "lineno": 231,
+     "text": "        TlsNamedCurve.FFDHE3072,",
+     "is_match": false
+    },
+    {
+     "lineno": 232,
+     "text": "        TlsNamedCurve.FFDHE4096,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 77,
+   "population_index": 118,
+   "repo": "neow3j/neow3j",
+   "group": "java",
+   "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+   "line": 101,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSASigner signer = new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest()));",
+   "context": [
+    {
+     "lineno": 98,
+     "text": "     * @return a raw {@link BigInteger} array with the signature.",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "    public BigInteger[] sign(byte[] messageHash) {",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "        ECDSASigner signer = new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest()));",
+     "is_match": true
+    },
+    {
+     "lineno": 102,
+     "text": "        ECPrivateKeyParameters privKey = new ECPrivateKeyParameters(privateKey.getInt(),",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "                NeoConstants.secp256r1DomainParams());",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "        signer.init(true, privKey);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 78,
+   "population_index": 75,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1157,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "mac_algorithm=MAC.MD5, integrity_check_value_length_bytes=16,",
+   "context": [
+    {
+     "lineno": 1154,
+     "text": "        # the IANA registry for symmetry with the AH suites; some legacy",
+     "is_match": false
+    },
+    {
+     "lineno": 1155,
+     "text": "        # responders still advertise them.",
+     "is_match": false
+    },
+    {
+     "lineno": 1156,
+     "text": "        Ikev2IntegrityAlgorithm.AUTH_HMAC_MD5_128: Ikev2IntegrityTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1157,
+     "text": "            mac_algorithm=MAC.MD5, integrity_check_value_length_bytes=16,",
+     "is_match": true
+    },
+    {
+     "lineno": 1158,
+     "text": "        ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1159,
+     "text": "        Ikev2IntegrityAlgorithm.AUTH_HMAC_SHA1_160: Ikev2IntegrityTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1160,
+     "text": "            mac_algorithm=MAC.SHA1, integrity_check_value_length_bytes=20,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 79,
+   "population_index": 130,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+   "line": 166,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "put(\"HMACMD5\", FastToken.HMACMD5);",
+   "context": [
+    {
+     "lineno": 163,
+     "text": "        put(\"HEX2BIN\", FastToken.HEX2BIN);",
+     "is_match": false
+    },
+    {
+     "lineno": 164,
+     "text": "        put(\"HEX2DEC\", FastToken.HEX2DEC);",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "        put(\"HEX2OCT\", FastToken.HEX2OCT);",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "        put(\"HMACMD5\", FastToken.HMACMD5);",
+     "is_match": true
+    },
+    {
+     "lineno": 167,
+     "text": "        put(\"HMACSHA1\", FastToken.HMACSHA1);",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "        put(\"HMACSHA256\", FastToken.HMACSHA256);",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "        put(\"HMACSHA512\", FastToken.HMACSHA512);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 80,
+   "population_index": 73,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1146,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "mac_algorithm=MAC.MD5, integrity_check_value_length_bytes=12,",
+   "context": [
+    {
+     "lineno": 1143,
+     "text": "    ] = {",
+     "is_match": false
+    },
+    {
+     "lineno": 1144,
+     "text": "        # RFC 2403 — HMAC-MD5-96. Transform ID 1. 16-byte SK_ai key, 12-byte ICV.",
+     "is_match": false
+    },
+    {
+     "lineno": 1145,
+     "text": "        Ikev2IntegrityAlgorithm.AUTH_HMAC_MD5_96: Ikev2IntegrityTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1146,
+     "text": "            mac_algorithm=MAC.MD5, integrity_check_value_length_bytes=12,",
+     "is_match": true
+    },
+    {
+     "lineno": 1147,
+     "text": "        ),",
+     "is_match": false
+    },
+    {
+     "lineno": 1148,
+     "text": "        # RFC 2404 — HMAC-SHA1-96. Transform ID 2. 20-byte SK_ai key, 12-byte ICV.",
+     "is_match": false
+    },
+    {
+     "lineno": 1149,
+     "text": "        Ikev2IntegrityAlgorithm.AUTH_HMAC_SHA1_96: Ikev2IntegrityTransformDerivationParameters(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 81,
+   "population_index": 160,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "line": 49,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "\tprivate String GetHmacSha1String(byte[] buffer, String secret) {",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacSha1.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacSha1.doFinal(buffer);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 82,
+   "population_index": 150,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "line": 39,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private String GetMd5String(byte[] buffer) {",
+   "context": [
+    {
+     "lineno": 36,
+     "text": "\t\treturn Operand.Create(t);",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "\tprivate String GetMd5String(byte[] buffer) {",
+     "is_match": true
+    },
+    {
+     "lineno": 40,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 41,
+     "text": "\t\t\tMessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "\t\t\tbyte[] retVal = md5.digest(buffer);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 83,
+   "population_index": 7,
+   "repo": "GravitLauncher/Launcher",
+   "group": "java",
+   "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+   "line": 28,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "public static final String EC_CURVE = \"secp256r1\";",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "    public static final String EC_ALGO = \"EC\";",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    // EC Algorithm constants",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    public static final String EC_CURVE = \"secp256r1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "    public static final String EC_SIGN_ALGO = \"SHA256withECDSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    public static final int TOKEN_LENGTH = 16;",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 84,
+   "population_index": 72,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ike/crypto.py",
+   "line": 1115,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "bulk_cipher=BlockCipher.TRIPLE_DES_168, block_cipher_mode=BlockCipherMode.CBC,",
+   "context": [
+    {
+     "lineno": 1112,
+     "text": "        # Fixed 24-octet (168-bit) key, 8-octet block size (= 8-octet",
+     "is_match": false
+    },
+    {
+     "lineno": 1113,
+     "text": "        # on-wire IV), no salt, no tag.",
+     "is_match": false
+    },
+    {
+     "lineno": 1114,
+     "text": "        AeadBulkCipherDescriptor(",
+     "is_match": false
+    },
+    {
+     "lineno": 1115,
+     "text": "            bulk_cipher=BlockCipher.TRIPLE_DES_168, block_cipher_mode=BlockCipherMode.CBC,",
+     "is_match": true
+    },
+    {
+     "lineno": 1116,
+     "text": "        ): Ikev2EncryptionTransformDerivationParameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 1117,
+     "text": "            write_key_length_bytes=24, on_wire_initialization_vector_length_bytes=8,",
+     "is_match": false
+    },
+    {
+     "lineno": 1118,
+     "text": "            salt_length_bytes=0, authentication_tag_length_bytes=0,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 85,
+   "population_index": 142,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+   "line": 46,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private String GetHmacMd5String(byte[] buffer, String secret) {",
+   "context": [
+    {
+     "lineno": 43,
+     "text": "\t\treturn Operand.Create(t);",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 45,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "\tprivate String GetHmacMd5String(byte[] buffer, String secret) {",
+     "is_match": true
+    },
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacMD5\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 86,
+   "population_index": 98,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "line": 95,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV01RSA()),",
+   "context": [
+    {
+     "lineno": 92,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV00DSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV00RSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV01DSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.RSA), SshKeyExchangeInitHostCertificateV01RSA()),",
+     "is_match": true
+    },
+    {
+     "lineno": 96,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.ECDSA), SshKeyExchangeInitHostCertificateV01ECDSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.EDDSA), SshKeyExchangeInitHostCertificateV01ED25519()),",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "        ((SshHostKeyType.X509_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitX509CertificateDSS()),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 87,
+   "population_index": 37,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/verification/on_chain_blueprint_verifier.py",
+   "line": 151,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "pubkey.verify(tx.nc_signature, data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 148,
+     "text": "            raise NCInvalidPubKey('nc_pubkey is not a public key') from e",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "        try:",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "            pubkey.verify(tx.nc_signature, data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 152,
+     "text": "        except InvalidSignature as e:",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "            raise NCInvalidSignature from e",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 88,
+   "population_index": 105,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/tls/client.py",
+   "line": 342,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "authentications=[Authentication.ECDSA, ],",
+   "context": [
+    {
+     "lineno": 339,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 340,
+     "text": "            hostname=hostname,",
+     "is_match": false
+    },
+    {
+     "lineno": 341,
+     "text": "            protocol_version=protocol_version,",
+     "is_match": false
+    },
+    {
+     "lineno": 342,
+     "text": "            authentications=[Authentication.ECDSA, ],",
+     "is_match": true
+    },
+    {
+     "lineno": 343,
+     "text": "            named_curves=named_curves,",
+     "is_match": false
+    },
+    {
+     "lineno": 344,
+     "text": "            signature_algorithms=None,",
+     "is_match": false
+    },
+    {
+     "lineno": 345,
+     "text": "            extensions=extensions,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 89,
+   "population_index": 91,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/client.py",
+   "line": 179,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "SshHostKeyType.HOST_CERTIFICATE, Authentication.ECDSA",
+   "context": [
+    {
+     "lineno": 176,
+     "text": "class SshKeyExchangeInitHostCertificateV01ECDSA(SshKeyExchangeInitHostKeyBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 177,
+     "text": "    def __init__(self):",
+     "is_match": false
+    },
+    {
+     "lineno": 178,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 179,
+     "text": "            SshHostKeyType.HOST_CERTIFICATE, Authentication.ECDSA",
+     "is_match": true
+    },
+    {
+     "lineno": 180,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 181,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 90,
+   "population_index": 62,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/common/x509.py",
+   "line": 263,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "whitelisted_certs=[item.fingerprints[Hash.SHA1] for item in self._validated.items],",
+   "context": [
+    {
+     "lineno": 260,
+     "text": "            trust_roots=[],",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "            extra_trust_roots=[self._get_asn1crypto_certificate(self._validated.items[-1])],",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "            weak_hash_algos=set(),",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "            whitelisted_certs=[item.fingerprints[Hash.SHA1] for item in self._validated.items],",
+     "is_match": true
+    },
+    {
+     "lineno": 264,
+     "text": "            allow_fetching=True,",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "        )",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "        # NOTE: necessary only because of asn1crypto issue 262",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 91,
+   "population_index": 162,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+   "line": 26,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return \"MD5\";",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "\t@Override",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "\tpublic String Name() {",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "\t\treturn \"MD5\";",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "\t@Override",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 92,
+   "population_index": 36,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/transaction/scripts/opcode.py",
+   "line": 308,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "public_key.verify(signature, data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 305,
+     "text": "        # pubkey is not compressed public key",
+     "is_match": false
+    },
+    {
+     "lineno": 306,
+     "text": "        raise ScriptError('OP_CHECKDATASIG: pubkey is not a public key') from e",
+     "is_match": false
+    },
+    {
+     "lineno": 307,
+     "text": "    try:",
+     "is_match": false
+    },
+    {
+     "lineno": 308,
+     "text": "        public_key.verify(signature, data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 309,
+     "text": "        # valid, push true to stack",
+     "is_match": false
+    },
+    {
+     "lineno": 310,
+     "text": "        context.stack.append(data)",
+     "is_match": false
+    },
+    {
+     "lineno": 311,
+     "text": "    except InvalidSignature as e:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 93,
+   "population_index": 104,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/tls/client.py",
+   "line": 316,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "authentications=[Authentication.RSA, ],",
+   "context": [
+    {
+     "lineno": 313,
+     "text": "        super().__init__(",
+     "is_match": false
+    },
+    {
+     "lineno": 314,
+     "text": "            hostname=hostname,",
+     "is_match": false
+    },
+    {
+     "lineno": 315,
+     "text": "            protocol_version=protocol_version,",
+     "is_match": false
+    },
+    {
+     "lineno": 316,
+     "text": "            authentications=[Authentication.RSA, ],",
+     "is_match": true
+    },
+    {
+     "lineno": 317,
+     "text": "            named_curves=named_curves,",
+     "is_match": false
+    },
+    {
+     "lineno": 318,
+     "text": "            signature_algorithms=None,",
+     "is_match": false
+    },
+    {
+     "lineno": 319,
+     "text": "            extensions=extensions,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 94,
+   "population_index": 159,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "line": 28,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "return \"HmacSHA1\";",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "\t@Override",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "\tpublic String Name() {",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "\t\treturn \"HmacSHA1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "\t@Override",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 95,
+   "population_index": 139,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+   "line": 573,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "IsParameter2[HMACSHA1] = true;",
+   "context": [
+    {
+     "lineno": 570,
+     "text": "        IsParameter2[SHA256] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 571,
+     "text": "        IsParameter2[SHA512] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "        IsParameter2[HMACMD5] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 573,
+     "text": "        IsParameter2[HMACSHA1] = true;",
+     "is_match": true
+    },
+    {
+     "lineno": 574,
+     "text": "        IsParameter2[HMACSHA256] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 575,
+     "text": "        IsParameter2[HMACSHA512] = true;",
+     "is_match": false
+    },
+    {
+     "lineno": 576,
+     "text": "        IsParameter2[DATEVALUE] = true;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 96,
+   "population_index": 95,
+   "repo": "c0r0n3r/cryptolyzer",
+   "group": "python",
+   "file": "cryptolyzer/ssh/pubkeys.py",
+   "line": 89,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "((SshHostKeyType.HOST_KEY, Authentication.ECDSA), SshKeyExchangeInitHostKeyECDSA()),",
+   "context": [
+    {
+     "lineno": 86,
+     "text": "class AnalyzerPublicKeys(AnalyzerSshBase):",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "    _KEY_EXCHANGE_INIT_MESSAGES_BY_TYPE = collections.OrderedDict([",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.DSS), SshKeyExchangeInitHostKeyDSS()),",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.ECDSA), SshKeyExchangeInitHostKeyECDSA()),",
+     "is_match": true
+    },
+    {
+     "lineno": 90,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.EDDSA), SshKeyExchangeInitHostKeyED25519()),",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "        ((SshHostKeyType.HOST_KEY, Authentication.RSA), SshKeyExchangeInitHostKeyRSA()),",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "        ((SshHostKeyType.HOST_CERTIFICATE, Authentication.DSS), SshKeyExchangeInitHostCertificateV00DSS()),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 97,
+   "population_index": 38,
+   "repo": "HathorNetwork/hathor-core",
+   "group": "python",
+   "file": "hathor/wallet/keypair.py",
+   "line": 93,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "signature = private_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+   "context": [
+    {
+     "lineno": 90,
+     "text": "        private_key = self.get_private_key(password)",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "        public_key = private_key.public_key()",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "        public_key_bytes = get_public_key_bytes_compressed(public_key)",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        signature = private_key.sign(data, ec.ECDSA(hashes.SHA256()))",
+     "is_match": true
+    },
+    {
+     "lineno": 94,
+     "text": "        script_input = P2PKH.create_input_data(public_key_bytes, signature)",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        return script_input",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 98,
+   "population_index": 126,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+   "line": 145,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "case FastToken.HMACMD5: return new Function_HMACMD5(funcs);",
+   "context": [
+    {
+     "lineno": 142,
+     "text": "            case FastToken.HEX2BIN: return new Function_HEX2BIN(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "            case FastToken.HEX2DEC: return new Function_HEX2DEC(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "            case FastToken.HEX2OCT: return new Function_HEX2OCT(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 145,
+     "text": "            case FastToken.HMACMD5: return new Function_HMACMD5(funcs);",
+     "is_match": true
+    },
+    {
+     "lineno": 146,
+     "text": "            case FastToken.HMACSHA1: return new Function_HMACSHA1(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "            case FastToken.HMACSHA256: return new Function_HMACSHA256(funcs);",
+     "is_match": false
+    },
+    {
+     "lineno": 148,
+     "text": "            case FastToken.HMACSHA512: return new Function_HMACSHA512(funcs);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 99,
+   "population_index": 166,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+   "line": 26,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "return \"SHA1\";",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "\t@Override",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "\tpublic String Name() {",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "\t\treturn \"SHA1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "\t}",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "\t@Override",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 100,
+   "population_index": 147,
+   "repo": "toolgood/ToolGood.Algorithm",
+   "group": "java",
+   "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+   "line": 50,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "Mac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+   "context": [
+    {
+     "lineno": 47,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "\t\t\tbyte[] keyByte = (secret != null ? secret : \"\").getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "\t\t\tSecretKeySpec keySpec = new SecretKeySpec(keyByte, \"HmacSHA1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 50,
+     "text": "\t\t\tMac hmacSha1 = Mac.getInstance(\"HmacSHA1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 51,
+     "text": "\t\t\thmacSha1.init(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "\t\t\tbyte[] hashMessage = hmacSha1.doFinal(buffer);",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "\t\t\treturn bytesToHex(hashMessage);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  }
+ ]
+}

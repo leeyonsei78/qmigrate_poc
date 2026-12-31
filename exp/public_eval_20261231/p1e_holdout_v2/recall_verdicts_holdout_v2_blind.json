@@ -1,0 +1,335 @@
+{
+ "run_tag": "p1e_holdout_v2",
+ "pile_stone": "recall_verdicts_holdout_v2_blind",
+ "sealed_at_utc": "2026-12-31T12:29:56Z",
+ "sample_file": "recall_candidates_holdout_v2_blind.json",
+ "sample_sha256": "86ca3fdc8d877fafc408ca7643d41d90e38ee5e99e7e71a8503158368c4dd2d7",
+ "sheet_sha256": "6df47c5a67cb5a28dc5ce80b362188ff2a033d8065ef4ac778db674fe8b671b4",
+ "rubric": "E4-P1c usage-site definition reused verbatim (crypto API call/parameter; algorithm-name registration/map/enum item; OID/enum constant branch). Excluded: comments/docstrings, imports, identifier/class/method names, messages, generic wrappers, plain AES without mode, out-of-scope algorithms (SHA-2/3, GCM/CTR/ECB/OFB/CFB, ChaCha20, RIPEMD160, ...), file-name/header strings.",
+ "blinding": "Labelled from the blind sheet only (all keyword-matching lines of the 100 sampled files, ±2 lines of context; no scanner occurrences consulted); sealed before the finalize step compares scanner detections. Judge is the single LLM author who knows the P1e/P1d rules (stated limitation).",
+ "interpretation_notes": "In-scope families labelled: RSA, ECDSA, EC, AES-CBC, SHA-1, MD5. Generated ANTLR token-ID constants, literal-name vocabulary arrays, parser flag tables (IsFunctionHead/IsMethodHead/IsParameter2), class/constructor declarations, Name() display strings used in error messages, imports and comments are not usage sites. ToolGood HMAC dispatch cases (R092) and direct MessageDigest/Mac/SecretKeySpec calls count; AES-ECB (NEP2 R088), AES-GCM (R037/R038/R091, witness-vault/pgcodekeeper) and AES-CTR (TuplDB R070) are out-of-scope and not labelled. Multi-line crypto API calls: the call line and the constant-argument line are each listed when both are keyword lines (R084 L179/L180).",
+ "sealed_counts": {
+  "usage_sites": 53,
+  "files_with_usages": 23,
+  "by_family": {
+   "EC": 6,
+   "ECDSA": 21,
+   "MD5": 6,
+   "RSA": 13,
+   "SHA-1": 7
+  }
+ },
+ "verdicts": {
+  "R026": [
+   {
+    "line": 265,
+    "family": "ECDSA",
+    "desc": "SecurityHelper.toPrivateECDSAKey(...) ECDSA private key decode helper call"
+   },
+   {
+    "line": 266,
+    "family": "ECDSA",
+    "desc": "SecurityHelper.toPublicECDSAKey(...) ECDSA public key decode helper call"
+   }
+  ],
+  "R028": [
+   {
+    "line": 120,
+    "family": "ECDSA",
+    "desc": "JWTs.builder().signWith(ecdsaPrivateKey) JWT signing with ECDSA key"
+   },
+   {
+    "line": 128,
+    "family": "ECDSA",
+    "desc": "Jwts.parser().verifyWith(ecdsaPublicKey) JWT verification with ECDSA key"
+   }
+  ],
+  "R030": [
+   {
+    "line": 106,
+    "family": "SHA-1",
+    "desc": "SecurityHelper.digest(DigestAlgorithm.SHA1, file) SHA-1 digest"
+   }
+  ],
+  "R033": [
+   {
+    "line": 42,
+    "family": "ECDSA",
+    "desc": "SecurityHelper.toPublicECDSAKey(...) ECDSA key parse call"
+   },
+   {
+    "line": 43,
+    "family": "ECDSA",
+    "desc": "SecurityHelper.toPrivateECDSAKey(...) ECDSA key parse call"
+   }
+  ],
+  "R035": [
+   {
+    "line": 69,
+    "family": "ECDSA",
+    "desc": ".signWith(ecdsaPrivateKey, SignatureAlgorithm.ES256) JWT ES256 (ECDSA) signing"
+   },
+   {
+    "line": 79,
+    "family": "ECDSA",
+    "desc": ".verifyWith(ecdsaPublicKey) JWT verification with ECDSA key"
+   }
+  ],
+  "R040": [
+   {
+    "line": 89,
+    "family": "ECDSA",
+    "desc": "public_key.verify(block.signature, hashed_poa_data, ec.ECDSA(hashes.SHA256()))"
+   }
+  ],
+  "R042": [
+   {
+    "line": 60,
+    "family": "ECDSA",
+    "desc": "privkey.sign(data, ec.ECDSA(hashes.SHA256()))"
+   },
+   {
+    "line": 100,
+    "family": "ECDSA",
+    "desc": "[privkey.sign(data, ec.ECDSA(hashes.SHA256())) for ...] multisig signing"
+   }
+  ],
+  "R043": [
+   {
+    "line": 470,
+    "family": "RSA",
+    "desc": "rsa.generate_private_key(public_exponent=65537, key_size=key_size) RSA key generation"
+   }
+  ],
+  "R047": [
+   {
+    "line": 255,
+    "family": "ECDSA",
+    "desc": "public_key.verify(signature, ..., ec.ECDSA(hashes.SHA256())) OP_CHECKSIG"
+   },
+   {
+    "line": 308,
+    "family": "ECDSA",
+    "desc": "public_key.verify(signature, data, ec.ECDSA(hashes.SHA256())) OP_CHECKDATASIG"
+   }
+  ],
+  "R049": [
+   {
+    "line": 97,
+    "family": "ECDSA",
+    "desc": "private_key.sign(hashed_data, ec.ECDSA(hashes.SHA256()))"
+   }
+  ],
+  "R050": [
+   {
+    "line": 211,
+    "family": "ECDSA",
+    "desc": "private_key.sign(hashed_data, ec.ECDSA(hashes.SHA256()))"
+   }
+  ],
+  "R051": [
+   {
+    "line": 40,
+    "family": "MD5",
+    "desc": "hashlib.md5(str(file_path).encode()) module-name digest"
+   }
+  ],
+  "R052": [
+   {
+    "line": 40,
+    "family": "ECDSA",
+    "desc": "private_key.sign(binary_data, ec.ECDSA(hashes.SHA256()))"
+   }
+  ],
+  "R056": [
+   {
+    "line": 80,
+    "family": "ECDSA",
+    "desc": "pubkey.verify(signature, data, ec.ECDSA(hashes.SHA256()))"
+   }
+  ],
+  "R068": [
+   {
+    "line": 89,
+    "family": "ECDSA",
+    "desc": "(HOST_KEY, Authentication.ECDSA) -> SshKeyExchangeInitHostKeyECDSA() probe mapping"
+   },
+   {
+    "line": 91,
+    "family": "RSA",
+    "desc": "(HOST_KEY, Authentication.RSA) -> SshKeyExchangeInitHostKeyRSA() probe mapping"
+   },
+   {
+    "line": 93,
+    "family": "RSA",
+    "desc": "(HOST_CERTIFICATE, Authentication.RSA) -> HostCertificateV00RSA probe mapping"
+   },
+   {
+    "line": 95,
+    "family": "RSA",
+    "desc": "(HOST_CERTIFICATE, Authentication.RSA) -> HostCertificateV01RSA probe mapping"
+   },
+   {
+    "line": 96,
+    "family": "ECDSA",
+    "desc": "(HOST_CERTIFICATE, Authentication.ECDSA) -> HostCertificateV01ECDSA probe mapping"
+   },
+   {
+    "line": 99,
+    "family": "RSA",
+    "desc": "(X509_CERTIFICATE, Authentication.RSA) -> X509CertificateRSA probe mapping"
+   },
+   {
+    "line": 101,
+    "family": "ECDSA",
+    "desc": "(X509_CERTIFICATE_CHAIN, Authentication.ECDSA) -> ChainECDSA probe mapping"
+   },
+   {
+    "line": 102,
+    "family": "RSA",
+    "desc": "(X509_CERTIFICATE_CHAIN, Authentication.RSA) -> ChainRSA probe mapping"
+   }
+  ],
+  "R084": [
+   {
+    "line": 102,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") decrypt cipher"
+   },
+   {
+    "line": 103,
+    "family": "RSA",
+    "desc": "cipher.init(Cipher.DECRYPT_MODE, privateKey) RSA cipher init"
+   },
+   {
+    "line": 171,
+    "family": "RSA",
+    "desc": "new KeyPairGeneratorSpec.Builder(context) AndroidKeyStore RSA key generation spec"
+   },
+   {
+    "line": 179,
+    "family": "RSA",
+    "desc": "KeyPairGenerator.getInstance(\"RSA\", \"AndroidKeyStore\") call"
+   },
+   {
+    "line": 180,
+    "family": "RSA",
+    "desc": "\"RSA\" constant argument of KeyPairGenerator.getInstance"
+   },
+   {
+    "line": 204,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") encrypt cipher"
+   },
+   {
+    "line": 205,
+    "family": "RSA",
+    "desc": "cipher.init(Cipher.ENCRYPT_MODE, publicKey) RSA cipher init"
+   }
+  ],
+  "R085": [
+   {
+    "line": 131,
+    "family": "EC",
+    "desc": "NeoConstants.secp256r1DomainParams() curve domain params in BIP32 key derivation"
+   }
+  ],
+  "R086": [
+   {
+    "line": 103,
+    "family": "EC",
+    "desc": "NeoConstants.secp256r1DomainParams() curve params argument to ECPrivateKeyParameters"
+   },
+   {
+    "line": 195,
+    "family": "ECDSA",
+    "desc": "KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider.PROVIDER_NAME)"
+   },
+   {
+    "line": 197,
+    "family": "EC",
+    "desc": "new ECGenParameterSpec(\"secp256r1\")"
+   },
+   {
+    "line": 331,
+    "family": "EC",
+    "desc": "NeoConstants.secp256r1CurveParams().getCurve() curve check"
+   },
+   {
+    "line": 347,
+    "family": "EC",
+    "desc": "NeoConstants.secp256r1CurveParams().getCurve().decodePoint(publicKey)"
+   },
+   {
+    "line": 432,
+    "family": "EC",
+    "desc": "NeoConstants.secp256r1CurveParams().getCurve().decodePoint(...)"
+   }
+  ],
+  "R092": [
+   {
+    "line": 146,
+    "family": "SHA-1",
+    "desc": "case FastToken.HMACSHA1 -> new Function_HMACSHA1(funcs) dispatch map"
+   },
+   {
+    "line": 190,
+    "family": "MD5",
+    "desc": "case FastToken.MD5 -> new Function_MD5(funcs) dispatch map"
+   },
+   {
+    "line": 250,
+    "family": "SHA-1",
+    "desc": "case FastToken.SHA1 -> new Function_SHA1(funcs) dispatch map"
+   }
+  ],
+  "R094": [
+   {
+    "line": 41,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   },
+   {
+    "line": 42,
+    "family": "MD5",
+    "desc": "md5.digest(buffer) digest call"
+   }
+  ],
+  "R097": [
+   {
+    "line": 49,
+    "family": "SHA-1",
+    "desc": "new SecretKeySpec(keyByte, \"HmacSHA1\")"
+   },
+   {
+    "line": 50,
+    "family": "SHA-1",
+    "desc": "Mac.getInstance(\"HmacSHA1\")"
+   }
+  ],
+  "R098": [
+   {
+    "line": 41,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   },
+   {
+    "line": 42,
+    "family": "MD5",
+    "desc": "md5.digest(buffer) digest call"
+   }
+  ],
+  "R099": [
+   {
+    "line": 41,
+    "family": "SHA-1",
+    "desc": "MessageDigest.getInstance(\"SHA-1\")"
+   },
+   {
+    "line": 42,
+    "family": "SHA-1",
+    "desc": "sha1.digest(buffer) digest call"
+   }
+  ]
+ }
+}

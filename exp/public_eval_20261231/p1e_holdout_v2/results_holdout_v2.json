@@ -1,0 +1,2235 @@
+{
+  "meta": {
+    "experiment": "E4-P1e held-out v2 — frozen P1e extended scanner + generic FP guards evaluated once on a new public-repository corpus",
+    "date": "2026-12-31",
+    "protocol": "exp/public_eval_20261231/p1e_holdout_v2/holdout_v2_protocol.md",
+    "branch": "exp/e4-p1e-holdout-v2",
+    "base_commit": "81e1c428bcb7a9fb3445ace1d251182ab8690eb9",
+    "base_branch": "exp/e4-p1e-fp-guards",
+    "scanner_source": "poc/src/scanner.py (extended rules v3 + P1e guards e4-p1e-v1, include_extended_rules=True, include_p1e_guards=True, FROZEN)",
+    "scanner_sha256": "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f",
+    "seeds": {
+      "precision": 20270201,
+      "recall": 20270202
+    },
+    "selection_rule": "holdout_v2_protocol.md §2 (documented in manifest.json: queries, filters, bias rules, pre-clone bias review, star-floor fallback, substitutions)",
+    "substitutions": [
+      {
+        "group": "java",
+        "dropped": "Horace-Maxwell/Horosa-Windows",
+        "reason": "pre-clone size screen (GitHub API size 564024 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "mhoeher/opentodolist"
+      },
+      {
+        "group": "java",
+        "dropped": "bndtools/bnd",
+        "reason": "pre-clone size screen (GitHub API size 789300 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "inspectIT/inspectit-ocelot"
+      },
+      {
+        "group": "java",
+        "dropped": "tsantalis/RefactoringMiner",
+        "reason": "pre-clone size screen (GitHub API size 1195079 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "GravitLauncher/Launcher"
+      },
+      {
+        "group": "java",
+        "dropped": "gchq/stroom",
+        "reason": "pre-registered size cap exceeded before scanning: in_scope_files 8003 > 6000",
+        "replacement": "pgcodekeeper/pgcodekeeper"
+      },
+      {
+        "group": "java",
+        "dropped": "mzmine/mzmine",
+        "reason": "pre-clone size screen (GitHub API size 900879 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "neow3j/neow3j"
+      },
+      {
+        "group": "java",
+        "dropped": "atgreen/openldk",
+        "reason": "pre-registered size cap exceeded before scanning: in_scope_files 7548 > 6000",
+        "replacement": "cojen/TuplDB"
+      }
+    ],
+    "star_floor_fallback": {
+      "python_floors_tried": [
+        100,
+        75,
+        50
+      ],
+      "java_floors_tried": [
+        200,
+        175,
+        150,
+        125,
+        100
+      ]
+    },
+    "pre_clone_bias_exclusions": 18,
+    "p1e_guards_totals": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": 0,
+      "suppressed_occurrences": 4,
+      "suppressed_by_guard": {
+        "G2_clike_constructor_declaration": 4
+      }
+    },
+    "sealed_checks": {
+      "precision_verdicts": {
+        "file": "precision_verdicts_holdout_v2_blind.json",
+        "sealed_sha256": "7961f810af465d0b25e4084b774583793ff7b3ba8a8cea4877c793209b423463",
+        "actual_sha256": "7961f810af465d0b25e4084b774583793ff7b3ba8a8cea4877c793209b423463",
+        "unchanged_since_seal": true
+      },
+      "recall_verdicts": {
+        "file": "recall_verdicts_holdout_v2_blind.json",
+        "sealed_sha256": "a6d78151b3626098117608ffde0678a881103cb6fddad604292a978a8bbda53c",
+        "actual_sha256": "a6d78151b3626098117608ffde0678a881103cb6fddad604292a978a8bbda53c",
+        "unchanged_since_seal": true
+      }
+    },
+    "results_scan_totals": {
+      "repos_total": 16,
+      "repos_with_findings": 9,
+      "eligible_files": 4592,
+      "excluded_files": 2227,
+      "copied_files": 4592,
+      "copied_bytes": 28030504,
+      "files_scanned": 4485,
+      "read_failures": 0,
+      "scanner_skipped_files": 107,
+      "non_regular_files": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 4,
+      "components_total": 87,
+      "occurrences_total": 195,
+      "quantum_vulnerable_occurrences": 80,
+      "classically_weak_occurrences": 115,
+      "copy_seconds_total": 0.262,
+      "scan_seconds_total": 35.44
+    },
+    "scan_seconds_total": 35.44,
+    "notes": "Single-shot held-out v2 evaluation; no rule, guard, filter or scanner source was modified before, during or after this run."
+  },
+  "precision_holdout": {
+    "TP": 70,
+    "FP": 30,
+    "precision": 0.7,
+    "wilson95": [
+      0.6042,
+      0.7811
+    ],
+    "by_rule": {
+      "QMIG-R02": {
+        "TP": 1,
+        "FP": 0
+      },
+      "QMIG-R04": {
+        "TP": 11,
+        "FP": 8
+      },
+      "QMIG-R05": {
+        "TP": 18,
+        "FP": 19
+      },
+      "QMIG-R08": {
+        "TP": 10,
+        "FP": 1
+      },
+      "QMIG-R09": {
+        "TP": 3,
+        "FP": 0
+      },
+      "QMIG-R10": {
+        "TP": 24,
+        "FP": 1
+      },
+      "QMIG-R12": {
+        "TP": 3,
+        "FP": 1
+      }
+    },
+    "fp_items": [
+      {
+        "sample_no": "S001",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 295,
+        "reason": "FastToken parser flag table: IsFunctionHead[HMACMD5] = true marks the token as a function head; token metadata only, no algorithm operation",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S004",
+        "rule_id": "QMIG-R10",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/__init__.py",
+        "line": 64,
+        "reason": "__all__ export list string 'verify_ecdsa' (module export name, no algorithm operation)",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S005",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1825,
+        "reason": "generated ANTLR parser TerminalNode accessor MD5() -> getToken (parser plumbing, identifier only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S006",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 95,
+        "reason": "ANTLR lexer literal-name vocabulary array listing Excel function names incl. HMACMD5 (parser display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S010",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 28,
+        "reason": "Function Name() returns display string \"HmacMD5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S012",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 39,
+        "reason": "ANTLR lexer token ID constant HMACMD5=137 (parser token numbering, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S016",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 39,
+        "reason": "method declaration GetMd5String(byte[]) - MD5 only in method name; the MessageDigest call is on the next line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S017",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1830,
+        "reason": "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S019",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 46,
+        "reason": "method declaration GetHmacMd5String(byte[], String) - MD5 only in method name, no algorithm operation on this line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S020",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 486,
+        "reason": "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S029",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 37,
+        "reason": "FastToken constant definition HMACMD5=137 (token numbering identifier, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S030",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 151,
+        "reason": "ANTLR parser literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S035",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 39,
+        "reason": "ANTLR parser token ID constants HMACMD5=137, HMACSHA1=138 (parser token numbering)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S042",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 159,
+        "reason": "ANTLR parser literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S043",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 28,
+        "reason": "Function Name() returns display string \"HmacMd5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S044",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 198,
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S046",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 101,
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S056",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 485,
+        "reason": "generated ANTLR parser TerminalNode accessor HMACMD5() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S057",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 572,
+        "reason": "FastToken parser parameter-count flag: IsParameter2[HMACMD5] = true (token metadata only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S065",
+        "rule_id": "QMIG-R08",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+        "line": 55,
+        "reason": "file path literals \"rsa_id.pub\"/\"rsa_id\" and identifier names; no algorithm operation",
+        "fp_category": "file_name_string"
+      },
+      {
+        "sample_no": "S069",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1486,
+        "reason": "ANTLR generated parser grammar case label case HMACMD5: (token/grammar plumbing, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S074",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 109,
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S075",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 144,
+        "reason": "ANTLR parser literal-name vocabulary array listing \"HMACMD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S082",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 39,
+        "reason": "method declaration GetMd5String(byte[]) - MD5 only in method name (fast variant); call is on next line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S084",
+        "rule_id": "QMIG-R12",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1115,
+        "reason": "Triple-DES-CBC descriptor (BlockCipher.TRIPLE_DES_168 + CBC), not AES-CBC - wrong-algorithm match",
+        "fp_category": "wrong_algorithm"
+      },
+      {
+        "sample_no": "S085",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 46,
+        "reason": "method declaration GetHmacMd5String(byte[], String) (fast variant) - MD5 in method name only",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S091",
+        "rule_id": "QMIG-R05",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 26,
+        "reason": "Function Name() returns display string \"MD5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S094",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 28,
+        "reason": "Function Name() returns display string \"HmacSHA1\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S095",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 573,
+        "reason": "FastToken parser parameter-count flag: IsParameter2[HMACSHA1] = true (token metadata only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S099",
+        "rule_id": "QMIG-R04",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+        "line": 26,
+        "reason": "Function Name() returns display string \"SHA1\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      }
+    ],
+    "records": [
+      {
+        "sample_no": "S001",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 295,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "FastToken parser flag table: IsFunctionHead[HMACMD5] = true marks the token as a function head; token metadata only, no algorithm operation",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S002",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+        "line": 266,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "ECDSASignature object built from r/s components for public-key recovery (ECDSA signature use)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S003",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor_cli/events_simulator/external_scenario.py",
+        "line": 40,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5(...) digest used to derive the external-scenario module name",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S004",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/__init__.py",
+        "line": 64,
+        "rule_id": "QMIG-R10",
+        "verdict": "FP",
+        "reason": "__all__ export list string 'verify_ecdsa' (module export name, no algorithm operation)",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S005",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1825,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "generated ANTLR parser TerminalNode accessor MD5() -> getToken (parser plumbing, identifier only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S006",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 95,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR lexer literal-name vocabulary array listing Excel function names incl. HMACMD5 (parser display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S007",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/client.py",
+        "line": 235,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SSH host-certificate-chain RSA key exchange probe: Authentication.RSA auth-method selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S008",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 50,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "Mac.getInstance(\"HmacMD5\") HMAC-MD5 digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S009",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/client.py",
+        "line": 172,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SSH host certificate V01 RSA probe: Authentication.RSA auth-method selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S010",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 28,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "Function Name() returns display string \"HmacMD5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S011",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "tools/speed-check.py",
+        "line": 20,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "ec.ECDSA(hashes.SHA256()) signing in speed benchmark",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S012",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 39,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR lexer token ID constant HMACMD5=137 (parser token numbering, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S013",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/pubkey.py",
+        "line": 102,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521 probe list (ECDSA auth-method enum item)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S014",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1715,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "AES-128-CBC transform descriptor: BlockCipher.AES_128 + BlockCipherMode.CBC",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S015",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathorlib/hathorlib/nanocontracts/utils.py",
+        "line": 80,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "pubkey.verify(..., ec.ECDSA(hashes.SHA256())) signature verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S016",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 39,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "method declaration GetMd5String(byte[]) - MD5 only in method name; the MessageDigest call is on the next line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S017",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1830,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S018",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 29,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "EC_SIGN_ALGO = \"SHA256withECDSA\" signature algorithm constant",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S019",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 46,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "method declaration GetHmacMd5String(byte[], String) - MD5 only in method name, no algorithm operation on this line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S020",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 486,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S021",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/client.py",
+        "line": 737,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Ikev1AuthenticationMethod.ECDSA probe list (ECDSA authentication algorithm enum item)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S022",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+        "line": 362,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "function dispatch map: case mathParser.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S023",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+        "line": 363,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "function dispatch map: case mathParser.HMACSHA1 -> new Function_HMACSHA1 (HMAC-SHA1 implementation registration)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S024",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 91,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SSH (HOST_KEY, Authentication.RSA) probe mapping -> RSA key exchange init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S025",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/BuildContext.java",
+        "line": 185,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "SecurityHelper.digest(DigestAlgorithm.MD5, file) MD5 digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S026",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+        "line": 218,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "FastKeywords name map: put(\"MD5\", FastToken.MD5) registers the MD5 function name",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S027",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/client.py",
+        "line": 130,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SSH host-key RSA key exchange probe: Authentication.RSA selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S028",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/tls/crypto.py",
+        "line": 228,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "TlsNamedCurve.SECP384R1 named-curve enum item (legacy EC curve)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S029",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 37,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "FastToken constant definition HMACMD5=137 (token numbering identifier, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S030",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 151,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR parser literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S031",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 34,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA_ALGO = \"RSA\" algorithm constant",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S032",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/consensus/poa/poa.py",
+        "line": 89,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "public_key.verify(..., ec.ECDSA(hashes.SHA256())) proof-of-authority verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S033",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/common/crypto.py",
+        "line": 275,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "BlockCipherMode.CBC mode constant in block-cipher mode classification (CBC mode)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S034",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/command/hash/IndexAssetCommand.java",
+        "line": 106,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SecurityHelper.digest(DigestAlgorithm.SHA1, file) SHA-1 digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S035",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 39,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "ANTLR parser token ID constants HMACMD5=137, HMACSHA1=138 (parser token numbering)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S036",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/fingerprint/decode.py",
+        "line": 77,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5() computing the JA3 tag hash in fingerprint decoder",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S037",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/transaction/scripts/opcode.py",
+        "line": 255,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "public_key.verify(..., ec.ECDSA(hashes.SHA256())) OP_CHECKSIG verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S038",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 49,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "SecretKeySpec(keyByte, \"HmacMD5\") HMAC-MD5 key spec",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S039",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+        "line": 288,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "FastKeywords name map: put(\"SHA1\", FastToken.SHA1) registers the SHA1 function name",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S040",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 250,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "function dispatch map: case FastToken.SHA1 -> new Function_SHA1 (SHA-1 implementation registration)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S041",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 35,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA_SIGN_ALGO = \"SHA256withRSA\" signature algorithm constant",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S042",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 159,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "ANTLR parser literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S043",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 28,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "Function Name() returns display string \"HmacMd5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S044",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 198,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S045",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 49,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SecretKeySpec(keyByte, \"HmacSHA1\") HMAC-SHA1 key spec",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S046",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 101,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S047",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 36,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\" cipher transformation constant",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S048",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/client.py",
+        "line": 137,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SSH host-key ECDSA key exchange probe: Authentication.ECDSA selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S049",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 101,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SSH X509 certificate chain ECDSA probe mapping -> ECDSA key exchange init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S050",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 117,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "ECDSASignature built from signing result components in signAndGetECDSASignature (ECDSA signing output)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S051",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 50,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Mac.getInstance(\"HmacSHA1\") HMAC-SHA1 digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S052",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 96,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SSH host certificate V01 ECDSA probe mapping -> ECDSA key exchange init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S053",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1106,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "AES-256-CBC transform descriptor: BlockCipher.AES_256 + BlockCipherMode.CBC",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S054",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 41,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") digest in GetMd5String",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S055",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 41,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") digest in GetMd5String (fast variant)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S056",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 485,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "generated ANTLR parser TerminalNode accessor HMACMD5() -> getToken (parser plumbing)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S057",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 572,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "FastToken parser parameter-count flag: IsParameter2[HMACMD5] = true (token metadata only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S058",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathorlib/hathorlib/utils/address.py",
+        "line": 161,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "ec.SECP256K1() curve use in public-key point decoding",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S059",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 202,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(EC_SIGN_ALGO) -> SHA256withECDSA signature creation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S060",
+        "repo": "inspectIT/inspectit-ocelot",
+        "file": "components/inspectit-ocelot-configurationserver/src/main/java/rocks/inspectit/ocelot/agentconfiguration/AgentConfiguration.java",
+        "line": 88,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DigestUtils.md5DigestAsHex(...) MD5 digest of agent configuration",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S061",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/common/x509.py",
+        "line": 206,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Hash.SHA1 certificate fingerprint used for validation-context whitelist (SHA-1 fingerprint selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S062",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 50,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "Mac.getInstance(\"HmacMd5\") HMAC-MD5 digest (fast variant)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S063",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 195,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider) EC key-pair generation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S064",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/pubkey.py",
+        "line": 100,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256 probe list (ECDSA auth-method enum item)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S065",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+        "line": 55,
+        "rule_id": "QMIG-R08",
+        "verdict": "FP",
+        "reason": "file path literals \"rsa_id.pub\"/\"rsa_id\" and identifier names; no algorithm operation",
+        "fp_category": "file_name_string"
+      },
+      {
+        "sample_no": "S066",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 190,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "function dispatch map: case FastToken.MD5 -> new Function_MD5 (MD5 implementation registration)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S067",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/nanocontracts/utils.py",
+        "line": 60,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "privkey.sign(data, ec.ECDSA(hashes.SHA256())) nano-contract signature",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S068",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 42,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "call to GetHmacMd5String(...) HMAC-MD5 helper (algorithm operation)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S069",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 1486,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR generated parser grammar case label case HMACMD5: (token/grammar plumbing, no algorithm operation)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S070",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 94,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyPairGenerator.getInstance(RSA_ALGO) RSA key-pair generation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S071",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "tools/speed-check.py",
+        "line": 25,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "priv_key.sign(data, ec.ECDSA(hashes.SHA256())) signature generation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S072",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/BuildContext.java",
+        "line": 226,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "SecurityHelper.digest(DigestAlgorithm.MD5, file) MD5 digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S073",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1160,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "IKEv2 integrity derivation: mac_algorithm=MAC.SHA1 (HMAC-SHA1)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S074",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathLexer.java",
+        "line": 109,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "ANTLR lexer literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S075",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/math/mathParser.java",
+        "line": 144,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "ANTLR parser literal-name vocabulary array listing \"HMACMD5\" among Excel function names (display strings)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S076",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/tls/crypto.py",
+        "line": 229,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "TlsNamedCurve.SECP521R1 named-curve enum item (legacy EC curve)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S077",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 101,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest())) ECDSA signing implementation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S078",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1157,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "IKEv2 integrity derivation: mac_algorithm=MAC.MD5 (HMAC-MD5)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S079",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+        "line": 166,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "FastKeywords name map: put(\"HMACMD5\", FastToken.HMACMD5) registers the HMACMD5 function name",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S080",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1146,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "IKEv2 integrity derivation: mac_algorithm=MAC.MD5 (HMAC-MD5)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S081",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 49,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SecretKeySpec(keyByte, \"HmacSHA1\") HMAC-SHA1 key spec (fast variant)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S082",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 39,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "method declaration GetMd5String(byte[]) - MD5 only in method name (fast variant); call is on next line",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S083",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+        "line": 28,
+        "rule_id": "QMIG-R02",
+        "verdict": "TP",
+        "reason": "EC_CURVE = \"secp256r1\" curve constant",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S084",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ike/crypto.py",
+        "line": 1115,
+        "rule_id": "QMIG-R12",
+        "verdict": "FP",
+        "reason": "Triple-DES-CBC descriptor (BlockCipher.TRIPLE_DES_168 + CBC), not AES-CBC - wrong-algorithm match",
+        "fp_category": "wrong_algorithm"
+      },
+      {
+        "sample_no": "S085",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+        "line": 46,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "method declaration GetHmacMd5String(byte[], String) (fast variant) - MD5 in method name only",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S086",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 95,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SSH (HOST_CERTIFICATE, Authentication.RSA) probe mapping -> RSA key exchange init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S087",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/verification/on_chain_blueprint_verifier.py",
+        "line": 151,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "pubkey.verify(tx.nc_signature, ..., ec.ECDSA(hashes.SHA256())) signature verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S088",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/tls/client.py",
+        "line": 342,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "TLS client authentications=[Authentication.ECDSA] (ECDSA extension selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S089",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/client.py",
+        "line": 179,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SSH host cert V01 ECDSA probe: Authentication.ECDSA selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S090",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/common/x509.py",
+        "line": 263,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Hash.SHA1 certificate fingerprint used for validation-context whitelist (SHA-1 fingerprint selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S091",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 26,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "Function Name() returns display string \"MD5\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S092",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/transaction/scripts/opcode.py",
+        "line": 308,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "public_key.verify(signature, data, ec.ECDSA(hashes.SHA256())) OP_CHECKDATASIG verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S093",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/tls/client.py",
+        "line": 316,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "TLS client authentications=[Authentication.RSA] (RSA extension selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S094",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 28,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "Function Name() returns display string \"HmacSHA1\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S095",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastToken.java",
+        "line": 573,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "FastToken parser parameter-count flag: IsParameter2[HMACSHA1] = true (token metadata only)",
+        "fp_category": "parser_or_generated_plumbing"
+      },
+      {
+        "sample_no": "S096",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 89,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SSH (HOST_KEY, Authentication.ECDSA) probe mapping -> ECDSA key exchange init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S097",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/wallet/keypair.py",
+        "line": 93,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "private_key.sign(data, ec.ECDSA(hashes.SHA256())) wallet signature",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S098",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 145,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "function dispatch map: case FastToken.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S099",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+        "line": 26,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "Function Name() returns display string \"SHA1\" used in error messages; no algorithm operation",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S100",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 50,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Mac.getInstance(\"HmacSHA1\") HMAC-SHA1 digest (fast variant)",
+        "fp_category": null
+      }
+    ]
+  },
+  "recall_holdout": {
+    "usage_sites": 53,
+    "detected": 33,
+    "recall": 0.6226,
+    "wilson95": [
+      0.4881,
+      0.7406
+    ],
+    "by_family": {
+      "EC": {
+        "usages": 6,
+        "detected": 1
+      },
+      "ECDSA": {
+        "usages": 21,
+        "detected": 13
+      },
+      "MD5": {
+        "usages": 6,
+        "detected": 4
+      },
+      "RSA": {
+        "usages": 13,
+        "detected": 9
+      },
+      "SHA-1": {
+        "usages": 7,
+        "detected": 6
+      }
+    },
+    "usage_records": [
+      {
+        "id": "R026",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/request/RequestFeatureHttpAPIImpl.java",
+        "line": 265,
+        "family": "ECDSA",
+        "desc": "SecurityHelper.toPrivateECDSAKey(...) ECDSA private key decode helper call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R026",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/request/RequestFeatureHttpAPIImpl.java",
+        "line": 266,
+        "family": "ECDSA",
+        "desc": "SecurityHelper.toPublicECDSAKey(...) ECDSA public key decode helper call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R028",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/core/openid/OpenIDAuthCoreProvider.java",
+        "line": 120,
+        "family": "ECDSA",
+        "desc": "JWTs.builder().signWith(ecdsaPrivateKey) JWT signing with ECDSA key",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R028",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/core/openid/OpenIDAuthCoreProvider.java",
+        "line": 128,
+        "family": "ECDSA",
+        "desc": "Jwts.parser().verifyWith(ecdsaPublicKey) JWT verification with ECDSA key",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R030",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/command/hash/IndexAssetCommand.java",
+        "line": 106,
+        "family": "SHA-1",
+        "desc": "SecurityHelper.digest(DigestAlgorithm.SHA1, file) SHA-1 digest",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R033",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+        "line": 42,
+        "family": "ECDSA",
+        "desc": "SecurityHelper.toPublicECDSAKey(...) ECDSA key parse call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R033",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/manangers/KeyAgreementManager.java",
+        "line": 43,
+        "family": "ECDSA",
+        "desc": "SecurityHelper.toPrivateECDSAKey(...) ECDSA key parse call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R035",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/socket/response/update/LauncherResponse.java",
+        "line": 69,
+        "family": "ECDSA",
+        "desc": ".signWith(ecdsaPrivateKey, SignatureAlgorithm.ES256) JWT ES256 (ECDSA) signing",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R035",
+        "repo": "GravitLauncher/Launcher",
+        "file": "components/launchserver/src/main/java/pro/gravit/launchserver/socket/response/update/LauncherResponse.java",
+        "line": 79,
+        "family": "ECDSA",
+        "desc": ".verifyWith(ecdsaPublicKey) JWT verification with ECDSA key",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R040",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/consensus/poa/poa.py",
+        "line": 89,
+        "family": "ECDSA",
+        "desc": "public_key.verify(block.signature, hashed_poa_data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R042",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/nanocontracts/utils.py",
+        "line": 60,
+        "family": "ECDSA",
+        "desc": "privkey.sign(data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R042",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/nanocontracts/utils.py",
+        "line": 100,
+        "family": "ECDSA",
+        "desc": "[privkey.sign(data, ec.ECDSA(hashes.SHA256())) for ...] multisig signing",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R043",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/p2p/peer.py",
+        "line": 470,
+        "family": "RSA",
+        "desc": "rsa.generate_private_key(public_exponent=65537, key_size=key_size) RSA key generation",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R047",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/transaction/scripts/opcode.py",
+        "line": 255,
+        "family": "ECDSA",
+        "desc": "public_key.verify(signature, ..., ec.ECDSA(hashes.SHA256())) OP_CHECKSIG",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R047",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/transaction/scripts/opcode.py",
+        "line": 308,
+        "family": "ECDSA",
+        "desc": "public_key.verify(signature, data, ec.ECDSA(hashes.SHA256())) OP_CHECKDATASIG",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R049",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/wallet/util.py",
+        "line": 97,
+        "family": "ECDSA",
+        "desc": "private_key.sign(hashed_data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R050",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor/wallet/wallet.py",
+        "line": 211,
+        "family": "ECDSA",
+        "desc": "private_key.sign(hashed_data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor_cli/events_simulator/external_scenario.py",
+        "line": 40,
+        "family": "MD5",
+        "desc": "hashlib.md5(str(file_path).encode()) module-name digest",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R052",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathor_cli/oracle_encode_data.py",
+        "line": 40,
+        "family": "ECDSA",
+        "desc": "private_key.sign(binary_data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R056",
+        "repo": "HathorNetwork/hathor-core",
+        "file": "hathorlib/hathorlib/nanocontracts/utils.py",
+        "line": 80,
+        "family": "ECDSA",
+        "desc": "pubkey.verify(signature, data, ec.ECDSA(hashes.SHA256()))",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 89,
+        "family": "ECDSA",
+        "desc": "(HOST_KEY, Authentication.ECDSA) -> SshKeyExchangeInitHostKeyECDSA() probe mapping",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 91,
+        "family": "RSA",
+        "desc": "(HOST_KEY, Authentication.RSA) -> SshKeyExchangeInitHostKeyRSA() probe mapping",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 93,
+        "family": "RSA",
+        "desc": "(HOST_CERTIFICATE, Authentication.RSA) -> HostCertificateV00RSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 95,
+        "family": "RSA",
+        "desc": "(HOST_CERTIFICATE, Authentication.RSA) -> HostCertificateV01RSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 96,
+        "family": "ECDSA",
+        "desc": "(HOST_CERTIFICATE, Authentication.ECDSA) -> HostCertificateV01ECDSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 99,
+        "family": "RSA",
+        "desc": "(X509_CERTIFICATE, Authentication.RSA) -> X509CertificateRSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 101,
+        "family": "ECDSA",
+        "desc": "(X509_CERTIFICATE_CHAIN, Authentication.ECDSA) -> ChainECDSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "c0r0n3r/cryptolyzer",
+        "file": "cryptolyzer/ssh/pubkeys.py",
+        "line": 102,
+        "family": "RSA",
+        "desc": "(X509_CERTIFICATE_CHAIN, Authentication.RSA) -> ChainRSA probe mapping",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 102,
+        "family": "RSA",
+        "desc": "Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") decrypt cipher",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 103,
+        "family": "RSA",
+        "desc": "cipher.init(Cipher.DECRYPT_MODE, privateKey) RSA cipher init",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 171,
+        "family": "RSA",
+        "desc": "new KeyPairGeneratorSpec.Builder(context) AndroidKeyStore RSA key generation spec",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 179,
+        "family": "RSA",
+        "desc": "KeyPairGenerator.getInstance(\"RSA\", \"AndroidKeyStore\") call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 180,
+        "family": "RSA",
+        "desc": "\"RSA\" constant argument of KeyPairGenerator.getInstance",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 204,
+        "family": "RSA",
+        "desc": "Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") encrypt cipher",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R084",
+        "repo": "mhoeher/opentodolist",
+        "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+        "line": 205,
+        "family": "RSA",
+        "desc": "cipher.init(Cipher.ENCRYPT_MODE, publicKey) RSA cipher init",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R085",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/Bip32ECKeyPair.java",
+        "line": 131,
+        "family": "EC",
+        "desc": "NeoConstants.secp256r1DomainParams() curve domain params in BIP32 key derivation",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 103,
+        "family": "EC",
+        "desc": "NeoConstants.secp256r1DomainParams() curve params argument to ECPrivateKeyParameters",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 195,
+        "family": "ECDSA",
+        "desc": "KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider.PROVIDER_NAME)",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 197,
+        "family": "EC",
+        "desc": "new ECGenParameterSpec(\"secp256r1\")",
+        "scanner_rules": [
+          "QMIG-R02"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 331,
+        "family": "EC",
+        "desc": "NeoConstants.secp256r1CurveParams().getCurve() curve check",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 347,
+        "family": "EC",
+        "desc": "NeoConstants.secp256r1CurveParams().getCurve().decodePoint(publicKey)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R086",
+        "repo": "neow3j/neow3j",
+        "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+        "line": 432,
+        "family": "EC",
+        "desc": "NeoConstants.secp256r1CurveParams().getCurve().decodePoint(...)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R092",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 146,
+        "family": "SHA-1",
+        "desc": "case FastToken.HMACSHA1 -> new Function_HMACSHA1(funcs) dispatch map",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R092",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 190,
+        "family": "MD5",
+        "desc": "case FastToken.MD5 -> new Function_MD5(funcs) dispatch map",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R092",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+        "line": 250,
+        "family": "SHA-1",
+        "desc": "case FastToken.SHA1 -> new Function_SHA1(funcs) dispatch map",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R094",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 41,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\")",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R094",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 42,
+        "family": "MD5",
+        "desc": "md5.digest(buffer) digest call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R097",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 49,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(keyByte, \"HmacSHA1\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+        "line": 50,
+        "family": "SHA-1",
+        "desc": "Mac.getInstance(\"HmacSHA1\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R098",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 41,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\")",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R098",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+        "line": 42,
+        "family": "MD5",
+        "desc": "md5.digest(buffer) digest call",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R099",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+        "line": 41,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R099",
+        "repo": "toolgood/ToolGood.Algorithm",
+        "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+        "line": 42,
+        "family": "SHA-1",
+        "desc": "sha1.digest(buffer) digest call",
+        "scanner_rules": [],
+        "detected": false
+      }
+    ]
+  },
+  "deterministic_summary": {
+    "experiment": "E4-P1e held-out v2 (single-shot evaluation of frozen P1e scanner + generic FP guards on a new 16-repo public corpus)",
+    "scanner_sha256": "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f",
+    "scanner_call": {
+      "include_extended_rules": true,
+      "include_p1e_guards": true,
+      "p1e_guards_version": "e4-p1e-v1"
+    },
+    "rule_freeze_intact": true,
+    "corpus": {
+      "repos": 16,
+      "python_repos": [
+        "darnitdevorg/darnit",
+        "HathorNetwork/hathor-core",
+        "Hamidooh/witness-vault",
+        "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-",
+        "Aryan-20-04/mdrap",
+        "Kyros-494/kyros-ai",
+        "SimpleLegal/pocket_protector",
+        "c0r0n3r/cryptolyzer"
+      ],
+      "java_repos": [
+        "mhoeher/opentodolist",
+        "inspectIT/inspectit-ocelot",
+        "GravitLauncher/Launcher",
+        "pgcodekeeper/pgcodekeeper",
+        "neow3j/neow3j",
+        "cojen/TuplDB",
+        "toolgood/ToolGood.Algorithm",
+        "Peergos/web-ui"
+      ],
+      "commits": {
+        "darnitdevorg/darnit": "cb02e77af81e867a9d0039b305e4651f637e8e9a",
+        "HathorNetwork/hathor-core": "4c66c73c428fd30fc354223f8f2ed316d6af311e",
+        "Hamidooh/witness-vault": "825f6f3243abef94fdcc1c36100239b474ff45d9",
+        "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-": "c1cff33ee9ec54628a6e3a6d2b925a8300ede77f",
+        "Aryan-20-04/mdrap": "19ea1b3fd8ad03a485d90243bca9823292112302",
+        "Kyros-494/kyros-ai": "4a632184edd9297d89b68cb383cff09e3a7596d5",
+        "SimpleLegal/pocket_protector": "7d7c8fd29a988e99a02e8d0ed82e70a17836cf6b",
+        "c0r0n3r/cryptolyzer": "989e1ff62e57ded84c7f96c0db5a148f60018132",
+        "mhoeher/opentodolist": "385572e45439623934ac4d311d8953bd3246b40f",
+        "inspectIT/inspectit-ocelot": "642470a05f2fb486f09cd01f785fc81bfe43e2bd",
+        "GravitLauncher/Launcher": "71cc94e4e44abc5c71d661392bc5afd31e429f8e",
+        "pgcodekeeper/pgcodekeeper": "f2c59bc2da7967aa074bb7f690b2b5ddbba4b8cc",
+        "neow3j/neow3j": "7ecdc013f3bdc751555586f28dffccc0e60d71e2",
+        "cojen/TuplDB": "4da677d8922a9dc1be5db69968d0f32851930052",
+        "toolgood/ToolGood.Algorithm": "78c19fa4e98c7b1eb48ceb8728cacb4c0bb01405",
+        "Peergos/web-ui": "fdee2ac8fd95d7823ed4a480603dac89a3b5e355"
+      },
+      "files_in_scope": 4592,
+      "files_scanned": 4485,
+      "scanner_skipped_files": 107,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 4,
+      "p1e_suppressed_by_guard": {
+        "G2_clike_constructor_declaration": 4
+      },
+      "bytes_in_scope": 28030504,
+      "files_list_digest": "8fd29d5ed53a057282304a9e452d6fde5638c987386f7788286924911e69f1b7",
+      "occurrences": 195,
+      "components": 87,
+      "by_rule": {
+        "QMIG-R01": 0,
+        "QMIG-R02": 3,
+        "QMIG-R03": 0,
+        "QMIG-R04": 41,
+        "QMIG-R05": 57,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 23,
+        "QMIG-R09": 9,
+        "QMIG-R10": 45,
+        "QMIG-R11": 0,
+        "QMIG-R12": 17
+      },
+      "occurrences_digest": "4b17e35be12c70257d89ccf7f2784e29734409a97cbb446ef9d0211f73153f76",
+      "overlap_check": {
+        "selected_repos": 16,
+        "excluded_prior_repos": 76,
+        "repo_overlap": [],
+        "owner_overlap": []
+      }
+    },
+    "precision_holdout": {
+      "seed": 20270201,
+      "population": 195,
+      "sample_size": 100,
+      "TP": 70,
+      "FP": 30,
+      "precision": 0.7,
+      "wilson95": [
+        0.6042,
+        0.7811
+      ],
+      "by_rule": {
+        "QMIG-R02": {
+          "TP": 1,
+          "FP": 0
+        },
+        "QMIG-R04": {
+          "TP": 11,
+          "FP": 8
+        },
+        "QMIG-R05": {
+          "TP": 18,
+          "FP": 19
+        },
+        "QMIG-R08": {
+          "TP": 10,
+          "FP": 1
+        },
+        "QMIG-R09": {
+          "TP": 3,
+          "FP": 0
+        },
+        "QMIG-R10": {
+          "TP": 24,
+          "FP": 1
+        },
+        "QMIG-R12": {
+          "TP": 3,
+          "FP": 1
+        }
+      },
+      "fp_categories": {
+        "parser_or_generated_plumbing": 18,
+        "name_or_message_string": 6,
+        "identifier_or_type_only": 4,
+        "file_name_string": 1,
+        "wrong_algorithm": 1
+      }
+    },
+    "recall_holdout": {
+      "seed": 20270202,
+      "pool_files": 185,
+      "universe_files": 4592,
+      "sample_files": 100,
+      "files_with_usages": 23,
+      "usage_sites": 53,
+      "detected": 33,
+      "recall": 0.6226,
+      "wilson95": [
+        0.4881,
+        0.7406
+      ],
+      "by_family": {
+        "EC": {
+          "usages": 6,
+          "detected": 1
+        },
+        "ECDSA": {
+          "usages": 21,
+          "detected": 13
+        },
+        "MD5": {
+          "usages": 6,
+          "detected": 4
+        },
+        "RSA": {
+          "usages": 13,
+          "detected": 9
+        },
+        "SHA-1": {
+          "usages": 7,
+          "detected": 6
+        }
+      }
+    },
+    "sealed_verdicts": {
+      "precision_sha256": "7961f810af465d0b25e4084b774583793ff7b3ba8a8cea4877c793209b423463",
+      "recall_sha256": "a6d78151b3626098117608ffde0678a881103cb6fddad604292a978a8bbda53c",
+      "unchanged_since_seal": true
+    },
+    "criteria": {
+      "precision_min": 0.85,
+      "recall_min": 0.7
+    }
+  },
+  "deterministic_summary_sha256": "d8a1e9764865832a2782dfab37aea1fb8402908d07483b93e34207b5bf24e2ca"
+}

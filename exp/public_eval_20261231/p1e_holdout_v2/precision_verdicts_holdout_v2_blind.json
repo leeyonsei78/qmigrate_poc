@@ -1,0 +1,414 @@
+{
+ "run_tag": "p1e_holdout_v2",
+ "pile_stone": "precision_verdicts_holdout_v2_blind",
+ "sealed_at_utc": "2026-12-31T12:26:22Z",
+ "sample_file": "precision_sample_holdout_v2.json",
+ "sample_sha256": "398736fcef2994c0a0999b06dfff5f0c8cf7557d5603c8c95c8bc965c1bc3543",
+ "rubric": "E4-P1c precision rubric (TP/FP definitions reused verbatim from E4-P1c/P1d)",
+ "blinding": "All 100 verdicts recorded from the review sheet only (repo, file, line, rule_id, +/-3 lines of source; no per-rule/per-repo aggregate computed) before any aggregate or scanner detection cross-check. Judge is the single LLM author who knows the P1e/P1d rules and guard families (stated limitation).",
+ "interpretation_notes": "Same interpretations as P1d: direct crypto API calls/algorithm constants/name maps/enum items/dispatch maps count TP; generated ANTLR parser plumbing (token ID constants, _LITERAL_NAMES vocab arrays, TerminalNode accessors, IsFunctionHead/IsParameter2 flag tables, grammar case labels), method declarations, Function Name() display strings used in error messages, export-list names and file-path literals count FP. Triple-DES-CBC (S084) is a wrong-algorithm match for the AES-CBC rule (FP).",
+ "n_tp": 70,
+ "n_fp": 30,
+ "verdicts": {
+  "S001": [
+   "FP",
+   "FastToken parser flag table: IsFunctionHead[HMACMD5] = true marks the token as a function head; token metadata only, no algorithm operation"
+  ],
+  "S002": [
+   "TP",
+   "ECDSASignature object built from r/s components for public-key recovery (ECDSA signature use)"
+  ],
+  "S003": [
+   "TP",
+   "hashlib.md5(...) digest used to derive the external-scenario module name"
+  ],
+  "S004": [
+   "FP",
+   "__all__ export list string 'verify_ecdsa' (module export name, no algorithm operation)"
+  ],
+  "S005": [
+   "FP",
+   "generated ANTLR parser TerminalNode accessor MD5() -> getToken (parser plumbing, identifier only)"
+  ],
+  "S006": [
+   "FP",
+   "ANTLR lexer literal-name vocabulary array listing Excel function names incl. HMACMD5 (parser display strings)"
+  ],
+  "S007": [
+   "TP",
+   "SSH host-certificate-chain RSA key exchange probe: Authentication.RSA auth-method selection"
+  ],
+  "S008": [
+   "TP",
+   "Mac.getInstance(\"HmacMD5\") HMAC-MD5 digest"
+  ],
+  "S009": [
+   "TP",
+   "SSH host certificate V01 RSA probe: Authentication.RSA auth-method selection"
+  ],
+  "S010": [
+   "FP",
+   "Function Name() returns display string \"HmacMD5\" used in error messages; no algorithm operation"
+  ],
+  "S011": [
+   "TP",
+   "ec.ECDSA(hashes.SHA256()) signing in speed benchmark"
+  ],
+  "S012": [
+   "FP",
+   "ANTLR lexer token ID constant HMACMD5=137 (parser token numbering, no algorithm operation)"
+  ],
+  "S013": [
+   "TP",
+   "Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521 probe list (ECDSA auth-method enum item)"
+  ],
+  "S014": [
+   "TP",
+   "AES-128-CBC transform descriptor: BlockCipher.AES_128 + BlockCipherMode.CBC"
+  ],
+  "S015": [
+   "TP",
+   "pubkey.verify(..., ec.ECDSA(hashes.SHA256())) signature verification"
+  ],
+  "S016": [
+   "FP",
+   "method declaration GetMd5String(byte[]) - MD5 only in method name; the MessageDigest call is on the next line"
+  ],
+  "S017": [
+   "FP",
+   "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)"
+  ],
+  "S018": [
+   "TP",
+   "EC_SIGN_ALGO = \"SHA256withECDSA\" signature algorithm constant"
+  ],
+  "S019": [
+   "FP",
+   "method declaration GetHmacMd5String(byte[], String) - MD5 only in method name, no algorithm operation on this line"
+  ],
+  "S020": [
+   "FP",
+   "generated ANTLR parser TerminalNode accessor HMACSHA1() -> getToken (parser plumbing)"
+  ],
+  "S021": [
+   "TP",
+   "Ikev1AuthenticationMethod.ECDSA probe list (ECDSA authentication algorithm enum item)"
+  ],
+  "S022": [
+   "TP",
+   "function dispatch map: case mathParser.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)"
+  ],
+  "S023": [
+   "TP",
+   "function dispatch map: case mathParser.HMACSHA1 -> new Function_HMACSHA1 (HMAC-SHA1 implementation registration)"
+  ],
+  "S024": [
+   "TP",
+   "SSH (HOST_KEY, Authentication.RSA) probe mapping -> RSA key exchange init"
+  ],
+  "S025": [
+   "TP",
+   "SecurityHelper.digest(DigestAlgorithm.MD5, file) MD5 digest"
+  ],
+  "S026": [
+   "TP",
+   "FastKeywords name map: put(\"MD5\", FastToken.MD5) registers the MD5 function name"
+  ],
+  "S027": [
+   "TP",
+   "SSH host-key RSA key exchange probe: Authentication.RSA selection"
+  ],
+  "S028": [
+   "TP",
+   "TlsNamedCurve.SECP384R1 named-curve enum item (legacy EC curve)"
+  ],
+  "S029": [
+   "FP",
+   "FastToken constant definition HMACMD5=137 (token numbering identifier, no algorithm operation)"
+  ],
+  "S030": [
+   "FP",
+   "ANTLR parser literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)"
+  ],
+  "S031": [
+   "TP",
+   "RSA_ALGO = \"RSA\" algorithm constant"
+  ],
+  "S032": [
+   "TP",
+   "public_key.verify(..., ec.ECDSA(hashes.SHA256())) proof-of-authority verification"
+  ],
+  "S033": [
+   "TP",
+   "BlockCipherMode.CBC mode constant in block-cipher mode classification (CBC mode)"
+  ],
+  "S034": [
+   "TP",
+   "SecurityHelper.digest(DigestAlgorithm.SHA1, file) SHA-1 digest"
+  ],
+  "S035": [
+   "FP",
+   "ANTLR parser token ID constants HMACMD5=137, HMACSHA1=138 (parser token numbering)"
+  ],
+  "S036": [
+   "TP",
+   "hashlib.md5() computing the JA3 tag hash in fingerprint decoder"
+  ],
+  "S037": [
+   "TP",
+   "public_key.verify(..., ec.ECDSA(hashes.SHA256())) OP_CHECKSIG verification"
+  ],
+  "S038": [
+   "TP",
+   "SecretKeySpec(keyByte, \"HmacMD5\") HMAC-MD5 key spec"
+  ],
+  "S039": [
+   "TP",
+   "FastKeywords name map: put(\"SHA1\", FastToken.SHA1) registers the SHA1 function name"
+  ],
+  "S040": [
+   "TP",
+   "function dispatch map: case FastToken.SHA1 -> new Function_SHA1 (SHA-1 implementation registration)"
+  ],
+  "S041": [
+   "TP",
+   "RSA_SIGN_ALGO = \"SHA256withRSA\" signature algorithm constant"
+  ],
+  "S042": [
+   "FP",
+   "ANTLR parser literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)"
+  ],
+  "S043": [
+   "FP",
+   "Function Name() returns display string \"HmacMd5\" used in error messages; no algorithm operation"
+  ],
+  "S044": [
+   "FP",
+   "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)"
+  ],
+  "S045": [
+   "TP",
+   "SecretKeySpec(keyByte, \"HmacSHA1\") HMAC-SHA1 key spec"
+  ],
+  "S046": [
+   "FP",
+   "ANTLR lexer literal-name vocabulary array listing \"MD5\" among Excel function names (display strings)"
+  ],
+  "S047": [
+   "TP",
+   "RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\" cipher transformation constant"
+  ],
+  "S048": [
+   "TP",
+   "SSH host-key ECDSA key exchange probe: Authentication.ECDSA selection"
+  ],
+  "S049": [
+   "TP",
+   "SSH X509 certificate chain ECDSA probe mapping -> ECDSA key exchange init"
+  ],
+  "S050": [
+   "TP",
+   "ECDSASignature built from signing result components in signAndGetECDSASignature (ECDSA signing output)"
+  ],
+  "S051": [
+   "TP",
+   "Mac.getInstance(\"HmacSHA1\") HMAC-SHA1 digest"
+  ],
+  "S052": [
+   "TP",
+   "SSH host certificate V01 ECDSA probe mapping -> ECDSA key exchange init"
+  ],
+  "S053": [
+   "TP",
+   "AES-256-CBC transform descriptor: BlockCipher.AES_256 + BlockCipherMode.CBC"
+  ],
+  "S054": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") digest in GetMd5String"
+  ],
+  "S055": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") digest in GetMd5String (fast variant)"
+  ],
+  "S056": [
+   "FP",
+   "generated ANTLR parser TerminalNode accessor HMACMD5() -> getToken (parser plumbing)"
+  ],
+  "S057": [
+   "FP",
+   "FastToken parser parameter-count flag: IsParameter2[HMACMD5] = true (token metadata only)"
+  ],
+  "S058": [
+   "TP",
+   "ec.SECP256K1() curve use in public-key point decoding"
+  ],
+  "S059": [
+   "TP",
+   "Signature.getInstance(EC_SIGN_ALGO) -> SHA256withECDSA signature creation"
+  ],
+  "S060": [
+   "TP",
+   "DigestUtils.md5DigestAsHex(...) MD5 digest of agent configuration"
+  ],
+  "S061": [
+   "TP",
+   "Hash.SHA1 certificate fingerprint used for validation-context whitelist (SHA-1 fingerprint selection)"
+  ],
+  "S062": [
+   "TP",
+   "Mac.getInstance(\"HmacMd5\") HMAC-MD5 digest (fast variant)"
+  ],
+  "S063": [
+   "TP",
+   "KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider) EC key-pair generation"
+  ],
+  "S064": [
+   "TP",
+   "Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256 probe list (ECDSA auth-method enum item)"
+  ],
+  "S065": [
+   "FP",
+   "file path literals \"rsa_id.pub\"/\"rsa_id\" and identifier names; no algorithm operation"
+  ],
+  "S066": [
+   "TP",
+   "function dispatch map: case FastToken.MD5 -> new Function_MD5 (MD5 implementation registration)"
+  ],
+  "S067": [
+   "TP",
+   "privkey.sign(data, ec.ECDSA(hashes.SHA256())) nano-contract signature"
+  ],
+  "S068": [
+   "TP",
+   "call to GetHmacMd5String(...) HMAC-MD5 helper (algorithm operation)"
+  ],
+  "S069": [
+   "FP",
+   "ANTLR generated parser grammar case label case HMACMD5: (token/grammar plumbing, no algorithm operation)"
+  ],
+  "S070": [
+   "TP",
+   "KeyPairGenerator.getInstance(RSA_ALGO) RSA key-pair generation"
+  ],
+  "S071": [
+   "TP",
+   "priv_key.sign(data, ec.ECDSA(hashes.SHA256())) signature generation"
+  ],
+  "S072": [
+   "TP",
+   "SecurityHelper.digest(DigestAlgorithm.MD5, file) MD5 digest"
+  ],
+  "S073": [
+   "TP",
+   "IKEv2 integrity derivation: mac_algorithm=MAC.SHA1 (HMAC-SHA1)"
+  ],
+  "S074": [
+   "FP",
+   "ANTLR lexer literal-name vocabulary array listing \"SHA1\" among Excel function names (display strings)"
+  ],
+  "S075": [
+   "FP",
+   "ANTLR parser literal-name vocabulary array listing \"HMACMD5\" among Excel function names (display strings)"
+  ],
+  "S076": [
+   "TP",
+   "TlsNamedCurve.SECP521R1 named-curve enum item (legacy EC curve)"
+  ],
+  "S077": [
+   "TP",
+   "new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest())) ECDSA signing implementation"
+  ],
+  "S078": [
+   "TP",
+   "IKEv2 integrity derivation: mac_algorithm=MAC.MD5 (HMAC-MD5)"
+  ],
+  "S079": [
+   "TP",
+   "FastKeywords name map: put(\"HMACMD5\", FastToken.HMACMD5) registers the HMACMD5 function name"
+  ],
+  "S080": [
+   "TP",
+   "IKEv2 integrity derivation: mac_algorithm=MAC.MD5 (HMAC-MD5)"
+  ],
+  "S081": [
+   "TP",
+   "SecretKeySpec(keyByte, \"HmacSHA1\") HMAC-SHA1 key spec (fast variant)"
+  ],
+  "S082": [
+   "FP",
+   "method declaration GetMd5String(byte[]) - MD5 only in method name (fast variant); call is on next line"
+  ],
+  "S083": [
+   "TP",
+   "EC_CURVE = \"secp256r1\" curve constant"
+  ],
+  "S084": [
+   "FP",
+   "Triple-DES-CBC descriptor (BlockCipher.TRIPLE_DES_168 + CBC), not AES-CBC - wrong-algorithm match"
+  ],
+  "S085": [
+   "FP",
+   "method declaration GetHmacMd5String(byte[], String) (fast variant) - MD5 in method name only"
+  ],
+  "S086": [
+   "TP",
+   "SSH (HOST_CERTIFICATE, Authentication.RSA) probe mapping -> RSA key exchange init"
+  ],
+  "S087": [
+   "TP",
+   "pubkey.verify(tx.nc_signature, ..., ec.ECDSA(hashes.SHA256())) signature verification"
+  ],
+  "S088": [
+   "TP",
+   "TLS client authentications=[Authentication.ECDSA] (ECDSA extension selection)"
+  ],
+  "S089": [
+   "TP",
+   "SSH host cert V01 ECDSA probe: Authentication.ECDSA selection"
+  ],
+  "S090": [
+   "TP",
+   "Hash.SHA1 certificate fingerprint used for validation-context whitelist (SHA-1 fingerprint selection)"
+  ],
+  "S091": [
+   "FP",
+   "Function Name() returns display string \"MD5\" used in error messages; no algorithm operation"
+  ],
+  "S092": [
+   "TP",
+   "public_key.verify(signature, data, ec.ECDSA(hashes.SHA256())) OP_CHECKDATASIG verification"
+  ],
+  "S093": [
+   "TP",
+   "TLS client authentications=[Authentication.RSA] (RSA extension selection)"
+  ],
+  "S094": [
+   "FP",
+   "Function Name() returns display string \"HmacSHA1\" used in error messages; no algorithm operation"
+  ],
+  "S095": [
+   "FP",
+   "FastToken parser parameter-count flag: IsParameter2[HMACSHA1] = true (token metadata only)"
+  ],
+  "S096": [
+   "TP",
+   "SSH (HOST_KEY, Authentication.ECDSA) probe mapping -> ECDSA key exchange init"
+  ],
+  "S097": [
+   "TP",
+   "private_key.sign(data, ec.ECDSA(hashes.SHA256())) wallet signature"
+  ],
+  "S098": [
+   "TP",
+   "function dispatch map: case FastToken.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)"
+  ],
+  "S099": [
+   "FP",
+   "Function Name() returns display string \"SHA1\" used in error messages; no algorithm operation"
+  ],
+  "S100": [
+   "TP",
+   "Mac.getInstance(\"HmacSHA1\") HMAC-SHA1 digest (fast variant)"
+  ]
+ }
+}

@@ -14,3 +14,6 @@ exp/public_eval_20261231/p1d_holdout/_scan_parts_holdout/
 
 # E4-P1e evaluation: per-chunk scan cache (never committed)
 exp/public_eval_20261231/p1e_guards/_p1e_parts*/
+
+# E4-P1e held-out v2 evaluation: per-repo scan cache (never committed)
+exp/public_eval_20261231/p1e_holdout_v2/_scan_parts_holdout_v2/

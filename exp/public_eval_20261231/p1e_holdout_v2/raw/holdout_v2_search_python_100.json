@@ -1,0 +1,1496 @@
+[
+ {
+  "createdAt": "2017-07-18T20:41:16Z",
+  "defaultBranch": "dev",
+  "description": "Perform data science on data that remains in someone else's server",
+  "fullName": "OpenMined/PySyft",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-30T00:58:35Z",
+  "size": 788729,
+  "stargazersCount": 10071,
+  "updatedAt": "2026-12-28T13:23:51Z",
+  "url": "https://github.com/OpenMined/PySyft"
+ },
+ {
+  "createdAt": "2018-04-04T13:28:06Z",
+  "defaultBranch": "master",
+  "description": "The cryptography-based networking stack for building unstoppable networks with LoRa, Packet Radio, WiFi and everything in between.",
+  "fullName": "markqvist/Reticulum",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-02T15:38:44Z",
+  "size": 148172,
+  "stargazersCount": 7985,
+  "updatedAt": "2026-12-31T11:28:46Z",
+  "url": "https://github.com/markqvist/Reticulum"
+ },
+ {
+  "createdAt": "2013-08-07T02:23:38Z",
+  "defaultBranch": "main",
+  "description": "cryptography is a package designed to expose cryptographic primitives and recipes to Python developers.",
+  "fullName": "pyca/cryptography",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-31T11:02:51Z",
+  "size": 91589,
+  "stargazersCount": 7909,
+  "updatedAt": "2026-12-31T02:46:17Z",
+  "url": "https://github.com/pyca/cryptography"
+ },
+ {
+  "createdAt": "2015-03-07T17:29:33Z",
+  "defaultBranch": "master",
+  "description": "RSA attack tool (mainly for ctf) - retrieve private key from weak public key and/or uncipher data",
+  "fullName": "RsaCtfTool/RsaCtfTool",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-28T03:08:50Z",
+  "size": 9054,
+  "stargazersCount": 7276,
+  "updatedAt": "2026-12-31T09:47:35Z",
+  "url": "https://github.com/RsaCtfTool/RsaCtfTool"
+ },
+ {
+  "createdAt": "2013-12-27T11:44:49Z",
+  "defaultBranch": "master",
+  "description": "Crypto 101, the introductory book on cryptography.",
+  "fullName": "crypto101/book",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-03T19:38:21Z",
+  "size": 20219,
+  "stargazersCount": 3780,
+  "updatedAt": "2026-12-30T04:05:50Z",
+  "url": "https://github.com/crypto101/book"
+ },
+ {
+  "createdAt": "2014-05-02T15:11:38Z",
+  "defaultBranch": "master",
+  "description": "Self-contained cryptographic library for Python, classical and post-quantum",
+  "fullName": "Legrandin/pycryptodome",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-26T17:40:39Z",
+  "size": 75273,
+  "stargazersCount": 3309,
+  "updatedAt": "2026-12-29T06:39:11Z",
+  "url": "https://github.com/Legrandin/pycryptodome"
+ },
+ {
+  "createdAt": "2026-03-25T07:21:32Z",
+  "defaultBranch": "main",
+  "description": "Open-source trust layer for AI agents — cryptographic agent identity (Ed25519), instance-scoped execution tokens, SHA-256 hash-chained audit logging, and enterprise SSO/SCIM federation. The security foundation powering every agent in the Metaprise AURA platform.",
+  "fullName": "MetapriseAI/OrgKernel",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-07-06T19:46:41Z",
+  "size": 111,
+  "stargazersCount": 2601,
+  "updatedAt": "2026-12-24T05:59:40Z",
+  "url": "https://github.com/MetapriseAI/OrgKernel"
+ },
+ {
+  "createdAt": "2013-06-18T18:11:25Z",
+  "defaultBranch": "master",
+  "description": "UFONet - Denial of Service Toolkit",
+  "fullName": "epsylon/ufonet",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-12-11T17:44:44Z",
+  "size": 30700,
+  "stargazersCount": 2567,
+  "updatedAt": "2026-12-30T19:13:44Z",
+  "url": "https://github.com/epsylon/ufonet"
+ },
+ {
+  "createdAt": "2020-06-19T20:13:29Z",
+  "defaultBranch": "master",
+  "description": "Python implementations of cryptographic attacks and utilities.",
+  "fullName": "jvdsn/crypto-attacks",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-01-08T04:58:27Z",
+  "size": 355,
+  "stargazersCount": 1303,
+  "updatedAt": "2026-12-30T13:34:40Z",
+  "url": "https://github.com/jvdsn/crypto-attacks"
+ },
+ {
+  "createdAt": "2010-04-19T02:22:17Z",
+  "defaultBranch": "master",
+  "description": "pure-python ECDSA signature/verification and ECDH key agreement",
+  "fullName": "tlsfuzzer/python-ecdsa",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-11-08T12:07:33Z",
+  "size": 984,
+  "stargazersCount": 975,
+  "updatedAt": "2026-12-30T07:17:41Z",
+  "url": "https://github.com/tlsfuzzer/python-ecdsa"
+ },
+ {
+  "createdAt": "2022-05-09T13:54:17Z",
+  "defaultBranch": "main",
+  "description": "Paranoid's library contains implementations of checks for well known weaknesses on cryptographic artifacts.",
+  "fullName": "google/paranoid_crypto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-11-25T14:55:54Z",
+  "size": 20817,
+  "stargazersCount": 947,
+  "updatedAt": "2026-12-29T21:18:10Z",
+  "url": "https://github.com/google/paranoid_crypto"
+ },
+ {
+  "createdAt": "2014-01-09T20:10:36Z",
+  "defaultBranch": "main",
+  "description": "A Python wrapper around the OpenSSL library",
+  "fullName": "pyca/pyopenssl",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-30T16:25:13Z",
+  "size": 11051,
+  "stargazersCount": 943,
+  "updatedAt": "2026-12-25T17:31:54Z",
+  "url": "https://github.com/pyca/pyopenssl"
+ },
+ {
+  "createdAt": "2026-03-14T21:58:34Z",
+  "defaultBranch": "main",
+  "description": "GPU-accelerated homomorphic encryption in Python: Paillier and BFV, with encrypted nearest-neighbour search. Experimental research code.",
+  "fullName": "XTraceAI/cuhepy",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-10-06T00:34:46Z",
+  "size": 15882,
+  "stargazersCount": 891,
+  "updatedAt": "2026-12-22T14:48:18Z",
+  "url": "https://github.com/XTraceAI/cuhepy"
+ },
+ {
+  "createdAt": "2019-12-14T12:32:06Z",
+  "defaultBranch": "master",
+  "description": "High Octane Triage Analysis",
+  "fullName": "binref/refinery",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-30T22:16:59Z",
+  "size": 49948,
+  "stargazersCount": 886,
+  "updatedAt": "2026-12-30T05:39:26Z",
+  "url": "https://github.com/binref/refinery"
+ },
+ {
+  "createdAt": "2026-04-23T15:24:35Z",
+  "defaultBranch": "main",
+  "description": " 面向小白用户的 CTF / 逆向 Skills 整合包：自动分流、头脑风暴、教学模式、比赛模式、只提示模式",
+  "fullName": "asdfgh1445/ctf-super-hub",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-10-02T09:35:24Z",
+  "size": 1478,
+  "stargazersCount": 870,
+  "updatedAt": "2026-12-31T06:18:50Z",
+  "url": "https://github.com/asdfgh1445/ctf-super-hub"
+ },
+ {
+  "createdAt": "2022-10-12T19:11:43Z",
+  "defaultBranch": "stable",
+  "description": "A library for detecting known secrets across many web frameworks",
+  "fullName": "blacklanternsecurity/badsecrets",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "agpl-3.0",
+   "name": "GNU Affero General Public License v3.0",
+   "url": "https://api.github.com/licenses/agpl-3.0"
+  },
+  "pushedAt": "2026-12-30T15:33:17Z",
+  "size": 6610,
+  "stargazersCount": 846,
+  "updatedAt": "2026-12-28T12:13:26Z",
+  "url": "https://github.com/blacklanternsecurity/badsecrets"
+ },
+ {
+  "createdAt": "2018-07-24T17:59:44Z",
+  "defaultBranch": "master",
+  "description": "❄️ Firmware and simulator for Coldcard Hardware Wallet",
+  "fullName": "Coldcard/firmware",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-16T16:11:10Z",
+  "size": 33579,
+  "stargazersCount": 780,
+  "updatedAt": "2026-12-20T21:48:44Z",
+  "url": "https://github.com/Coldcard/firmware"
+ },
+ {
+  "createdAt": "2025-05-30T16:52:06Z",
+  "defaultBranch": "main",
+  "description": "Godot Secure is a Simple Python Script That modify the Godot Source Code Automatically, to integrate Camellia-256 / AES-256 encryption with a unique security token system. This solution creates a cryptographically unique engine build that prevents generic decryption tools from accessing your game assets.",
+  "fullName": "KnifeXRage/Godot-Secure",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-09-06T09:15:30Z",
+  "size": 1796,
+  "stargazersCount": 713,
+  "updatedAt": "2026-12-31T09:16:37Z",
+  "url": "https://github.com/KnifeXRage/Godot-Secure"
+ },
+ {
+  "createdAt": "2017-08-16T04:07:25Z",
+  "defaultBranch": "main",
+  "description": "Threshold Access Control (TACo) Node Runtime",
+  "fullName": "nucypher/nucypher",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "agpl-3.0",
+   "name": "GNU Affero General Public License v3.0",
+   "url": "https://api.github.com/licenses/agpl-3.0"
+  },
+  "pushedAt": "2026-05-24T21:24:29Z",
+  "size": 51430,
+  "stargazersCount": 704,
+  "updatedAt": "2026-11-28T17:57:20Z",
+  "url": "https://github.com/nucypher/nucypher"
+ },
+ {
+  "createdAt": "2015-09-25T20:48:45Z",
+  "defaultBranch": "master",
+  "description": "Least Significant Bit Steganography for bitmap images (.bmp and .png), WAV sound files, and byte sequences. Simple LSB Steganalysis (LSB extraction) for bitmap images.",
+  "fullName": "ragibson/Steganography",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-11-15T17:50:22Z",
+  "size": 232,
+  "stargazersCount": 672,
+  "updatedAt": "2026-12-15T23:21:59Z",
+  "url": "https://github.com/ragibson/Steganography"
+ },
+ {
+  "createdAt": "2011-05-15T17:59:52Z",
+  "defaultBranch": "dev",
+  "description": "Charm: A Framework for Rapidly Prototyping Cryptosystems",
+  "fullName": "JHUISI/charm",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "lgpl-3.0",
+   "name": "GNU Lesser General Public License v3.0",
+   "url": "https://api.github.com/licenses/lgpl-3.0"
+  },
+  "pushedAt": "2026-12-13T19:07:13Z",
+  "size": 169972,
+  "stargazersCount": 650,
+  "updatedAt": "2026-12-28T20:58:50Z",
+  "url": "https://github.com/JHUISI/charm"
+ },
+ {
+  "createdAt": "2022-09-07T17:36:17Z",
+  "defaultBranch": "main",
+  "description": "A lightweight emulation framework for emulating cryptographic algorithms in iOS executables and libraries.",
+  "fullName": "lycheech33/chomper",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-23T16:02:57Z",
+  "size": 1855,
+  "stargazersCount": 648,
+  "updatedAt": "2026-12-30T00:27:56Z",
+  "url": "https://github.com/lycheech33/chomper"
+ },
+ {
+  "createdAt": "2026-04-10T22:45:12Z",
+  "defaultBranch": "main",
+  "description": "The ultimate steganography and digital forensics toolkit. Hide and extract data across images, audio, video, documents, and network packets, or run 11 advanced detection engines to uncover hidden payloads.",
+  "fullName": "Nour833/StegoForge",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-01T06:07:07Z",
+  "size": 12332,
+  "stargazersCount": 628,
+  "updatedAt": "2026-12-24T09:07:43Z",
+  "url": "https://github.com/Nour833/StegoForge"
+ },
+ {
+  "createdAt": "2017-04-17T12:32:06Z",
+  "defaultBranch": "master",
+  "description": "Curated list of open-source Java Card applets and related applications for cryptographic smartcards ",
+  "fullName": "crocs-muni/javacard-curated-list",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-04T08:33:45Z",
+  "size": 733,
+  "stargazersCount": 568,
+  "updatedAt": "2026-12-28T05:55:59Z",
+  "url": "https://github.com/crocs-muni/javacard-curated-list"
+ },
+ {
+  "createdAt": "2020-10-09T11:42:07Z",
+  "defaultBranch": "master",
+  "description": "Python-based library implementing a Hierarchical Deterministic (HD) Wallet generator for 200+ cryptocurrencies.",
+  "fullName": "hdwallet-io/python-hdwallet",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-29T22:48:09Z",
+  "size": 4718,
+  "stargazersCount": 559,
+  "updatedAt": "2026-12-30T07:48:51Z",
+  "url": "https://github.com/hdwallet-io/python-hdwallet"
+ },
+ {
+  "createdAt": "2022-01-13T14:20:24Z",
+  "defaultBranch": "main",
+  "description": "Tool to find common vulnerabilities in cryptographic public keys",
+  "fullName": "badkeys/badkeys",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-29T19:59:25Z",
+  "size": 1099,
+  "stargazersCount": 482,
+  "updatedAt": "2026-12-30T20:09:15Z",
+  "url": "https://github.com/badkeys/badkeys"
+ },
+ {
+  "createdAt": "2015-03-04T16:27:37Z",
+  "defaultBranch": "main",
+  "description": "Implements JWK,JWS,JWE specifications using python-cryptography",
+  "fullName": "latchset/jwcrypto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "lgpl-3.0",
+   "name": "GNU Lesser General Public License v3.0",
+   "url": "https://api.github.com/licenses/lgpl-3.0"
+  },
+  "pushedAt": "2026-12-29T15:41:55Z",
+  "size": 725,
+  "stargazersCount": 478,
+  "updatedAt": "2026-12-26T04:52:27Z",
+  "url": "https://github.com/latchset/jwcrypto"
+ },
+ {
+  "createdAt": "2020-11-14T21:05:20Z",
+  "defaultBranch": "main",
+  "description": "A performant NumPy extension for Galois fields and their applications",
+  "fullName": "mhostetter/galois",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-23T16:19:29Z",
+  "size": 203348,
+  "stargazersCount": 474,
+  "updatedAt": "2026-12-30T21:16:04Z",
+  "url": "https://github.com/mhostetter/galois"
+ },
+ {
+  "createdAt": "2012-10-05T00:42:16Z",
+  "defaultBranch": "master",
+  "description": "OpenTimestamps client",
+  "fullName": "opentimestamps/opentimestamps-client",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-10-27T23:13:04Z",
+  "size": 842,
+  "stargazersCount": 441,
+  "updatedAt": "2026-12-29T15:56:17Z",
+  "url": "https://github.com/opentimestamps/opentimestamps-client"
+ },
+ {
+  "createdAt": "2018-04-19T05:43:08Z",
+  "defaultBranch": "master",
+  "description": "MPyC: Multiparty Computation in Python",
+  "fullName": "lschoe/mpyc",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-23T21:08:29Z",
+  "size": 20973,
+  "stargazersCount": 419,
+  "updatedAt": "2026-12-07T21:40:34Z",
+  "url": "https://github.com/lschoe/mpyc"
+ },
+ {
+  "createdAt": "2015-06-03T18:51:56Z",
+  "defaultBranch": "master",
+  "description": "Python ASN.1 library with a focus on performance and a pythonic API",
+  "fullName": "wbond/asn1crypto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-07-18T16:57:21Z",
+  "size": 1540,
+  "stargazersCount": 364,
+  "updatedAt": "2026-11-19T19:36:15Z",
+  "url": "https://github.com/wbond/asn1crypto"
+ },
+ {
+  "createdAt": "2015-06-03T18:53:33Z",
+  "defaultBranch": "master",
+  "description": "Compiler-free Python crypto library backed by the OS, supporting CPython and PyPy",
+  "fullName": "wbond/oscrypto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-07-17T20:19:28Z",
+  "size": 1605,
+  "stargazersCount": 347,
+  "updatedAt": "2026-12-25T21:49:49Z",
+  "url": "https://github.com/wbond/oscrypto"
+ },
+ {
+  "createdAt": "2021-07-21T17:37:41Z",
+  "defaultBranch": "master",
+  "description": "It bridges my research with a functional tool. I want to provide a safe, open-source framework for hackers to test evasion and for defenders to improve detection through hands-on learning.",
+  "fullName": "cocomelonc/peekaboo",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-08-07T09:08:22Z",
+  "size": 24548,
+  "stargazersCount": 341,
+  "updatedAt": "2026-12-08T08:57:57Z",
+  "url": "https://github.com/cocomelonc/peekaboo"
+ },
+ {
+  "createdAt": "2026-12-05T04:43:34Z",
+  "defaultBranch": "main",
+  "description": "Agent skill that migrates any codebase to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) without breaking it. Finds weak crypto, fixes it, verifies with tests and TLS checks.",
+  "fullName": "DrCintas/quantum-safe",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-07T16:57:19Z",
+  "size": 2809,
+  "stargazersCount": 339,
+  "updatedAt": "2026-12-30T23:02:52Z",
+  "url": "https://github.com/DrCintas/quantum-safe"
+ },
+ {
+  "createdAt": "2020-01-28T07:24:23Z",
+  "defaultBranch": "main",
+  "description": "Python codecs extension featuring CLI tools for encoding/decoding anything",
+  "fullName": "dhondta/python-codext",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-12-25T19:22:59Z",
+  "size": 7685,
+  "stargazersCount": 307,
+  "updatedAt": "2026-12-30T01:59:40Z",
+  "url": "https://github.com/dhondta/python-codext"
+ },
+ {
+  "createdAt": "2017-12-23T20:10:04Z",
+  "defaultBranch": "master",
+  "description": "NuCypher's reference implementation of Umbral (threshold proxy re-encryption) using OpenSSL and Cryptography.io",
+  "fullName": "nucypher/pyUmbral",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-05-24T21:36:44Z",
+  "size": 7013,
+  "stargazersCount": 296,
+  "updatedAt": "2026-06-15T08:22:39Z",
+  "url": "https://github.com/nucypher/pyUmbral"
+ },
+ {
+  "createdAt": "2016-03-24T19:28:53Z",
+  "defaultBranch": "main",
+  "description": "Python library for fast elliptic curve crypto",
+  "fullName": "AntonKueltz/fastecdsa",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "unlicense",
+   "name": "The Unlicense",
+   "url": "https://api.github.com/licenses/unlicense"
+  },
+  "pushedAt": "2026-12-25T14:03:25Z",
+  "size": 26079,
+  "stargazersCount": 289,
+  "updatedAt": "2026-11-10T16:39:05Z",
+  "url": "https://github.com/AntonKueltz/fastecdsa"
+ },
+ {
+  "createdAt": "2018-08-07T19:03:27Z",
+  "defaultBranch": "master",
+  "description": "en-crypt, de-crypt, si-gn, ve-rify - smime, pdf, xades and plain files in pure python",
+  "fullName": "m32/endesive",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-10-31T09:27:36Z",
+  "size": 15905,
+  "stargazersCount": 279,
+  "updatedAt": "2026-11-16T00:29:38Z",
+  "url": "https://github.com/m32/endesive"
+ },
+ {
+  "createdAt": "2012-10-05T00:39:23Z",
+  "defaultBranch": "master",
+  "description": "OpenTimestamps Calendar Server",
+  "fullName": "opentimestamps/opentimestamps-server",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-11-03T17:06:32Z",
+  "size": 917,
+  "stargazersCount": 275,
+  "updatedAt": "2026-12-29T15:56:16Z",
+  "url": "https://github.com/opentimestamps/opentimestamps-server"
+ },
+ {
+  "createdAt": "2021-12-04T18:27:55Z",
+  "defaultBranch": "main",
+  "description": "Welcome Cybersecurity's World. An ongoing & curated collection of awesome software best practices and techniques, libraries and frameworks, E-books and videos, websites, blog posts, links to github Repositories, technical guidelines and important resources in Cybersecurity.",
+  "fullName": "paulveillard/cybersecurity",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-29T14:11:53Z",
+  "size": 120521,
+  "stargazersCount": 272,
+  "updatedAt": "2026-12-31T09:20:43Z",
+  "url": "https://github.com/paulveillard/cybersecurity"
+ },
+ {
+  "createdAt": "2018-12-19T22:23:51Z",
+  "defaultBranch": "main",
+  "description": "Python 3 bindings for liboqs",
+  "fullName": "open-quantum-safe/liboqs-python",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-18T19:01:58Z",
+  "size": 510,
+  "stargazersCount": 254,
+  "updatedAt": "2026-12-27T21:12:52Z",
+  "url": "https://github.com/open-quantum-safe/liboqs-python"
+ },
+ {
+  "createdAt": "2018-12-16T16:42:22Z",
+  "defaultBranch": "master",
+  "description": "Exploit Development, Reverse Engineering & Cryptography",
+  "fullName": "alanvivona/pwnshop",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-03-29T18:46:31Z",
+  "size": 4702,
+  "stargazersCount": 252,
+  "updatedAt": "2026-10-08T15:55:26Z",
+  "url": "https://github.com/alanvivona/pwnshop"
+ },
+ {
+  "createdAt": "2026-09-05T23:25:18Z",
+  "defaultBranch": "main",
+  "description": "Evidence-grounded cryptographic inventory and post-quantum migration planning for software repositories. Local static analysis, zero mandatory runtime dependencies, SARIF and CycloneDX output.",
+  "fullName": "XiantingWu/PQCensus",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-09-05T23:25:33Z",
+  "size": 418,
+  "stargazersCount": 241,
+  "updatedAt": "2026-12-30T10:02:03Z",
+  "url": "https://github.com/XiantingWu/PQCensus"
+ },
+ {
+  "createdAt": "2022-01-03T15:44:46Z",
+  "defaultBranch": "main",
+  "description": "⚡A curated list of awesome resources related to the Ⱥlgorand Blockchain ⛓",
+  "fullName": "awesome-algorand/awesome-algorand",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-20T20:53:18Z",
+  "size": 677,
+  "stargazersCount": 217,
+  "updatedAt": "2026-12-11T12:38:54Z",
+  "url": "https://github.com/awesome-algorand/awesome-algorand"
+ },
+ {
+  "createdAt": "2020-02-28T18:06:47Z",
+  "defaultBranch": "master",
+  "description": "Python bindings for the BLAKE3 cryptographic hash function",
+  "fullName": "oconnor663/blake3-py",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-06T22:02:43Z",
+  "size": 405,
+  "stargazersCount": 211,
+  "updatedAt": "2026-12-28T02:58:13Z",
+  "url": "https://github.com/oconnor663/blake3-py"
+ },
+ {
+  "createdAt": "2018-03-04T19:50:09Z",
+  "defaultBranch": "master",
+  "description": "A python implementation of the signature scheme Falcon",
+  "fullName": "tprest/falcon.py",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-01-13T16:42:21Z",
+  "size": 645,
+  "stargazersCount": 205,
+  "updatedAt": "2026-12-04T18:05:13Z",
+  "url": "https://github.com/tprest/falcon.py"
+ },
+ {
+  "createdAt": "2020-03-29T17:38:46Z",
+  "defaultBranch": "main",
+  "description": "Hide files inside images: encrypted, signed, deniable, and JPEG-robust. Python CLI and library with built-in steganalysis and an in-browser demo.",
+  "fullName": "priyansh-anand/steganographer",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-09-26T03:58:07Z",
+  "size": 10276,
+  "stargazersCount": 171,
+  "updatedAt": "2026-12-08T08:56:04Z",
+  "url": "https://github.com/priyansh-anand/steganographer"
+ },
+ {
+  "createdAt": "2020-07-18T13:28:48Z",
+  "defaultBranch": "master",
+  "description": "CTFlearn writeups of all the challenges I have solved. It covers all the domains including Cryptography, Forensics, Reversing, Pwning and other Misc problems.",
+  "fullName": "rishitsaiya/CTFlearn-Writeups",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-31T08:29:15Z",
+  "size": 54503,
+  "stargazersCount": 169,
+  "updatedAt": "2026-12-23T03:26:31Z",
+  "url": "https://github.com/rishitsaiya/CTFlearn-Writeups"
+ },
+ {
+  "createdAt": "2024-01-25T09:12:31Z",
+  "defaultBranch": "main",
+  "description": "Terraform module for serverless certificate authority on AWS",
+  "fullName": "serverless-ca/terraform-aws-ca",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-28T02:51:26Z",
+  "size": 46252,
+  "stargazersCount": 167,
+  "updatedAt": "2026-12-29T22:42:56Z",
+  "url": "https://github.com/serverless-ca/terraform-aws-ca"
+ },
+ {
+  "createdAt": "2013-06-02T18:10:54Z",
+  "defaultBranch": "main",
+  "description": "A programmable Python proxy for censorship circumvention. It uses format-transforming encryption to make traffic match a chosen regular expression.",
+  "fullName": "kpdyer/fteproxy",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-29T05:06:36Z",
+  "size": 17972,
+  "stargazersCount": 158,
+  "updatedAt": "2026-12-31T02:17:04Z",
+  "url": "https://github.com/kpdyer/fteproxy"
+ },
+ {
+  "createdAt": "2019-02-23T03:28:48Z",
+  "defaultBranch": "main",
+  "description": "Common CTF Challenges is a collection of tools and resources to help individuals improve their Capture the Flag (CTF) skills. Cover a wide range of challenges, from cryptography to reverse engineering.",
+  "fullName": "ByamB4/Common-CTF-Challenges",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-01-26T08:23:18Z",
+  "size": 9789,
+  "stargazersCount": 156,
+  "updatedAt": "2026-12-28T19:39:55Z",
+  "url": "https://github.com/ByamB4/Common-CTF-Challenges"
+ },
+ {
+  "createdAt": "2015-12-23T15:22:57Z",
+  "defaultBranch": "main",
+  "description": "A TLS certificate authority with CRL, OCSP, HSM and ACMEv2 support and more.",
+  "fullName": "mathiasertl/django-ca",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-12-31T10:43:46Z",
+  "size": 21118,
+  "stargazersCount": 156,
+  "updatedAt": "2026-11-07T08:53:55Z",
+  "url": "https://github.com/mathiasertl/django-ca"
+ },
+ {
+  "createdAt": "2023-10-29T18:53:59Z",
+  "defaultBranch": "main",
+  "description": "Crypto Wallet Bruteforce, a tool designed for educational and research purposes to explore the mechanics of crypto wallet generation and balance checking across multiple blockchain networks.",
+  "fullName": "niyankhadka/crypto-wallet-bruteforce",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-10-20T04:55:16Z",
+  "size": 46,
+  "stargazersCount": 156,
+  "updatedAt": "2026-12-24T18:30:53Z",
+  "url": "https://github.com/niyankhadka/crypto-wallet-bruteforce"
+ },
+ {
+  "createdAt": "2023-06-29T19:13:34Z",
+  "defaultBranch": "main",
+  "description": "Python implementation of TypeIDs: type-safe, K-sortable, and globally unique identifiers inspired by Stripe IDs",
+  "fullName": "akhundMurad/typeid-python",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-10-26T20:54:48Z",
+  "size": 1121,
+  "stargazersCount": 152,
+  "updatedAt": "2026-11-30T12:35:59Z",
+  "url": "https://github.com/akhundMurad/typeid-python"
+ },
+ {
+  "createdAt": "2022-08-06T10:27:37Z",
+  "defaultBranch": "main",
+  "description": "Hosting awesome cryptography CTF challenges from past CTFs",
+  "fullName": "cryptohack/ctf_archive",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-11-11T14:10:30Z",
+  "size": 21267,
+  "stargazersCount": 150,
+  "updatedAt": "2026-12-22T14:56:31Z",
+  "url": "https://github.com/cryptohack/ctf_archive"
+ },
+ {
+  "createdAt": "2023-07-23T22:02:43Z",
+  "defaultBranch": "main",
+  "description": "Course on Modern Cryptography taken during the Quark Summer Technical Projects 2023",
+  "fullName": "rskbansal/QSTP_Cryptoshield",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-04-05T06:56:56Z",
+  "size": 197,
+  "stargazersCount": 148,
+  "updatedAt": "2026-12-23T19:02:28Z",
+  "url": "https://github.com/rskbansal/QSTP_Cryptoshield"
+ },
+ {
+  "createdAt": "2018-08-22T20:51:57Z",
+  "defaultBranch": "master",
+  "description": "Simple steganography program based on the LSB method.",
+  "fullName": "izcoser/stegpy",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-09-08T23:05:15Z",
+  "size": 7757,
+  "stargazersCount": 140,
+  "updatedAt": "2026-12-12T00:33:57Z",
+  "url": "https://github.com/izcoser/stegpy"
+ },
+ {
+  "createdAt": "2026-07-20T11:54:22Z",
+  "defaultBranch": "main",
+  "description": "[ACM CCS 2026] Kairos: Efficient High-Threshold Asynchronous Distributed Key Generation from Lightweight Cryptography",
+  "fullName": "xxxsh1x1annva/Kairos",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-07-20T11:54:52Z",
+  "size": 1984,
+  "stargazersCount": 137,
+  "updatedAt": "2026-10-13T18:05:43Z",
+  "url": "https://github.com/xxxsh1x1annva/Kairos"
+ },
+ {
+  "createdAt": "2012-01-27T03:49:44Z",
+  "defaultBranch": "master",
+  "description": "a tool to identify cryptographic hashes, encodings, and other artifacts in a byte stream according to traces of its representation",
+  "fullName": "blackthorne/Codetective",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-09-24T16:36:14Z",
+  "size": 177,
+  "stargazersCount": 136,
+  "updatedAt": "2026-11-25T03:32:01Z",
+  "url": "https://github.com/blackthorne/Codetective"
+ },
+ {
+  "createdAt": "2018-06-08T06:10:19Z",
+  "defaultBranch": "master",
+  "description": "Elliptic Curve Integrated Encryption Scheme for secp256k1/curve25519 in Python",
+  "fullName": "ecies/py",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-11-01T09:57:27Z",
+  "size": 1223,
+  "stargazersCount": 136,
+  "updatedAt": "2026-10-21T08:07:21Z",
+  "url": "https://github.com/ecies/py"
+ },
+ {
+  "createdAt": "2023-07-10T04:54:59Z",
+  "defaultBranch": "main",
+  "description": "Fast, compact 64/128/256-bit non-crypto hash suite (Rainbow & Rainbow 2) passing SMHasher3, plus experimental Rainstorm. C++ and Node.js/Wasm API & CLI",
+  "fullName": "DOSAYGO-STUDIO/rain",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-28T10:38:24Z",
+  "size": 98704,
+  "stargazersCount": 136,
+  "updatedAt": "2026-12-07T18:33:54Z",
+  "url": "https://github.com/DOSAYGO-STUDIO/rain"
+ },
+ {
+  "createdAt": "2022-09-16T11:46:40Z",
+  "defaultBranch": "main",
+  "description": "A pure python implementation of ML-DSA (FIPS 204) and CRYSTALS-Dilithium",
+  "fullName": "GiacomoPope/dilithium-py",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-12-17T12:23:19Z",
+  "size": 17291,
+  "stargazersCount": 134,
+  "updatedAt": "2026-12-27T00:44:20Z",
+  "url": "https://github.com/GiacomoPope/dilithium-py"
+ },
+ {
+  "createdAt": "2020-05-08T20:15:33Z",
+  "defaultBranch": "master",
+  "description": "decentralized peer to peer network using TCP sockets with features like file transfer and messaging as well as opportunity to expand.",
+  "fullName": "GianisTsol/python-p2p",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "gpl-3.0",
+   "name": "GNU General Public License v3.0",
+   "url": "https://api.github.com/licenses/gpl-3.0"
+  },
+  "pushedAt": "2026-06-24T19:54:33Z",
+  "size": 147,
+  "stargazersCount": 125,
+  "updatedAt": "2026-11-30T15:31:49Z",
+  "url": "https://github.com/GianisTsol/python-p2p"
+ },
+ {
+  "createdAt": "2018-05-16T09:08:50Z",
+  "defaultBranch": "main",
+  "description": "A Python library for 'bitcoin cryptography'",
+  "fullName": "btclib-org/btclib",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-28T21:08:13Z",
+  "size": 44349,
+  "stargazersCount": 124,
+  "updatedAt": "2026-12-30T07:16:22Z",
+  "url": "https://github.com/btclib-org/btclib"
+ },
+ {
+  "createdAt": "2015-05-28T15:46:28Z",
+  "defaultBranch": "master",
+  "description": "",
+  "fullName": "opentimestamps/python-opentimestamps",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "other",
+   "name": "Other",
+   "url": ""
+  },
+  "pushedAt": "2026-10-27T15:48:15Z",
+  "size": 405,
+  "stargazersCount": 120,
+  "updatedAt": "2026-11-17T15:29:32Z",
+  "url": "https://github.com/opentimestamps/python-opentimestamps"
+ },
+ {
+  "createdAt": "2019-06-14T14:14:04Z",
+  "defaultBranch": "master",
+  "description": "Make your first side-channel attack on public datasets with eShard. This is a mirror of scared Gitlab repository. All contributions and merge request must be done through Gitlab project.",
+  "fullName": "eshard/scared",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "agpl-3.0",
+   "name": "GNU Affero General Public License v3.0",
+   "url": "https://api.github.com/licenses/agpl-3.0"
+  },
+  "pushedAt": "2026-10-26T14:34:19Z",
+  "size": 46711,
+  "stargazersCount": 117,
+  "updatedAt": "2026-11-14T08:19:40Z",
+  "url": "https://github.com/eshard/scared"
+ },
+ {
+  "createdAt": "2021-09-05T04:01:35Z",
+  "defaultBranch": "main",
+  "description": "A Python implementation of PASETO and PASERK.",
+  "fullName": "dajiaji/pyseto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-28T12:06:09Z",
+  "size": 3329,
+  "stargazersCount": 116,
+  "updatedAt": "2026-12-29T12:44:50Z",
+  "url": "https://github.com/dajiaji/pyseto"
+ },
+ {
+  "createdAt": "2026-11-29T09:04:59Z",
+  "defaultBranch": "main",
+  "description": "SylSir v2 — RSA-4096 + AES-256-GCM hybrid encryption. Web Crypto API browser demo. PSS-SHA512 signatures. MIT.",
+  "fullName": "mustafa-soylu-full-stack-developer/sylsir",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-12-18T21:03:35Z",
+  "size": 3522,
+  "stargazersCount": 116,
+  "updatedAt": "2026-12-29T21:34:55Z",
+  "url": "https://github.com/mustafa-soylu-full-stack-developer/sylsir"
+ },
+ {
+  "createdAt": "2025-04-22T07:48:55Z",
+  "defaultBranch": "main",
+  "description": "Encrypt your most sensitive files by splitting the encryption key into multiple shares, with the ability to decrypt using only a subset of these shares. Fully offline, and portable. Uses AES-256-GCM and Shamir's Secret Sharing algos.",
+  "fullName": "katvio/fractum",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-29T16:34:29Z",
+  "size": 17963,
+  "stargazersCount": 115,
+  "updatedAt": "2026-12-08T14:02:05Z",
+  "url": "https://github.com/katvio/fractum"
+ },
+ {
+  "createdAt": "2026-05-15T13:00:39Z",
+  "defaultBranch": "main",
+  "description": "LLMs have ended reverse engineering as a high-barrier skill. Case study: reconstructing 6/7 custom HTTP signing parameters of Douyin (TikTok CN) v38.1.0 native library in 30 days using Claude Opus. 大型语言模型（LLMs）已经终结了“逆向工程是一项高门槛技能”的时代。案例研究：使用 Claude Opus，在 30 天内成功还原抖音（中国版 TikTok）v38.1.0 原生库中 7 个自定义 HTTP 签名参数中的 6 个。 ",
+  "fullName": "yasminefolo/reverse-engineering-is-over",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-05-25T08:34:00Z",
+  "size": 3855,
+  "stargazersCount": 114,
+  "updatedAt": "2026-12-22T14:36:53Z",
+  "url": "https://github.com/yasminefolo/reverse-engineering-is-over"
+ },
+ {
+  "createdAt": "2023-10-28T14:57:59Z",
+  "defaultBranch": "master",
+  "description": "A Lightweight Partially Homomorphic Encryption Library for Python",
+  "fullName": "serengil/LightPHE",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-11-17T19:29:13Z",
+  "size": 601,
+  "stargazersCount": 112,
+  "updatedAt": "2026-12-11T03:03:33Z",
+  "url": "https://github.com/serengil/LightPHE"
+ },
+ {
+  "createdAt": "2015-05-25T15:39:09Z",
+  "defaultBranch": "main",
+  "description": "PinkSign – a friendly Python library for NPKI (공동인증서, 구 공인인증서) certificates 🔑",
+  "fullName": "bandoche/PyPinkSign",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-07-24T16:44:02Z",
+  "size": 246,
+  "stargazersCount": 111,
+  "updatedAt": "2026-12-10T04:41:53Z",
+  "url": "https://github.com/bandoche/PyPinkSign"
+ },
+ {
+  "createdAt": "2015-04-07T15:35:07Z",
+  "defaultBranch": "master",
+  "description": "A programmable Python proxy (PyPI: marionette-tg) with a DSL for describing how network traffic should look and behave.",
+  "fullName": "kpdyer/marionette",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-29T04:31:02Z",
+  "size": 526,
+  "stargazersCount": 111,
+  "updatedAt": "2026-12-29T02:53:08Z",
+  "url": "https://github.com/kpdyer/marionette"
+ },
+ {
+  "createdAt": "2020-11-13T12:44:46Z",
+  "defaultBranch": "main",
+  "description": "A SMPC companion library for Syft",
+  "fullName": "OpenMined/SyMPC",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-02-04T07:51:55Z",
+  "size": 1303,
+  "stargazersCount": 110,
+  "updatedAt": "2026-12-08T06:11:52Z",
+  "url": "https://github.com/OpenMined/SyMPC"
+ },
+ {
+  "createdAt": "2026-03-05T09:41:38Z",
+  "defaultBranch": "main",
+  "description": "Open specification for cryptographic agent authorization in commerce",
+  "fullName": "agent-intent/verifiable-intent",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-04-20T20:43:36Z",
+  "size": 296,
+  "stargazersCount": 109,
+  "updatedAt": "2026-12-05T20:42:43Z",
+  "url": "https://github.com/agent-intent/verifiable-intent"
+ },
+ {
+  "createdAt": "2026-01-08T09:26:25Z",
+  "defaultBranch": "main",
+  "description": "Darnit is a pluggable security and compliance auditing framework for software projects, featuring automated remediation, cryptographic attestations and MCP integration for AI-powered workflows.",
+  "fullName": "darnitdevorg/darnit",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-12-30T18:19:39Z",
+  "size": 7725,
+  "stargazersCount": 108,
+  "updatedAt": "2026-12-31T10:36:54Z",
+  "url": "https://github.com/darnitdevorg/darnit"
+ },
+ {
+  "createdAt": "2026-07-31T23:52:53Z",
+  "defaultBranch": "main",
+  "description": "Quantum Cryptography Simulation and Experimentation Platform",
+  "fullName": "Ali-Marandi/Quantum-Cryptography-Simulator",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "",
+   "name": "",
+   "url": ""
+  },
+  "pushedAt": "2026-08-30T10:04:48Z",
+  "size": 466,
+  "stargazersCount": 108,
+  "updatedAt": "2026-08-27T18:17:03Z",
+  "url": "https://github.com/Ali-Marandi/Quantum-Cryptography-Simulator"
+ },
+ {
+  "createdAt": "2026-12-30T04:51:07Z",
+  "defaultBranch": "main",
+  "description": "XHS Android 9.57.0 纯 Python 全栈协议算法实现、配套文档与可视化控制台",
+  "fullName": "3441293738/xhs-doc-V9.57.0",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-30T07:14:22Z",
+  "size": 11059,
+  "stargazersCount": 108,
+  "updatedAt": "2026-12-31T12:03:14Z",
+  "url": "https://github.com/3441293738/xhs-doc-V9.57.0"
+ },
+ {
+  "createdAt": "2014-02-20T12:02:47Z",
+  "defaultBranch": "main",
+  "description": "Service Identity Verification for Python",
+  "fullName": "pyca/service-identity",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-12-01T15:31:24Z",
+  "size": 508,
+  "stargazersCount": 106,
+  "updatedAt": "2026-11-15T07:45:49Z",
+  "url": "https://github.com/pyca/service-identity"
+ },
+ {
+  "createdAt": "2019-06-04T18:22:04Z",
+  "defaultBranch": "master",
+  "description": "Official Telethon extension to provide much faster cryptography for Telegram API requests.",
+  "fullName": "cher-nov/cryptg",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "cc0-1.0",
+   "name": "Creative Commons Zero v1.0 Universal",
+   "url": "https://api.github.com/licenses/cc0-1.0"
+  },
+  "pushedAt": "2026-12-22T10:26:54Z",
+  "size": 259,
+  "stargazersCount": 104,
+  "updatedAt": "2026-12-19T20:22:07Z",
+  "url": "https://github.com/cher-nov/cryptg"
+ },
+ {
+  "createdAt": "2014-12-30T10:26:01Z",
+  "defaultBranch": "master",
+  "description": "Implementation of Boldyreva's symmetric order-preserving encryption in Python",
+  "fullName": "tonyo/pyope",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "mit",
+   "name": "MIT License",
+   "url": "https://api.github.com/licenses/mit"
+  },
+  "pushedAt": "2026-04-13T16:51:52Z",
+  "size": 58,
+  "stargazersCount": 104,
+  "updatedAt": "2026-07-28T13:10:59Z",
+  "url": "https://github.com/tonyo/pyope"
+ },
+ {
+  "createdAt": "2020-11-20T20:53:47Z",
+  "defaultBranch": "main",
+  "description": "FPE - Format Preserving Encryption with FF3 in Python",
+  "fullName": "mysto/python-fpe",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-01-26T02:10:47Z",
+  "size": 180,
+  "stargazersCount": 104,
+  "updatedAt": "2026-08-03T08:31:38Z",
+  "url": "https://github.com/mysto/python-fpe"
+ },
+ {
+  "createdAt": "2020-09-07T00:14:24Z",
+  "defaultBranch": "master",
+  "description": "👻 Post-quantum cryptography for Python.",
+  "fullName": "backbone-hq/pqcrypto",
+  "isArchived": false,
+  "isFork": false,
+  "license": {
+   "key": "apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://api.github.com/licenses/apache-2.0"
+  },
+  "pushedAt": "2026-08-15T09:15:20Z",
+  "size": 177,
+  "stargazersCount": 101,
+  "updatedAt": "2026-12-26T00:08:50Z",
+  "url": "https://github.com/backbone-hq/pqcrypto"
+ }
+]

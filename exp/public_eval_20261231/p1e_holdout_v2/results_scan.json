@@ -1,0 +1,1597 @@
+{
+  "meta": {
+    "experiment": "E4-P1e held-out v2 evaluation — frozen P1e extended scanner + generic FP guards on a new public-repository corpus",
+    "run_tag": "holdout_v2",
+    "protocol": "exp/public_eval_20261231/p1e_holdout_v2/holdout_v2_protocol.md",
+    "date": "2026-12-31",
+    "scanner_source": "poc/src/scanner.py (extended rules v3 + P1e guards e4-p1e-v1, include_extended_rules=True, include_p1e_guards=True, FROZEN)",
+    "scanner_version": "0.2.0",
+    "p1e_guards_version": "e4-p1e-v1",
+    "scanner_sha256": "e24fbbab685bcbb4ae7a22a2cc51b87c914c3ceae1a370a1e98f43573486b48f",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1e-holdout-v2-<owner__name>', include_extended_languages=<group=='java'>, include_extended_rules=True, include_p1e_guards=True)",
+    "fixture_layout": "<tmp>/legacy_code/<owner__name>/<repo-relative path>",
+    "exclusion_rule": {
+      "description": "same test/vendor exclusion as E4-P1/E4-P1b/E4-P1c: dir components + standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "encoding_rule": "files are read strictly as UTF-8; non-UTF-8 files are excluded and counted in read_failures; non-regular files are counted in non_regular_files",
+    "repos_dir_not_committed": "/workspace/.e4p1_public_eval/p1e_holdout_v2_repos"
+  },
+  "repos": {
+    "darnitdevorg/darnit": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "cb02e77af81e867a9d0039b305e4651f637e8e9a",
+      "eligible_files": 210,
+      "excluded_files": 501,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 210,
+      "copied_bytes": 2672797,
+      "files_scanned": 210,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 1,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.011,
+      "scan_seconds": 3.702,
+      "stars": 108,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-30T13:19:39-05:00"
+    },
+    "HathorNetwork/hathor-core": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "4c66c73c428fd30fc354223f8f2ed316d6af311e",
+      "eligible_files": 765,
+      "excluded_files": 326,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 765,
+      "copied_bytes": 3777135,
+      "files_scanned": 704,
+      "copied_but_not_scanned": 61,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 61,
+      "components_total": 20,
+      "occurrences_total": 23,
+      "quantum_vulnerable_occurrences": 22,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 5,
+          "occurrences": 5
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 13,
+          "occurrences": 16
+        }
+      },
+      "copy_seconds": 0.043,
+      "scan_seconds": 4.581,
+      "stars": 92,
+      "license": "apache-2.0",
+      "commit_date": "2026-11-16T11:25:53-03:00"
+    },
+    "Hamidooh/witness-vault": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "825f6f3243abef94fdcc1c36100239b474ff45d9",
+      "eligible_files": 5,
+      "excluded_files": 3,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 5,
+      "copied_bytes": 41846,
+      "files_scanned": 5,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.0,
+      "scan_seconds": 0.052,
+      "stars": 84,
+      "license": "mit",
+      "commit_date": "2026-10-01T16:15:21+03:00"
+    },
+    "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "c1cff33ee9ec54628a6e3a6d2b925a8300ede77f",
+      "eligible_files": 24,
+      "excluded_files": 19,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 24,
+      "copied_bytes": 78251,
+      "files_scanned": 24,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.097,
+      "stars": 84,
+      "license": "mit",
+      "commit_date": "2026-11-10T13:28:41+03:00"
+    },
+    "Aryan-20-04/mdrap": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "19ea1b3fd8ad03a485d90243bca9823292112302",
+      "eligible_files": 241,
+      "excluded_files": 319,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 241,
+      "copied_bytes": 4182667,
+      "files_scanned": 240,
+      "copied_but_not_scanned": 1,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 1,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.018,
+      "scan_seconds": 5.835,
+      "stars": 81,
+      "license": "mit",
+      "commit_date": "2026-12-28T18:05:35+05:30"
+    },
+    "Kyros-494/kyros-ai": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "4a632184edd9297d89b68cb383cff09e3a7596d5",
+      "eligible_files": 80,
+      "excluded_files": 16,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 80,
+      "copied_bytes": 578649,
+      "files_scanned": 80,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.004,
+      "scan_seconds": 0.767,
+      "stars": 60,
+      "license": "apache-2.0",
+      "commit_date": "2026-06-21T23:15:51+05:30"
+    },
+    "SimpleLegal/pocket_protector": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "7d7c8fd29a988e99a02e8d0ed82e70a17836cf6b",
+      "eligible_files": 6,
+      "excluded_files": 4,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 6,
+      "copied_bytes": 37879,
+      "files_scanned": 6,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.0,
+      "scan_seconds": 0.055,
+      "stars": 56,
+      "license": "apache-2.0",
+      "commit_date": "2026-04-30T22:01:18+05:30"
+    },
+    "c0r0n3r/cryptolyzer": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "989e1ff62e57ded84c7f96c0db5a148f60018132",
+      "eligible_files": 85,
+      "excluded_files": 82,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 85,
+      "copied_bytes": 841061,
+      "files_scanned": 85,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 22,
+      "occurrences_total": 59,
+      "quantum_vulnerable_occurrences": 31,
+      "classically_weak_occurrences": 28,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 3,
+          "occurrences": 9
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 4,
+          "occurrences": 6
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 3,
+          "occurrences": 11
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 4
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 6,
+          "occurrences": 16
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 4,
+          "occurrences": 13
+        }
+      },
+      "copy_seconds": 0.004,
+      "scan_seconds": 1.038,
+      "stars": 55,
+      "license": "mpl-2.0",
+      "commit_date": "2026-08-28T16:39:43+02:00"
+    },
+    "mhoeher/opentodolist": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "385572e45439623934ac4d311d8953bd3246b40f",
+      "eligible_files": 5,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 5,
+      "copied_bytes": 17394,
+      "files_scanned": 5,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 3,
+      "quantum_vulnerable_occurrences": 3,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.022,
+      "stars": 283,
+      "license": "gpl-3.0",
+      "commit_date": "2026-06-06T15:27:46Z"
+    },
+    "inspectIT/inspectit-ocelot": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "642470a05f2fb486f09cd01f785fc81bfe43e2bd",
+      "eligible_files": 541,
+      "excluded_files": 288,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 541,
+      "copied_bytes": 1853866,
+      "files_scanned": 531,
+      "copied_but_not_scanned": 10,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 10,
+      "components_total": 1,
+      "occurrences_total": 2,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.036,
+      "scan_seconds": 2.137,
+      "stars": 222,
+      "license": "apache-2.0",
+      "commit_date": "2026-02-04T18:42:02+01:00"
+    },
+    "GravitLauncher/Launcher": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "71cc94e4e44abc5c71d661392bc5afd31e429f8e",
+      "eligible_files": 537,
+      "excluded_files": 28,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 537,
+      "copied_bytes": 1571776,
+      "files_scanned": 537,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 16,
+      "occurrences_total": 28,
+      "quantum_vulnerable_occurrences": 14,
+      "classically_weak_occurrences": 14,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 3,
+          "occurrences": 3
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 4,
+          "occurrences": 7
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 3,
+          "occurrences": 8
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 3,
+          "occurrences": 5
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 2,
+          "occurrences": 4
+        }
+      },
+      "copy_seconds": 0.032,
+      "scan_seconds": 1.945,
+      "stars": 162,
+      "license": "gpl-3.0",
+      "commit_date": "2026-11-19T14:06:55+07:00"
+    },
+    "pgcodekeeper/pgcodekeeper": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "f2c59bc2da7967aa074bb7f690b2b5ddbba4b8cc",
+      "eligible_files": 268,
+      "excluded_files": 27,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 268,
+      "copied_bytes": 1461868,
+      "files_scanned": 260,
+      "copied_but_not_scanned": 8,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 8,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.015,
+      "scan_seconds": 1.741,
+      "stars": 148,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-22T17:13:28+03:00"
+    },
+    "neow3j/neow3j": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "7ecdc013f3bdc751555586f28dffccc0e60d71e2",
+      "eligible_files": 429,
+      "excluded_files": 209,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 429,
+      "copied_bytes": 1822626,
+      "files_scanned": 418,
+      "copied_but_not_scanned": 11,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 11,
+      "components_total": 5,
+      "occurrences_total": 9,
+      "quantum_vulnerable_occurrences": 9,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 3,
+          "occurrences": 7
+        }
+      },
+      "copy_seconds": 0.027,
+      "scan_seconds": 2.22,
+      "stars": 143,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-21T12:59:54+01:00"
+    },
+    "cojen/TuplDB": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "4da677d8922a9dc1be5db69968d0f32851930052",
+      "eligible_files": 611,
+      "excluded_files": 213,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 611,
+      "copied_bytes": 6242464,
+      "files_scanned": 611,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.033,
+      "scan_seconds": 7.958,
+      "stars": 128,
+      "license": "agpl-3.0",
+      "commit_date": "2026-12-24T15:07:38-08:00"
+    },
+    "toolgood/ToolGood.Algorithm": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "78c19fa4e98c7b1eb48ceb8728cacb4c0bb01405",
+      "eligible_files": 760,
+      "excluded_files": 64,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 760,
+      "copied_bytes": 2580947,
+      "files_scanned": 760,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 4,
+      "p1e_suppressed_by_guard": {
+        "G2_clike_constructor_declaration": 4
+      },
+      "scanner_skipped_files": 0,
+      "components_total": 20,
+      "occurrences_total": 69,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 69,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 10,
+          "occurrences": 29
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 10,
+          "occurrences": 40
+        }
+      },
+      "copy_seconds": 0.036,
+      "scan_seconds": 3.236,
+      "stars": 115,
+      "license": "other",
+      "commit_date": "2026-11-16T12:38:58+08:00"
+    },
+    "Peergos/web-ui": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "fdee2ac8fd95d7823ed4a480603dac89a3b5e355",
+      "eligible_files": 25,
+      "excluded_files": 128,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 25,
+      "copied_bytes": 269278,
+      "files_scanned": 9,
+      "copied_but_not_scanned": 16,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "scanner_skipped_files": 16,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.054,
+      "stars": 112,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-31T10:43:00Z"
+    }
+  },
+  "read_failures": [],
+  "scanner_skipped": [
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "extras/custom_tests/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "extras/custom_tests/side_dag/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "extras/custom_tests/side_dag/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/cli/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/consensus/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/crypto/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/dag_builder/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/dag_builder/builder.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/event/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/event/event_simulation_tester.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/event/websocket/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/execution_manager/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/feature_activation/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/blueprints/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/blueprints/unittest.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/fields/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/fields/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/fixtures/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/fixtures/dry_run.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/on_chain_blueprints/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/on_chain_blueprints/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/sorter_determinism.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/address_example.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/all_fields.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/bet.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/contract_accessor_blueprint.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/test_blueprints/swap_demo.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/nanocontracts/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/others/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/p2p/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/p2p/netfilter/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/poa/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/poa/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/pubsub/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/base_resource.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/event/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/feature/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/nanocontracts/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/nanocontracts/base_resource.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/nanocontracts/dummy_blueprint.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/nanocontracts/my_blueprint.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/p2p/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/transaction/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/resources/wallet/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/serialization/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/simulation/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/simulation/base.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/sysctl/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/test_utils/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/token_amount.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/tx/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/unittest.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/utils.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/verification/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/wallet/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "hathor_tests/websocket/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HathorNetwork/hathor-core",
+      "path": "slow_tests/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Aryan-20-04/mdrap",
+      "path": "benchmarks/run_failure_tests.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/InstrumentationSysTestBase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/MyMethodAnnotation.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/NamedElement.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/correlation/log/DummyMdc.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/special/HelperClasses.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/instrumentation/tracing/TraceTestBase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/logging/Log4J2LoggingRecorder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/logging/Log4JLoggingRecorder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/metrics/MetricsSysTestBase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "inspectIT/inspectit-ocelot",
+      "path": "inspectit-ocelot-agent/src/system-test/java/rocks/inspectit/ocelot/utils/DummyClassLoader.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui.tests/src/main/java/ru/taximaxim/codekeeper/ui/swtbot/utils/EditorBotProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui.tests/src/main/java/ru/taximaxim/codekeeper/ui/swtbot/utils/IBotProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui.tests/src/main/java/ru/taximaxim/codekeeper/ui/swtbot/utils/ShellBotProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/propertytests/ChangesJobTester.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/propertytests/MockDataPropertyTester.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/propertytests/QuickUpdateJobTester.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/propertytests/SingletonJobTester.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pgcodekeeper/pgcodekeeper",
+      "path": "ru.taximaxim.codekeeper.ui/src/ru/taximaxim/codekeeper/ui/propertytests/UpdateDdlJobTester.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "gradle-plugin/src/test-integration/java/io/neow3j/devpack/gradle/GradleProjectTestCase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "gradle-plugin/src/test-integration/resources/ContractTestWithDisplayName.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "gradle-plugin/src/test-integration/resources/ContractTestWithError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/compiler/ContractTestExtension.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/compiler/StringConcatenationContract.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/helper/CandidateRegistrationHelper.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/helper/FundingHelper.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/helper/NeoNameServiceTestHelper.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/protocol/IntegrationTestHelper.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/java/io/neow3j/protocol/jsonrpc/JsonRpcErrorConstants.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neow3j/neow3j",
+      "path": "int-tests/src/test-integration/resources/core/OracleTestContract.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Browsers.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/CalendarApp.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Downloads.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Fixtures.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/HttpDriver.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/LinkEditorCheck.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/LinksOverviewCheck.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/MarionetteDriver.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/MultiLinkCheck.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Page.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Proxy.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/QuotaAdminStandIn.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Server.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Suite.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/Temp.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "Peergos/web-ui",
+      "path": "browser_tests/WebDriver.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    }
+  ],
+  "non_regular_files": [],
+  "p1e_guards": {
+    "darnitdevorg/darnit": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "HathorNetwork/hathor-core": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Hamidooh/witness-vault": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Aryan-20-04/mdrap": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Kyros-494/kyros-ai": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "SimpleLegal/pocket_protector": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "c0r0n3r/cryptolyzer": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mhoeher/opentodolist": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "inspectIT/inspectit-ocelot": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "GravitLauncher/Launcher": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "pgcodekeeper/pgcodekeeper": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "neow3j/neow3j": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "cojen/TuplDB": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "toolgood/ToolGood.Algorithm": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [
+        {
+          "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+          "line": 19,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "G2_clike_constructor_declaration"
+          ]
+        },
+        {
+          "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+          "line": 17,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "G2_clike_constructor_declaration"
+          ]
+        },
+        {
+          "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+          "line": 19,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "G2_clike_constructor_declaration"
+          ]
+        },
+        {
+          "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+          "line": 17,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "G2_clike_constructor_declaration"
+          ]
+        }
+      ],
+      "suppressed_by_guard": {
+        "G2_clike_constructor_declaration": 4
+      }
+    },
+    "Peergos/web-ui": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    }
+  },
+  "totals": {
+    "repos_total": 16,
+    "repos_with_findings": 9,
+    "eligible_files": 4592,
+    "excluded_files": 2227,
+    "copied_files": 4592,
+    "copied_bytes": 28030504,
+    "files_scanned": 4485,
+    "read_failures": 0,
+    "scanner_skipped_files": 107,
+    "non_regular_files": 0,
+    "p1e_path_excluded_files": 0,
+    "p1e_suppressed_occurrences": 4,
+    "components_total": 87,
+    "occurrences_total": 195,
+    "quantum_vulnerable_occurrences": 80,
+    "classically_weak_occurrences": 115,
+    "copy_seconds_total": 0.262,
+    "scan_seconds_total": 35.44
+  },
+  "by_rule": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "components": 3,
+      "occurrences": 3,
+      "repos_with_findings": 2
+    },
+    "QMIG-R03": {
+      "algorithm": "AES-128-CBC",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "components": 16,
+      "occurrences": 41,
+      "repos_with_findings": 3
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "components": 21,
+      "occurrences": 57,
+      "repos_with_findings": 6
+    },
+    "QMIG-R06": {
+      "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R07": {
+      "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "components": 8,
+      "occurrences": 23,
+      "repos_with_findings": 4
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "components": 7,
+      "occurrences": 9,
+      "repos_with_findings": 2
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "components": 26,
+      "occurrences": 45,
+      "repos_with_findings": 5
+    },
+    "QMIG-R11": {
+      "algorithm": "AESManaged (.NET)",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "components": 6,
+      "occurrences": 17,
+      "repos_with_findings": 2
+    }
+  },
+  "p1e_guard_totals": {
+    "version": "e4-p1e-v1",
+    "path_excluded_files": 0,
+    "suppressed_occurrences": 4,
+    "suppressed_by_guard": {
+      "G2_clike_constructor_declaration": 4
+    }
+  },
+  "by_repo_totals": {
+    "darnitdevorg/darnit": {
+      "group": "python",
+      "stars": 108,
+      "license": "apache-2.0",
+      "commit_sha": "cb02e77af81e867a9d0039b305e4651f637e8e9a",
+      "eligible_files": 210,
+      "copied_files": 210,
+      "copied_bytes": 2672797,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 3.702
+    },
+    "HathorNetwork/hathor-core": {
+      "group": "python",
+      "stars": 92,
+      "license": "apache-2.0",
+      "commit_sha": "4c66c73c428fd30fc354223f8f2ed316d6af311e",
+      "eligible_files": 765,
+      "copied_files": 765,
+      "copied_bytes": 3777135,
+      "components_total": 20,
+      "occurrences_total": 23,
+      "scan_seconds": 4.581
+    },
+    "Hamidooh/witness-vault": {
+      "group": "python",
+      "stars": 84,
+      "license": "mit",
+      "commit_sha": "825f6f3243abef94fdcc1c36100239b474ff45d9",
+      "eligible_files": 5,
+      "copied_files": 5,
+      "copied_bytes": 41846,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.052
+    },
+    "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-": {
+      "group": "python",
+      "stars": 84,
+      "license": "mit",
+      "commit_sha": "c1cff33ee9ec54628a6e3a6d2b925a8300ede77f",
+      "eligible_files": 24,
+      "copied_files": 24,
+      "copied_bytes": 78251,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.097
+    },
+    "Aryan-20-04/mdrap": {
+      "group": "python",
+      "stars": 81,
+      "license": "mit",
+      "commit_sha": "19ea1b3fd8ad03a485d90243bca9823292112302",
+      "eligible_files": 241,
+      "copied_files": 241,
+      "copied_bytes": 4182667,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 5.835
+    },
+    "Kyros-494/kyros-ai": {
+      "group": "python",
+      "stars": 60,
+      "license": "apache-2.0",
+      "commit_sha": "4a632184edd9297d89b68cb383cff09e3a7596d5",
+      "eligible_files": 80,
+      "copied_files": 80,
+      "copied_bytes": 578649,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.767
+    },
+    "SimpleLegal/pocket_protector": {
+      "group": "python",
+      "stars": 56,
+      "license": "apache-2.0",
+      "commit_sha": "7d7c8fd29a988e99a02e8d0ed82e70a17836cf6b",
+      "eligible_files": 6,
+      "copied_files": 6,
+      "copied_bytes": 37879,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.055
+    },
+    "c0r0n3r/cryptolyzer": {
+      "group": "python",
+      "stars": 55,
+      "license": "mpl-2.0",
+      "commit_sha": "989e1ff62e57ded84c7f96c0db5a148f60018132",
+      "eligible_files": 85,
+      "copied_files": 85,
+      "copied_bytes": 841061,
+      "components_total": 22,
+      "occurrences_total": 59,
+      "scan_seconds": 1.038
+    },
+    "mhoeher/opentodolist": {
+      "group": "java",
+      "stars": 283,
+      "license": "gpl-3.0",
+      "commit_sha": "385572e45439623934ac4d311d8953bd3246b40f",
+      "eligible_files": 5,
+      "copied_files": 5,
+      "copied_bytes": 17394,
+      "components_total": 1,
+      "occurrences_total": 3,
+      "scan_seconds": 0.022
+    },
+    "inspectIT/inspectit-ocelot": {
+      "group": "java",
+      "stars": 222,
+      "license": "apache-2.0",
+      "commit_sha": "642470a05f2fb486f09cd01f785fc81bfe43e2bd",
+      "eligible_files": 541,
+      "copied_files": 541,
+      "copied_bytes": 1853866,
+      "components_total": 1,
+      "occurrences_total": 2,
+      "scan_seconds": 2.137
+    },
+    "GravitLauncher/Launcher": {
+      "group": "java",
+      "stars": 162,
+      "license": "gpl-3.0",
+      "commit_sha": "71cc94e4e44abc5c71d661392bc5afd31e429f8e",
+      "eligible_files": 537,
+      "copied_files": 537,
+      "copied_bytes": 1571776,
+      "components_total": 16,
+      "occurrences_total": 28,
+      "scan_seconds": 1.945
+    },
+    "pgcodekeeper/pgcodekeeper": {
+      "group": "java",
+      "stars": 148,
+      "license": "apache-2.0",
+      "commit_sha": "f2c59bc2da7967aa074bb7f690b2b5ddbba4b8cc",
+      "eligible_files": 268,
+      "copied_files": 268,
+      "copied_bytes": 1461868,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 1.741
+    },
+    "neow3j/neow3j": {
+      "group": "java",
+      "stars": 143,
+      "license": "apache-2.0",
+      "commit_sha": "7ecdc013f3bdc751555586f28dffccc0e60d71e2",
+      "eligible_files": 429,
+      "copied_files": 429,
+      "copied_bytes": 1822626,
+      "components_total": 5,
+      "occurrences_total": 9,
+      "scan_seconds": 2.22
+    },
+    "cojen/TuplDB": {
+      "group": "java",
+      "stars": 128,
+      "license": "agpl-3.0",
+      "commit_sha": "4da677d8922a9dc1be5db69968d0f32851930052",
+      "eligible_files": 611,
+      "copied_files": 611,
+      "copied_bytes": 6242464,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 7.958
+    },
+    "toolgood/ToolGood.Algorithm": {
+      "group": "java",
+      "stars": 115,
+      "license": "other",
+      "commit_sha": "78c19fa4e98c7b1eb48ceb8728cacb4c0bb01405",
+      "eligible_files": 760,
+      "copied_files": 760,
+      "copied_bytes": 2580947,
+      "components_total": 20,
+      "occurrences_total": 69,
+      "scan_seconds": 3.236
+    },
+    "Peergos/web-ui": {
+      "group": "java",
+      "stars": 112,
+      "license": "gpl-3.0",
+      "commit_sha": "fdee2ac8fd95d7823ed4a480603dac89a3b5e355",
+      "eligible_files": 25,
+      "copied_files": 25,
+      "copied_bytes": 269278,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.054
+    }
+  }
+}
