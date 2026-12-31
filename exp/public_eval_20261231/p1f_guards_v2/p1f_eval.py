@@ -926,6 +926,8 @@ def write_report(results: dict, out_dir: Path) -> None:
     A("exp/public_eval_20261231/p1f_guards_v2/")
     A("  p1f_eval.py                     평가 스크립트 (--corpus v2|p1d|dev|all, --budget-seconds, --finalize-only)")
     A("  stratified_sampling.py          사전 등록 층화 표본 규칙(저장소별 상한 20%) — v3 프로토콜과 공유")
+    A("  stratified_v2_reference.py      참고: 층화 규칙을 v2에 사후 적용(§8, 사후 분석 — 통과 수치 아님)")
+    A("  stratified_v2_reference_posthoc.json  위 참고 분석 결과")
     A("  results_p1f_insample.json       지표 전량 + deterministic_summary + deterministic_summary_sha256")
     A("  occurrences_p1f_v2.json / occurrences_p1f_p1d.json / occurrences_p1f_dev.json   P1f occurrence 전량")
     A("  report.md                       이 보고서")
@@ -938,6 +940,26 @@ def write_report(results: dict, out_dir: Path) -> None:
     A("python exp/public_eval_20261231/p1f_guards_v2/p1f_eval.py --corpus all --finalize-only   # 캐시로 집계만")
     A("```")
     A("")
+    ref_path = out_dir / "stratified_v2_reference_posthoc.json"
+    if ref_path.is_file():
+        ref = json.loads(ref_path.read_text(encoding="utf-8"))
+        pr = ref["precision_reference"]
+        rr = ref["recall_reference"]
+        A("## 8. 참고: 사전 등록 층화 표본 규칙을 v2에 적용해 보면 (사후 분석 — 통과 수치 아님)")
+        A("")
+        A("- `holdout_v3_protocol.md` §4의 **저장소별 상한 20% 층화 표본** 규칙을 v2 P1f 모집단(203건)에 "
+          "사후 적용해 본 참고값이다(`stratified_v2_reference.py` → `stratified_v2_reference_posthoc.json`, 시드 20270301).")
+        A("- **사후 분석이다**: 규칙은 v3용으로 사전 등록했지만 v2는 P1f를 설계한 코퍼스이고, 층화 표본 100건 중 36건만 봉인 v2 판정을 재사용했고 "
+          "나머지 64건은 작성자(단일 LLM)가 스캐너 산출을 본 뒤 비블라인드로 TP로 판정했다. **통과 수치로 쓰지 않는다.**")
+        A(f"- 참고 정밀도: TP {pr['TP']}/{pr['sample_size']} = {pr['precision_posthoc'] * 100:.1f}% "
+          f"(Wilson 95% {pr['wilson95_posthoc'][0] * 100:.1f}–{pr['wilson95_posthoc'][1] * 100:.1f}%) — "
+          f"봉인 재사용 {pr['covered_by_sealed_v2_verdicts']}건(TP {pr['covered_TP']}/FP {pr['covered_FP']}) + 사후 판정 {pr['posthoc_new_items']}건(TP {pr['posthoc_new_TP']}).")
+        A("- 규칙의 효과(구성): 원래 균등 표본(seed 20270201, P1e 모집단)에서는 `toolgood/ToolGood.Algorithm`이 100건 중 45건(그리고 그 27건이 FP)을 차지했지만, "
+          "상한 20이 걸리면 저장소별 최대 20건으로 잘려 " + ", ".join(f"{k.split('/')[-1]} {v}" for k, v in sorted(pr["per_repo_counts"].items(), key=lambda kv: -kv[1])) + " 구성이 된다.")
+        A(f"- 재현율 쪽 층화 추출(시드 20270302, 풀 {rr['pool_files']}파일 중 {rr['sample_files']}파일, 저장소별 상한 {rr['cap_per_repo']}): "
+          f"봉인 v2 표본과 겹치는 파일 {rr['files_covered_by_sealed_v2_sample']}개, 새 파일 {rr['files_not_covered']}개 — "
+          "새 파일은 블라인드 사용 지점 열거를 다시 해야 해서 **재현율 참고값은 계산하지 않았다**(분포만 기록).")
+        A("")
     (out_dir / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

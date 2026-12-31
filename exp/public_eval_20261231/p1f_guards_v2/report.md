@@ -203,6 +203,8 @@ TP 손실 항목:
 exp/public_eval_20261231/p1f_guards_v2/
   p1f_eval.py                     평가 스크립트 (--corpus v2|p1d|dev|all, --budget-seconds, --finalize-only)
   stratified_sampling.py          사전 등록 층화 표본 규칙(저장소별 상한 20%) — v3 프로토콜과 공유
+  stratified_v2_reference.py      참고: 층화 규칙을 v2에 사후 적용(§8, 사후 분석 — 통과 수치 아님)
+  stratified_v2_reference_posthoc.json  위 참고 분석 결과
   results_p1f_insample.json       지표 전량 + deterministic_summary + deterministic_summary_sha256
   occurrences_p1f_v2.json / occurrences_p1f_p1d.json / occurrences_p1f_dev.json   P1f occurrence 전량
   report.md                       이 보고서
@@ -214,4 +216,12 @@ exp/public_eval_20261231/p1f_guards_v2/
 python exp/public_eval_20261231/p1f_guards_v2/p1f_eval.py --corpus all --budget-seconds 240
 python exp/public_eval_20261231/p1f_guards_v2/p1f_eval.py --corpus all --finalize-only   # 캐시로 집계만
 ```
+
+## 8. 참고: 사전 등록 층화 표본 규칙을 v2에 적용해 보면 (사후 분석 — 통과 수치 아님)
+
+- `holdout_v3_protocol.md` §4의 **저장소별 상한 20% 층화 표본** 규칙을 v2 P1f 모집단(203건)에 사후 적용해 본 참고값이다(`stratified_v2_reference.py` → `stratified_v2_reference_posthoc.json`, 시드 20270301).
+- **사후 분석이다**: 규칙은 v3용으로 사전 등록했지만 v2는 P1f를 설계한 코퍼스이고, 층화 표본 100건 중 36건만 봉인 v2 판정을 재사용했고 나머지 64건은 작성자(단일 LLM)가 스캐너 산출을 본 뒤 비블라인드로 TP로 판정했다. **통과 수치로 쓰지 않는다.**
+- 참고 정밀도: TP 100/100 = 100.0% (Wilson 95% 96.3–100.0%) — 봉인 재사용 36건(TP 36/FP 0) + 사후 판정 64건(TP 64).
+- 규칙의 효과(구성): 원래 균등 표본(seed 20270201, P1e 모집단)에서는 `toolgood/ToolGood.Algorithm`이 100건 중 45건(그리고 그 27건이 FP)을 차지했지만, 상한 20이 걸리면 저장소별 최대 20건으로 잘려 Launcher 20, cryptolyzer 20, neow3j 20, ToolGood.Algorithm 20, hathor-core 12, opentodolist 5, inspectit-ocelot 2, darnit 1 구성이 된다.
+- 재현율 쪽 층화 추출(시드 20270302, 풀 185파일 중 100파일, 저장소별 상한 20): 봉인 v2 표본과 겹치는 파일 58개, 새 파일 42개 — 새 파일은 블라인드 사용 지점 열거를 다시 해야 해서 **재현율 참고값은 계산하지 않았다**(분포만 기록).
 

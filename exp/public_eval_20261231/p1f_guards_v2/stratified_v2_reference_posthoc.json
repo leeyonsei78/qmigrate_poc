@@ -1,0 +1,1072 @@
+{
+  "status": "POST-HOC REFERENCE ONLY — not a validation figure, not in-sample-eligible as evidence",
+  "note": "The repository-stratified rule was pre-registered for held-out v3 (holdout_v3_protocol.md §4). This file applies it AFTER the fact to v2 (the corpus P1f was designed from). 36 of the 100 precision items carry the sealed v2 verdicts; the other 64 were judged by the single LLM author after seeing the scanner output (not blind, not sealed).",
+  "precision_reference": {
+    "population": 203,
+    "sample_size": 100,
+    "cap_per_repo": 20,
+    "capacity": 112,
+    "seed": 20270301,
+    "per_repo_counts": {
+      "GravitLauncher/Launcher": 20,
+      "HathorNetwork/hathor-core": 12,
+      "c0r0n3r/cryptolyzer": 20,
+      "darnitdevorg/darnit": 1,
+      "inspectIT/inspectit-ocelot": 2,
+      "mhoeher/opentodolist": 5,
+      "neow3j/neow3j": 20,
+      "toolgood/ToolGood.Algorithm": 20
+    },
+    "covered_by_sealed_v2_verdicts": 36,
+    "covered_TP": 36,
+    "covered_FP": 0,
+    "posthoc_new_items": 64,
+    "posthoc_new_TP": 64,
+    "TP": 100,
+    "FP": 0,
+    "precision_posthoc": 1.0,
+    "wilson95_posthoc": [
+      0.963,
+      1.0
+    ],
+    "compared_with_original_uniform_sealed_sample": {
+      "note": "the sealed v2 sample was a uniform draw (seed 20270201) from the P1e population: ToolGood/ToolGood.Algorithm contributed 45 of 100 items (27 FP) -> P1e precision 70.0%; under the stratified cap it contributes at most 20.",
+      "original_sample_per_repo": {
+        "toolgood/ToolGood.Algorithm": 45,
+        "c0r0n3r/cryptolyzer": 27,
+        "HathorNetwork/hathor-core": 12,
+        "GravitLauncher/Launcher": 11,
+        "neow3j/neow3j": 4,
+        "inspectIT/inspectit-ocelot": 1
+      }
+    }
+  },
+  "recall_reference": {
+    "pool_files": 185,
+    "sample_files": 100,
+    "cap_per_repo": 20,
+    "capacity": 149,
+    "seed": 20270302,
+    "per_repo_counts": {
+      "Aryan-20-04/mdrap": 20,
+      "GravitLauncher/Launcher": 15,
+      "Hamidooh/witness-vault": 2,
+      "HathorNetwork/hathor-core": 17,
+      "Peergos/web-ui": 2,
+      "Sega757/Chronos-V3-the-Architecture-of-Conjunctive-Transparency-C-T-": 4,
+      "c0r0n3r/cryptolyzer": 8,
+      "cojen/TuplDB": 1,
+      "darnitdevorg/darnit": 10,
+      "mhoeher/opentodolist": 1,
+      "neow3j/neow3j": 8,
+      "pgcodekeeper/pgcodekeeper": 2,
+      "toolgood/ToolGood.Algorithm": 10
+    },
+    "files_covered_by_sealed_v2_sample": 58,
+    "files_not_covered": 42,
+    "recall_value": null,
+    "why_no_value": "the files not covered by the sealed v2 sample would need a fresh blind usage-site enumeration; only the composition/cap effect is reported here."
+  },
+  "items": [
+    {
+      "sample_no": "S001",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/LauncherConfig.java",
+      "line": 93,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSA key decode helper toPublicECDSAKey call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S002",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-api/src/main/java/pro/gravit/launcher/base/request/RequestFeatureHttpAPIImpl.java",
+      "line": 266,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSA key decode helper toPublicECDSAKey call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S003",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-runtime/src/main/java/pro/gravit/launcher/runtime/backend/ECKeyHolder.java",
+      "line": 40,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSA key decode helper toPublicECDSAKey call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S004",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-runtime/src/main/java/pro/gravit/launcher/runtime/backend/ECKeyHolder.java",
+      "line": 41,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSA key decode helper toPrivateECDSAKey call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S005",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-runtime/src/main/java/pro/gravit/launcher/runtime/backend/EncryptedVfsFile.java",
+      "line": 26,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "AES/CBC/PKCS5Padding transformation literal",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S006",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-runtime/src/main/java/pro/gravit/launcher/runtime/utils/LauncherUpdater.java",
+      "line": 65,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "MD5 digest call (DigestAlgorithm.MD5)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S007",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 29,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "EC_SIGN_ALGO = \"SHA256withECDSA\" signature algorithm constant",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S008",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 36,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "RSA_CIPHER_ALGO = \"RSA/ECB/PKCS1Padding\" cipher transformation constant",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S009",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 194,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "KeyFactory.getInstance(RSA_ALGO) RSA key factory call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S010",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 210,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "Signature.getInstance(RSA_SIGN_ALGO) RSA signature call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S011",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 337,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "newECDSAKeyFactory(...) ECDSA key factory call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S012",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launcher-utils/src/main/java/pro/gravit/utils/helper/SecurityHelper.java",
+      "line": 464,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "DigestAlgorithm enum constants MD5/SHA1/... registration",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S013",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/protect/AdvancedProtectHandler.java",
+      "line": 116,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "JWT signWith(ecdsaPrivateKey)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S014",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/protect/AdvancedProtectHandler.java",
+      "line": 137,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "JWT verifyWith(ecdsaPublicKey)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S015",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/auth/protect/interfaces/SecureProtectHandler.java",
+      "line": 22,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSA public key decode helper call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S016",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/BuildContext.java",
+      "line": 241,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "Cipher.getInstance(AES/CBC/PKCS5Padding)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S017",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/tasks/CertificateAutogenTask.java",
+      "line": 79,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "createSignedDataGenerator(ecdsaPrivateKey, ..., SHA256WITHECDSA) ECDSA signing",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S018",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/binary/tasks/MainBuildTask.java",
+      "line": 143,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "genECDSAKeyPair call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S019",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/config/LaunchServerConfig.java",
+      "line": 231,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "signAlgo = SHA256WITHRSA RSA signature algorithm config constant",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S020",
+      "repo": "GravitLauncher/Launcher",
+      "file": "components/launchserver/src/main/java/pro/gravit/launchserver/socket/response/update/LauncherResponse.java",
+      "line": 79,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "JWT verifyWith(ecdsaPublicKey)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S021",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/consensus/poa/poa.py",
+      "line": 89,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "public_key.verify(..., ec.ECDSA(hashes.SHA256())) proof-of-authority verification",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S022",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/consensus/poa/poa_signer.py",
+      "line": 91,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ec.ECDSA(hash) signing call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S023",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/nanocontracts/utils.py",
+      "line": 100,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ec.ECDSA(hash) signing list comprehension",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S024",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/p2p/peer.py",
+      "line": 470,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "rsa.generate_private_key call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S025",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/transaction/scripts/opcode.py",
+      "line": 255,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "public_key.verify(..., ec.ECDSA(hashes.SHA256())) OP_CHECKSIG verification",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S026",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/verification/on_chain_blueprint_verifier.py",
+      "line": 151,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "pubkey.verify(tx.nc_signature, ..., ec.ECDSA(hashes.SHA256())) signature verification",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S027",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor/wallet/keypair.py",
+      "line": 93,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "private_key.sign(data, ec.ECDSA(hashes.SHA256())) wallet signature",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S028",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor_cli/generate_poa_keys.py",
+      "line": 28,
+      "rule_id": "QMIG-R09",
+      "verdict": "TP",
+      "reason": "ec.generate_private_key(ec.SECP256K1())",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S029",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathor_cli/oracle_create_key.py",
+      "line": 19,
+      "rule_id": "QMIG-R09",
+      "verdict": "TP",
+      "reason": "ec.generate_private_key(ec.SECP256K1(), backend)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S030",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathorlib/hathorlib/nanocontracts/utils.py",
+      "line": 80,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "pubkey.verify(..., ec.ECDSA(hashes.SHA256())) signature verification",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S031",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "hathorlib/hathorlib/utils/address.py",
+      "line": 161,
+      "rule_id": "QMIG-R09",
+      "verdict": "TP",
+      "reason": "ec.SECP256K1() curve use in public-key point decoding",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S032",
+      "repo": "HathorNetwork/hathor-core",
+      "file": "tools/speed-check.py",
+      "line": 25,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "priv_key.sign(data, ec.ECDSA(hashes.SHA256())) signature generation",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S033",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/common/crypto.py",
+      "line": 109,
+      "rule_id": "QMIG-R09",
+      "verdict": "TP",
+      "reason": "ECParamWellKnown.SECP384R1 legacy curve map entry",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S034",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/common/crypto.py",
+      "line": 275,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "BlockCipherMode.CBC mode constant in block-cipher mode classification (CBC mode)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S035",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/fingerprint/decode.py",
+      "line": 77,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "hashlib.md5() computing the JA3 tag hash in fingerprint decoder",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S036",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/client.py",
+      "line": 738,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "Ikev1AuthenticationMethod.ECDSA_SHA_256_P_256 probe item",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S037",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 968,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "PRF_HMAC_SHA1: MAC.SHA1 map entry",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S038",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 1094,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "AES-128-CBC transform descriptor",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S039",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 1150,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "MAC.SHA1 integrity algorithm map entry",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S040",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 1715,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "AES-128-CBC transform descriptor: BlockCipher.AES_128 + BlockCipherMode.CBC",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S041",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 1718,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "AES-192-CBC transform descriptor",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S042",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/crypto.py",
+      "line": 1721,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "AES-256-CBC transform descriptor",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S043",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/pubkey.py",
+      "line": 100,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "Ikev2AuthenticationMethod.ECDSA_SHA_256_P_256 probe list (ECDSA auth-method enum item)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S044",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ike/pubkey.py",
+      "line": 102,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "Ikev2AuthenticationMethod.ECDSA_SHA_512_P_521 probe list (ECDSA auth-method enum item)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S045",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/client.py",
+      "line": 137,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "SSH host-key ECDSA key exchange probe: Authentication.ECDSA selection",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S046",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/pubkeys.py",
+      "line": 93,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "SSH (HOST_CERTIFICATE, Authentication.RSA) probe map",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S047",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/pubkeys.py",
+      "line": 96,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "SSH host certificate V01 ECDSA probe mapping -> ECDSA key exchange init",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S048",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/pubkeys.py",
+      "line": 101,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "SSH X509 certificate chain ECDSA probe mapping -> ECDSA key exchange init",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S049",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/pubkeys.py",
+      "line": 102,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "SSH (X509_CERTIFICATE_CHAIN, Authentication.RSA) probe map",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S050",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/ssh/vulnerabilities.py",
+      "line": 85,
+      "rule_id": "QMIG-R12",
+      "verdict": "TP",
+      "reason": "BlockCipherMode.CBC classification lambda",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S051",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/tls/crypto.py",
+      "line": 229,
+      "rule_id": "QMIG-R09",
+      "verdict": "TP",
+      "reason": "TlsNamedCurve.SECP521R1 named-curve enum item (legacy EC curve)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S052",
+      "repo": "c0r0n3r/cryptolyzer",
+      "file": "cryptolyzer/tls/server.py",
+      "line": 525,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "TlsClientCertificateType.ECDSA_SIGN probe item",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S053",
+      "repo": "darnitdevorg/darnit",
+      "file": "packages/darnit-amber/src/darnit_amber/utils.py",
+      "line": 290,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ec.ECDSA(...) verify call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S054",
+      "repo": "inspectIT/inspectit-ocelot",
+      "file": "components/inspectit-ocelot-configurationserver/src/main/java/rocks/inspectit/ocelot/agentconfiguration/AgentConfiguration.java",
+      "line": 88,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "DigestUtils.md5DigestAsHex(...) MD5 digest of agent configuration",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S055",
+      "repo": "inspectIT/inspectit-ocelot",
+      "file": "components/inspectit-ocelot-configurationserver/src/main/java/rocks/inspectit/ocelot/agentconfiguration/AgentConfiguration.java",
+      "line": 100,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "DigestUtils.md5DigestAsHex call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S056",
+      "repo": "mhoeher/opentodolist",
+      "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+      "line": 102,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "Cipher.getInstance(RSA/ECB/PKCS1Padding)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S057",
+      "repo": "mhoeher/opentodolist",
+      "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+      "line": 103,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "cipher.init(Cipher.DECRYPT_MODE, privateKey) RSA cipher init",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S058",
+      "repo": "mhoeher/opentodolist",
+      "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+      "line": 177,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "KeyPairGeneratorSpec spec = builder.build() AndroidKeyStore RSA key spec",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S059",
+      "repo": "mhoeher/opentodolist",
+      "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+      "line": 179,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "multi-line KeyPairGenerator.getInstance(RSA, AndroidKeyStore) call line",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S060",
+      "repo": "mhoeher/opentodolist",
+      "file": "src/android/src/net/rpdev/OpenTodoList/CryptoUtils.java",
+      "line": 205,
+      "rule_id": "QMIG-R08",
+      "verdict": "TP",
+      "reason": "cipher.init(Cipher.ENCRYPT_MODE, publicKey) RSA cipher init",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S061",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/constants/NeoConstants.java",
+      "line": 95,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1CurveParams() P-256 curve parameter use",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S062",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/constants/NeoConstants.java",
+      "line": 96,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1CurveParams() P-256 curve parameter use",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S063",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/constants/NeoConstants.java",
+      "line": 100,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "CustomNamedCurves.getByName(secp256r1)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S064",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Bip32ECKeyPair.java",
+      "line": 131,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams() curve order in BIP32 derivation",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S065",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 101,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest())) ECDSA signing implementation",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S066",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 103,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams() arg to ECPrivateKeyParameters",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S067",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 117,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSASignature built from signing result components in signAndGetECDSASignature (ECDSA signing output)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S068",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 195,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "KeyPairGenerator.getInstance(\"ECDSA\", BouncyCastleProvider) EC key-pair generation",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S069",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 197,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "ECGenParameterSpec(secp256r1) curve spec",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S070",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 331,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1CurveParams() curve comparison",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S071",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 347,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1CurveParams().getCurve().decodePoint",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S072",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/ECKeyPair.java",
+      "line": 432,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1CurveParams().getCurve()",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S073",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 127,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getN() curve order",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S074",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 167,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getG() base point",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S075",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 237,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getCurve() byte length",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S076",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 266,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "ECDSASignature object built from r/s components for public-key recovery (ECDSA signature use)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S077",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 304,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getG() multiplier",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S078",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/crypto/Sign.java",
+      "line": 358,
+      "rule_id": "QMIG-R10",
+      "verdict": "TP",
+      "reason": "new ECDSASigner() instantiation",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S079",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/serialization/BinaryReader.java",
+      "line": 254,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getCurve().decodePoint",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S080",
+      "repo": "neow3j/neow3j",
+      "file": "core/src/main/java/io/neow3j/utils/KeyUtils.java",
+      "line": 48,
+      "rule_id": "QMIG-R02",
+      "verdict": "TP",
+      "reason": "secp256r1DomainParams().getCurve().decodePoint",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S081",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+      "line": 145,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "function dispatch map: case FastToken.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S082",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+      "line": 146,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "case FastToken.HMACSHA1 dispatch map entry",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S083",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastFunctionFactory.java",
+      "line": 190,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "function dispatch map: case FastToken.MD5 -> new Function_MD5 (MD5 implementation registration)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S084",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+      "line": 166,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "FastKeywords name map: put(\"HMACMD5\", FastToken.HMACMD5) registers the HMACMD5 function name",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S085",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+      "line": 218,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "FastKeywords name map: put(\"MD5\", FastToken.MD5) registers the MD5 function name",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S086",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/fast/FastKeywords.java",
+      "line": 288,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "FastKeywords name map: put(\"SHA1\", FastToken.SHA1) registers the SHA1 function name",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S087",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+      "line": 42,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "GetHmacMd5String(...) helper call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S088",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+      "line": 49,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "SecretKeySpec(keyByte, \"HmacMD5\") HMAC-MD5 key spec",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S089",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+      "line": 50,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "Mac.getInstance(\"HmacMd5\") HMAC-MD5 digest (fast variant)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S090",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+      "line": 41,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "MessageDigest.getInstance(\"MD5\") digest in GetMd5String (fast variant)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S091",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+      "line": 42,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "md5.digest(buffer) digest call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S092",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+      "line": 41,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "MessageDigest.getInstance(SHA-1)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S093",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm.fast/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+      "line": 42,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "sha1.digest(buffer) digest call",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S094",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACMD5.java",
+      "line": 50,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "Mac.getInstance(\"HmacMD5\") HMAC-MD5 digest",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S095",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+      "line": 49,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "SecretKeySpec(keyByte, \"HmacSHA1\") HMAC-SHA1 key spec (fast variant)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S096",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_HMACSHA1.java",
+      "line": 50,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "Mac.getInstance(\"HmacSHA1\") HMAC-SHA1 digest",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S097",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_MD5.java",
+      "line": 41,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "MessageDigest.getInstance(\"MD5\") digest in GetMd5String",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S098",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/functions/csharpSecurity/Function_SHA1.java",
+      "line": 42,
+      "rule_id": "QMIG-R04",
+      "verdict": "TP",
+      "reason": "sha1.digest(buffer) digest call (fast variant)",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    },
+    {
+      "sample_no": "S099",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+      "line": 362,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "function dispatch map: case mathParser.HMACMD5 -> new Function_HMACMD5 (HMAC-MD5 implementation registration)",
+      "verdict_source": "sealed_v2_verdict"
+    },
+    {
+      "sample_no": "S100",
+      "repo": "toolgood/ToolGood.Algorithm",
+      "file": "java/toolgood.algorithm/src/main/java/toolgood/algorithm/internals/visitors/MathFunctionVisitor.java",
+      "line": 407,
+      "rule_id": "QMIG-R05",
+      "verdict": "TP",
+      "reason": "case mathParser.MD5 dispatch map entry",
+      "verdict_source": "posthoc_judgement (not blind, not sealed)"
+    }
+  ]
+}
