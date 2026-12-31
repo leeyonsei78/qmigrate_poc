@@ -1,0 +1,2618 @@
+{
+  "meta": {
+    "experiment": "E4-P1d held-out — frozen P1d extended scanner evaluated once on a new public-repository corpus",
+    "date": "2026-12-31",
+    "protocol": "exp/public_eval_20261231/p1d_holdout/holdout_protocol.md",
+    "branch": "exp/e4-p1d-holdout",
+    "base_commit": "3f83a22bcc63ccf0c6c9c994619f2ffd21ac31da",
+    "scanner_source": "poc/src/scanner.py (extended rules v3, include_extended_rules=True, FROZEN)",
+    "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+    "seeds": {
+      "precision": 20270101,
+      "recall": 20270102
+    },
+    "selection_rule": "holdout_protocol.md §2 (documented in manifest.json: queries, filters, bias rules, substitutions)",
+    "substitutions": [
+      {
+        "group": "java",
+        "dropped": "Horace-Maxwell/Horosa-Windows",
+        "reason": "pre-clone size screen (GitHub API size 564024 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "skydeadpeng/hongguo-android-cast"
+      },
+      {
+        "group": "java",
+        "dropped": "bndtools/bnd",
+        "reason": "pre-clone size screen (GitHub API size 789300 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "huahua132/skynet_fly"
+      },
+      {
+        "group": "java",
+        "dropped": "tsantalis/RefactoringMiner",
+        "reason": "pre-clone size screen (GitHub API size 1195079 KiB > 307200 KiB, cf. E4-P1c aosp-android-jar exclusion): too large to checkout in the sandbox",
+        "replacement": "scalar-labs/btm"
+      },
+      {
+        "group": "java",
+        "dropped": "gchq/stroom",
+        "reason": "pre-registered size cap exceeded before scanning: in_scope_files 8003 > 6000",
+        "replacement": "pingidentity/ldapsdk"
+      }
+    ],
+    "sealed_checks": {
+      "precision_verdicts": {
+        "file": "precision_verdicts_holdout_blind.json",
+        "sealed_sha256": "4368dbc8b16ccc9645fc0ceb92b34b03957da5aae06df701016a032293e00b0e",
+        "actual_sha256": "4368dbc8b16ccc9645fc0ceb92b34b03957da5aae06df701016a032293e00b0e",
+        "unchanged_since_seal": true
+      },
+      "recall_verdicts": {
+        "file": "recall_verdicts_holdout_blind.json",
+        "sealed_sha256": "63e91a35b28437d079d617fb35343c75d7a31da066d1cce0e6febb394ab30e52",
+        "actual_sha256": "63e91a35b28437d079d617fb35343c75d7a31da066d1cce0e6febb394ab30e52",
+        "unchanged_since_seal": true
+      }
+    },
+    "results_scan_totals": {
+      "repos_total": 16,
+      "repos_with_findings": 12,
+      "eligible_files": 11151,
+      "excluded_files": 3425,
+      "copied_files": 11151,
+      "copied_bytes": 65042081,
+      "files_scanned": 10994,
+      "read_failures": 0,
+      "scanner_skipped_files": 157,
+      "non_regular_files": 0,
+      "components_total": 221,
+      "occurrences_total": 474,
+      "quantum_vulnerable_occurrences": 157,
+      "classically_weak_occurrences": 317,
+      "copy_seconds_total": 0.71,
+      "scan_seconds_total": 83.263
+    },
+    "scan_seconds_total": 83.263,
+    "notes": "Single-shot held-out evaluation; no rule, filter or scanner source was modified before, during or after this run."
+  },
+  "precision_holdout": {
+    "TP": 81,
+    "FP": 19,
+    "precision": 0.81,
+    "wilson95": [
+      0.7222,
+      0.8749
+    ],
+    "by_rule": {
+      "QMIG-R02": {
+        "TP": 2,
+        "FP": 1
+      },
+      "QMIG-R04": {
+        "TP": 10,
+        "FP": 5
+      },
+      "QMIG-R05": {
+        "TP": 38,
+        "FP": 6
+      },
+      "QMIG-R08": {
+        "TP": 13,
+        "FP": 4
+      },
+      "QMIG-R09": {
+        "TP": 4,
+        "FP": 2
+      },
+      "QMIG-R10": {
+        "TP": 2,
+        "FP": 1
+      },
+      "QMIG-R12": {
+        "TP": 12,
+        "FP": 0
+      }
+    },
+    "fp_items": [
+      {
+        "sample_no": "S008",
+        "rule_id": "QMIG-R05",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 208,
+        "reason": "test-fixture helper (devscripts/recreate_fixtures_helpers.py recreates test fixture data); MD5 fingerprint only for stored fixture metadata",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S017",
+        "rule_id": "QMIG-R05",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+        "line": 1672,
+        "reason": "MD5 hex-format validation of request metadata field imageMd5 (metadata/field check, no MD5 computation)",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S019",
+        "rule_id": "QMIG-R08",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 235,
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): key_type=\"RSA\" for regenerated test fixtures",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S020",
+        "rule_id": "QMIG-R02",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 101,
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): EC P-256 key generation for regenerated test fixtures",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S025",
+        "rule_id": "QMIG-R08",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 472,
+        "reason": "type annotation only: key_type: typing.Literal[\"RSA\"] in @typing.overload signature",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S029",
+        "rule_id": "QMIG-R05",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileList.java",
+        "line": 110,
+        "reason": "JSON field mapping only: @SerializedName(\"md5\") private String md5",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S031",
+        "rule_id": "QMIG-R09",
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 44,
+        "reason": "Wycheproof test-utility EcUtil (bundled test-vector helper, test-support code)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S035",
+        "rule_id": "QMIG-R08",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 358,
+        "reason": "type annotation only: key_type: typing.Literal[\"DSA\", \"RSA\"] in @typing.overload signature",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S039",
+        "rule_id": "QMIG-R08",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 160,
+        "reason": "test-data script (devscripts/standalone/create-testdata.py creates data for integration/update tests)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S045",
+        "rule_id": "QMIG-R04",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/SCRAMSHA1BindRequest.java",
+        "line": 246,
+        "reason": "class-name literal \"SCRAMSHA1BindRequest\" in ToCodeHelper method-call generator (identifier only, no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S046",
+        "rule_id": "QMIG-R05",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 230,
+        "reason": "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation on this line)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S047",
+        "rule_id": "QMIG-R09",
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 492,
+        "reason": "Wycheproof test-utility EcUtil KeyPairGenerator.getInstance(\"EC\") (bundled test-support code)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S050",
+        "rule_id": "QMIG-R04",
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 169,
+        "reason": "test/evaluation script (Mockito when(...)) setting bill hashType \"sha1\" for a test case",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S052",
+        "rule_id": "QMIG-R04",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 530,
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): hashes.SHA1() for OCSP test fixture",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S055",
+        "rule_id": "QMIG-R04",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 4407,
+        "reason": "CLI option name string \"allow-sha1-signature-for-issuer-certificates\"",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S075",
+        "rule_id": "QMIG-R05",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 137,
+        "reason": "constructor declaration of DIGESTMD5BindRequestProperties (class name contains MD5 only; no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S079",
+        "rule_id": "QMIG-R10",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/pydantic/certificate.py",
+        "line": 55,
+        "reason": "type check isinstance(value, ec.ECDSA) in pydantic model validator (type handling, no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S090",
+        "rule_id": "QMIG-R04",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/WxPayValidator.java",
+        "line": 85,
+        "reason": "HTTP header name string \"Wechatpay-Statement-Sha1\"",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S095",
+        "rule_id": "QMIG-R05",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 172,
+        "reason": "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      }
+    ],
+    "records": [
+      {
+        "sample_no": "S001",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkRequest.java",
+        "line": 334,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DanmakuSigner.md5(body) MD5 hex in X-SS-STUB request signature header",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S002",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+        "line": 80,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(query)/md5(body) in SDK Gorgon signing payload",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S003",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/OfficialAccountVault.java",
+        "line": 107,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") decryption of stored credential",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S004",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PlaybackSignerV5.java",
+        "line": 107,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") in md5() helper",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S005",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/listener/SelfSignedCertificateGenerator.java",
+        "line": 231,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "keytool args --key-algorithm RSA (RSA key generation selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S006",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/cryptvariants.py",
+        "line": 64,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5 in Sun MD5-crypt variant implementation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S007",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 6747,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "enum comparison PublicKeyAlgorithmIdentifier.RSA in key algorithm checks",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S008",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 208,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "test-fixture helper (devscripts/recreate_fixtures_helpers.py recreates test fixture data); MD5 fingerprint only for stored fixture metadata",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S009",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/NamedCurve.java",
+        "line": 128,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "NamedCurve enum constant SECP256K1(\"1.3.132.0.10\", \"secP256k1\") curve registry",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S010",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/AccountSigner.java",
+        "line": 193,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(data) account signature digest",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S011",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/file_transfer.py",
+        "line": 21,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5() in hashFile file-integrity hash",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S012",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PlaybackSignerV5.java",
+        "line": 462,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(body) in Medusa signing plaintext",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S013",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/RsaCryptoUtil.java",
+        "line": 115,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\") — SHA-1 based OAEP decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S014",
+        "repo": "m32/endesive",
+        "file": "endesive/signer.py",
+        "line": 439,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "\"algorithm\": \"rsassa_pss\" RSA signature algorithm selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S015",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+        "line": 70,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DanmakuSigner.md5(body) in request proof",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S016",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/SASLUtils.java",
+        "line": 736,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DIGEST-MD5 SASL mechanism dispatch (createDIGESTMD5BindRequest)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S017",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+        "line": 1672,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "MD5 hex-format validation of request metadata field imageMd5 (metadata/field check, no MD5 computation)",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S018",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/ldap.py",
+        "line": 31,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "registers LDAP salted-MD5 codec (ldap_hash(\"{SMD5}\", \"md5\", True))",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S019",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 235,
+        "rule_id": "QMIG-R08",
+        "verdict": "FP",
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): key_type=\"RSA\" for regenerated test fixtures",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S020",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 101,
+        "rule_id": "QMIG-R02",
+        "verdict": "FP",
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): EC P-256 key generation for regenerated test fixtures",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S021",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/RsaCryptoUtil.java",
+        "line": 115,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\") RSA-OAEP decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S022",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/typehints.py",
+        "line": 237,
+        "rule_id": "QMIG-R02",
+        "verdict": "TP",
+        "reason": "allowed EC curve-name list includes \"secp256r1\" (curve name registry)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S023",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/AccountSigner.java",
+        "line": 169,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(body) in account signer digest input",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S024",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/unboundidds/tools/SplitLDIFTranslator.java",
+        "line": 167,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "getMD5() accessor that constructs MD5 MessageDigest (CryptoHelper.getMessageDigest(\"MD5\") in body)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S025",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 472,
+        "rule_id": "QMIG-R08",
+        "verdict": "FP",
+        "reason": "type annotation only: key_type: typing.Literal[\"RSA\"] in @typing.overload signature",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S026",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/cryptvariants.py",
+        "line": 79,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5(result) inside Sun MD5-crypt loop",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S027",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/BaseWxPayServiceImpl.java",
+        "line": 1750,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "request.setSignType(SignType.MD5) payment signature algorithm selection",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S028",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/notify/WxPayRefundNotifyResult.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DigestUtils.md5Hex(mchKey) to derive AES key for refund notification decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S029",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileList.java",
+        "line": 110,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "JSON field mapping only: @SerializedName(\"md5\") private String md5",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S030",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkRequest.java",
+        "line": 106,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DanmakuSigner.md5(body) in X-SS-STUB header",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S031",
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 44,
+        "rule_id": "QMIG-R09",
+        "verdict": "FP",
+        "reason": "Wycheproof test-utility EcUtil (bundled test-vector helper, test-support code)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S032",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/listener/InMemoryDirectoryServerTool.java",
+        "line": 1367,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "addSaltedEncoder(\"SSHA-1\", \"SHA-1\", passwordEncoders) password encoder registration",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S033",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/home/home-service/src/main/java/io/holoinsight/server/home/biz/service/impl/GaeaCollectConfigServiceImpl.java",
+        "line": 116,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MD5Hash.getMD5(...) digest for executorSelector comparison",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S034",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxPanVault.java",
+        "line": 124,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S035",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 358,
+        "rule_id": "QMIG-R08",
+        "verdict": "FP",
+        "reason": "type annotation only: key_type: typing.Literal[\"DSA\", \"RSA\"] in @typing.overload signature",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S036",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 173,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum SHA_384_WITH_ECDSA OID/name mapping",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S037",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/WxEntrustPapServiceImpl.java",
+        "line": 155,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "checkResult(payService, WxPayConstants.SignType.MD5, true) MD5 signature verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S038",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/constants.py",
+        "line": 108,
+        "rule_id": "QMIG-R02",
+        "verdict": "TP",
+        "reason": "curve-name map \"secp256r1\": ec.SECP256R1",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S039",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/standalone/create-testdata.py",
+        "line": 160,
+        "rule_id": "QMIG-R08",
+        "verdict": "FP",
+        "reason": "test-data script (devscripts/standalone/create-testdata.py creates data for integration/update tests)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S040",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/NamedCurve.java",
+        "line": 142,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "NamedCurve enum constant SECP384R1(\"1.3.132.0.34\", \"secP384r1\") curve registry",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S041",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkMaterials.java",
+        "line": 30,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") used to derive AES key from SDK material",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S042",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceModuleRuntime.java",
+        "line": 380,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "host function \"md5\" registered with SourceRuntimeSupport.digest(\"MD5\", ...)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S043",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/home/home-service/src/main/java/io/holoinsight/server/home/biz/service/impl/GaeaCollectConfigServiceImpl.java",
+        "line": 112,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MD5Hash.getMD5(...) digest for collectRange comparison",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S044",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/file_transfer.py",
+        "line": 16,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5() in hash_data",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S045",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/SCRAMSHA1BindRequest.java",
+        "line": 246,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "class-name literal \"SCRAMSHA1BindRequest\" in ToCodeHelper method-call generator (identifier only, no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S046",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 230,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation on this line)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S047",
+        "repo": "huahua132/skynet_fly",
+        "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+        "line": 492,
+        "rule_id": "QMIG-R09",
+        "verdict": "FP",
+        "reason": "Wycheproof test-utility EcUtil KeyPairGenerator.getInstance(\"EC\") (bundled test-support code)",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S048",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 74,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum SHA_1_WITH_RSA OID/name mapping",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S049",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+        "line": 55,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "createSign(params, SignType.MD5, signKey, ...) MD5 signing (deprecated path)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S050",
+        "repo": "binarywang/WxJava",
+        "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+        "line": 169,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "test/evaluation script (Mockito when(...)) setting bill hashType \"sha1\" for a test case",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S051",
+        "repo": "priyansh-anand/steganographer",
+        "file": "src/steganographer/crypto.py",
+        "line": 49,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5(password) legacy_key derivation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S052",
+        "repo": "mathiasertl/django-ca",
+        "file": "devscripts/recreate_fixtures_helpers.py",
+        "line": 530,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "test-fixture helper (recreate_fixtures_helpers.py): hashes.SHA1() for OCSP test fixture",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S053",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/PKCS5AlgorithmIdentifier.java",
+        "line": 177,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "PKCS5AlgorithmIdentifier enum AES_256_CBC_PAD with transformation names AES256/CBC/PKCS5Padding",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S054",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 13762,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "keytool args --signature-algorithm SHA256withRSA (RSA signature algorithm selection)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S055",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+        "line": 4407,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "CLI option name string \"allow-sha1-signature-for-issuer-certificates\"",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S056",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJsEngine.java",
+        "line": 975,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5Hex() helper method wrapping digestHex(\"MD5\", s)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S057",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/utils.py",
+        "line": 402,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "key_type branch in (\"RSA\", \"DSA\") selecting RSA key generation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S058",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceModuleRuntime.java",
+        "line": 385,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "host function \"aesCbcEncrypt\" registered with SourceRuntimeSupport.cbc(...)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S059",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/util/crypt/WxMaCryptUtils.java",
+        "line": 80,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S060",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 26,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S061",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/models.py",
+        "line": 1038,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "key_type branch in (\"DSA\", \"RSA\") selecting key size",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S062",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-aispeech/src/main/java/me/chanjar/weixin/aispeech/util/WxAispeechSignUtil.java",
+        "line": 19,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DigestUtils.md5Hex(...) in dialog sign calculation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S063",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/SASLUtils.java",
+        "line": 730,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "CRAM-MD5 SASL mechanism dispatch (createCRAMMD5BindRequest)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S064",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 163,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum SHA_256_WITH_ECDSA OID/name mapping",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S065",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeState.java",
+        "line": 133,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S066",
+        "repo": "m32/endesive",
+        "file": "endesive/email/decrypt.py",
+        "line": 91,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "\"rsaes_pkcs1v15\" RSA encryption scheme branch in email decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S067",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+        "line": 263,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S068",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 144,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum SHA_1_WITH_ECDSA OID/name mapping (SHA-1)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S069",
+        "repo": "neo4j/neo4j-java-driver",
+        "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+        "line": 397,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "DecryptSchema enum AES_128_CBC(16, \"AES\", \"AES/CBC/PKCS5Padding\")",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S070",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 66,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum MD5_WITH_RSA OID/name mapping",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S071",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/others/asn1.py",
+        "line": 72,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "OID map entry '1.2.840.113549.1.1.5': \"sha1WithRSAEncryption\"",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S072",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/PKCS5AlgorithmIdentifier.java",
+        "line": 190,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "PSEUDORANDOM_FUNCTIONS map HMAC_SHA_1 -> \"PBKDF2WithHmacSHA1\"",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S073",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PassportSigner.java",
+        "line": 14,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DanmakuSigner.md5(body) in PassportSigner branch",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S074",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/constant/WxPayConstants.java",
+        "line": 185,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "sign-type constant public static final String MD5 = \"MD5\"",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S075",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+        "line": 137,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "constructor declaration of DIGESTMD5BindRequestProperties (class name contains MD5 only; no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S076",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJsEngine.java",
+        "line": 396,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "default digest algorithm \"MD5\" in __digestB64 (algorithm selection default)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S077",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 331,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/NoPadding\") decryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S078",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/ldap.py",
+        "line": 32,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "registers LDAP salted-SHA-1 codec (ldap_hash(\"{SSHA}\", \"sha1\", True))",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S079",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/pydantic/certificate.py",
+        "line": 55,
+        "rule_id": "QMIG-R10",
+        "verdict": "FP",
+        "reason": "type check isinstance(value, ec.ECDSA) in pydantic model validator (type handling, no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S080",
+        "repo": "m32/endesive",
+        "file": "endesive/pdf/cms.py",
+        "line": 817,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5(newID.encode()) for PDF ID derivation",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S081",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/unboundidds/OneTimePassword.java",
+        "line": 108,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "constant HMAC_ALGORITHM_SHA_1 = \"HmacSHA1\" (SHA-1 HMAC algorithm name)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S082",
+        "repo": "neo4j/neo4j-java-driver",
+        "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+        "line": 74,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "KeyFactory.getInstance(\"EC\") in PemFormats static init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+        "line": 100,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "SignatureAlgorithmIdentifier enum SHA_384_WITH_RSA OID/name mapping",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S084",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 32,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\") encryption",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S085",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/cryptvariants.py",
+        "line": 62,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "_raw_sun_md5() Sun MD5-crypt variant implementation (hashlib.md5 in body)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S086",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/listener/InMemoryDirectoryServerTool.java",
+        "line": 1366,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "addSaltedEncoder(\"SSHA1\", \"SHA-1\", passwordEncoders) password encoder registration",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S087",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/home/home-task/src/main/java/io/holoinsight/server/home/task/crawler/TenantMetricCrawlerTaskJob.java",
+        "line": 125,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MD5Hash.getMD5(stringBuffer) in genMd5",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 58,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(...) used to derive AES key/IV in DanmakuSigner (same line as AES/CBC Cipher.getInstance)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 21,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MD5 algorithm branch in digest bridge (algorithm.equals(\"MD5\"))",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S090",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/WxPayValidator.java",
+        "line": 85,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "HTTP header name string \"Wechatpay-Statement-Sha1\"",
+        "fp_category": "string_identifier_not_algorithm"
+      },
+      {
+        "sample_no": "S091",
+        "repo": "m32/endesive",
+        "file": "endesive/pdf/verify.py",
+        "line": 17,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "_SIG_HASH_ALGOS map \"sha1\": hashes.SHA1 for signature verification",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S092",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/TLSCipherSuiteSelector.java",
+        "line": 667,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "TLS cipher-suite classification: \"RSA\" key-exchange algorithm token for TLS_RSA_ suites (legacy RSA key exchange policy)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S093",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/WxEntrustPapServiceImpl.java",
+        "line": 172,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "default sign type WxPayConstants.SignType.MD5",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S094",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 23,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "\"AES-128-CBC\" algorithm dispatch in CryptoBridge",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S095",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+        "line": 172,
+        "rule_id": "QMIG-R05",
+        "verdict": "FP",
+        "reason": "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation)",
+        "fp_category": "identifier_or_type_only"
+      },
+      {
+        "sample_no": "S096",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/ldap.py",
+        "line": 30,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "registers LDAP SHA-1 codec (ldap_hash(\"{SHA}\", \"sha1\", False))",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S097",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+        "line": 109,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "DigestUtils.md5Hex(...) fallback sign path",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S098",
+        "repo": "m32/endesive",
+        "file": "endesive/verifier.py",
+        "line": 493,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "\"rsassa_pss\" signature algorithm verification branch",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S099",
+        "repo": "neo4j/neo4j-java-driver",
+        "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+        "line": 72,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyFactory.getInstance(\"RSA\") in PemFormats static init",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S100",
+        "repo": "neo4j/neo4j-java-driver",
+        "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+        "line": 364,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "AlgorithmParameters.getInstance(\"EC\") for EC private key parsing",
+        "fp_category": null
+      }
+    ]
+  },
+  "recall_holdout": {
+    "usage_sites": 97,
+    "detected": 78,
+    "recall": 0.8041,
+    "wilson95": [
+      0.7142,
+      0.8709
+    ],
+    "by_family": {
+      "AES-CBC": {
+        "usages": 19,
+        "detected": 19
+      },
+      "EC": {
+        "usages": 5,
+        "detected": 5
+      },
+      "ECDSA": {
+        "usages": 2,
+        "detected": 2
+      },
+      "MD5": {
+        "usages": 28,
+        "detected": 22
+      },
+      "RSA": {
+        "usages": 22,
+        "detected": 21
+      },
+      "SHA-1": {
+        "usages": 21,
+        "detected": 9
+      }
+    },
+    "usage_records": [
+      {
+        "id": "R001",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/crypto_funcs.py",
+        "line": 10,
+        "family": "RSA",
+        "desc": "RSA.generate(2048) key generation",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R001",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/crypto_funcs.py",
+        "line": 30,
+        "family": "RSA",
+        "desc": "RSA.importKey(key) key import",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R002",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/file_transfer.py",
+        "line": 16,
+        "family": "MD5",
+        "desc": "hashlib.md5() in hash_data",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R002",
+        "repo": "GianisTsol/python-p2p",
+        "file": "pythonp2p/file_transfer.py",
+        "line": 21,
+        "family": "MD5",
+        "desc": "hashlib.md5() in hashFile",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R003",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+        "line": 30,
+        "family": "AES-CBC",
+        "desc": "CIPHER_ALGORITHM = \"AES/CBC/PKCS5Padding\" constant",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R003",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+        "line": 59,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R003",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+        "line": 67,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R003",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+        "line": 79,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R003",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+        "line": 102,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R004",
+        "repo": "HoloInsight/holoinsight",
+        "file": "server/common/common/src/main/java/io/holoinsight/server/common/MD5Hash.java",
+        "line": 50,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\")",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-channel/src/main/java/me/chanjar/weixin/channel/util/WxChCryptUtils.java",
+        "line": 42,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\")",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 185,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) message signature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R007",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 208,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) message signature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R007",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 241,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") encrypt",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 313,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) content signature check",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R007",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+        "line": 331,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") decrypt",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R014",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/api/impl/BaseWxMaServiceImpl.java",
+        "line": 262,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) checkSignature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R014",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/api/impl/BaseWxMaServiceImpl.java",
+        "line": 1144,
+        "family": "RSA",
+        "desc": "KeyFactory.getInstance(\"RSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R014",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/api/impl/BaseWxMaServiceImpl.java",
+        "line": 1148,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R016",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-mp/src/main/java/me/chanjar/weixin/mp/api/impl/BaseWxMpServiceImpl.java",
+        "line": 197,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) checkSignature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R016",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-mp/src/main/java/me/chanjar/weixin/mp/api/impl/BaseWxMpServiceImpl.java",
+        "line": 252,
+        "family": "SHA-1",
+        "desc": "SHA1.genWithAmple(...) jsapi signature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R017",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/api/impl/WxOpenComponentServiceImpl.java",
+        "line": 142,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) checkSignature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R018",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/ecommerce/TransactionsResult.java",
+        "line": 111,
+        "family": "RSA",
+        "desc": ".setSignType(\"RSA\") pay sign type",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R020",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/notify/WxPayRefundNotifyResult.java",
+        "line": 55,
+        "family": "MD5",
+        "desc": "DigestUtils.md5Hex(mchKey) key derivation",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R020",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/notify/WxPayRefundNotifyResult.java",
+        "line": 103,
+        "family": "MD5",
+        "desc": "DigestUtils.md5Hex(mchKey) key derivation",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R021",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/result/WxPayUnifiedOrderV3Result.java",
+        "line": 227,
+        "family": "RSA",
+        "desc": ".setSignType(\"RSA\") pay sign type",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R026",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/AiPayServiceImpl.java",
+        "line": 122,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"SHA256withRSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R027",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/ElectronicBillDownload.java",
+        "line": 65,
+        "family": "SHA-1",
+        "desc": "case \"SHA1\" hash type branch",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R027",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/ElectronicBillDownload.java",
+        "line": 66,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R028",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+        "line": 55,
+        "family": "MD5",
+        "desc": "createSign(params, SignType.MD5, signKey, ...)",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R029",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/PrivateKeySigner.java",
+        "line": 57,
+        "family": "ECDSA",
+        "desc": "\"ECDSA\".equalsIgnoreCase(algorithm) algorithm check",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R032",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/SignUtils.java",
+        "line": 14,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"SHA256withRSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R033",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-qidian/src/main/java/me/chanjar/weixin/qidian/api/impl/BaseWxQidianServiceImpl.java",
+        "line": 56,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) checkSignature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R033",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-qidian/src/main/java/me/chanjar/weixin/qidian/api/impl/BaseWxQidianServiceImpl.java",
+        "line": 110,
+        "family": "SHA-1",
+        "desc": "SHA1.genWithAmple(...) jsapi signature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R034",
+        "repo": "binarywang/WxJava",
+        "file": "weixin-java-store/src/main/java/com/binarywang/wxjava/store/api/impl/BaseWxStoreServiceImpl.java",
+        "line": 86,
+        "family": "SHA-1",
+        "desc": "SHA1.gen(...) checkSignature",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R044",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/cisco.py",
+        "line": 34,
+        "family": "MD5",
+        "desc": "hashlib.md5(secret) Cisco PIX/ASA hash codec",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R047",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/mscash.py",
+        "line": 34,
+        "family": "SHA-1",
+        "desc": "hashlib.pbkdf2_hmac(\"sha1\", ...) MS-CASHv2",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R048",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/oracle.py",
+        "line": 45,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(b(text) + salt) Oracle 11g hash",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R049",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/phpass.py",
+        "line": 31,
+        "family": "MD5",
+        "desc": "hashlib.md5(salt + data) phpass",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R049",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/phpass.py",
+        "line": 33,
+        "family": "MD5",
+        "desc": "hashlib.md5(digest + data) phpass re-hash loop",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R050",
+        "repo": "dhondta/python-codext",
+        "file": "src/codext/hashing/sha.py",
+        "line": 47,
+        "family": "SHA-1",
+        "desc": "add(\"sha1\", ... hashlib.sha1(...)) SHA-1 codec registration",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R056",
+        "repo": "m32/endesive",
+        "file": "endesive/email/sign.py",
+        "line": 17,
+        "family": "SHA-1",
+        "desc": "MICALG map \"sha1\": b\"sha1\" hash algorithm parameter",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R057",
+        "repo": "m32/endesive",
+        "file": "endesive/hsm.py",
+        "line": 282,
+        "family": "MD5",
+        "desc": "elif alg == \"MD5\" fingerprint algorithm branch",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R057",
+        "repo": "m32/endesive",
+        "file": "endesive/hsm.py",
+        "line": 325,
+        "family": "SHA-1",
+        "desc": "if hashalgo not in (\"sha1\", \"sha256\", \"sha512\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R057",
+        "repo": "m32/endesive",
+        "file": "endesive/hsm.py",
+        "line": 338,
+        "family": "SHA-1",
+        "desc": "flags map \"sha1\": 0 SSH agent sign flags",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R057",
+        "repo": "m32/endesive",
+        "file": "endesive/hsm.py",
+        "line": 362,
+        "family": "RSA",
+        "desc": "if alg in (\"ssh-rsa\", \"rsa-sha2-256\", \"rsa-sha2-512\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R058",
+        "repo": "m32/endesive",
+        "file": "endesive/xades/bes.py",
+        "line": 310,
+        "family": "RSA",
+        "desc": "xmldsig-more#rsa-sha256 signature method URI default",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R058",
+        "repo": "m32/endesive",
+        "file": "endesive/xades/bes.py",
+        "line": 482,
+        "family": "RSA",
+        "desc": "xmldsig-more#rsa-sha256 signature method URI default",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R059",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/base.py",
+        "line": 72,
+        "family": "RSA",
+        "desc": "if self.key_type in (\"RSA\", \"DSA\") key size branch",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R059",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/base.py",
+        "line": 74,
+        "family": "RSA",
+        "desc": "elif self.key_type not in (\"RSA\", \"DSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R059",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/base.py",
+        "line": 376,
+        "family": "RSA",
+        "desc": "if key_type not in (\"DSA\", \"RSA\", \"EC\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R060",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/backend.py",
+        "line": 83,
+        "family": "RSA",
+        "desc": "supported_key_types = (\"RSA\", \"EC\", \"Ed25519\", \"Ed448\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R060",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/backend.py",
+        "line": 145,
+        "family": "RSA",
+        "desc": "if key_type == \"RSA\" key loader branch",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R061",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/keys.py",
+        "line": 156,
+        "family": "RSA",
+        "desc": "key_type = pkcs11.KeyType.RSA",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R061",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/keys.py",
+        "line": 304,
+        "family": "ECDSA",
+        "desc": "signature = pkcs11_private_key.sign(..., mechanism=pkcs11.Mechanism.ECDSA)",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R062",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/mixins.py",
+        "line": 106,
+        "family": "RSA",
+        "desc": "if key_type == \"RSA\" keypair generation branch",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R063",
+        "repo": "mathiasertl/django-ca",
+        "file": "ca/django_ca/key_backends/hsm/ocsp_backend.py",
+        "line": 102,
+        "family": "RSA",
+        "desc": "if key_type == \"RSA\" OCSP key loader branch",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R073",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/ldap/listener/SelfSignedCertificateGenerator.java",
+        "line": 231,
+        "family": "RSA",
+        "desc": "keytool args --key-algorithm RSA",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 907,
+        "family": "MD5",
+        "desc": "\"mech=cram-md5\" SASL mechanism option branch",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 911,
+        "family": "MD5",
+        "desc": "\"mech=digest-md5\" SASL mechanism option branch",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 953,
+        "family": "MD5",
+        "desc": "args \"mech=CRAM-MD5\"",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 960,
+        "family": "MD5",
+        "desc": "args \"mech=CRAM-MD5\"",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 983,
+        "family": "MD5",
+        "desc": "args \"mech=DIGEST-MD5\"",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R077",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+        "line": 987,
+        "family": "MD5",
+        "desc": "args \"mech=DIGEST-MD5\"",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R079",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/PassphraseEncryptionCipherType.java",
+        "line": 55,
+        "family": "AES-CBC",
+        "desc": "enum AES_128(\"AES/CBC/PKCS5Padding\", 128, \"PBKDF2WithHmacSHA1\", ...)",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R079",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/PassphraseEncryptionCipherType.java",
+        "line": 65,
+        "family": "AES-CBC",
+        "desc": "enum AES_256(\"AES/CBC/PKCS5Padding\", 256, \"PBKDF2WithHmacSHA512\", ...)",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+        "line": 656,
+        "family": "RSA",
+        "desc": "switch case RSA (public key algorithm)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+        "line": 1319,
+        "family": "RSA",
+        "desc": "PublicKeyAlgorithmIdentifier.RSA.getOID()",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+        "line": 1334,
+        "family": "SHA-1",
+        "desc": "CryptoHelper.getMessageDigest(SUBJECT_KEY_IDENTIFIER_DIGEST_ALGORITHM=\"SHA-1\")",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+        "line": 1456,
+        "family": "SHA-1",
+        "desc": "CryptoHelper.getMessageDigest(SUBJECT_KEY_IDENTIFIER_DIGEST_ALGORITHM=\"SHA-1\")",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R083",
+        "repo": "pingidentity/ldapsdk",
+        "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+        "line": 2216,
+        "family": "SHA-1",
+        "desc": "return getFingerprint(\"SHA-1\")",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 21,
+        "family": "MD5",
+        "desc": "algorithm.equals(\"MD5\") digest branch",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 23,
+        "family": "AES-CBC",
+        "desc": "\"AES-128-CBC\" algorithm branch",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 26,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 29,
+        "family": "AES-CBC",
+        "desc": "\"AES-128-CBC\" algorithm branch",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R088",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+        "line": 32,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 39,
+        "family": "MD5",
+        "desc": "md5(bytes(q)) in gorgon seed",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 47,
+        "family": "MD5",
+        "desc": "md5(join(prefix, bytes(aid))) in ladon",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 58,
+        "family": "MD5",
+        "desc": "md5(...) derives AES key in DanmakuSigner line",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 58,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") same line",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R089",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+        "line": 67,
+        "family": "MD5",
+        "desc": "md5() helper: MessageDigest.getInstance(\"MD5\")",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R091",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/OfficialApiClient.java",
+        "line": 54,
+        "family": "MD5",
+        "desc": "DanmakuSigner.md5(body) in X-SS-STUB header",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R096",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/UpstreamDeviceRegister.java",
+        "line": 77,
+        "family": "MD5",
+        "desc": "DanmakuSigner.md5(body) in x-ss-stub header",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R096",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/UpstreamDeviceRegister.java",
+        "line": 183,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\")",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R096",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/UpstreamDeviceRegister.java",
+        "line": 246,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\")",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 247,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\")",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 266,
+        "family": "EC",
+        "desc": "KeyPairGenerator.getInstance(\"EC\")",
+        "scanner_rules": [
+          "QMIG-R09"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 267,
+        "family": "EC",
+        "desc": "new ECGenParameterSpec(\"secp256r1\")",
+        "scanner_rules": [
+          "QMIG-R02"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 278,
+        "family": "EC",
+        "desc": "AlgorithmParameters.getInstance(\"EC\")",
+        "scanner_rules": [
+          "QMIG-R09"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 279,
+        "family": "EC",
+        "desc": "new ECGenParameterSpec(\"secp256r1\")",
+        "scanner_rules": [
+          "QMIG-R02"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+        "line": 282,
+        "family": "EC",
+        "desc": "KeyFactory.getInstance(\"EC\")",
+        "scanner_rules": [
+          "QMIG-R09"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R099",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJarLoader.java",
+        "line": 167,
+        "family": "MD5",
+        "desc": "md5HexFile(jarFile) MD5 check of cached jar",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R099",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJarLoader.java",
+        "line": 181,
+        "family": "MD5",
+        "desc": "md5HexBytes(bytes) MD5 check",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R099",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJarLoader.java",
+        "line": 445,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") in md5HexBytes",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R099",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJarLoader.java",
+        "line": 457,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") in md5HexFile",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R100",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxPanVault.java",
+        "line": 124,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") fallback encrypt",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R100",
+        "repo": "skydeadpeng/hongguo-android-cast",
+        "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxPanVault.java",
+        "line": 159,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") fallback decrypt",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      }
+    ]
+  },
+  "deterministic_summary": {
+    "experiment": "E4-P1d held-out (single-shot evaluation of frozen P1d scanner on a new 16-repo public corpus)",
+    "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+    "rule_freeze_intact": true,
+    "corpus": {
+      "repos": 16,
+      "python_repos": [
+        "dhondta/python-codext",
+        "m32/endesive",
+        "priyansh-anand/steganographer",
+        "kpdyer/fteproxy",
+        "mathiasertl/django-ca",
+        "izcoser/stegpy",
+        "GianisTsol/python-p2p",
+        "katvio/fractum"
+      ],
+      "java_repos": [
+        "binarywang/WxJava",
+        "skydeadpeng/hongguo-android-cast",
+        "huahua132/skynet_fly",
+        "scalar-labs/btm",
+        "pingidentity/ldapsdk",
+        "binjr/binjr",
+        "HoloInsight/holoinsight",
+        "neo4j/neo4j-java-driver"
+      ],
+      "commits": {
+        "dhondta/python-codext": "10bff205dc59010393e64afad922599c63f2b168",
+        "m32/endesive": "77b38207729b741c926048ea32ef836386a1c267",
+        "priyansh-anand/steganographer": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd",
+        "kpdyer/fteproxy": "eb5c80e3a49cb7757c281fc51e654d43e95b9536",
+        "mathiasertl/django-ca": "1f62ad9b144102b9bc9e3e05df7097432417e2ec",
+        "izcoser/stegpy": "b98b44b820a40e0225b4ffb3955deb358c587b0a",
+        "GianisTsol/python-p2p": "6c9d5edbd52dd718ff9176b99dbe7428eba47ffd",
+        "katvio/fractum": "b34670d2f84ab442762f60a66f34ac35dce7cf6a",
+        "binarywang/WxJava": "79373278f03694905f7723feb10686b93d814844",
+        "skydeadpeng/hongguo-android-cast": "445e14348f19f08e1aa9ce2b8e02990208f9bc1b",
+        "huahua132/skynet_fly": "616fc16cb450f8bc3cb8be68cfeab552a355e37f",
+        "scalar-labs/btm": "385b9a9af2663dc9baaa16e0d5141bbdb17d108e",
+        "pingidentity/ldapsdk": "36f7cd639a8ef3936458fa879efd7c42b6c152b9",
+        "binjr/binjr": "67d5da280c2d37b3edbdfce6e7d7e9178b3fb675",
+        "HoloInsight/holoinsight": "aac23b0c2b0994964ec07dbf8f9881619fba20a0",
+        "neo4j/neo4j-java-driver": "3b3fcfa01b35f00206a16c47161f3f00657ae1ea"
+      },
+      "files_in_scope": 11151,
+      "files_scanned": 10994,
+      "scanner_skipped_files": 157,
+      "bytes_in_scope": 65042081,
+      "files_list_digest": "78f76e833f853c8c1b2a3240cacbc2a0c02a01df76db8853ecf1a26a154d9cf0",
+      "occurrences": 474,
+      "components": 221,
+      "by_rule": {
+        "QMIG-R01": 2,
+        "QMIG-R02": 10,
+        "QMIG-R03": 0,
+        "QMIG-R04": 62,
+        "QMIG-R05": 195,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 97,
+        "QMIG-R09": 28,
+        "QMIG-R10": 20,
+        "QMIG-R11": 0,
+        "QMIG-R12": 60
+      },
+      "occurrences_digest": "478b604ca0b23969a9bf0c4e45218ceafea39fa6ec9af7d9fd64b1e622b855bb"
+    },
+    "precision_holdout": {
+      "seed": 20270101,
+      "population": 474,
+      "sample_size": 100,
+      "TP": 81,
+      "FP": 19,
+      "precision": 0.81,
+      "wilson95": [
+        0.7222,
+        0.8749
+      ],
+      "by_rule": {
+        "QMIG-R02": {
+          "TP": 2,
+          "FP": 1
+        },
+        "QMIG-R04": {
+          "TP": 10,
+          "FP": 5
+        },
+        "QMIG-R05": {
+          "TP": 38,
+          "FP": 6
+        },
+        "QMIG-R08": {
+          "TP": 13,
+          "FP": 4
+        },
+        "QMIG-R09": {
+          "TP": 4,
+          "FP": 2
+        },
+        "QMIG-R10": {
+          "TP": 2,
+          "FP": 1
+        },
+        "QMIG-R12": {
+          "TP": 12,
+          "FP": 0
+        }
+      },
+      "fp_categories": {
+        "test_code_or_test_data": 8,
+        "string_identifier_not_algorithm": 4,
+        "identifier_or_type_only": 7
+      }
+    },
+    "recall_holdout": {
+      "seed": 20270102,
+      "pool_files": 313,
+      "universe_files": 11151,
+      "sample_files": 100,
+      "files_with_usages": 43,
+      "usage_sites": 97,
+      "detected": 78,
+      "recall": 0.8041,
+      "wilson95": [
+        0.7142,
+        0.8709
+      ],
+      "by_family": {
+        "AES-CBC": {
+          "usages": 19,
+          "detected": 19
+        },
+        "EC": {
+          "usages": 5,
+          "detected": 5
+        },
+        "ECDSA": {
+          "usages": 2,
+          "detected": 2
+        },
+        "MD5": {
+          "usages": 28,
+          "detected": 22
+        },
+        "RSA": {
+          "usages": 22,
+          "detected": 21
+        },
+        "SHA-1": {
+          "usages": 21,
+          "detected": 9
+        }
+      }
+    },
+    "sealed_verdicts": {
+      "precision_sha256": "4368dbc8b16ccc9645fc0ceb92b34b03957da5aae06df701016a032293e00b0e",
+      "recall_sha256": "63e91a35b28437d079d617fb35343c75d7a31da066d1cce0e6febb394ab30e52",
+      "unchanged_since_seal": true
+    },
+    "criteria": {
+      "precision_min": 0.85,
+      "recall_min": 0.7
+    }
+  },
+  "deterministic_summary_sha256": "1c54cf8feb353ff6d4b94e5ab6d4bd359f20e95cc2f28c2e50d81a333cba63d5"
+}

@@ -1,0 +1,1495 @@
+{
+ "run_tag": "p1d_holdout",
+ "seed": 20270102,
+ "universe_files": 11151,
+ "pool_size": 313,
+ "sample_size": 100,
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "random.Random(seed).sample(pool, min(100, len(pool))); pool sorted by (repo, path); sampled file list then sorted by (repo, path) for numbering",
+ "blinding": "no scanner occurrences are included in this file or in the review sheet",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "GianisTsol/python-p2p",
+   "group": "python",
+   "file": "pythonp2p/crypto_funcs.py",
+   "n_lines": 53,
+   "keyword_lines": [
+    3,
+    4,
+    10,
+    30
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "GianisTsol/python-p2p",
+   "group": "python",
+   "file": "pythonp2p/file_transfer.py",
+   "n_lines": 210,
+   "keyword_lines": [
+    6,
+    16,
+    21
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/common/common/src/main/java/io/holoinsight/server/common/AesUtil.java",
+   "n_lines": 115,
+   "keyword_lines": [
+    10,
+    30,
+    31,
+    37,
+    47,
+    52,
+    56,
+    59,
+    67,
+    78,
+    79,
+    80,
+    101,
+    102,
+    103
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 4,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/common/common/src/main/java/io/holoinsight/server/common/MD5Hash.java",
+   "n_lines": 58,
+   "keyword_lines": [
+    9,
+    50,
+    55
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 5,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/home/home-service/src/main/java/io/holoinsight/server/home/biz/access/MonitorAccessService.java",
+   "n_lines": 162,
+   "keyword_lines": [
+    19,
+    58,
+    61,
+    62,
+    148,
+    151,
+    152
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 6,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-channel/src/main/java/me/chanjar/weixin/channel/util/WxChCryptUtils.java",
+   "n_lines": 51,
+   "keyword_lines": [
+    6,
+    39,
+    42,
+    43
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 7,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+   "n_lines": 393,
+   "keyword_lines": [
+    12,
+    21,
+    146,
+    185,
+    208,
+    241,
+    242,
+    244,
+    313,
+    331,
+    332,
+    334
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 8,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/WxCpChatDataService.java",
+   "n_lines": 271,
+   "keyword_lines": [
+    36
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/WxCpGroupRobotService.java",
+   "n_lines": 200,
+   "keyword_lines": [
+    42,
+    45,
+    97,
+    100
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/message/WxCpGroupRobotMessage.java",
+   "n_lines": 465,
+   "keyword_lines": [
+    55,
+    264
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileMove.java",
+   "n_lines": 139,
+   "keyword_lines": [
+    101,
+    102
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileRename.java",
+   "n_lines": 109,
+   "keyword_lines": [
+    71,
+    72
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 13,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpWeDriveFileUploadInitRequest.java",
+   "n_lines": 73,
+   "keyword_lines": [
+    54
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/api/impl/BaseWxMaServiceImpl.java",
+   "n_lines": 1287,
+   "keyword_lines": [
+    30,
+    47,
+    262,
+    1059,
+    1065,
+    1116,
+    1117,
+    1118,
+    1120,
+    1133,
+    1144,
+    1148,
+    1199,
+    1201
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 15,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/bean/internet/WxMaInternetUserKeyInfo.java",
+   "n_lines": 56,
+   "keyword_lines": [
+    47
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 16,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-mp/src/main/java/me/chanjar/weixin/mp/api/impl/BaseWxMpServiceImpl.java",
+   "n_lines": 794,
+   "keyword_lines": [
+    24,
+    197,
+    252
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-open/src/main/java/me/chanjar/weixin/open/api/impl/WxOpenComponentServiceImpl.java",
+   "n_lines": 1531,
+   "keyword_lines": [
+    16,
+    142
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/ecommerce/TransactionsResult.java",
+   "n_lines": 127,
+   "keyword_lines": [
+    111
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 19,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/marketing/FavorStocksFlowGetResult.java",
+   "n_lines": 46,
+   "keyword_lines": [
+    41,
+    42
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 20,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/notify/WxPayRefundNotifyResult.java",
+   "n_lines": 331,
+   "keyword_lines": [
+    7,
+    56,
+    58,
+    59,
+    104,
+    106,
+    107
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 21,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/result/WxPayUnifiedOrderV3Result.java",
+   "n_lines": 251,
+   "keyword_lines": [
+    227
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 22,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/CustomDeclarationV2Service.java",
+   "n_lines": 43,
+   "keyword_lines": [
+    11
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 23,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/EntPayService.java",
+   "n_lines": 158,
+   "keyword_lines": [
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/WxEntrustPapService.java",
+   "n_lines": 235,
+   "keyword_lines": [
+    20,
+    30,
+    40,
+    208,
+    213
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 25,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/WxPayService.java",
+   "n_lines": 2129,
+   "keyword_lines": [
+    1999
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 26,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/AiPayServiceImpl.java",
+   "n_lines": 183,
+   "keyword_lines": [
+    122
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 27,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/ElectronicBillDownload.java",
+   "n_lines": 90,
+   "keyword_lines": [
+    21,
+    37,
+    58,
+    62,
+    64,
+    65,
+    66
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+   "n_lines": 269,
+   "keyword_lines": [
+    55,
+    124,
+    154
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 29,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/PrivateKeySigner.java",
+   "n_lines": 77,
+   "keyword_lines": [
+    57
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/WxPayValidator.java",
+   "n_lines": 169,
+   "keyword_lines": [
+    78,
+    81,
+    89,
+    91
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 31,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/AesUtils.java",
+   "n_lines": 133,
+   "keyword_lines": [
+    6,
+    43,
+    45,
+    48,
+    63,
+    65,
+    68,
+    82,
+    84,
+    87
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/SignUtils.java",
+   "n_lines": 64,
+   "keyword_lines": [
+    14
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 33,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-qidian/src/main/java/me/chanjar/weixin/qidian/api/impl/BaseWxQidianServiceImpl.java",
+   "n_lines": 410,
+   "keyword_lines": [
+    18,
+    56,
+    110
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-store/src/main/java/com/binarywang/wxjava/store/api/impl/BaseWxStoreServiceImpl.java",
+   "n_lines": 538,
+   "keyword_lines": [
+    22,
+    86
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "binjr/binjr",
+   "group": "java",
+   "file": "binjr-core/src/main/java/eu/binjr/core/data/adapters/SourceBinding.java",
+   "n_lines": 256,
+   "keyword_lines": [
+    27,
+    37,
+    39
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/atbash.py",
+   "n_lines": 39,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/bazeries.py",
+   "n_lines": 121,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 38,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/fractionatedmorse.py",
+   "n_lines": 91,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 39,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/phillips.py",
+   "n_lines": 108,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 40,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/playfair.py",
+   "n_lines": 138,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 41,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/route.py",
+   "n_lines": 114,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/ciphers/vernam.py",
+   "n_lines": 69,
+   "keyword_lines": [
+    2
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 43,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/blake.py",
+   "n_lines": 31,
+   "keyword_lines": [
+    5,
+    24
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/cisco.py",
+   "n_lines": 41,
+   "keyword_lines": [
+    4,
+    34
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 45,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/crypt.py",
+   "n_lines": 42,
+   "keyword_lines": [
+    5
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 46,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/keccak.py",
+   "n_lines": 87,
+   "keyword_lines": [
+    6
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/mscash.py",
+   "n_lines": 40,
+   "keyword_lines": [
+    6,
+    34
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/oracle.py",
+   "n_lines": 49,
+   "keyword_lines": [
+    4,
+    6,
+    27,
+    45
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 49,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/phpass.py",
+   "n_lines": 38,
+   "keyword_lines": [
+    6,
+    31,
+    33
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/sha.py",
+   "n_lines": 60,
+   "keyword_lines": [
+    5,
+    15,
+    23,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    56,
+    58
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 51,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/shake.py",
+   "n_lines": 29,
+   "keyword_lines": [
+    22
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/text.py",
+   "n_lines": 333,
+   "keyword_lines": [
+    103
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 53,
+   "repo": "huahua132/skynet_fly",
+   "group": "java",
+   "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+   "n_lines": 525,
+   "keyword_lines": [
+    20,
+    25,
+    44,
+    45,
+    71,
+    111,
+    369,
+    492
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "katvio/fractum",
+   "group": "python",
+   "file": "src/utils/integrity.py",
+   "n_lines": 46,
+   "keyword_lines": [
+    1,
+    35,
+    42
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 55,
+   "repo": "kpdyer/fteproxy",
+   "group": "python",
+   "file": "fteproxy/record_layer.py",
+   "n_lines": 288,
+   "keyword_lines": [
+    19
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/email/sign.py",
+   "n_lines": 118,
+   "keyword_lines": [
+    14,
+    15,
+    17
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/hsm.py",
+   "n_lines": 366,
+   "keyword_lines": [
+    4,
+    245,
+    256,
+    282,
+    304,
+    317,
+    325,
+    328,
+    338,
+    345,
+    362
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 58,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/xades/bes.py",
+   "n_lines": 544,
+   "keyword_lines": [
+    8,
+    106,
+    310,
+    482
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/key_backends/base.py",
+   "n_lines": 589,
+   "keyword_lines": [
+    27,
+    72,
+    74,
+    327,
+    376,
+    452,
+    453,
+    455,
+    459
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/key_backends/hsm/backend.py",
+   "n_lines": 430,
+   "keyword_lines": [
+    23,
+    27,
+    83,
+    145,
+    302,
+    303,
+    380,
+    382,
+    384
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/key_backends/hsm/keys.py",
+   "n_lines": 328,
+   "keyword_lines": [
+    16,
+    23,
+    24,
+    29,
+    36,
+    153,
+    154,
+    156,
+    284,
+    286,
+    288,
+    290,
+    304,
+    305
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/key_backends/hsm/mixins.py",
+   "n_lines": 175,
+   "keyword_lines": [
+    106,
+    108
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/key_backends/hsm/ocsp_backend.py",
+   "n_lines": 113,
+   "keyword_lines": [
+    102
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 64,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/management/commands/init_ca.py",
+   "n_lines": 608,
+   "keyword_lines": [
+    201
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 65,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/pydantic/certificate.py",
+   "n_lines": 266,
+   "keyword_lines": [
+    53,
+    54,
+    55,
+    61
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/commands/recreate_fixtures.py",
+   "n_lines": 799,
+   "keyword_lines": [
+    647,
+    648
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 67,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/validation/docker_compose.py",
+   "n_lines": 562,
+   "keyword_lines": [
+    217
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 68,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/encryption/KeyEncapsulationService.java",
+   "n_lines": 69,
+   "keyword_lines": [
+    31
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 69,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/encryption/KeyEncapsulationServices.java",
+   "n_lines": 88,
+   "keyword_lines": [
+    41,
+    44,
+    45,
+    49,
+    52,
+    54,
+    61,
+    64,
+    65,
+    69,
+    72,
+    77
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 70,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/encryption/async/AsyncKeyEncapsulationService.java",
+   "n_lines": 59,
+   "keyword_lines": [
+    34
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 71,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemParser.java",
+   "n_lines": 150,
+   "keyword_lines": [
+    43,
+    44
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewDriver.java",
+   "n_lines": 385,
+   "keyword_lines": [
+    171,
+    175
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/listener/SelfSignedCertificateGenerator.java",
+   "n_lines": 283,
+   "keyword_lines": [
+    231
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 74,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/SCRAMBindRequest.java",
+   "n_lines": 397,
+   "keyword_lines": [
+    40,
+    335,
+    336
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 75,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/unboundidds/AES256EncodedPassword.java",
+   "n_lines": 1101,
+   "keyword_lines": [
+    47,
+    99,
+    145,
+    241,
+    250,
+    704,
+    706,
+    1010,
+    1012
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 76,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/unboundidds/logs/v2/syntax/LogFieldSyntax.java",
+   "n_lines": 1259,
+   "keyword_lines": [
+    40,
+    160,
+    1190,
+    1195
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/CommandLineToolInteractiveModeProcessor.java",
+   "n_lines": 4049,
+   "keyword_lines": [
+    907,
+    911,
+    953,
+    960,
+    983,
+    987
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/PassphraseEncryptedInputStream.java",
+   "n_lines": 360,
+   "keyword_lines": [
+    44,
+    162
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/PassphraseEncryptionCipherType.java",
+   "n_lines": 367,
+   "keyword_lines": [
+    41,
+    53,
+    55,
+    63,
+    65,
+    308
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 80,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/SASLUtils.java",
+   "n_lines": 2096,
+   "keyword_lines": [
+    92,
+    101,
+    177,
+    230,
+    851,
+    865,
+    922,
+    936,
+    1304,
+    1318
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/PEMFileKeyManager.java",
+   "n_lines": 892,
+   "keyword_lines": [
+    45,
+    341,
+    342
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 82,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/RSAPrivateKey.java",
+   "n_lines": 487,
+   "keyword_lines": [
+    64,
+    66,
+    103,
+    106,
+    109,
+    112,
+    115,
+    118,
+    121,
+    124,
+    127,
+    136,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    189,
+    191,
+    195,
+    264,
+    303,
+    305,
+    316,
+    318,
+    329,
+    331,
+    342,
+    344,
+    355,
+    357,
+    368,
+    370,
+    381,
+    383,
+    394,
+    396,
+    407,
+    409
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/X509Certificate.java",
+   "n_lines": 2701,
+   "keyword_lines": [
+    44,
+    45,
+    656,
+    1201,
+    1205,
+    1319,
+    1334,
+    1456,
+    2205,
+    2207,
+    2216,
+    2257,
+    2258
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "scalar-labs/btm",
+   "group": "java",
+   "file": "btm/src/main/java/bitronix/tm/utils/CryptoEngine.java",
+   "n_lines": 1086,
+   "keyword_lines": [
+    21,
+    74,
+    75,
+    105,
+    106
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 85,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/AccountSync.java",
+   "n_lines": 195,
+   "keyword_lines": [
+    93
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 86,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/BrowserCastServer.java",
+   "n_lines": 470,
+   "keyword_lines": [
+    25,
+    146
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 87,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CencDecryptor.java",
+   "n_lines": 423,
+   "keyword_lines": [
+    12,
+    16,
+    47,
+    337,
+    338,
+    345,
+    346,
+    351,
+    355,
+    376,
+    387,
+    403,
+    408,
+    413,
+    419
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 88,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+   "n_lines": 41,
+   "keyword_lines": [
+    5,
+    6,
+    21,
+    22,
+    23,
+    26,
+    27,
+    29,
+    32,
+    33
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 89,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+   "n_lines": 73,
+   "keyword_lines": [
+    11,
+    13,
+    39,
+    47,
+    58,
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 90,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/IptvParser.java",
+   "n_lines": 713,
+   "keyword_lines": [
+    9,
+    439
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 91,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/OfficialApiClient.java",
+   "n_lines": 84,
+   "keyword_lines": [
+    54
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 92,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/OfficialLibrary.java",
+   "n_lines": 294,
+   "keyword_lines": [
+    7,
+    263
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 93,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PassportConstants.java",
+   "n_lines": 9,
+   "keyword_lines": [
+    7
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 94,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkWire.java",
+   "n_lines": 175,
+   "keyword_lines": [
+    108
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 95,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/TvPosterLoader.java",
+   "n_lines": 164,
+   "keyword_lines": [
+    18
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 96,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/UpstreamDeviceRegister.java",
+   "n_lines": 261,
+   "keyword_lines": [
+    5,
+    9,
+    77,
+    183,
+    184,
+    238,
+    241,
+    246,
+    247,
+    252
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 97,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeSupport.java",
+   "n_lines": 307,
+   "keyword_lines": [
+    14,
+    15,
+    19,
+    27,
+    28,
+    223,
+    247,
+    248,
+    253,
+    254,
+    266,
+    267,
+    278,
+    279,
+    282,
+    283
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 98,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceService.java",
+   "n_lines": 1024,
+   "keyword_lines": [
+    10,
+    1017
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 99,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJarLoader.java",
+   "n_lines": 469,
+   "keyword_lines": [
+    13,
+    167,
+    180,
+    182,
+    183,
+    184,
+    409,
+    410,
+    416,
+    419,
+    420,
+    424,
+    433,
+    445,
+    457
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 100,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxPanVault.java",
+   "n_lines": 233,
+   "keyword_lines": [
+    14,
+    19,
+    27,
+    28,
+    74,
+    77,
+    81,
+    112,
+    113,
+    124,
+    125,
+    156,
+    159,
+    160,
+    226
+   ],
+   "usages": []
+  }
+ ]
+}

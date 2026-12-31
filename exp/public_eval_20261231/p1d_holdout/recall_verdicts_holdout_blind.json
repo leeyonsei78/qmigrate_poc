@@ -1,0 +1,595 @@
+{
+ "run_tag": "p1d_holdout",
+ "pile_stone": "recall_verdicts_holdout_blind",
+ "sealed_at_utc": "2026-12-31T10:50:12Z",
+ "sample_file": "recall_candidates_holdout_blind.json",
+ "sample_sha256": "11e0eb7aab0b22e44faa847d7ac7bbcc3117dd0120e3ea8c107efe708e801af1",
+ "sheet_sha256": "7717fabbad9f9f95192313f158c3c9edd5f45061d7bb5a198a4bf969f1e03433",
+ "rubric": "E4-P1c usage-site definition reused verbatim (crypto API call/parameter; algorithm name map/enum/registration; OID/enum constant/AlgorithmIdentifier branch). Excluded: imports, comments/docstrings, identifier/class/method names, declarations with no operation, messages, generic variable-driven wrappers, plain AES/ECB/GCM/CTR/SHA-2/SHA-3 classes, test-support/fixture code.",
+ "blinding": "Labelled from the blind sheet only (no scanner occurrences were consulted for these files/lines); sealed before the finalize step compares scanner detections. Judge is the LLM author who knows the P1d rules (stated limitation).",
+ "sealed_counts": {
+  "usage_sites": 97,
+  "files_with_usages": 43,
+  "by_family": {
+   "RSA": 22,
+   "MD5": 28,
+   "AES-CBC": 19,
+   "SHA-1": 21,
+   "ECDSA": 2,
+   "EC": 5
+  }
+ },
+ "verdicts": {
+  "R001": [
+   {
+    "line": 10,
+    "family": "RSA",
+    "desc": "RSA.generate(2048) key generation"
+   },
+   {
+    "line": 30,
+    "family": "RSA",
+    "desc": "RSA.importKey(key) key import"
+   }
+  ],
+  "R002": [
+   {
+    "line": 16,
+    "family": "MD5",
+    "desc": "hashlib.md5() in hash_data"
+   },
+   {
+    "line": 21,
+    "family": "MD5",
+    "desc": "hashlib.md5() in hashFile"
+   }
+  ],
+  "R003": [
+   {
+    "line": 30,
+    "family": "AES-CBC",
+    "desc": "CIPHER_ALGORITHM = \"AES/CBC/PKCS5Padding\" constant"
+   },
+   {
+    "line": 59,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC"
+   },
+   {
+    "line": 67,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC"
+   },
+   {
+    "line": 79,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC"
+   },
+   {
+    "line": 102,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(CIPHER_ALGORITHM) resolved to AES/CBC"
+   }
+  ],
+  "R004": [
+   {
+    "line": 50,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   }
+  ],
+  "R006": [
+   {
+    "line": 42,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\")"
+   }
+  ],
+  "R007": [
+   {
+    "line": 185,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) message signature"
+   },
+   {
+    "line": 208,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) message signature"
+   },
+   {
+    "line": 241,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") encrypt"
+   },
+   {
+    "line": 313,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) content signature check"
+   },
+   {
+    "line": 331,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") decrypt"
+   }
+  ],
+  "R014": [
+   {
+    "line": 262,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) checkSignature"
+   },
+   {
+    "line": 1144,
+    "family": "RSA",
+    "desc": "KeyFactory.getInstance(\"RSA\")"
+   },
+   {
+    "line": 1148,
+    "family": "RSA",
+    "desc": "Signature.getInstance(\"RSASSA-PSS\")"
+   }
+  ],
+  "R016": [
+   {
+    "line": 197,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) checkSignature"
+   },
+   {
+    "line": 252,
+    "family": "SHA-1",
+    "desc": "SHA1.genWithAmple(...) jsapi signature"
+   }
+  ],
+  "R017": [
+   {
+    "line": 142,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) checkSignature"
+   }
+  ],
+  "R018": [
+   {
+    "line": 111,
+    "family": "RSA",
+    "desc": ".setSignType(\"RSA\") pay sign type"
+   }
+  ],
+  "R020": [
+   {
+    "line": 55,
+    "family": "MD5",
+    "desc": "DigestUtils.md5Hex(mchKey) key derivation"
+   },
+   {
+    "line": 103,
+    "family": "MD5",
+    "desc": "DigestUtils.md5Hex(mchKey) key derivation"
+   }
+  ],
+  "R021": [
+   {
+    "line": 227,
+    "family": "RSA",
+    "desc": ".setSignType(\"RSA\") pay sign type"
+   }
+  ],
+  "R026": [
+   {
+    "line": 122,
+    "family": "RSA",
+    "desc": "Signature.getInstance(\"SHA256withRSA\")"
+   }
+  ],
+  "R027": [
+   {
+    "line": 65,
+    "family": "SHA-1",
+    "desc": "case \"SHA1\" hash type branch"
+   },
+   {
+    "line": 66,
+    "family": "SHA-1",
+    "desc": "MessageDigest.getInstance(\"SHA-1\")"
+   }
+  ],
+  "R028": [
+   {
+    "line": 55,
+    "family": "MD5",
+    "desc": "createSign(params, SignType.MD5, signKey, ...)"
+   }
+  ],
+  "R029": [
+   {
+    "line": 57,
+    "family": "ECDSA",
+    "desc": "\"ECDSA\".equalsIgnoreCase(algorithm) algorithm check"
+   }
+  ],
+  "R032": [
+   {
+    "line": 14,
+    "family": "RSA",
+    "desc": "Signature.getInstance(\"SHA256withRSA\")"
+   }
+  ],
+  "R033": [
+   {
+    "line": 56,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) checkSignature"
+   },
+   {
+    "line": 110,
+    "family": "SHA-1",
+    "desc": "SHA1.genWithAmple(...) jsapi signature"
+   }
+  ],
+  "R034": [
+   {
+    "line": 86,
+    "family": "SHA-1",
+    "desc": "SHA1.gen(...) checkSignature"
+   }
+  ],
+  "R044": [
+   {
+    "line": 34,
+    "family": "MD5",
+    "desc": "hashlib.md5(secret) Cisco PIX/ASA hash codec"
+   }
+  ],
+  "R047": [
+   {
+    "line": 34,
+    "family": "SHA-1",
+    "desc": "hashlib.pbkdf2_hmac(\"sha1\", ...) MS-CASHv2"
+   }
+  ],
+  "R048": [
+   {
+    "line": 45,
+    "family": "SHA-1",
+    "desc": "hashlib.sha1(b(text) + salt) Oracle 11g hash"
+   }
+  ],
+  "R049": [
+   {
+    "line": 31,
+    "family": "MD5",
+    "desc": "hashlib.md5(salt + data) phpass"
+   },
+   {
+    "line": 33,
+    "family": "MD5",
+    "desc": "hashlib.md5(digest + data) phpass re-hash loop"
+   }
+  ],
+  "R050": [
+   {
+    "line": 47,
+    "family": "SHA-1",
+    "desc": "add(\"sha1\", ... hashlib.sha1(...)) SHA-1 codec registration"
+   }
+  ],
+  "R056": [
+   {
+    "line": 17,
+    "family": "SHA-1",
+    "desc": "MICALG map \"sha1\": b\"sha1\" hash algorithm parameter"
+   }
+  ],
+  "R057": [
+   {
+    "line": 282,
+    "family": "MD5",
+    "desc": "elif alg == \"MD5\" fingerprint algorithm branch"
+   },
+   {
+    "line": 325,
+    "family": "SHA-1",
+    "desc": "if hashalgo not in (\"sha1\", \"sha256\", \"sha512\")"
+   },
+   {
+    "line": 338,
+    "family": "SHA-1",
+    "desc": "flags map \"sha1\": 0 SSH agent sign flags"
+   },
+   {
+    "line": 362,
+    "family": "RSA",
+    "desc": "if alg in (\"ssh-rsa\", \"rsa-sha2-256\", \"rsa-sha2-512\")"
+   }
+  ],
+  "R058": [
+   {
+    "line": 310,
+    "family": "RSA",
+    "desc": "xmldsig-more#rsa-sha256 signature method URI default"
+   },
+   {
+    "line": 482,
+    "family": "RSA",
+    "desc": "xmldsig-more#rsa-sha256 signature method URI default"
+   }
+  ],
+  "R059": [
+   {
+    "line": 72,
+    "family": "RSA",
+    "desc": "if self.key_type in (\"RSA\", \"DSA\") key size branch"
+   },
+   {
+    "line": 74,
+    "family": "RSA",
+    "desc": "elif self.key_type not in (\"RSA\", \"DSA\")"
+   },
+   {
+    "line": 376,
+    "family": "RSA",
+    "desc": "if key_type not in (\"DSA\", \"RSA\", \"EC\")"
+   }
+  ],
+  "R060": [
+   {
+    "line": 83,
+    "family": "RSA",
+    "desc": "supported_key_types = (\"RSA\", \"EC\", \"Ed25519\", \"Ed448\")"
+   },
+   {
+    "line": 145,
+    "family": "RSA",
+    "desc": "if key_type == \"RSA\" key loader branch"
+   }
+  ],
+  "R061": [
+   {
+    "line": 156,
+    "family": "RSA",
+    "desc": "key_type = pkcs11.KeyType.RSA"
+   },
+   {
+    "line": 304,
+    "family": "ECDSA",
+    "desc": "signature = pkcs11_private_key.sign(..., mechanism=pkcs11.Mechanism.ECDSA)"
+   }
+  ],
+  "R062": [
+   {
+    "line": 106,
+    "family": "RSA",
+    "desc": "if key_type == \"RSA\" keypair generation branch"
+   }
+  ],
+  "R063": [
+   {
+    "line": 102,
+    "family": "RSA",
+    "desc": "if key_type == \"RSA\" OCSP key loader branch"
+   }
+  ],
+  "R073": [
+   {
+    "line": 231,
+    "family": "RSA",
+    "desc": "keytool args --key-algorithm RSA"
+   }
+  ],
+  "R077": [
+   {
+    "line": 907,
+    "family": "MD5",
+    "desc": "\"mech=cram-md5\" SASL mechanism option branch"
+   },
+   {
+    "line": 911,
+    "family": "MD5",
+    "desc": "\"mech=digest-md5\" SASL mechanism option branch"
+   },
+   {
+    "line": 953,
+    "family": "MD5",
+    "desc": "args \"mech=CRAM-MD5\""
+   },
+   {
+    "line": 960,
+    "family": "MD5",
+    "desc": "args \"mech=CRAM-MD5\""
+   },
+   {
+    "line": 983,
+    "family": "MD5",
+    "desc": "args \"mech=DIGEST-MD5\""
+   },
+   {
+    "line": 987,
+    "family": "MD5",
+    "desc": "args \"mech=DIGEST-MD5\""
+   }
+  ],
+  "R079": [
+   {
+    "line": 55,
+    "family": "AES-CBC",
+    "desc": "enum AES_128(\"AES/CBC/PKCS5Padding\", 128, \"PBKDF2WithHmacSHA1\", ...)"
+   },
+   {
+    "line": 65,
+    "family": "AES-CBC",
+    "desc": "enum AES_256(\"AES/CBC/PKCS5Padding\", 256, \"PBKDF2WithHmacSHA512\", ...)"
+   }
+  ],
+  "R083": [
+   {
+    "line": 656,
+    "family": "RSA",
+    "desc": "switch case RSA (public key algorithm)"
+   },
+   {
+    "line": 1319,
+    "family": "RSA",
+    "desc": "PublicKeyAlgorithmIdentifier.RSA.getOID()"
+   },
+   {
+    "line": 1334,
+    "family": "SHA-1",
+    "desc": "CryptoHelper.getMessageDigest(SUBJECT_KEY_IDENTIFIER_DIGEST_ALGORITHM=\"SHA-1\")"
+   },
+   {
+    "line": 1456,
+    "family": "SHA-1",
+    "desc": "CryptoHelper.getMessageDigest(SUBJECT_KEY_IDENTIFIER_DIGEST_ALGORITHM=\"SHA-1\")"
+   },
+   {
+    "line": 2216,
+    "family": "SHA-1",
+    "desc": "return getFingerprint(\"SHA-1\")"
+   }
+  ],
+  "R088": [
+   {
+    "line": 21,
+    "family": "MD5",
+    "desc": "algorithm.equals(\"MD5\") digest branch"
+   },
+   {
+    "line": 23,
+    "family": "AES-CBC",
+    "desc": "\"AES-128-CBC\" algorithm branch"
+   },
+   {
+    "line": 26,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")"
+   },
+   {
+    "line": 29,
+    "family": "AES-CBC",
+    "desc": "\"AES-128-CBC\" algorithm branch"
+   },
+   {
+    "line": 32,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")"
+   }
+  ],
+  "R089": [
+   {
+    "line": 39,
+    "family": "MD5",
+    "desc": "md5(bytes(q)) in gorgon seed"
+   },
+   {
+    "line": 47,
+    "family": "MD5",
+    "desc": "md5(join(prefix, bytes(aid))) in ladon"
+   },
+   {
+    "line": 58,
+    "family": "MD5",
+    "desc": "md5(...) derives AES key in DanmakuSigner line"
+   },
+   {
+    "line": 58,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\") same line"
+   },
+   {
+    "line": 67,
+    "family": "MD5",
+    "desc": "md5() helper: MessageDigest.getInstance(\"MD5\")"
+   }
+  ],
+  "R091": [
+   {
+    "line": 54,
+    "family": "MD5",
+    "desc": "DanmakuSigner.md5(body) in X-SS-STUB header"
+   }
+  ],
+  "R096": [
+   {
+    "line": 77,
+    "family": "MD5",
+    "desc": "DanmakuSigner.md5(body) in x-ss-stub header"
+   },
+   {
+    "line": 183,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   },
+   {
+    "line": 246,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\")"
+   }
+  ],
+  "R097": [
+   {
+    "line": 247,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/NoPadding\")"
+   },
+   {
+    "line": 266,
+    "family": "EC",
+    "desc": "KeyPairGenerator.getInstance(\"EC\")"
+   },
+   {
+    "line": 267,
+    "family": "EC",
+    "desc": "new ECGenParameterSpec(\"secp256r1\")"
+   },
+   {
+    "line": 278,
+    "family": "EC",
+    "desc": "AlgorithmParameters.getInstance(\"EC\")"
+   },
+   {
+    "line": 279,
+    "family": "EC",
+    "desc": "new ECGenParameterSpec(\"secp256r1\")"
+   },
+   {
+    "line": 282,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\")"
+   }
+  ],
+  "R099": [
+   {
+    "line": 167,
+    "family": "MD5",
+    "desc": "md5HexFile(jarFile) MD5 check of cached jar"
+   },
+   {
+    "line": 181,
+    "family": "MD5",
+    "desc": "md5HexBytes(bytes) MD5 check"
+   },
+   {
+    "line": 445,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\") in md5HexBytes"
+   },
+   {
+    "line": 457,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\") in md5HexFile"
+   }
+  ],
+  "R100": [
+   {
+    "line": 124,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") fallback encrypt"
+   },
+   {
+    "line": 159,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") fallback decrypt"
+   }
+  ]
+ }
+}

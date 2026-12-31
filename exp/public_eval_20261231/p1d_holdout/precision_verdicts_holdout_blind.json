@@ -1,0 +1,413 @@
+{
+ "run_tag": "p1d_holdout",
+ "pilestone": "precision_verdicts_holdout_blind",
+ "sealed_at_utc": "2026-12-31T10:47:09Z",
+ "sample_file": "precision_sample_holdout.json",
+ "sample_sha256": "588c22011573f60b2306c860d22f733deddb09513e052954b6db05c97e83926c",
+ "rubric": "E4-P1c precision rubric (TP/FP definitions reused verbatim)",
+ "blinding": "All 100 verdicts recorded from the review sheet before any per-rule/per-repo aggregate was computed; judge is the LLM author who knows the P1d rules (stated limitation).",
+ "n_tp": 81,
+ "n_fp": 19,
+ "verdicts": {
+  "S001": [
+   "TP",
+   "DanmakuSigner.md5(body) MD5 hex in X-SS-STUB request signature header"
+  ],
+  "S002": [
+   "TP",
+   "md5(query)/md5(body) in SDK Gorgon signing payload"
+  ],
+  "S003": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") decryption of stored credential"
+  ],
+  "S004": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") in md5() helper"
+  ],
+  "S005": [
+   "TP",
+   "keytool args --key-algorithm RSA (RSA key generation selection)"
+  ],
+  "S006": [
+   "TP",
+   "hashlib.md5 in Sun MD5-crypt variant implementation"
+  ],
+  "S007": [
+   "TP",
+   "enum comparison PublicKeyAlgorithmIdentifier.RSA in key algorithm checks"
+  ],
+  "S008": [
+   "FP",
+   "test-fixture helper (devscripts/recreate_fixtures_helpers.py recreates test fixture data); MD5 fingerprint only for stored fixture metadata"
+  ],
+  "S009": [
+   "TP",
+   "NamedCurve enum constant SECP256K1(\"1.3.132.0.10\", \"secP256k1\") curve registry"
+  ],
+  "S010": [
+   "TP",
+   "md5(data) account signature digest"
+  ],
+  "S011": [
+   "TP",
+   "hashlib.md5() in hashFile file-integrity hash"
+  ],
+  "S012": [
+   "TP",
+   "md5(body) in Medusa signing plaintext"
+  ],
+  "S013": [
+   "TP",
+   "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\") — SHA-1 based OAEP decryption"
+  ],
+  "S014": [
+   "TP",
+   "\"algorithm\": \"rsassa_pss\" RSA signature algorithm selection"
+  ],
+  "S015": [
+   "TP",
+   "DanmakuSigner.md5(body) in request proof"
+  ],
+  "S016": [
+   "TP",
+   "DIGEST-MD5 SASL mechanism dispatch (createDIGESTMD5BindRequest)"
+  ],
+  "S017": [
+   "FP",
+   "MD5 hex-format validation of request metadata field imageMd5 (metadata/field check, no MD5 computation)"
+  ],
+  "S018": [
+   "TP",
+   "registers LDAP salted-MD5 codec (ldap_hash(\"{SMD5}\", \"md5\", True))"
+  ],
+  "S019": [
+   "FP",
+   "test-fixture helper (recreate_fixtures_helpers.py): key_type=\"RSA\" for regenerated test fixtures"
+  ],
+  "S020": [
+   "FP",
+   "test-fixture helper (recreate_fixtures_helpers.py): EC P-256 key generation for regenerated test fixtures"
+  ],
+  "S021": [
+   "TP",
+   "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\") RSA-OAEP decryption"
+  ],
+  "S022": [
+   "TP",
+   "allowed EC curve-name list includes \"secp256r1\" (curve name registry)"
+  ],
+  "S023": [
+   "TP",
+   "md5(body) in account signer digest input"
+  ],
+  "S024": [
+   "TP",
+   "getMD5() accessor that constructs MD5 MessageDigest (CryptoHelper.getMessageDigest(\"MD5\") in body)"
+  ],
+  "S025": [
+   "FP",
+   "type annotation only: key_type: typing.Literal[\"RSA\"] in @typing.overload signature"
+  ],
+  "S026": [
+   "TP",
+   "hashlib.md5(result) inside Sun MD5-crypt loop"
+  ],
+  "S027": [
+   "TP",
+   "request.setSignType(SignType.MD5) payment signature algorithm selection"
+  ],
+  "S028": [
+   "TP",
+   "DigestUtils.md5Hex(mchKey) to derive AES key for refund notification decryption"
+  ],
+  "S029": [
+   "FP",
+   "JSON field mapping only: @SerializedName(\"md5\") private String md5"
+  ],
+  "S030": [
+   "TP",
+   "DanmakuSigner.md5(body) in X-SS-STUB header"
+  ],
+  "S031": [
+   "FP",
+   "Wycheproof test-utility EcUtil (bundled test-vector helper, test-support code)"
+  ],
+  "S032": [
+   "TP",
+   "addSaltedEncoder(\"SSHA-1\", \"SHA-1\", passwordEncoders) password encoder registration"
+  ],
+  "S033": [
+   "TP",
+   "MD5Hash.getMD5(...) digest for executorSelector comparison"
+  ],
+  "S034": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption"
+  ],
+  "S035": [
+   "FP",
+   "type annotation only: key_type: typing.Literal[\"DSA\", \"RSA\"] in @typing.overload signature"
+  ],
+  "S036": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum SHA_384_WITH_ECDSA OID/name mapping"
+  ],
+  "S037": [
+   "TP",
+   "checkResult(payService, WxPayConstants.SignType.MD5, true) MD5 signature verification"
+  ],
+  "S038": [
+   "TP",
+   "curve-name map \"secp256r1\": ec.SECP256R1"
+  ],
+  "S039": [
+   "FP",
+   "test-data script (devscripts/standalone/create-testdata.py creates data for integration/update tests)"
+  ],
+  "S040": [
+   "TP",
+   "NamedCurve enum constant SECP384R1(\"1.3.132.0.34\", \"secP384r1\") curve registry"
+  ],
+  "S041": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") used to derive AES key from SDK material"
+  ],
+  "S042": [
+   "TP",
+   "host function \"md5\" registered with SourceRuntimeSupport.digest(\"MD5\", ...)"
+  ],
+  "S043": [
+   "TP",
+   "MD5Hash.getMD5(...) digest for collectRange comparison"
+  ],
+  "S044": [
+   "TP",
+   "hashlib.md5() in hash_data"
+  ],
+  "S045": [
+   "FP",
+   "class-name literal \"SCRAMSHA1BindRequest\" in ToCodeHelper method-call generator (identifier only, no algorithm operation)"
+  ],
+  "S046": [
+   "FP",
+   "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation on this line)"
+  ],
+  "S047": [
+   "FP",
+   "Wycheproof test-utility EcUtil KeyPairGenerator.getInstance(\"EC\") (bundled test-support code)"
+  ],
+  "S048": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum SHA_1_WITH_RSA OID/name mapping"
+  ],
+  "S049": [
+   "TP",
+   "createSign(params, SignType.MD5, signKey, ...) MD5 signing (deprecated path)"
+  ],
+  "S050": [
+   "FP",
+   "test/evaluation script (Mockito when(...)) setting bill hashType \"sha1\" for a test case"
+  ],
+  "S051": [
+   "TP",
+   "hashlib.md5(password) legacy_key derivation"
+  ],
+  "S052": [
+   "FP",
+   "test-fixture helper (recreate_fixtures_helpers.py): hashes.SHA1() for OCSP test fixture"
+  ],
+  "S053": [
+   "TP",
+   "PKCS5AlgorithmIdentifier enum AES_256_CBC_PAD with transformation names AES256/CBC/PKCS5Padding"
+  ],
+  "S054": [
+   "TP",
+   "keytool args --signature-algorithm SHA256withRSA (RSA signature algorithm selection)"
+  ],
+  "S055": [
+   "FP",
+   "CLI option name string \"allow-sha1-signature-for-issuer-certificates\""
+  ],
+  "S056": [
+   "TP",
+   "md5Hex() helper method wrapping digestHex(\"MD5\", s)"
+  ],
+  "S057": [
+   "TP",
+   "key_type branch in (\"RSA\", \"DSA\") selecting RSA key generation"
+  ],
+  "S058": [
+   "TP",
+   "host function \"aesCbcEncrypt\" registered with SourceRuntimeSupport.cbc(...)"
+  ],
+  "S059": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") decryption"
+  ],
+  "S060": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\")"
+  ],
+  "S061": [
+   "TP",
+   "key_type branch in (\"DSA\", \"RSA\") selecting key size"
+  ],
+  "S062": [
+   "TP",
+   "DigestUtils.md5Hex(...) in dialog sign calculation"
+  ],
+  "S063": [
+   "TP",
+   "CRAM-MD5 SASL mechanism dispatch (createCRAMMD5BindRequest)"
+  ],
+  "S064": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum SHA_256_WITH_ECDSA OID/name mapping"
+  ],
+  "S065": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption"
+  ],
+  "S066": [
+   "TP",
+   "\"rsaes_pkcs1v15\" RSA encryption scheme branch in email decryption"
+  ],
+  "S067": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") encryption"
+  ],
+  "S068": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum SHA_1_WITH_ECDSA OID/name mapping (SHA-1)"
+  ],
+  "S069": [
+   "TP",
+   "DecryptSchema enum AES_128_CBC(16, \"AES\", \"AES/CBC/PKCS5Padding\")"
+  ],
+  "S070": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum MD5_WITH_RSA OID/name mapping"
+  ],
+  "S071": [
+   "TP",
+   "OID map entry '1.2.840.113549.1.1.5': \"sha1WithRSAEncryption\""
+  ],
+  "S072": [
+   "TP",
+   "PSEUDORANDOM_FUNCTIONS map HMAC_SHA_1 -> \"PBKDF2WithHmacSHA1\""
+  ],
+  "S073": [
+   "TP",
+   "DanmakuSigner.md5(body) in PassportSigner branch"
+  ],
+  "S074": [
+   "TP",
+   "sign-type constant public static final String MD5 = \"MD5\""
+  ],
+  "S075": [
+   "FP",
+   "constructor declaration of DIGESTMD5BindRequestProperties (class name contains MD5 only; no algorithm operation)"
+  ],
+  "S076": [
+   "TP",
+   "default digest algorithm \"MD5\" in __digestB64 (algorithm selection default)"
+  ],
+  "S077": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/NoPadding\") decryption"
+  ],
+  "S078": [
+   "TP",
+   "registers LDAP salted-SHA-1 codec (ldap_hash(\"{SSHA}\", \"sha1\", True))"
+  ],
+  "S079": [
+   "FP",
+   "type check isinstance(value, ec.ECDSA) in pydantic model validator (type handling, no algorithm operation)"
+  ],
+  "S080": [
+   "TP",
+   "hashlib.md5(newID.encode()) for PDF ID derivation"
+  ],
+  "S081": [
+   "TP",
+   "constant HMAC_ALGORITHM_SHA_1 = \"HmacSHA1\" (SHA-1 HMAC algorithm name)"
+  ],
+  "S082": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\") in PemFormats static init"
+  ],
+  "S083": [
+   "TP",
+   "SignatureAlgorithmIdentifier enum SHA_384_WITH_RSA OID/name mapping"
+  ],
+  "S084": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\") encryption"
+  ],
+  "S085": [
+   "TP",
+   "_raw_sun_md5() Sun MD5-crypt variant implementation (hashlib.md5 in body)"
+  ],
+  "S086": [
+   "TP",
+   "addSaltedEncoder(\"SSHA1\", \"SHA-1\", passwordEncoders) password encoder registration"
+  ],
+  "S087": [
+   "TP",
+   "MD5Hash.getMD5(stringBuffer) in genMd5"
+  ],
+  "S088": [
+   "TP",
+   "md5(...) used to derive AES key/IV in DanmakuSigner (same line as AES/CBC Cipher.getInstance)"
+  ],
+  "S089": [
+   "TP",
+   "MD5 algorithm branch in digest bridge (algorithm.equals(\"MD5\"))"
+  ],
+  "S090": [
+   "FP",
+   "HTTP header name string \"Wechatpay-Statement-Sha1\""
+  ],
+  "S091": [
+   "TP",
+   "_SIG_HASH_ALGOS map \"sha1\": hashes.SHA1 for signature verification"
+  ],
+  "S092": [
+   "TP",
+   "TLS cipher-suite classification: \"RSA\" key-exchange algorithm token for TLS_RSA_ suites (legacy RSA key exchange policy)"
+  ],
+  "S093": [
+   "TP",
+   "default sign type WxPayConstants.SignType.MD5"
+  ],
+  "S094": [
+   "TP",
+   "\"AES-128-CBC\" algorithm dispatch in CryptoBridge"
+  ],
+  "S095": [
+   "FP",
+   "constructor declaration of CRAMMD5BindRequest (class name contains MD5 only; no algorithm operation)"
+  ],
+  "S096": [
+   "TP",
+   "registers LDAP SHA-1 codec (ldap_hash(\"{SHA}\", \"sha1\", False))"
+  ],
+  "S097": [
+   "TP",
+   "DigestUtils.md5Hex(...) fallback sign path"
+  ],
+  "S098": [
+   "TP",
+   "\"rsassa_pss\" signature algorithm verification branch"
+  ],
+  "S099": [
+   "TP",
+   "KeyFactory.getInstance(\"RSA\") in PemFormats static init"
+  ],
+  "S100": [
+   "TP",
+   "AlgorithmParameters.getInstance(\"EC\") for EC private key parsing"
+  ]
+ }
+}

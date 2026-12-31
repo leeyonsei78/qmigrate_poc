@@ -1,0 +1,16 @@
+{
+ "precision_verdicts": {
+  "file": "precision_verdicts_holdout_blind.json",
+  "sha256": "4368dbc8b16ccc9645fc0ceb92b34b03957da5aae06df701016a032293e00b0e",
+  "sealed_at_utc": "2026-12-31T10:47:09Z",
+  "n_tp": 81,
+  "n_fp": 19
+ },
+ "recall_verdicts": {
+  "file": "recall_verdicts_holdout_blind.json",
+  "sha256": "63e91a35b28437d079d617fb35343c75d7a31da066d1cce0e6febb394ab30e52",
+  "sealed_at_utc": "2026-12-31T10:50:12Z",
+  "usage_sites": 97,
+  "files_with_usages": 43
+ }
+}

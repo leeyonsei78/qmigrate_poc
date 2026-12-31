@@ -1,0 +1,16 @@
+python dhondta/python-codext                    elig=   225 excl=    6 copied=   225 bytes=  1394460 nonutf8=0 nonfile=0 scanned=225 comps=18 occ=32 copy=0.011s scan=1.742s err=None
+python m32/endesive                             elig=    44 excl=   89 copied=    44 bytes=   318437 nonutf8=0 nonfile=0 scanned=44 comps=15 occ=25 copy=0.003s scan=0.442s err=None
+python priyansh-anand/steganographer            elig=    14 excl=   10 copied=    14 bytes=    72993 nonutf8=0 nonfile=0 scanned=14 comps=1 occ=1 copy=0.001s scan=0.098s err=None
+python kpdyer/fteproxy                          elig=    11 excl=   21 copied=    11 bytes=    96498 nonutf8=0 nonfile=0 scanned=11 comps=0 occ=0 copy=0.001s scan=0.129s err=None
+python mathiasertl/django-ca                    elig=   159 excl=  273 copied=   159 bytes=  1398126 nonutf8=0 nonfile=0 scanned=157 comps=39 occ=68 copy=0.011s scan=1.734s err=None
+python izcoser/stegpy                           elig=     7 excl=    6 copied=     7 bytes=    50305 nonutf8=0 nonfile=0 scanned=7 comps=0 occ=0 copy=0.001s scan=0.081s err=None
+python GianisTsol/python-p2p                    elig=     7 excl=    1 copied=     7 bytes=    35044 nonutf8=0 nonfile=0 scanned=7 comps=3 occ=5 copy=0.001s scan=0.06s err=None
+python katvio/fractum                           elig=    16 excl=   13 copied=    16 bytes=    88542 nonutf8=0 nonfile=0 scanned=16 comps=0 occ=0 copy=0.001s scan=0.114s err=None
+java   binarywang/WxJava                        elig=  5956 excl=  996 copied=  5956 bytes= 15335698 nonutf8=0 nonfile=0 scanned=5956 comps=48 occ=79 copy=0.356s scan=20.147s err=None
+java   skydeadpeng/hongguo-android-cast         elig=   207 excl=  163 copied=   207 bytes=  4484434 nonutf8=0 nonfile=0 scanned=203 comps=36 occ=93 copy=0.019s scan=5.027s err=None
+java   huahua132/skynet_fly                     elig=     4 excl=   40 copied=     4 bytes=    38651 nonutf8=0 nonfile=0 scanned=4 comps=2 occ=9 copy=0.001s scan=0.045s err=None
+java   scalar-labs/btm                          elig=   150 excl=   74 copied=   150 bytes=   922576 nonutf8=0 nonfile=0 scanned=150 comps=0 occ=0 copy=0.01s scan=1.098s err=None
+java   pingidentity/ldapsdk                     elig=  1483 excl= 1268 copied=  1483 bytes= 24329431 nonutf8=0 nonfile=0 scanned=1481 comps=37 occ=115 copy=0.102s scan=31.613s err=None
+java   binjr/binjr                              elig=   344 excl=    4 copied=   344 bytes=  2088848 nonutf8=0 nonfile=0 scanned=344 comps=2 occ=2 copy=0.021s scan=2.475s err=None
+java   HoloInsight/holoinsight                  elig=  1811 excl=  111 copied=  1811 bytes= 12061140 nonutf8=0 nonfile=0 scanned=1810 comps=16 occ=38 copy=0.136s scan=16.073s err=None
+java   neo4j/neo4j-java-driver                  elig=   713 excl=  350 copied=   713 bytes=  2326898 nonutf8=0 nonfile=0 scanned=565 comps=4 occ=7 copy=0.035s scan=2.385s err=None

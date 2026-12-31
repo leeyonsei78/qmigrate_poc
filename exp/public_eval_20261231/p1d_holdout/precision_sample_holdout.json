@@ -1,0 +1,4979 @@
+{
+ "run_tag": "p1d_holdout",
+ "seed": 20270101,
+ "population_size": 474,
+ "sample_size": 100,
+ "draw": "random.Random(seed).sample(range(population_size), sample_size); population order = occurrences_holdout.json order (repo, file, line, rule_id)",
+ "records": [
+  {
+   "sample_no": 1,
+   "population_index": 427,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkRequest.java",
+   "line": 334,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "headers.put(\"X-SS-STUB\", DanmakuSigner.hex(DanmakuSigner.md5(body)).toUpperCase(Locale.ROOT)); headers.put(\"X-VC-Bdturing-SDK-Version\", \"4.0.3.cn\");",
+   "context": [
+    {
+     "lineno": 331,
+     "text": "        headers.put(\"X-Ladon\", Base64.getEncoder().encodeToString(SdkWire.be32(nextLadon)));",
+     "is_match": false
+    },
+    {
+     "lineno": 332,
+     "text": "        headers.put(\"X-Gorgon\", SdkSigner.gorgon(query, body, seconds, randoms.gorgonNonce, Arrays.copyOf(message.prefix, 2)));",
+     "is_match": false
+    },
+    {
+     "lineno": 333,
+     "text": "        headers.put(\"X-Helios\", PlayerSigner.ladon(seconds, SdkSigner.LICENSE, 8662L, randoms.helios)); headers.put(\"X-Medusa\", medusa);",
+     "is_match": false
+    },
+    {
+     "lineno": 334,
+     "text": "        headers.put(\"X-SS-STUB\", DanmakuSigner.hex(DanmakuSigner.md5(body)).toUpperCase(Locale.ROOT)); headers.put(\"X-VC-Bdturing-SDK-Version\", \"4.0.3.cn\");",
+     "is_match": true
+    },
+    {
+     "lineno": 335,
+     "text": "        headers.put(\"X-TT-Trace-ID\", \"00-\" + DanmakuSigner.hex(randoms.traceA) + \"-\" + DanmakuSigner.hex(randoms.traceB) + \"-01\");",
+     "is_match": false
+    },
+    {
+     "lineno": 336,
+     "text": "        headers.put(\"User-Agent\", \"com.phoenix.read/74332 (Linux; U; Android \" + params.get(\"os_version\") + \"; zh_CN; \" + params.get(\"device_type\")",
+     "is_match": false
+    },
+    {
+     "lineno": 337,
+     "text": "            + \"; Cronet/TTNetVersion:8d40f833_2026-03-03)\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 2,
+   "population_index": 429,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+   "line": 80,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "byte[] payload = SdkWire.join(Arrays.copyOf(md5(query), 4), body.length > 0 ? Arrays.copyOf(md5(body), 4) : new byte[4],",
+   "context": [
+    {
+     "lineno": 77,
+     "text": "    /** V5 Gorgon over the exact encoded query and body; `flags` are the first two bytes of the context prefix. */",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "    static String gorgon(byte[] query, byte[] body, int seconds, int nonce, byte[] flags) {",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        if (flags == null || flags.length != 2 || nonce < 0 || nonce >= 1 << 16) throw new IllegalArgumentException(\"SDK Gorgon 参数无效\");",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "        byte[] payload = SdkWire.join(Arrays.copyOf(md5(query), 4), body.length > 0 ? Arrays.copyOf(md5(body), 4) : new byte[4],",
+     "is_match": true
+    },
+    {
+     "lineno": 81,
+     "text": "            new byte[4], DanmakuSigner.unhex(\"00030a04\"), SdkWire.be32(seconds));",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "        byte[] key = {(byte) 0x4a, flags[0], (byte) 0x16, (byte) (nonce >> 8), (byte) 0x47, (byte) 0x6c, flags[1], (byte) nonce};",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "        SdkWire.rc4(key, payload);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 3,
+   "population_index": 401,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/OfficialAccountVault.java",
+   "line": 107,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+   "context": [
+    {
+     "lineno": 104,
+     "text": "        byte[] macKey = Arrays.copyOfRange(material, 32, 64);",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "        byte[] expected = computeMac(macKey, aad, iv, ct);",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "        if (!MessageDigest.isEqual(expected, tag)) throw new BadPaddingException(\"官方账号凭据校验失败\");",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "        Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 108,
+     "text": "        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(encKey, \"AES\"), new IvParameterSpec(iv));",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "        return new String(cipher.doFinal(ct), StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 4,
+   "population_index": 410,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PlaybackSignerV5.java",
+   "line": 107,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "try { return MessageDigest.getInstance(\"MD5\").digest(value); } catch (Exception impossible) { throw new IllegalStateException(impossible); }",
+   "context": [
+    {
+     "lineno": 104,
+     "text": "    private static byte[] le64(long value) { return ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(value).array(); }",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "    private static byte[] be32(long value) { return ByteBuffer.allocate(4).order(ByteOrder.BIG_ENDIAN).putInt((int) value).array(); }",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "    private static byte[] md5(byte[] value) {",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "        try { return MessageDigest.getInstance(\"MD5\").digest(value); } catch (Exception impossible) { throw new IllegalStateException(impossible); }",
+     "is_match": true
+    },
+    {
+     "lineno": 108,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "    private static byte[] sha256(byte[] value) {",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "        try { return MessageDigest.getInstance(\"SHA-256\").digest(value); } catch (Exception impossible) { throw new IllegalStateException(impossible); }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 5,
+   "population_index": 274,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/listener/SelfSignedCertificateGenerator.java",
+   "line": 231,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "argList.add(\"RSA\");",
+   "context": [
+    {
+     "lineno": 228,
+     "text": "    argList.add(yesterdayTimeStamp);",
+     "is_match": false
+    },
+    {
+     "lineno": 229,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 230,
+     "text": "    argList.add(\"--key-algorithm\");",
+     "is_match": false
+    },
+    {
+     "lineno": 231,
+     "text": "    argList.add(\"RSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 232,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 233,
+     "text": "    argList.add(\"--key-size-bits\");",
+     "is_match": false
+    },
+    {
+     "lineno": 234,
+     "text": "    argList.add(\"2048\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 6,
+   "population_index": 126,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/cryptvariants.py",
+   "line": 64,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "result = hashlib.md5(secret + config).digest()",
+   "context": [
+    {
+     "lineno": 61,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "def _raw_sun_md5(secret, rounds, config):",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    \"\"\" Compute the Sun MD5 crypt digest of the secret, salted with the config string, over 4096 + rounds rounds. \"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    result = hashlib.md5(secret + config).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 65,
+     "text": "    xr0, xr1, yr0, yr1 = _XY_ROUNDS",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    for rnd in range(4096 + max(rounds, 0)):",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "        rval = result.__getitem__",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 7,
+   "population_index": 335,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+   "line": 6747,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "(keyAlgorithmIdentifier != PublicKeyAlgorithmIdentifier.RSA) &&",
+   "context": [
+    {
+     "lineno": 6744,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 6745,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 6746,
+     "text": "    if ((keyAlgorithmIdentifier != null) &&",
+     "is_match": false
+    },
+    {
+     "lineno": 6747,
+     "text": "        (keyAlgorithmIdentifier != PublicKeyAlgorithmIdentifier.RSA) &&",
+     "is_match": true
+    },
+    {
+     "lineno": 6748,
+     "text": "        (keySizeBits == null))",
+     "is_match": false
+    },
+    {
+     "lineno": 6749,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 6750,
+     "text": "      wrapErr(0, WRAP_COLUMN,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 8,
+   "population_index": 248,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/recreate_fixtures_helpers.py",
+   "line": 208,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "\"md5\": cert.get_fingerprint(hashes.MD5()),",
+   "context": [
+    {
+     "lineno": 205,
+     "text": "        \"csr_filename\": False,",
+     "is_match": false
+    },
+    {
+     "lineno": 206,
+     "text": "        \"serial\": cert.serial,",
+     "is_match": false
+    },
+    {
+     "lineno": 207,
+     "text": "        \"subject\": [{\"oid\": attr.oid.dotted_string, \"value\": attr.value} for attr in cert.subject],",
+     "is_match": false
+    },
+    {
+     "lineno": 208,
+     "text": "        \"md5\": cert.get_fingerprint(hashes.MD5()),",
+     "is_match": true
+    },
+    {
+     "lineno": 209,
+     "text": "        \"sha1\": cert.get_fingerprint(hashes.SHA1()),",
+     "is_match": false
+    },
+    {
+     "lineno": 210,
+     "text": "        \"sha256\": cert.get_fingerprint(hashes.SHA256()),",
+     "is_match": false
+    },
+    {
+     "lineno": 211,
+     "text": "        \"sha512\": cert.get_fingerprint(hashes.SHA512()),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 9,
+   "population_index": 343,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/NamedCurve.java",
+   "line": 128,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "SECP256K1(\"1.3.132.0.10\", \"secP256k1\"),",
+   "context": [
+    {
+     "lineno": 125,
+     "text": "  /**",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "   * The secP256k1 curve.",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "  SECP256K1(\"1.3.132.0.10\", \"secP256k1\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 129,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 10,
+   "population_index": 387,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/AccountSigner.java",
+   "line": 193,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "try { digest = md5(data); } catch (Exception impossible) { }",
+   "context": [
+    {
+     "lineno": 190,
+     "text": "        System.arraycopy(randomLe, 0, data, 0, 4);",
+     "is_match": false
+    },
+    {
+     "lineno": 191,
+     "text": "        data[4] = '8'; data[5] = '6'; data[6] = '6'; data[7] = '2';",
+     "is_match": false
+    },
+    {
+     "lineno": 192,
+     "text": "        byte[] digest = null;",
+     "is_match": false
+    },
+    {
+     "lineno": 193,
+     "text": "        try { digest = md5(data); } catch (Exception impossible) { }",
+     "is_match": true
+    },
+    {
+     "lineno": 194,
+     "text": "        // Upstream reads the HEX TEXT of the digest as ASCII bytes, not the raw digest.",
+     "is_match": false
+    },
+    {
+     "lineno": 195,
+     "text": "        byte[] ascii = DanmakuSigner.hex(digest).getBytes(StandardCharsets.US_ASCII);",
+     "is_match": false
+    },
+    {
+     "lineno": 196,
+     "text": "        long[] words = new long[4];",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 11,
+   "population_index": 3,
+   "repo": "GianisTsol/python-p2p",
+   "group": "python",
+   "file": "pythonp2p/file_transfer.py",
+   "line": 21,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "hasher = hashlib.md5()",
+   "context": [
+    {
+     "lineno": 18,
+     "text": "        return str(hasher.hexdigest())",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    def hashFile(self, filepath):",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "        hasher = hashlib.md5()",
+     "is_match": true
+    },
+    {
+     "lineno": 22,
+     "text": "        try:",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "            with open(filepath, \"rb\") as afile:",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "                buf = afile.read()",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 12,
+   "population_index": 417,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PlaybackSignerV5.java",
+   "line": 462,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "byte[] bodyMd5 = body != null ? md5(body) : new byte[16];",
+   "context": [
+    {
+     "lineno": 459,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 460,
+     "text": "    static byte[] medusaPlaintext(String url, byte[] body, long ts, Map<String, String> who, int field21, boolean realDevice, String flagsMode) {",
+     "is_match": false
+    },
+    {
+     "lineno": 461,
+     "text": "        String query = url.substring(url.indexOf('?') + 1);",
+     "is_match": false
+    },
+    {
+     "lineno": 462,
+     "text": "        byte[] bodyMd5 = body != null ? md5(body) : new byte[16];",
+     "is_match": true
+    },
+    {
+     "lineno": 463,
+     "text": "        byte[] querySm3 = DanmakuSigner.sm3(query.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 464,
+     "text": "        byte[] f13 = hashF13(querySm3, bodyMd5, ts);",
+     "is_match": false
+    },
+    {
+     "lineno": 465,
+     "text": "        byte[] flags = flagsFor(flagsMode);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 13,
+   "population_index": 118,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/RsaCryptoUtil.java",
+   "line": 115,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\");",
+   "context": [
+    {
+     "lineno": 112,
+     "text": "  public static String decryptOAEP(String ciphertext, PrivateKey privateKey)",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "    throws BadPaddingException {",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "      Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 116,
+     "text": "      cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "      byte[] data = Base64.getDecoder().decode(ciphertext);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 14,
+   "population_index": 181,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/signer.py",
+   "line": 439,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"algorithm\": \"rsassa_pss\",",
+   "context": [
+    {
+     "lineno": 436,
+     "text": "        elif self.pss:",
+     "is_match": false
+    },
+    {
+     "lineno": 437,
+     "text": "            signer[\"signature_algorithm\"] = algos.SignedDigestAlgorithm(",
+     "is_match": false
+    },
+    {
+     "lineno": 438,
+     "text": "                {",
+     "is_match": false
+    },
+    {
+     "lineno": 439,
+     "text": "                    \"algorithm\": \"rsassa_pss\",",
+     "is_match": true
+    },
+    {
+     "lineno": 440,
+     "text": "                    \"parameters\": algos.RSASSAPSSParams(",
+     "is_match": false
+    },
+    {
+     "lineno": 441,
+     "text": "                        {",
+     "is_match": false
+    },
+    {
+     "lineno": 442,
+     "text": "                            \"hash_algorithm\": algos.DigestAlgorithm(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 15,
+   "population_index": 428,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+   "line": 70,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "byte[] queryHash = DanmakuSigner.sm3(query), bodyHash = body.length > 0 ? DanmakuSigner.md5(body) : new byte[16];",
+   "context": [
+    {
+     "lineno": 67,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "    /** The 20-byte body proof a signed request carries: the core's 16 bytes and their checksum. */",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "    static byte[] proof(byte[] query, byte[] body, int seconds, Core core) throws Exception {",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "        byte[] queryHash = DanmakuSigner.sm3(query), bodyHash = body.length > 0 ? DanmakuSigner.md5(body) : new byte[16];",
+     "is_match": true
+    },
+    {
+     "lineno": 71,
+     "text": "        int mode = selector(queryHash, bodyHash, seconds) & 15;",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "        byte[] prefix = core.digest(SdkWire.join(queryHash, bodyHash, SdkWire.le32(seconds)), mode, seconds);",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "        if (prefix == null || prefix.length != 16) throw new IOException(\"SDK 摘要结果无效\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 16,
+   "population_index": 316,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/SASLUtils.java",
+   "line": 736,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return createDIGESTMD5BindRequest(password, promptForPassword, tool,",
+   "context": [
+    {
+     "lineno": 733,
+     "text": "    else if (mech.equalsIgnoreCase(",
+     "is_match": false
+    },
+    {
+     "lineno": 734,
+     "text": "                  DIGESTMD5BindRequest.DIGESTMD5_MECHANISM_NAME))",
+     "is_match": false
+    },
+    {
+     "lineno": 735,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 736,
+     "text": "      return createDIGESTMD5BindRequest(password, promptForPassword, tool,",
+     "is_match": true
+    },
+    {
+     "lineno": 737,
+     "text": "           optionsMap, controls);",
+     "is_match": false
+    },
+    {
+     "lineno": 738,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 739,
+     "text": "    else if (mech.equalsIgnoreCase(EXTERNALBindRequest.EXTERNAL_MECHANISM_NAME))",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 17,
+   "population_index": 57,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/api/impl/WxCpMeetingServiceImpl.java",
+   "line": 1672,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "if (image == null || StringUtils.isBlank(image.getImageUrl()) || image.getImageMd5() == null",
+   "context": [
+    {
+     "lineno": 1669,
+     "text": "    JsonObject body = meetingRequest(meetingId);",
+     "is_match": false
+    },
+    {
+     "lineno": 1670,
+     "text": "    checkLayoutItems(images, 7, defaultOrder);",
+     "is_match": false
+    },
+    {
+     "lineno": 1671,
+     "text": "    for (WxCpMeetingBackgroundImage image : images) {",
+     "is_match": false
+    },
+    {
+     "lineno": 1672,
+     "text": "      if (image == null || StringUtils.isBlank(image.getImageUrl()) || image.getImageMd5() == null",
+     "is_match": true
+    },
+    {
+     "lineno": 1673,
+     "text": "        || !image.getImageMd5().matches(\"[a-fA-F0-9]{32}\")) {",
+     "is_match": false
+    },
+    {
+     "lineno": 1674,
+     "text": "        throw new IllegalArgumentException(\"请提供图片地址及32位十六进制MD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 1675,
+     "text": "      }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 18,
+   "population_index": 132,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/ldap.py",
+   "line": 31,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "add(\"ldap-salted-md5\", ldap_hash(\"{SMD5}\", \"md5\", True), pattern=r\"^ldap[-_](?:salted[-_]md5|smd5)$\", guess=None)",
+   "context": [
+    {
+     "lineno": 28,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "add(\"ldap-md5\", ldap_hash(\"{MD5}\", \"md5\", False), pattern=r\"^ldap[-_]md5$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "add(\"ldap-sha1\", ldap_hash(\"{SHA}\", \"sha1\", False), pattern=r\"^ldap[-_]sha1$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "add(\"ldap-salted-md5\", ldap_hash(\"{SMD5}\", \"md5\", True), pattern=r\"^ldap[-_](?:salted[-_]md5|smd5)$\", guess=None)",
+     "is_match": true
+    },
+    {
+     "lineno": 32,
+     "text": "add(\"ldap-salted-sha1\", ldap_hash(\"{SSHA}\", \"sha1\", True), pattern=r\"^ldap[-_](?:salted[-_]sha1|ssha)$\", guess=None)",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 19,
+   "population_index": 250,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/recreate_fixtures_helpers.py",
+   "line": 235,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "data[name][\"key_type\"] = \"RSA\"",
+   "context": [
+    {
+     "lineno": 232,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 233,
+     "text": "        public_key = parsed.public_key()",
+     "is_match": false
+    },
+    {
+     "lineno": 234,
+     "text": "        if isinstance(public_key, rsa.RSAPublicKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 235,
+     "text": "            data[name][\"key_type\"] = \"RSA\"",
+     "is_match": true
+    },
+    {
+     "lineno": 236,
+     "text": "        elif isinstance(public_key, ec.EllipticCurvePublicKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 237,
+     "text": "            data[name][\"key_type\"] = \"EC\"",
+     "is_match": false
+    },
+    {
+     "lineno": 238,
+     "text": "        else:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 20,
+   "population_index": 245,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/recreate_fixtures_helpers.py",
+   "line": 101,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "key = ec.generate_private_key(ec.SECP256R1())",
+   "context": [
+    {
+     "lineno": 98,
+     "text": "    elif key_type == \"DSA\":",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "        key = dsa.generate_private_key(2048)",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "    elif key_type == \"EC\":",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "        key = ec.generate_private_key(ec.SECP256R1())",
+     "is_match": true
+    },
+    {
+     "lineno": 102,
+     "text": "    elif key_type == \"Ed25519\":",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "        key = ed25519.Ed25519PrivateKey.generate()",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "    elif key_type == \"Ed448\":",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 21,
+   "population_index": 119,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/util/RsaCryptoUtil.java",
+   "line": 115,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\");",
+   "context": [
+    {
+     "lineno": 112,
+     "text": "  public static String decryptOAEP(String ciphertext, PrivateKey privateKey)",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "    throws BadPaddingException {",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "      Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-1AndMGF1Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 116,
+     "text": "      cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "      byte[] data = Base64.getDecoder().decode(ciphertext);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 22,
+   "population_index": 231,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/typehints.py",
+   "line": 237,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"secp256r1\",",
+   "context": [
+    {
+     "lineno": 234,
+     "text": "    \"sect163k1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 235,
+     "text": "    \"secp521r1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 236,
+     "text": "    \"secp384r1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 237,
+     "text": "    \"secp256r1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 238,
+     "text": "    \"secp256k1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 239,
+     "text": "    \"secp224r1\",",
+     "is_match": false
+    },
+    {
+     "lineno": 240,
+     "text": "    \"secp192r1\",",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 23,
+   "population_index": 386,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/AccountSigner.java",
+   "line": 169,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "if (body != null) { byte[] bodyMd5 = md5(body); for (int at = 0; at < 4; at++) input[4 + at] = bodyMd5[at] & 255; }",
+   "context": [
+    {
+     "lineno": 166,
+     "text": "        int[] input = new int[20];",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "        byte[] queryMd5 = md5(query.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "        for (int at = 0; at < 4; at++) input[at] = queryMd5[at] & 255;",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "        if (body != null) { byte[] bodyMd5 = md5(body); for (int at = 0; at < 4; at++) input[4 + at] = bodyMd5[at] & 255; }",
+     "is_match": true
+    },
+    {
+     "lineno": 170,
+     "text": "        int sdk = 67503104;",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "        input[12] = sdk & 255; input[13] = (sdk >> 8) & 255; input[14] = (sdk >> 16) & 255; input[15] = (sdk >> 24) & 255;",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "        byte[] be = be32(timestamp);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 24,
+   "population_index": 307,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/unboundidds/tools/SplitLDIFTranslator.java",
+   "line": 167,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MessageDigest getMD5()",
+   "context": [
+    {
+     "lineno": 164,
+     "text": "   *                                    should never happen.",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "  @NotNull()",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "  MessageDigest getMD5()",
+     "is_match": true
+    },
+    {
+     "lineno": 168,
+     "text": "                throws NoSuchAlgorithmException",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "  {",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "    MessageDigest md5 = messageDigests.get();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 25,
+   "population_index": 236,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/utils.py",
+   "line": 472,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "key_type: typing.Literal[\"RSA\"],",
+   "context": [
+    {
+     "lineno": 469,
+     "text": "@typing.overload",
+     "is_match": false
+    },
+    {
+     "lineno": 470,
+     "text": "def generate_private_key(",
+     "is_match": false
+    },
+    {
+     "lineno": 471,
+     "text": "    key_size: int | None,",
+     "is_match": false
+    },
+    {
+     "lineno": 472,
+     "text": "    key_type: typing.Literal[\"RSA\"],",
+     "is_match": true
+    },
+    {
+     "lineno": 473,
+     "text": "    elliptic_curve: ec.EllipticCurve | None,",
+     "is_match": false
+    },
+    {
+     "lineno": 474,
+     "text": ") -> rsa.RSAPrivateKey: ...",
+     "is_match": false
+    },
+    {
+     "lineno": 475,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 26,
+   "population_index": 127,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/cryptvariants.py",
+   "line": 79,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "h = hashlib.md5(result)",
+   "context": [
+    {
+     "lineno": 76,
+     "text": "            v = rval((a >> (b % 5)) & 15) >> ((b >> (a & 7)) & 1)",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "            y |= ((rval((v >> 3) & 15) >> (v & 7)) & 1) << i",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "        coin = ((rval(x >> 3) >> (x & 7)) ^ (rval(y >> 3) >> (y & 7))) & 1",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "        h = hashlib.md5(result)",
+     "is_match": true
+    },
+    {
+     "lineno": 80,
+     "text": "        if coin:",
+     "is_match": false
+    },
+    {
+     "lineno": 81,
+     "text": "            h.update(MAGIC_HAMLET)",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "        h.update(str(rnd).encode(\"ascii\"))",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 27,
+   "population_index": 88,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/BaseWxPayServiceImpl.java",
+   "line": 1750,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "request.setSignType(SignType.MD5);",
+   "context": [
+    {
+     "lineno": 1747,
+     "text": "  @Override",
+     "is_match": false
+    },
+    {
+     "lineno": 1748,
+     "text": "  public WxPayFaceAuthInfoResult getWxPayFaceAuthInfo(WxPayFaceAuthInfoRequest request) throws WxPayException {",
+     "is_match": false
+    },
+    {
+     "lineno": 1749,
+     "text": "    if (StringUtils.isEmpty(request.getSignType())) {",
+     "is_match": false
+    },
+    {
+     "lineno": 1750,
+     "text": "      request.setSignType(SignType.MD5);",
+     "is_match": true
+    },
+    {
+     "lineno": 1751,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 1752,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 1753,
+     "text": "    request.checkAndSign(this.getConfig());",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 28,
+   "population_index": 79,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/bean/notify/WxPayRefundNotifyResult.java",
+   "line": 55,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "final String keyMd5String = DigestUtils.md5Hex(mchKey).toLowerCase();",
+   "context": [
+    {
+     "lineno": 52,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "    String reqInfoString = result.getReqInfoString();",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "      final String keyMd5String = DigestUtils.md5Hex(mchKey).toLowerCase();",
+     "is_match": true
+    },
+    {
+     "lineno": 56,
+     "text": "      SecretKeySpec key = new SecretKeySpec(keyMd5String.getBytes(StandardCharsets.UTF_8), \"AES\");",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "      Cipher cipher = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 29,
+   "population_index": 63,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-cp/src/main/java/me/chanjar/weixin/cp/bean/oa/wedrive/WxCpFileList.java",
+   "line": 110,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "@SerializedName(\"md5\")",
+   "context": [
+    {
+     "lineno": 107,
+     "text": "    @SerializedName(\"url\")",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "    private String url;",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "    @SerializedName(\"md5\")",
+     "is_match": true
+    },
+    {
+     "lineno": 111,
+     "text": "    private String md5;",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "    /**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 30,
+   "population_index": 426,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkRequest.java",
+   "line": 106,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "headers.put(\"X-SS-STUB\", DanmakuSigner.hex(DanmakuSigner.md5(body)).toUpperCase(Locale.ROOT)); headers.put(\"X-SS-DP\", \"8662\");",
+   "context": [
+    {
+     "lineno": 103,
+     "text": "        headers.put(\"Content-Type\", \"application/octet-stream;tt-data=a\"); headers.put(\"Content-Encoding\", \"gzip\"); headers.put(\"Accept-Encoding\", \"gzip\");",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "        headers.put(\"User-Agent\", REGISTER_AGENT);",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "        headers.put(\"Accept\", \"application/json; charset=utf-8,application/x-protobuf\");",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "        headers.put(\"X-SS-STUB\", DanmakuSigner.hex(DanmakuSigner.md5(body)).toUpperCase(Locale.ROOT)); headers.put(\"X-SS-DP\", \"8662\");",
+     "is_match": true
+    },
+    {
+     "lineno": 107,
+     "text": "        headers.put(\"X-SS-REQ-TICKET\", Long.toString(milliseconds)); headers.put(\"X-Khronos\", Long.toString(milliseconds / 1000));",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "        headers.put(\"X-Argus\", Base64.getEncoder().encodeToString(SdkWire.le32(milliseconds / 1000))); headers.put(\"X-TT-Request-Tag\", \"t=0;n=1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "        headers.put(\"Log-Encode-Type\", \"gzip\"); headers.put(\"Passport-SDK-Version\", \"60755\"); headers.put(\"Passport-SDK-Settings\", \"device_transfer_s_0,device_transfer_ab_1\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 31,
+   "population_index": 156,
+   "repo": "huahua132/skynet_fly",
+   "group": "java",
+   "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+   "line": 44,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "AlgorithmParameters parameters = AlgorithmParameters.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 41,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "  public static ECParameterSpec getCurveSpec(String name)",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "      throws NoSuchAlgorithmException, InvalidParameterSpecException {",
+     "is_match": false
+    },
+    {
+     "lineno": 44,
+     "text": "    AlgorithmParameters parameters = AlgorithmParameters.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 45,
+     "text": "    parameters.init(new ECGenParameterSpec(name));",
+     "is_match": false
+    },
+    {
+     "lineno": 46,
+     "text": "    return parameters.getParameterSpec(ECParameterSpec.class);",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "  }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 32,
+   "population_index": 273,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/listener/InMemoryDirectoryServerTool.java",
+   "line": 1367,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "addSaltedEncoder(\"SSHA-1\", \"SHA-1\", passwordEncoders);",
+   "context": [
+    {
+     "lineno": 1364,
+     "text": "    addSaltedEncoder(\"SMD5\", \"MD5\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1365,
+     "text": "    addSaltedEncoder(\"SSHA\", \"SHA-1\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1366,
+     "text": "    addSaltedEncoder(\"SSHA1\", \"SHA-1\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1367,
+     "text": "    addSaltedEncoder(\"SSHA-1\", \"SHA-1\", passwordEncoders);",
+     "is_match": true
+    },
+    {
+     "lineno": 1368,
+     "text": "    addSaltedEncoder(\"SSHA256\", \"SHA-256\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1369,
+     "text": "    addSaltedEncoder(\"SSHA-256\", \"SHA-256\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1370,
+     "text": "    addSaltedEncoder(\"SSHA384\", \"SHA-384\", passwordEncoders);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 33,
+   "population_index": 28,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/home/home-service/src/main/java/io/holoinsight/server/home/biz/service/impl/GaeaCollectConfigServiceImpl.java",
+   "line": 116,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "if (!MD5Hash.getMD5(source.executorSelector)",
+   "context": [
+    {
+     "lineno": 113,
+     "text": "      return false;",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 116,
+     "text": "    if (!MD5Hash.getMD5(source.executorSelector)",
+     "is_match": true
+    },
+    {
+     "lineno": 117,
+     "text": "        .equalsIgnoreCase(MD5Hash.getMD5(db.executorSelector))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "      return false;",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 34,
+   "population_index": 472,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxPanVault.java",
+   "line": 124,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+   "context": [
+    {
+     "lineno": 121,
+     "text": "        byte[] macKey = Arrays.copyOfRange(material, 32, 64);",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "        byte[] iv = new byte[16];",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "        RNG.nextBytes(iv);",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "        Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 125,
+     "text": "        cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(encKey, \"AES\"), new IvParameterSpec(iv));",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "        byte[] ct = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "        byte[] aadBytes = (scope == null ? \"\" : scope).getBytes(StandardCharsets.UTF_8);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 35,
+   "population_index": 233,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/utils.py",
+   "line": 358,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "key_type: typing.Literal[\"DSA\", \"RSA\"],",
+   "context": [
+    {
+     "lineno": 355,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 356,
+     "text": "@typing.overload",
+     "is_match": false
+    },
+    {
+     "lineno": 357,
+     "text": "def validate_private_key_parameters(",
+     "is_match": false
+    },
+    {
+     "lineno": 358,
+     "text": "    key_type: typing.Literal[\"DSA\", \"RSA\"],",
+     "is_match": true
+    },
+    {
+     "lineno": 359,
+     "text": "    key_size: int | None,",
+     "is_match": false
+    },
+    {
+     "lineno": 360,
+     "text": "    elliptic_curve: ec.EllipticCurve | None,",
+     "is_match": false
+    },
+    {
+     "lineno": 361,
+     "text": ") -> tuple[int, None]: ...",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 36,
+   "population_index": 375,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 173,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "SHA_384_WITH_ECDSA(\"1.2.840.10045.4.3.3\", \"SHA384withECDSA\",",
+   "context": [
+    {
+     "lineno": 170,
+     "text": "   * ECDSA signature algorithm.  This identifier is defined in RFC 5758 section",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "   * 3.2.",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 173,
+     "text": "  SHA_384_WITH_ECDSA(\"1.2.840.10045.4.3.3\", \"SHA384withECDSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 174,
+     "text": "       \"SHA-384 with ECDSA\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 176,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 37,
+   "population_index": 103,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/WxEntrustPapServiceImpl.java",
+   "line": 155,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "result.checkResult(payService, WxPayConstants.SignType.MD5, true);",
+   "context": [
+    {
+     "lineno": 152,
+     "text": "    if (StringUtils.isBlank(result.getSign())) {",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "      throw new WxPayException(\"伪造的通知！\");",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 155,
+     "text": "    result.checkResult(payService, WxPayConstants.SignType.MD5, true);",
+     "is_match": true
+    },
+    {
+     "lineno": 156,
+     "text": "    return result;",
+     "is_match": false
+    },
+    {
+     "lineno": 157,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 158,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 38,
+   "population_index": 196,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/constants.py",
+   "line": 108,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"secp256r1\": ec.SECP256R1,",
+   "context": [
+    {
+     "lineno": 105,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "        \"secp521r1\": ec.SECP521R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "        \"secp384r1\": ec.SECP384R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "        \"secp256r1\": ec.SECP256R1,",
+     "is_match": true
+    },
+    {
+     "lineno": 109,
+     "text": "        \"secp256k1\": ec.SECP256K1,",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "        \"secp224r1\": ec.SECP224R1,",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "        \"secp192r1\": ec.SECP192R1,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 39,
+   "population_index": 257,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/standalone/create-testdata.py",
+   "line": 160,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "StoragesCreatePrivateKeyOptions(key_type=\"RSA\", password=None, path=\"ca/shared/\"),",
+   "context": [
+    {
+     "lineno": 157,
+     "text": "    rsa_child = CertificateAuthority.objects.init(",
+     "is_match": false
+    },
+    {
+     "lineno": 158,
+     "text": "        \"child.rsa.example.com\",",
+     "is_match": false
+    },
+    {
+     "lineno": 159,
+     "text": "        key_backend,",
+     "is_match": false
+    },
+    {
+     "lineno": 160,
+     "text": "        StoragesCreatePrivateKeyOptions(key_type=\"RSA\", password=None, path=\"ca/shared/\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 161,
+     "text": "        subject=cn(\"child.rsa.example.com\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "        not_after=not_after,",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "        parent=rsa_root,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 40,
+   "population_index": 345,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/NamedCurve.java",
+   "line": 142,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "SECP384R1(\"1.3.132.0.34\", \"secP384r1\"),",
+   "context": [
+    {
+     "lineno": 139,
+     "text": "  /**",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "   * The secP384r1 curve (also known as nistP384).",
+     "is_match": false
+    },
+    {
+     "lineno": 141,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "  SECP384R1(\"1.3.132.0.34\", \"secP384r1\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 143,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 145,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 41,
+   "population_index": 424,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkMaterials.java",
+   "line": 30,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MessageDigest.getInstance(\"MD5\").digest(SdkWire.join(application, nonce, application)), \"AES\"));",
+   "context": [
+    {
+     "lineno": 27,
+     "text": "        byte[] application = \"8662\".getBytes(StandardCharsets.US_ASCII), nonce = SdkWire.copy(raw, 0, 4);",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "        Cipher aes = Cipher.getInstance(\"AES/ECB/NoPadding\");",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "        aes.init(Cipher.DECRYPT_MODE, new SecretKeySpec(",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "            MessageDigest.getInstance(\"MD5\").digest(SdkWire.join(application, nonce, application)), \"AES\"));",
+     "is_match": true
+    },
+    {
+     "lineno": 31,
+     "text": "        byte[] plain = aes.doFinal(raw, 4, raw.length - 4);",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "        int padding = plain[plain.length - 1] & 255;",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "        if (padding < 1 || padding > 16) throw new IOException(\"SDK 配置填充无效\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 42,
+   "population_index": 446,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceModuleRuntime.java",
+   "line": 380,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "hostFunction(host, scope, \"md5\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.digest(\"MD5\",bytes(i,0))));",
+   "context": [
+    {
+     "lineno": 377,
+     "text": "        hostFunction(host, scope, \"hexDecode\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.unhex(param(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 378,
+     "text": "        hostFunction(host, scope, \"base64Encode\", (c,s,i) -> SourceRuntimeSupport.base64(bytes(i,0)));",
+     "is_match": false
+    },
+    {
+     "lineno": 379,
+     "text": "        hostFunction(host, scope, \"base64Decode\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.unbase64(param(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 380,
+     "text": "        hostFunction(host, scope, \"md5\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.digest(\"MD5\",bytes(i,0))));",
+     "is_match": true
+    },
+    {
+     "lineno": 381,
+     "text": "        hostFunction(host, scope, \"sha256\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.digest(\"SHA-256\",bytes(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 382,
+     "text": "        hostFunction(host, scope, \"gzip\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gzip(bytes(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 383,
+     "text": "        hostFunction(host, scope, \"gunzip\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gunzip(bytes(i,0))));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 43,
+   "population_index": 27,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/home/home-service/src/main/java/io/holoinsight/server/home/biz/service/impl/GaeaCollectConfigServiceImpl.java",
+   "line": 112,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "if (!MD5Hash.getMD5(source.collectRange).equalsIgnoreCase(MD5Hash.getMD5(db.collectRange))) {",
+   "context": [
+    {
+     "lineno": 109,
+     "text": "      return false;",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "    if (!MD5Hash.getMD5(source.collectRange).equalsIgnoreCase(MD5Hash.getMD5(db.collectRange))) {",
+     "is_match": true
+    },
+    {
+     "lineno": 113,
+     "text": "      return false;",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 44,
+   "population_index": 2,
+   "repo": "GianisTsol/python-p2p",
+   "group": "python",
+   "file": "pythonp2p/file_transfer.py",
+   "line": 16,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "hasher = hashlib.md5()",
+   "context": [
+    {
+     "lineno": 13,
+     "text": "        self.download_path = \"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 14,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 15,
+     "text": "    def hash_data(self, data):",
+     "is_match": false
+    },
+    {
+     "lineno": 16,
+     "text": "        hasher = hashlib.md5()",
+     "is_match": true
+    },
+    {
+     "lineno": 17,
+     "text": "        hasher.update(data)",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "        return str(hasher.hexdigest())",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 45,
+   "population_index": 304,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/SCRAMSHA1BindRequest.java",
+   "line": 246,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"SCRAMSHA1BindRequest\", requestID + \"Request\",",
+   "context": [
+    {
+     "lineno": 243,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 244,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 245,
+     "text": "    ToCodeHelper.generateMethodCall(lineList, indentSpaces,",
+     "is_match": false
+    },
+    {
+     "lineno": 246,
+     "text": "         \"SCRAMSHA1BindRequest\", requestID + \"Request\",",
+     "is_match": true
+    },
+    {
+     "lineno": 247,
+     "text": "         \"new SCRAMSHA1BindRequest\", constructorArgs);",
+     "is_match": false
+    },
+    {
+     "lineno": 248,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 249,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 46,
+   "population_index": 280,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+   "line": 230,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public CRAMMD5BindRequest(@NotNull final String authenticationID,",
+   "context": [
+    {
+     "lineno": 227,
+     "text": "   *                           be {@code null}.",
+     "is_match": false
+    },
+    {
+     "lineno": 228,
+     "text": "   * @param  controls          The set of controls to include in the request.",
+     "is_match": false
+    },
+    {
+     "lineno": 229,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 230,
+     "text": "  public CRAMMD5BindRequest(@NotNull final String authenticationID,",
+     "is_match": true
+    },
+    {
+     "lineno": 231,
+     "text": "                            @NotNull final byte[] password,",
+     "is_match": false
+    },
+    {
+     "lineno": 232,
+     "text": "                            @Nullable final Control... controls)",
+     "is_match": false
+    },
+    {
+     "lineno": 233,
+     "text": "  {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 47,
+   "population_index": 164,
+   "repo": "huahua132/skynet_fly",
+   "group": "java",
+   "file": "3rd/openssl/wycheproof/java/com/google/security/wycheproof/EcUtil.java",
+   "line": 492,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "KeyPairGenerator keyGen = KeyPairGenerator.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 489,
+     "text": "  public static ECPublicKeySpec getWeakPublicKey(ECParameterSpec ecParams)",
+     "is_match": false
+    },
+    {
+     "lineno": 490,
+     "text": "      throws GeneralSecurityException {",
+     "is_match": false
+    },
+    {
+     "lineno": 491,
+     "text": "    EllipticCurve curve = ecParams.getCurve();",
+     "is_match": false
+    },
+    {
+     "lineno": 492,
+     "text": "    KeyPairGenerator keyGen = KeyPairGenerator.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 493,
+     "text": "    keyGen.initialize(ecParams);",
+     "is_match": false
+    },
+    {
+     "lineno": 494,
+     "text": "    BigInteger p = getModulus(curve);",
+     "is_match": false
+    },
+    {
+     "lineno": 495,
+     "text": "    BigInteger three = new BigInteger(\"3\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 48,
+   "population_index": 365,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 74,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "SHA_1_WITH_RSA(\"1.2.840.113549.1.1.5\", \"SHA1withRSA\", \"SHA-1 with RSA\"),",
+   "context": [
+    {
+     "lineno": 71,
+     "text": "   * The algorithm identifier for the SHA-1 message digest with RSA encryption.",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "   * This identifier is defined in RFC 3279 section 2.2.1.",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "  SHA_1_WITH_RSA(\"1.2.840.113549.1.1.5\", \"SHA1withRSA\", \"SHA-1 with RSA\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 49,
+   "population_index": 105,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+   "line": 55,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return createSign(params, SignType.MD5, signKey, new String[0]);",
+   "context": [
+    {
+     "lineno": 52,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "  @Deprecated",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "  public static String createSign(Map<String, String> params, String signKey) {",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "    return createSign(params, SignType.MD5, signKey, new String[0]);",
+     "is_match": true
+    },
+    {
+     "lineno": 56,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "  /**",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 50,
+   "population_index": 46,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "scripts/ai-docs/evaluation/TradeBillAcceptance.java",
+   "line": 169,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "bill.setHashType(\"sha1\");",
+   "context": [
+    {
+     "lineno": 166,
+     "text": "    when(pay.getConfig().getMchId()).thenReturn(\"second\");",
+     "is_match": false
+    },
+    {
+     "lineno": 167,
+     "text": "    url = \"https://example.org/next\";",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "    bill.setDownloadUrl(url);",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "    bill.setHashType(\"sha1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 170,
+     "text": "    bill.setHashValue(hash(data).toLowerCase(java.util.Locale.ROOT));",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "    assertTrue(load());",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "    date = date.plusDays(1);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 51,
+   "population_index": 380,
+   "repo": "priyansh-anand/steganographer",
+   "group": "python",
+   "file": "src/steganographer/crypto.py",
+   "line": 49,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return base64.urlsafe_b64encode(hashlib.md5(password.encode()).hexdigest().encode())",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "def legacy_key(password: str) -> bytes:",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "    return base64.urlsafe_b64encode(hashlib.md5(password.encode()).hexdigest().encode())",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "def encrypt(data: bytes, password: str) -> bytes:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 52,
+   "population_index": 252,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "devscripts/recreate_fixtures_helpers.py",
+   "line": 530,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "hashes.SHA1(),",
+   "context": [
+    {
+     "lineno": 527,
+     "text": "    ocsp_builder = ocsp_builder.add_certificate(",
+     "is_match": false
+    },
+    {
+     "lineno": 528,
+     "text": "        data[\"child-cert\"][\"parsed_cert\"].pub.loaded,",
+     "is_match": false
+    },
+    {
+     "lineno": 529,
+     "text": "        CertificateAuthority.objects.get(name=data[\"child-cert\"][\"ca\"]).pub.loaded,",
+     "is_match": false
+    },
+    {
+     "lineno": 530,
+     "text": "        hashes.SHA1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 531,
+     "text": "    )",
+     "is_match": false
+    },
+    {
+     "lineno": 532,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 533,
+     "text": "    no_nonce_req = ocsp_builder.build().public_bytes(Encoding.DER)",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 53,
+   "population_index": 355,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/PKCS5AlgorithmIdentifier.java",
+   "line": 177,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "StaticUtils.setOf(\"AES256-CBC\", \"AES256\",  \"AES256/CBC/PKCS5Padding\"),",
+   "context": [
+    {
+     "lineno": 174,
+     "text": "   * transformation.  This identifier is described in RFC 8018 appendix C.",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 176,
+     "text": "  AES_256_CBC_PAD(\"2.16.840.1.101.3.4.1.42\", \"AES-256-CBC-PAD\",",
+     "is_match": false
+    },
+    {
+     "lineno": 177,
+     "text": "       StaticUtils.setOf(\"AES256-CBC\", \"AES256\",  \"AES256/CBC/PKCS5Padding\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 178,
+     "text": "       INFO_PKCS5_ALG_ID_DESC_AES_256_CBC_PAD.get());",
+     "is_match": false
+    },
+    {
+     "lineno": 179,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 180,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 54,
+   "population_index": 341,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+   "line": 13762,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"--signature-algorithm\", \"SHA256withRSA\",",
+   "context": [
+    {
+     "lineno": 13759,
+     "text": "           \"--validity-start-time\", \"20170101000000\",",
+     "is_match": false
+    },
+    {
+     "lineno": 13760,
+     "text": "           \"--key-algorithm\", \"RSA\",",
+     "is_match": false
+    },
+    {
+     "lineno": 13761,
+     "text": "           \"--key-size-bits\", \"4096\",",
+     "is_match": false
+    },
+    {
+     "lineno": 13762,
+     "text": "           \"--signature-algorithm\", \"SHA256withRSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 13763,
+     "text": "           \"--basic-constraints-is-ca\", \"true\",",
+     "is_match": false
+    },
+    {
+     "lineno": 13764,
+     "text": "           \"--key-usage\", \"key-cert-sign\",",
+     "is_match": false
+    },
+    {
+     "lineno": 13765,
+     "text": "           \"--key-usage\", \"crl-sign\",",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 55,
+   "population_index": 333,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/ManageCertificates.java",
+   "line": 4407,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"allow-sha1-signature-for-issuer-certificates\", true);",
+   "context": [
+    {
+     "lineno": 4404,
+     "text": "              INFO_MANAGE_CERTS_SC_CHECK_USABILITY_IGNORE_SHA1_WARNING_DESC.",
+     "is_match": false
+    },
+    {
+     "lineno": 4405,
+     "text": "                   get());",
+     "is_match": false
+    },
+    {
+     "lineno": 4406,
+     "text": "    checkUsabilityIgnoreSHA1Signature.addLongIdentifier(",
+     "is_match": false
+    },
+    {
+     "lineno": 4407,
+     "text": "         \"allow-sha1-signature-for-issuer-certificates\", true);",
+     "is_match": true
+    },
+    {
+     "lineno": 4408,
+     "text": "    checkUsabilityIgnoreSHA1Signature.addLongIdentifier(",
+     "is_match": false
+    },
+    {
+     "lineno": 4409,
+     "text": "         \"allowSHA1SignatureForIssuerCertificates\", true);",
+     "is_match": false
+    },
+    {
+     "lineno": 4410,
+     "text": "    checkUsabilityParser.addArgument(checkUsabilityIgnoreSHA1Signature);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 56,
+   "population_index": 470,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJsEngine.java",
+   "line": 975,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private static String md5Hex(String s) {",
+   "context": [
+    {
+     "lineno": 972,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 973,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 974,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 975,
+     "text": "    private static String md5Hex(String s) {",
+     "is_match": true
+    },
+    {
+     "lineno": 976,
+     "text": "        return digestHex(\"MD5\", s);",
+     "is_match": false
+    },
+    {
+     "lineno": 977,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 978,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 57,
+   "population_index": 234,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/utils.py",
+   "line": 402,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "if key_type in (\"RSA\", \"DSA\"):",
+   "context": [
+    {
+     "lineno": 399,
+     "text": "    if key_type not in constants.PARSABLE_KEY_TYPES:",
+     "is_match": false
+    },
+    {
+     "lineno": 400,
+     "text": "        raise ValueError(f\"{key_type}: Unknown key type\")",
+     "is_match": false
+    },
+    {
+     "lineno": 401,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 402,
+     "text": "    if key_type in (\"RSA\", \"DSA\"):",
+     "is_match": true
+    },
+    {
+     "lineno": 403,
+     "text": "        if key_size is None:",
+     "is_match": false
+    },
+    {
+     "lineno": 404,
+     "text": "            key_size = model_settings.CA_DEFAULT_KEY_SIZE",
+     "is_match": false
+    },
+    {
+     "lineno": 405,
+     "text": "        if not isinstance(key_size, int):",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 58,
+   "population_index": 447,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceModuleRuntime.java",
+   "line": 385,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "hostFunction(host, scope, \"aesCbcEncrypt\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.cbc(true,bytes(i,0),bytes(i,1),bytes(i,2))));",
+   "context": [
+    {
+     "lineno": 382,
+     "text": "        hostFunction(host, scope, \"gzip\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gzip(bytes(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 383,
+     "text": "        hostFunction(host, scope, \"gunzip\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gunzip(bytes(i,0))));",
+     "is_match": false
+    },
+    {
+     "lineno": 384,
+     "text": "        hostFunction(host, scope, \"randomBytes\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.random(SourceRuntimeSupport.intValue(first(i,0),1024))));",
+     "is_match": false
+    },
+    {
+     "lineno": 385,
+     "text": "        hostFunction(host, scope, \"aesCbcEncrypt\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.cbc(true,bytes(i,0),bytes(i,1),bytes(i,2))));",
+     "is_match": true
+    },
+    {
+     "lineno": 386,
+     "text": "        hostFunction(host, scope, \"aesCbcDecrypt\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.cbc(false,bytes(i,0),bytes(i,1),bytes(i,2))));",
+     "is_match": false
+    },
+    {
+     "lineno": 387,
+     "text": "        hostFunction(host, scope, \"aesGcmSeal\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gcm(true,bytes(i,0),bytes(i,1),bytes(i,2),bytes(i,3))));",
+     "is_match": false
+    },
+    {
+     "lineno": 388,
+     "text": "        hostFunction(host, scope, \"aesGcmOpen\", (c,s,i) -> SourceRuntimeSupport.typed(c,s,SourceRuntimeSupport.gcm(false,bytes(i,0),bytes(i,1),bytes(i,2),bytes(i,3))));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 59,
+   "population_index": 73,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/util/crypt/WxMaCryptUtils.java",
+   "line": 80,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+   "context": [
+    {
+     "lineno": 77,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 78,
+     "text": "    byte[] dataBytes = Base64.decodeBase64(encryptedData);",
+     "is_match": false
+    },
+    {
+     "lineno": 79,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 80,
+     "text": "      Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 81,
+     "text": "      cipher.init(Cipher.DECRYPT_MODE,",
+     "is_match": false
+    },
+    {
+     "lineno": 82,
+     "text": "        new SecretKeySpec(keyBytes, \"AES\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "        new IvParameterSpec(ivBytes));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 60,
+   "population_index": 391,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+   "line": 26,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(input.optBoolean(\"autoPadding\", true) ? \"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\");",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "            } else if (\"decrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "                byte[] key = Base64.getDecoder().decode(input.getString(\"key\")), iv = Base64.getDecoder().decode(input.getString(\"iv\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "                if (key.length != 16 || iv.length != 16) throw new Exception();",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "                Cipher cipher = Cipher.getInstance(input.optBoolean(\"autoPadding\", true) ? \"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "                cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, \"AES\"), new IvParameterSpec(iv));",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "                result = cipher.doFinal(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "            } else if (\"encrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 61,
+   "population_index": 220,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/models.py",
+   "line": 1038,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "if key_type in (\"DSA\", \"RSA\"):",
+   "context": [
+    {
+     "lineno": 1035,
+     "text": "        not_after = now + timedelta(days=self.ocsp_responder_key_validity)",
+     "is_match": false
+    },
+    {
+     "lineno": 1036,
+     "text": "        elliptic_curve = None",
+     "is_match": false
+    },
+    {
+     "lineno": 1037,
+     "text": "        key_size = None",
+     "is_match": false
+    },
+    {
+     "lineno": 1038,
+     "text": "        if key_type in (\"DSA\", \"RSA\"):",
+     "is_match": true
+    },
+    {
+     "lineno": 1039,
+     "text": "            key_size = self.ocsp_key_backend.get_default_key_size(self)",
+     "is_match": false
+    },
+    {
+     "lineno": 1040,
+     "text": "        if key_type == \"EC\":",
+     "is_match": false
+    },
+    {
+     "lineno": 1041,
+     "text": "            elliptic_curve = self.ocsp_key_backend.get_default_elliptic_curve(self)",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 62,
+   "population_index": 50,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-aispeech/src/main/java/me/chanjar/weixin/aispeech/util/WxAispeechSignUtil.java",
+   "line": 19,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return DigestUtils.md5Hex(defaultString(token) + timestamp + defaultString(nonce) + bodyMd5);",
+   "context": [
+    {
+     "lineno": 16,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "  public static String calcDialogSign(String token, long timestamp, String nonce, String body) {",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "    String bodyMd5 = DigestUtils.md5Hex(defaultString(body));",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    return DigestUtils.md5Hex(defaultString(token) + timestamp + defaultString(nonce) + bodyMd5);",
+     "is_match": true
+    },
+    {
+     "lineno": 20,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "  public static String calcKnowledgeSignature(String secretKey, long timestamp, String nonce, String requestId,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 63,
+   "population_index": 315,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/SASLUtils.java",
+   "line": 730,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return createCRAMMD5BindRequest(password, promptForPassword, tool,",
+   "context": [
+    {
+     "lineno": 727,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 728,
+     "text": "    else if (mech.equalsIgnoreCase(CRAMMD5BindRequest.CRAMMD5_MECHANISM_NAME))",
+     "is_match": false
+    },
+    {
+     "lineno": 729,
+     "text": "    {",
+     "is_match": false
+    },
+    {
+     "lineno": 730,
+     "text": "      return createCRAMMD5BindRequest(password, promptForPassword, tool,",
+     "is_match": true
+    },
+    {
+     "lineno": 731,
+     "text": "           optionsMap, controls);",
+     "is_match": false
+    },
+    {
+     "lineno": 732,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 733,
+     "text": "    else if (mech.equalsIgnoreCase(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 64,
+   "population_index": 374,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 163,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "SHA_256_WITH_ECDSA(\"1.2.840.10045.4.3.2\", \"SHA256withECDSA\",",
+   "context": [
+    {
+     "lineno": 160,
+     "text": "   * ECDSA signature algorithm.  This identifier is defined in RFC 5758 section",
+     "is_match": false
+    },
+    {
+     "lineno": 161,
+     "text": "   * 3.2.",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "  SHA_256_WITH_ECDSA(\"1.2.840.10045.4.3.2\", \"SHA256withECDSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 164,
+     "text": "       \"SHA-256 with ECDSA\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 65,
+   "population_index": 450,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/SourceRuntimeState.java",
+   "line": 133,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher=Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+   "context": [
+    {
+     "lineno": 130,
+     "text": "            byte[] material=legacyKeyMaterial();",
+     "is_match": false
+    },
+    {
+     "lineno": 131,
+     "text": "            byte[] iv=new byte[16];",
+     "is_match": false
+    },
+    {
+     "lineno": 132,
+     "text": "            RNG.nextBytes(iv);",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "            Cipher cipher=Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 134,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE,new SecretKeySpec(Arrays.copyOfRange(material,0,32),\"AES\"),new IvParameterSpec(iv));",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "            byte[] ct=cipher.doFinal(plain);",
+     "is_match": false
+    },
+    {
+     "lineno": 136,
+     "text": "            byte[] tag=computeMac(Arrays.copyOfRange(material,32,64),id.getBytes(StandardCharsets.US_ASCII),iv,ct);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 66,
+   "population_index": 166,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/email/decrypt.py",
+   "line": 91,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "elif keyalgo[\"algorithm\"] == \"rsaes_pkcs1v15\":",
+   "context": [
+    {
+     "lineno": 88,
+     "text": "                label=keyparam[\"p_source_algorithm\"][\"parameters\"],",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "            )",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "            udata = key.decrypt(pkey, pad)  # pyright: ignore[reportAttributeAccessIssue]",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "        elif keyalgo[\"algorithm\"] == \"rsaes_pkcs1v15\":",
+     "is_match": true
+    },
+    {
+     "lineno": 92,
+     "text": "            udata = key.decrypt(pkey, padding.PKCS1v15())  # pyright: ignore[reportAttributeAccessIssue]",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        else:",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "            raise DecryptionError(f\"Unknown key algorithm: {keyalgo['algorithm']}\")",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 67,
+   "population_index": 432,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/SdkSigner.java",
+   "line": 263,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher aes = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+   "context": [
+    {
+     "lineno": 260,
+     "text": "        wrapped[0] = (byte) (encrypted[0] ^ 3);",
+     "is_match": false
+    },
+    {
+     "lineno": 261,
+     "text": "        System.arraycopy(encrypted, 0, wrapped, 1, encrypted.length);",
+     "is_match": false
+    },
+    {
+     "lineno": 262,
+     "text": "        System.arraycopy(nonce, 0, wrapped, wrapped.length - 4, 4);",
+     "is_match": false
+    },
+    {
+     "lineno": 263,
+     "text": "        Cipher aes = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 264,
+     "text": "        aes.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(SdkWire.copy(common, 0, 16), \"AES\"), new IvParameterSpec(SdkWire.copy(common, 16, 32)));",
+     "is_match": false
+    },
+    {
+     "lineno": 265,
+     "text": "        return aes.doFinal(wrapped);",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 68,
+   "population_index": 371,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 144,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "SHA_1_WITH_ECDSA(\"1.2.840.10045.4.1\", \"SHA1withECDSA\", \"SHA-1 with ECDSA\"),",
+   "context": [
+    {
+     "lineno": 141,
+     "text": "   * The algorithm identifier for the SHA-1 message digest with the ECDSA",
+     "is_match": false
+    },
+    {
+     "lineno": 142,
+     "text": "   * signature algorithm.  This identifier is defined in RFC 3279 section 2.2.3.",
+     "is_match": false
+    },
+    {
+     "lineno": 143,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 144,
+     "text": "  SHA_1_WITH_ECDSA(\"1.2.840.10045.4.1\", \"SHA1withECDSA\", \"SHA-1 with ECDSA\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 145,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 146,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 69,
+   "population_index": 261,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+   "line": 397,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "AES_128_CBC(16, \"AES\", \"AES/CBC/PKCS5Padding\"),",
+   "context": [
+    {
+     "lineno": 394,
+     "text": "    private enum DecryptSchema {",
+     "is_match": false
+    },
+    {
+     "lineno": 395,
+     "text": "        DES_CBC(8, \"DES\", \"DES/CBC/PKCS5Padding\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 396,
+     "text": "        DES_EDE3_CBC(24, \"DESede\", \"DESede/CBC/PKCS5Padding\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 397,
+     "text": "        AES_128_CBC(16, \"AES\", \"AES/CBC/PKCS5Padding\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 398,
+     "text": "        AES_192_CBC(24, \"AES\", \"AES/CBC/PKCS5Padding\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 399,
+     "text": "        AES_256_CBC(32, \"AES\", \"AES/CBC/PKCS5Padding\");",
+     "is_match": false
+    },
+    {
+     "lineno": 400,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 70,
+   "population_index": 362,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 66,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MD5_WITH_RSA(\"1.2.840.113549.1.1.4\", \"MD5withRSA\", \"MD5 with RSA\"),",
+   "context": [
+    {
+     "lineno": 63,
+     "text": "   * The algorithm identifier for the MD5 message digest with RSA encryption.",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "   * This identifier is defined in RFC 3279 section 2.2.1.",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "  MD5_WITH_RSA(\"1.2.840.113549.1.1.4\", \"MD5withRSA\", \"MD5 with RSA\"),",
+     "is_match": true
+    },
+    {
+     "lineno": 67,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 69,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 71,
+   "population_index": 146,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/others/asn1.py",
+   "line": 72,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "'1.2.840.113549.1.1.5': \"sha1WithRSAEncryption\", '1.2.840.113549.1.1.10': \"rsassa-pss\",",
+   "context": [
+    {
+     "lineno": 69,
+     "text": "# names of common object identifiers, given as comments in the dumps",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "OIDS = {",
+     "is_match": false
+    },
+    {
+     "lineno": 71,
+     "text": "    '1.2.840.113549.1.1.1': \"rsaEncryption\", '1.2.840.113549.1.1.4': \"md5WithRSAEncryption\",",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "    '1.2.840.113549.1.1.5': \"sha1WithRSAEncryption\", '1.2.840.113549.1.1.10': \"rsassa-pss\",",
+     "is_match": true
+    },
+    {
+     "lineno": 73,
+     "text": "    '1.2.840.113549.1.1.11': \"sha256WithRSAEncryption\", '1.2.840.113549.1.1.12': \"sha384WithRSAEncryption\",",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "    '1.2.840.113549.1.1.13': \"sha512WithRSAEncryption\", '1.2.840.113549.1.7.1': \"data\",",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "    '1.2.840.113549.1.7.2': \"signedData\", '1.2.840.113549.1.7.3': \"envelopedData\", '1.2.840.113549.1.9.1':",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 72,
+   "population_index": 356,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/PKCS5AlgorithmIdentifier.java",
+   "line": 190,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "HMAC_SHA_1, \"PBKDF2WithHmacSHA1\",",
+   "context": [
+    {
+     "lineno": 187,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 188,
+     "text": "  @NotNull private static final Map<PKCS5AlgorithmIdentifier,String>",
+     "is_match": false
+    },
+    {
+     "lineno": 189,
+     "text": "       PSEUDORANDOM_FUNCTIONS = StaticUtils.mapOf(",
+     "is_match": false
+    },
+    {
+     "lineno": 190,
+     "text": "            HMAC_SHA_1, \"PBKDF2WithHmacSHA1\",",
+     "is_match": true
+    },
+    {
+     "lineno": 191,
+     "text": "            HMAC_SHA_224, \"PBKDF2WithHmacSHA224\",",
+     "is_match": false
+    },
+    {
+     "lineno": 192,
+     "text": "            HMAC_SHA_256, \"PBKDF2WithHmacSHA256\",",
+     "is_match": false
+    },
+    {
+     "lineno": 193,
+     "text": "            HMAC_SHA_384, \"PBKDF2WithHmacSHA384\",",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 73,
+   "population_index": 405,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/PassportSigner.java",
+   "line": 14,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "static Branch branch(String query,byte[]body,int ts)throws Exception{byte[]q=DanmakuSigner.sm3(bytes(query)),m=body.length==0?new byte[16]:DanmakuSigner.md5(body);return new Branch(iv(le(ts),iv(m,iv(q",
+   "context": [
+    {
+     "lineno": 11,
+     "text": "    static final class Branch {final int iv;final byte[] queryHash,bodyHash;Branch(int iv,byte[]q,byte[]m){this.iv=iv;queryHash=q;bodyHash=m;}}",
+     "is_match": false
+    },
+    {
+     "lineno": 12,
+     "text": "    static final class Signed {final String query;final Map<String,String> headers;Signed(String q,Map<String,String>h){query=q;headers=h;}}",
+     "is_match": false
+    },
+    {
+     "lineno": 13,
+     "text": "    static int iv(byte[] data,int value){for(int i=0;i<data.length;i++)value=(i&1)==0?(value>>>4)^value^(value<<6)^u(data[i]):~((value>>>7)^value^(u(data[i])|(value<<12)));return value;}",
+     "is_match": false
+    },
+    {
+     "lineno": 14,
+     "text": "    static Branch branch(String query,byte[]body,int ts)throws Exception{byte[]q=DanmakuSigner.sm3(bytes(query)),m=body.length==0?new byte[16]:DanmakuSigner.md5(body);return new Branch(iv(le(ts),iv(m,iv(q,0x20230928))),q,m);}",
+     "is_match": true
+    },
+    {
+     "lineno": 15,
+     "text": "    static Signed sign(Map<String,String>input,byte[]body,long stamp,String device,int[]random)throws Exception{",
+     "is_match": false
+    },
+    {
+     "lineno": 16,
+     "text": "        if(random==null||random.length!=4)throw new IllegalArgumentException(\"账号签名参数无效\");TreeMap<String,String>q=new TreeMap<>(input);String raw=null;Branch selected=null;int ts=(int)(stamp/1000);",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "        for(int i=0;i<256;i++){check();q.put(\"_rticket\",Long.toString(stamp+i));String candidate=encode(q);Branch b=branch(candidate,body,ts);if((b.iv&15)%3==2){raw=candidate;selected=b;break;}}",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 74,
+   "population_index": 83,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/constant/WxPayConstants.java",
+   "line": 185,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public static final String MD5 = \"MD5\";",
+   "context": [
+    {
+     "lineno": 182,
+     "text": "    /**",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "     * The constant MD5.",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 185,
+     "text": "    public static final String MD5 = \"MD5\";",
+     "is_match": true
+    },
+    {
+     "lineno": 186,
+     "text": "    /**",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "     * The constant ALL_SIGN_TYPES.",
+     "is_match": false
+    },
+    {
+     "lineno": 188,
+     "text": "     */",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 75,
+   "population_index": 297,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/DIGESTMD5BindRequestProperties.java",
+   "line": 137,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public DIGESTMD5BindRequestProperties(@NotNull final String authenticationID,",
+   "context": [
+    {
+     "lineno": 134,
+     "text": "   *                           may be {@code null} if anonymous authentication",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "   *                           is to be performed.",
+     "is_match": false
+    },
+    {
+     "lineno": 136,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "  public DIGESTMD5BindRequestProperties(@NotNull final String authenticationID,",
+     "is_match": true
+    },
+    {
+     "lineno": 138,
+     "text": "              @Nullable final ASN1OctetString password)",
+     "is_match": false
+    },
+    {
+     "lineno": 139,
+     "text": "  {",
+     "is_match": false
+    },
+    {
+     "lineno": 140,
+     "text": "    Validator.ensureNotNull(authenticationID);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 76,
+   "population_index": 466,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/tvbox/java/io/github/jackotom/hongguo/android/TvBoxJsEngine.java",
+   "line": 396,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "String alg = args.length > 0 && args[0] != null ? String.valueOf(args[0]) : \"MD5\";",
+   "context": [
+    {
+     "lineno": 393,
+     "text": "        });",
+     "is_match": false
+    },
+    {
+     "lineno": 394,
+     "text": "        global.setProperty(\"md5X\", (JSCallFunction) args -> digestHex(\"MD5\", args.length > 0 && args[0] != null ? String.valueOf(args[0]) : \"\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 395,
+     "text": "        global.setProperty(\"__digestB64\", (JSCallFunction) args -> {",
+     "is_match": false
+    },
+    {
+     "lineno": 396,
+     "text": "            String alg = args.length > 0 && args[0] != null ? String.valueOf(args[0]) : \"MD5\";",
+     "is_match": true
+    },
+    {
+     "lineno": 397,
+     "text": "            String b64 = args.length > 1 && args[1] != null ? String.valueOf(args[1]) : \"\";",
+     "is_match": false
+    },
+    {
+     "lineno": 398,
+     "text": "            return digestBase64(alg, b64);",
+     "is_match": false
+    },
+    {
+     "lineno": 399,
+     "text": "        });",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 77,
+   "population_index": 55,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-common/src/main/java/me/chanjar/weixin/common/util/crypto/WxCryptUtil.java",
+   "line": 331,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(\"AES/CBC/NoPadding\");",
+   "context": [
+    {
+     "lineno": 328,
+     "text": "    byte[] original;",
+     "is_match": false
+    },
+    {
+     "lineno": 329,
+     "text": "    try {",
+     "is_match": false
+    },
+    {
+     "lineno": 330,
+     "text": "      // 设置解密模式为AES的CBC模式",
+     "is_match": false
+    },
+    {
+     "lineno": 331,
+     "text": "      Cipher cipher = Cipher.getInstance(\"AES/CBC/NoPadding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 332,
+     "text": "      SecretKeySpec keySpec = new SecretKeySpec(this.aesKey, \"AES\");",
+     "is_match": false
+    },
+    {
+     "lineno": 333,
+     "text": "      IvParameterSpec iv = new IvParameterSpec(Arrays.copyOfRange(this.aesKey, 0, 16));",
+     "is_match": false
+    },
+    {
+     "lineno": 334,
+     "text": "      cipher.init(Cipher.DECRYPT_MODE, keySpec, iv);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 78,
+   "population_index": 133,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/ldap.py",
+   "line": 32,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "add(\"ldap-salted-sha1\", ldap_hash(\"{SSHA}\", \"sha1\", True), pattern=r\"^ldap[-_](?:salted[-_]sha1|ssha)$\", guess=None)",
+   "context": [
+    {
+     "lineno": 29,
+     "text": "add(\"ldap-md5\", ldap_hash(\"{MD5}\", \"md5\", False), pattern=r\"^ldap[-_]md5$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "add(\"ldap-sha1\", ldap_hash(\"{SHA}\", \"sha1\", False), pattern=r\"^ldap[-_]sha1$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "add(\"ldap-salted-md5\", ldap_hash(\"{SMD5}\", \"md5\", True), pattern=r\"^ldap[-_](?:salted[-_]md5|smd5)$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "add(\"ldap-salted-sha1\", ldap_hash(\"{SSHA}\", \"sha1\", True), pattern=r\"^ldap[-_](?:salted[-_]sha1|ssha)$\", guess=None)",
+     "is_match": true
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 79,
+   "population_index": 221,
+   "repo": "mathiasertl/django-ca",
+   "group": "python",
+   "file": "ca/django_ca/pydantic/certificate.py",
+   "line": 55,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "if isinstance(value, ec.ECDSA):",
+   "context": [
+    {
+     "lineno": 52,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 53,
+     "text": "def ecdsa_validator(value: object) -> object:",
+     "is_match": false
+    },
+    {
+     "lineno": 54,
+     "text": "    \"\"\"Validator for ECDSA model type.\"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 55,
+     "text": "    if isinstance(value, ec.ECDSA):",
+     "is_match": true
+    },
+    {
+     "lineno": 56,
+     "text": "        return ECDSAModel.model_validate(value)",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "    return value",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 80,
+   "population_index": 176,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/pdf/cms.py",
+   "line": 817,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "id1_entry = hashlib.md5(newID.encode()).digest()",
+   "context": [
+    {
+     "lineno": 814,
+     "text": "        if newID is None:",
+     "is_match": false
+    },
+    {
+     "lineno": 815,
+     "text": "            id1_entry = secrets.token_bytes(16)",
+     "is_match": false
+    },
+    {
+     "lineno": 816,
+     "text": "        else:",
+     "is_match": false
+    },
+    {
+     "lineno": 817,
+     "text": "            id1_entry = hashlib.md5(newID.encode()).digest()",
+     "is_match": true
+    },
+    {
+     "lineno": 818,
+     "text": "        self._ID = po.ArrayObject(",
+     "is_match": false
+    },
+    {
+     "lineno": 819,
+     "text": "            [",
+     "is_match": false
+    },
+    {
+     "lineno": 820,
+     "text": "                po.ByteStringObject(ID),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 81,
+   "population_index": 305,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/unboundidds/OneTimePassword.java",
+   "line": 108,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "@NotNull private static final String HMAC_ALGORITHM_SHA_1 = \"HmacSHA1\";",
+   "context": [
+    {
+     "lineno": 105,
+     "text": "   * The name of the MAC algorithm that will be used to perform HMAC-SHA-1",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "   * processing.",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "  @NotNull private static final String HMAC_ALGORITHM_SHA_1 = \"HmacSHA1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 109,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 82,
+   "population_index": 259,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+   "line": 74,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "EC_KEY_FACTORY = KeyFactory.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 71,
+     "text": "            // All exists as part of openJDK",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "            RSA_KEY_FACTORY = KeyFactory.getInstance(\"RSA\");",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "            DSA_KEY_FACTORY = KeyFactory.getInstance(\"DSA\");",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "            EC_KEY_FACTORY = KeyFactory.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "            ALL_KEY_FACTORIES = keySpec -> {",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "                try {",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "                    return RSA_KEY_FACTORY.generatePrivate(keySpec);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 83,
+   "population_index": 368,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/cert/SignatureAlgorithmIdentifier.java",
+   "line": 100,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "SHA_384_WITH_RSA(\"1.2.840.113549.1.1.12\", \"SHA384withRSA\",",
+   "context": [
+    {
+     "lineno": 97,
+     "text": "   * The algorithm identifier for the 384-bit SHA-2 message digest with RSA",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "   * encryption.  This identifier is defined in RFC 4055 section 5.",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "  SHA_384_WITH_RSA(\"1.2.840.113549.1.1.12\", \"SHA384withRSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 101,
+     "text": "       \"SHA-384 with RSA\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 102,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 103,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 84,
+   "population_index": 393,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+   "line": 32,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(input.optBoolean(\"autoPadding\", true) ? \"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\");",
+   "context": [
+    {
+     "lineno": 29,
+     "text": "            } else if (\"encrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "                byte[] key = Base64.getDecoder().decode(input.getString(\"key\")), iv = Base64.getDecoder().decode(input.getString(\"iv\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "                if (key.length != 16 || iv.length != 16 || data.length == 0 || data.length % 16 != 0) throw new Exception();",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "                Cipher cipher = Cipher.getInstance(input.optBoolean(\"autoPadding\", true) ? \"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\");",
+     "is_match": true
+    },
+    {
+     "lineno": 33,
+     "text": "                cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, \"AES\"), new IvParameterSpec(iv));",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "                result = cipher.doFinal(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "            } else throw new Exception();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 85,
+   "population_index": 125,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/cryptvariants.py",
+   "line": 62,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "def _raw_sun_md5(secret, rounds, config):",
+   "context": [
+    {
+     "lineno": 59,
+     "text": "_CHK_OFFSETS = (12, 6, 0, 13, 7, 1, 14, 8, 2, 15, 9, 3, 5, 10, 4, 11)",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "def _raw_sun_md5(secret, rounds, config):",
+     "is_match": true
+    },
+    {
+     "lineno": 63,
+     "text": "    \"\"\" Compute the Sun MD5 crypt digest of the secret, salted with the config string, over 4096 + rounds rounds. \"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    result = hashlib.md5(secret + config).digest()",
+     "is_match": false
+    },
+    {
+     "lineno": 65,
+     "text": "    xr0, xr1, yr0, yr1 = _XY_ROUNDS",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 86,
+   "population_index": 272,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/listener/InMemoryDirectoryServerTool.java",
+   "line": 1366,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "addSaltedEncoder(\"SSHA1\", \"SHA-1\", passwordEncoders);",
+   "context": [
+    {
+     "lineno": 1363,
+     "text": "    addUnsaltedEncoder(\"SHA-512\", \"SHA-512\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1364,
+     "text": "    addSaltedEncoder(\"SMD5\", \"MD5\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1365,
+     "text": "    addSaltedEncoder(\"SSHA\", \"SHA-1\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1366,
+     "text": "    addSaltedEncoder(\"SSHA1\", \"SHA-1\", passwordEncoders);",
+     "is_match": true
+    },
+    {
+     "lineno": 1367,
+     "text": "    addSaltedEncoder(\"SSHA-1\", \"SHA-1\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1368,
+     "text": "    addSaltedEncoder(\"SSHA256\", \"SHA-256\", passwordEncoders);",
+     "is_match": false
+    },
+    {
+     "lineno": 1369,
+     "text": "    addSaltedEncoder(\"SSHA-256\", \"SHA-256\", passwordEncoders);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 87,
+   "population_index": 36,
+   "repo": "HoloInsight/holoinsight",
+   "group": "java",
+   "file": "server/home/home-task/src/main/java/io/holoinsight/server/home/task/crawler/TenantMetricCrawlerTaskJob.java",
+   "line": 125,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return MD5Hash.getMD5(stringBuffer);",
+   "context": [
+    {
+     "lineno": 122,
+     "text": "  private String genMd5(MetricInfo metricInfo) {",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "    String stringBuffer = metricInfo.metric + metricInfo.metricTable + metricInfo.description",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "        + metricInfo.unit + metricInfo.period + metricInfo.tags;",
+     "is_match": false
+    },
+    {
+     "lineno": 125,
+     "text": "    return MD5Hash.getMD5(stringBuffer);",
+     "is_match": true
+    },
+    {
+     "lineno": 126,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 128,
+     "text": "  private Map<String, Pair<Long, MetricInfo>> getFromDb(String tenant, String workspace,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 88,
+   "population_index": 396,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/DanmakuSigner.java",
+   "line": 58,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "byte[] container=pad(join(new byte[]{(byte)0xa6,(byte)0xe7,(byte)0x83,(byte)0xee,0x70,1,0x10,9,0x18},reverse,new byte[]{0x56,0x7b}));Cipher cipher=Cipher.getInstance(\"AES/CBC/NoPadding\");cipher.init(C",
+   "context": [
+    {
+     "lineno": 55,
+     "text": "        for(int i=4;i<72;i++){long mixed=Long.rotateRight(rounds[i-1],3)^rounds[i-3];mixed^=Long.rotateRight(mixed,1);rounds[i]=~rounds[i-4]^mixed^((0x3dc94c3a046d678bL>>>((i-4)%62))&1)^3;}",
+     "is_match": false
+    },
+    {
+     "lineno": 56,
+     "text": "        for(int offset=0;offset<data.length;offset+=16){long a=le(data,offset),b=le(data,offset+8);for(long round:rounds){long next=a^(Long.rotateLeft(b,1)&Long.rotateLeft(b,8))^Long.rotateLeft(b,2)^round;a=b;b=next;}putLe(data,offset,a);putLe(data,offset+8,b);}",
+     "is_match": false
+    },
+    {
+     "lineno": 57,
+     "text": "        byte[] xor={(byte)0xd0,0x4f,(byte)0xfd,(byte)0xff,(byte)0xd0,0x4f,(byte)0xfd,(byte)0xff};for(int i=0;i<data.length;i++)data[i]^=xor[i%8];byte[] reverse=join(xor,data);for(int i=0;i<reverse.length/2;i++){byte tmp=reverse[i];reverse[i]=reverse[reverse.length-1-i];reverse[reverse.length-1-i]=tmp;}",
+     "is_match": false
+    },
+    {
+     "lineno": 58,
+     "text": "        byte[] container=pad(join(new byte[]{(byte)0xa6,(byte)0xe7,(byte)0x83,(byte)0xee,0x70,1,0x10,9,0x18},reverse,new byte[]{0x56,0x7b}));Cipher cipher=Cipher.getInstance(\"AES/CBC/NoPadding\");cipher.init(Cipher.ENCRYPT_MODE,new SecretKeySpec(md5(Arrays.copyOfRange(ARGUS_KEY,0,16)),\"AES\"),new IvParameterSpec(md5(Arrays.copyOfRange(ARGUS_KEY,16,32))));return Base64.getEncoder().encodeToString(join(new byte[]{0x3c,(byte)0xcc},cipher.doFinal(container)));",
+     "is_match": true
+    },
+    {
+     "lineno": 59,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "    static byte[] sm3(byte[] source){",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "        byte[] data=Arrays.copyOf(source,((source.length+9+63)/64)*64);data[source.length]=(byte)0x80;ByteBuffer.wrap(data).putLong(data.length-8,(long)source.length*8);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 89,
+   "population_index": 389,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+   "line": 21,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "if (!algorithm.equals(\"MD5\") && !algorithm.equals(\"SHA-512\")) throw new Exception();",
+   "context": [
+    {
+     "lineno": 18,
+     "text": "            byte[] result;",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "            if (\"digest\".equals(input.optString(\"operation\"))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "                String algorithm = input.getString(\"algorithm\");",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "                if (!algorithm.equals(\"MD5\") && !algorithm.equals(\"SHA-512\")) throw new Exception();",
+     "is_match": true
+    },
+    {
+     "lineno": 22,
+     "text": "                result = MessageDigest.getInstance(algorithm).digest(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "            } else if (\"decrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "                byte[] key = Base64.getDecoder().decode(input.getString(\"key\")), iv = Base64.getDecoder().decode(input.getString(\"iv\"));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 90,
+   "population_index": 111,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/v3/auth/WxPayValidator.java",
+   "line": 85,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "Header[] headers = response.getHeaders(\"Wechatpay-Statement-Sha1\");",
+   "context": [
+    {
+     "lineno": 82,
+     "text": "   * @throws IOException 读取应答失败",
+     "is_match": false
+    },
+    {
+     "lineno": 83,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 84,
+     "text": "  public final String validateStatement(CloseableHttpResponse response) throws IOException {",
+     "is_match": false
+    },
+    {
+     "lineno": 85,
+     "text": "    Header[] headers = response.getHeaders(\"Wechatpay-Statement-Sha1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 86,
+     "text": "    if (headers.length != 1 || headers[0].getValue() == null || !headers[0].getValue().matches(\"[a-fA-F0-9]{40}\")) {",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "      return null;",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 91,
+   "population_index": 177,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/pdf/verify.py",
+   "line": 17,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "\"sha1\": hashes.SHA1,",
+   "context": [
+    {
+     "lineno": 14,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 15,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 16,
+     "text": "_SIG_HASH_ALGOS = {",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "    \"sha1\": hashes.SHA1,",
+     "is_match": true
+    },
+    {
+     "lineno": 18,
+     "text": "    \"sha224\": hashes.SHA224,",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    \"sha256\": hashes.SHA256,",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    \"sha384\": hashes.SHA384,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 92,
+   "population_index": 325,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/util/ssl/TLSCipherSuiteSelector.java",
+   "line": 667,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"RSA\"));",
+   "context": [
+    {
+     "lineno": 664,
+     "text": "          {",
+     "is_match": false
+    },
+    {
+     "lineno": 665,
+     "text": "            nonRecommendedReasons.add(",
+     "is_match": false
+    },
+    {
+     "lineno": 666,
+     "text": "                 ERR_TLS_CIPHER_SUITE_SELECTOR_NON_RECOMMENDED_KNOWN_KE_ALG.get(",
+     "is_match": false
+    },
+    {
+     "lineno": 667,
+     "text": "                      \"RSA\"));",
+     "is_match": true
+    },
+    {
+     "lineno": 668,
+     "text": "          }",
+     "is_match": false
+    },
+    {
+     "lineno": 669,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 670,
+     "text": "        else if (name.startsWith(\"TLS_ECDH_\"))",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 93,
+   "population_index": 104,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/service/impl/WxEntrustPapServiceImpl.java",
+   "line": 172,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": ": StringUtils.defaultIfBlank(payService.getConfig().getSignType(), WxPayConstants.SignType.MD5);",
+   "context": [
+    {
+     "lineno": 169,
+     "text": "    WxWithholdNotifyResult result = WxWithholdNotifyResult.fromXML(xmlData);",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "    String resolvedSignType = StringUtils.isNotBlank(signType)",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "      ? signType",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "      : StringUtils.defaultIfBlank(payService.getConfig().getSignType(), WxPayConstants.SignType.MD5);",
+     "is_match": true
+    },
+    {
+     "lineno": 173,
+     "text": "    result.checkResult(payService, resolvedSignType, false);",
+     "is_match": false
+    },
+    {
+     "lineno": 174,
+     "text": "    return result;",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "  }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 94,
+   "population_index": 390,
+   "repo": "skydeadpeng/hongguo-android-cast",
+   "group": "java",
+   "file": "android/app/src/main/java/io/github/jackotom/hongguo/android/CryptoBridge.java",
+   "line": 23,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "} else if (\"decrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+   "context": [
+    {
+     "lineno": 20,
+     "text": "                String algorithm = input.getString(\"algorithm\");",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "                if (!algorithm.equals(\"MD5\") && !algorithm.equals(\"SHA-512\")) throw new Exception();",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "                result = MessageDigest.getInstance(algorithm).digest(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "            } else if (\"decrypt\".equals(input.optString(\"operation\")) && \"AES-128-CBC\".equals(input.optString(\"algorithm\"))) {",
+     "is_match": true
+    },
+    {
+     "lineno": 24,
+     "text": "                byte[] key = Base64.getDecoder().decode(input.getString(\"key\")), iv = Base64.getDecoder().decode(input.getString(\"iv\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "                if (key.length != 16 || iv.length != 16) throw new Exception();",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "                Cipher cipher = Cipher.getInstance(input.optBoolean(\"autoPadding\", true) ? \"AES/CBC/PKCS5Padding\" : \"AES/CBC/NoPadding\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 95,
+   "population_index": 277,
+   "repo": "pingidentity/ldapsdk",
+   "group": "java",
+   "file": "src/com/unboundid/ldap/sdk/CRAMMD5BindRequest.java",
+   "line": 172,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "public CRAMMD5BindRequest(@NotNull final String authenticationID,",
+   "context": [
+    {
+     "lineno": 169,
+     "text": "   * @param  password          The password for this bind request.  It must not",
+     "is_match": false
+    },
+    {
+     "lineno": 170,
+     "text": "   *                           be {@code null}.",
+     "is_match": false
+    },
+    {
+     "lineno": 171,
+     "text": "   */",
+     "is_match": false
+    },
+    {
+     "lineno": 172,
+     "text": "  public CRAMMD5BindRequest(@NotNull final String authenticationID,",
+     "is_match": true
+    },
+    {
+     "lineno": 173,
+     "text": "                            @NotNull final byte[] password)",
+     "is_match": false
+    },
+    {
+     "lineno": 174,
+     "text": "  {",
+     "is_match": false
+    },
+    {
+     "lineno": 175,
+     "text": "    this(authenticationID, new ASN1OctetString(password), NO_CONTROLS);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 96,
+   "population_index": 131,
+   "repo": "dhondta/python-codext",
+   "group": "python",
+   "file": "src/codext/hashing/ldap.py",
+   "line": 30,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "add(\"ldap-sha1\", ldap_hash(\"{SHA}\", \"sha1\", False), pattern=r\"^ldap[-_]sha1$\", guess=None)",
+   "context": [
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "add(\"ldap-md5\", ldap_hash(\"{MD5}\", \"md5\", False), pattern=r\"^ldap[-_]md5$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "add(\"ldap-sha1\", ldap_hash(\"{SHA}\", \"sha1\", False), pattern=r\"^ldap[-_]sha1$\", guess=None)",
+     "is_match": true
+    },
+    {
+     "lineno": 31,
+     "text": "add(\"ldap-salted-md5\", ldap_hash(\"{SMD5}\", \"md5\", True), pattern=r\"^ldap[-_](?:salted[-_]md5|smd5)$\", guess=None)",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "add(\"ldap-salted-sha1\", ldap_hash(\"{SSHA}\", \"sha1\", True), pattern=r\"^ldap[-_](?:salted[-_]sha1|ssha)$\", guess=None)",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 97,
+   "population_index": 106,
+   "repo": "binarywang/WxJava",
+   "group": "java",
+   "file": "weixin-java-pay/src/main/java/com/github/binarywang/wxpay/util/SignUtils.java",
+   "line": 109,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return DigestUtils.md5Hex(toSign.toString()).toUpperCase();",
+   "context": [
+    {
+     "lineno": 106,
+     "text": "    if (SignType.HMAC_SHA256.equals(signType)) {",
+     "is_match": false
+    },
+    {
+     "lineno": 107,
+     "text": "      return me.chanjar.weixin.common.util.SignUtils.createHmacSha256Sign(toSign.toString(), signKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "    } else {",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "      return DigestUtils.md5Hex(toSign.toString()).toUpperCase();",
+     "is_match": true
+    },
+    {
+     "lineno": 110,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "  }",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 98,
+   "population_index": 186,
+   "repo": "m32/endesive",
+   "group": "python",
+   "file": "endesive/verifier.py",
+   "line": 493,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "elif sigalgo.signature_algo == \"rsassa_pss\":",
+   "context": [
+    {
+     "lineno": 490,
+     "text": "            raise SignatureVerificationError(",
+     "is_match": false
+    },
+    {
+     "lineno": 491,
+     "text": "                f\"Unsupported public key type: {type(public_key).__name__}\"",
+     "is_match": false
+    },
+    {
+     "lineno": 492,
+     "text": "            )",
+     "is_match": false
+    },
+    {
+     "lineno": 493,
+     "text": "        elif sigalgo.signature_algo == \"rsassa_pss\":",
+     "is_match": true
+    },
+    {
+     "lineno": 494,
+     "text": "            params = sigalgo[\"parameters\"]",
+     "is_match": false
+    },
+    {
+     "lineno": 495,
+     "text": "            mgf_hash_cls = self._resolve_hash_cls(",
+     "is_match": false
+    },
+    {
+     "lineno": 496,
+     "text": "                params[\"mask_gen_algorithm\"][\"parameters\"][\"algorithm\"].native",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 99,
+   "population_index": 258,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+   "line": 72,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_KEY_FACTORY = KeyFactory.getInstance(\"RSA\");",
+   "context": [
+    {
+     "lineno": 69,
+     "text": "    static {",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 71,
+     "text": "            // All exists as part of openJDK",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "            RSA_KEY_FACTORY = KeyFactory.getInstance(\"RSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 73,
+     "text": "            DSA_KEY_FACTORY = KeyFactory.getInstance(\"DSA\");",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "            EC_KEY_FACTORY = KeyFactory.getInstance(\"EC\");",
+     "is_match": false
+    },
+    {
+     "lineno": 75,
+     "text": "            ALL_KEY_FACTORIES = keySpec -> {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 100,
+   "population_index": 260,
+   "repo": "neo4j/neo4j-java-driver",
+   "group": "java",
+   "file": "driver/src/main/java/org/neo4j/driver/internal/pki/PemFormats.java",
+   "line": 364,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "var ecParams = AlgorithmParameters.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 361,
+     "text": "            try {",
+     "is_match": false
+    },
+    {
+     "lineno": 362,
+     "text": "                var s = new BigInteger(1, readDerOctetString(buffer));",
+     "is_match": false
+    },
+    {
+     "lineno": 363,
+     "text": "                var parameters = getDerContext(buffer, (byte) 0);",
+     "is_match": false
+    },
+    {
+     "lineno": 364,
+     "text": "                var ecParams = AlgorithmParameters.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 365,
+     "text": "                ecParams.init(parameters);",
+     "is_match": false
+    },
+    {
+     "lineno": 366,
+     "text": "                var parameterSpec = ecParams.getParameterSpec(ECParameterSpec.class);",
+     "is_match": false
+    },
+    {
+     "lineno": 367,
+     "text": "                return EC_KEY_FACTORY.generatePrivate(new ECPrivateKeySpec(s, parameterSpec));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  }
+ ]
+}

@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "experiment": "E4-P1d held-out evaluation — frozen P1d extended scanner on a new public-repository corpus",
+    "run_tag": "holdout",
+    "protocol": "exp/public_eval_20261231/p1d_holdout/holdout_protocol.md",
+    "date": "2026-12-31",
+    "scanner_source": "poc/src/scanner.py (extended rules v3, include_extended_rules=True, FROZEN)",
+    "scanner_version": "0.2.0",
+    "scanner_sha256": "32bc6e9b53192a3e398e4e31024528167431f749ab6b3ee5cc25c10b397180da",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1d-holdout-<owner__name>', include_extended_languages=<group=='java'>, include_extended_rules=True)",
+    "fixture_layout": "<tmp>/legacy_code/<owner__name>/<repo-relative path>",
+    "exclusion_rule": {
+      "description": "same test/vendor exclusion as E4-P1/E4-P1b/E4-P1c: dir components + standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "encoding_rule": "files are read strictly as UTF-8; non-UTF-8 files are excluded and counted in read_failures; non-regular files are counted in non_regular_files",
+    "repos_dir_not_committed": "/workspace/.e4p1_public_eval/p1d_holdout_repos"
+  },
+  "repos": {
+    "dhondta/python-codext": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "10bff205dc59010393e64afad922599c63f2b168",
+      "eligible_files": 225,
+      "excluded_files": 6,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 225,
+      "copied_bytes": 1394460,
+      "files_scanned": 225,
+      "copied_but_not_scanned": 0,
+      "components_total": 18,
+      "occurrences_total": 32,
+      "quantum_vulnerable_occurrences": 8,
+      "classically_weak_occurrences": 24,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 7,
+          "occurrences": 9
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 8,
+          "occurrences": 15
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 4
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.011,
+      "scan_seconds": 1.742,
+      "stars": 307,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-25T20:14:36+01:00"
+    },
+    "m32/endesive": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "77b38207729b741c926048ea32ef836386a1c267",
+      "eligible_files": 44,
+      "excluded_files": 89,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 44,
+      "copied_bytes": 318437,
+      "files_scanned": 44,
+      "copied_but_not_scanned": 0,
+      "components_total": 15,
+      "occurrences_total": 25,
+      "quantum_vulnerable_occurrences": 16,
+      "classically_weak_occurrences": 9,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 4,
+          "occurrences": 5
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 6,
+          "occurrences": 14
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.003,
+      "scan_seconds": 0.442,
+      "stars": 279,
+      "license": "mit",
+      "commit_date": "2026-10-30T22:50:59+01:00"
+    },
+    "priyansh-anand/steganographer": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd",
+      "eligible_files": 14,
+      "excluded_files": 10,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 14,
+      "copied_bytes": 72993,
+      "files_scanned": 14,
+      "copied_but_not_scanned": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.098,
+      "stars": 171,
+      "license": "mit",
+      "commit_date": "2026-09-02T21:24:00+05:30"
+    },
+    "kpdyer/fteproxy": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "eb5c80e3a49cb7757c281fc51e654d43e95b9536",
+      "eligible_files": 11,
+      "excluded_files": 21,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 11,
+      "copied_bytes": 96498,
+      "files_scanned": 11,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.129,
+      "stars": 158,
+      "license": "mit",
+      "commit_date": "2026-12-28T21:06:33-08:00"
+    },
+    "mathiasertl/django-ca": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "1f62ad9b144102b9bc9e3e05df7097432417e2ec",
+      "eligible_files": 159,
+      "excluded_files": 273,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 159,
+      "copied_bytes": 1398126,
+      "files_scanned": 157,
+      "copied_but_not_scanned": 2,
+      "components_total": 39,
+      "occurrences_total": 68,
+      "quantum_vulnerable_occurrences": 58,
+      "classically_weak_occurrences": 10,
+      "by_rule": {
+        "QMIG-R01": {
+          "algorithm": "RSA-2048",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 5,
+          "occurrences": 5
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 5,
+          "occurrences": 6
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 4,
+          "occurrences": 4
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 15,
+          "occurrences": 35
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 5,
+          "occurrences": 9
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 4,
+          "occurrences": 7
+        }
+      },
+      "copy_seconds": 0.011,
+      "scan_seconds": 1.734,
+      "stars": 156,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-31T10:09:07+01:00"
+    },
+    "izcoser/stegpy": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "b98b44b820a40e0225b4ffb3955deb358c587b0a",
+      "eligible_files": 7,
+      "excluded_files": 6,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 7,
+      "copied_bytes": 50305,
+      "files_scanned": 7,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.081,
+      "stars": 140,
+      "license": "mit",
+      "commit_date": "2026-07-04T23:30:18-03:00"
+    },
+    "GianisTsol/python-p2p": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "6c9d5edbd52dd718ff9176b99dbe7428eba47ffd",
+      "eligible_files": 7,
+      "excluded_files": 1,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 7,
+      "copied_bytes": 35044,
+      "files_scanned": 7,
+      "copied_but_not_scanned": 0,
+      "components_total": 3,
+      "occurrences_total": 5,
+      "quantum_vulnerable_occurrences": 2,
+      "classically_weak_occurrences": 3,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 2,
+          "occurrences": 3
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.06,
+      "stars": 125,
+      "license": "gpl-3.0",
+      "commit_date": "2026-06-24T22:50:13+03:00"
+    },
+    "katvio/fractum": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "b34670d2f84ab442762f60a66f34ac35dce7cf6a",
+      "eligible_files": 16,
+      "excluded_files": 13,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 16,
+      "copied_bytes": 88542,
+      "files_scanned": 16,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.114,
+      "stars": 115,
+      "license": "apache-2.0",
+      "commit_date": "2026-10-23T14:55:07+02:00"
+    },
+    "binarywang/WxJava": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "79373278f03694905f7723feb10686b93d814844",
+      "eligible_files": 5956,
+      "excluded_files": 996,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 5956,
+      "copied_bytes": 15335698,
+      "files_scanned": 5956,
+      "copied_but_not_scanned": 0,
+      "components_total": 48,
+      "occurrences_total": 79,
+      "quantum_vulnerable_occurrences": 24,
+      "classically_weak_occurrences": 55,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 6,
+          "occurrences": 13
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 19,
+          "occurrences": 32
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 15,
+          "occurrences": 21
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 6,
+          "occurrences": 10
+        }
+      },
+      "copy_seconds": 0.356,
+      "scan_seconds": 20.147,
+      "stars": 33257,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-31T17:14:48+08:00"
+    },
+    "skydeadpeng/hongguo-android-cast": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "445e14348f19f08e1aa9ce2b8e02990208f9bc1b",
+      "eligible_files": 207,
+      "excluded_files": 163,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 207,
+      "copied_bytes": 4484434,
+      "files_scanned": 203,
+      "copied_but_not_scanned": 4,
+      "components_total": 36,
+      "occurrences_total": 93,
+      "quantum_vulnerable_occurrences": 5,
+      "classically_weak_occurrences": 88,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 16,
+          "occurrences": 59
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 3
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 17,
+          "occurrences": 28
+        }
+      },
+      "copy_seconds": 0.019,
+      "scan_seconds": 5.027,
+      "stars": 570,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-31T00:53:52Z"
+    },
+    "huahua132/skynet_fly": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "616fc16cb450f8bc3cb8be68cfeab552a355e37f",
+      "eligible_files": 4,
+      "excluded_files": 40,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 4,
+      "copied_bytes": 38651,
+      "files_scanned": 4,
+      "copied_but_not_scanned": 0,
+      "components_total": 2,
+      "occurrences_total": 9,
+      "quantum_vulnerable_occurrences": 9,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 7
+        }
+      },
+      "copy_seconds": 0.001,
+      "scan_seconds": 0.045,
+      "stars": 540,
+      "license": "mit",
+      "commit_date": "2026-11-10T06:09:45Z"
+    },
+    "scalar-labs/btm": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "385b9a9af2663dc9baaa16e0d5141bbdb17d108e",
+      "eligible_files": 150,
+      "excluded_files": 74,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 150,
+      "copied_bytes": 922576,
+      "files_scanned": 150,
+      "copied_but_not_scanned": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.01,
+      "scan_seconds": 1.098,
+      "stars": 429,
+      "license": "apache-2.0",
+      "commit_date": "2024-01-17T16:53:25+09:00"
+    },
+    "pingidentity/ldapsdk": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "36f7cd639a8ef3936458fa879efd7c42b6c152b9",
+      "eligible_files": 1483,
+      "excluded_files": 1268,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 1483,
+      "copied_bytes": 24329431,
+      "files_scanned": 1481,
+      "copied_but_not_scanned": 2,
+      "components_total": 37,
+      "occurrences_total": 115,
+      "quantum_vulnerable_occurrences": 32,
+      "classically_weak_occurrences": 83,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 11,
+          "occurrences": 27
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 12,
+          "occurrences": 44
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 8,
+          "occurrences": 20
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 3
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 2,
+          "occurrences": 8
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 2,
+          "occurrences": 12
+        }
+      },
+      "copy_seconds": 0.102,
+      "scan_seconds": 31.613,
+      "stars": 377,
+      "license": "other",
+      "commit_date": "2026-12-10T11:22:04-06:00"
+    },
+    "binjr/binjr": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "67d5da280c2d37b3edbdfce6e7d7e9178b3fb675",
+      "eligible_files": 344,
+      "excluded_files": 4,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 344,
+      "copied_bytes": 2088848,
+      "files_scanned": 344,
+      "copied_but_not_scanned": 0,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.021,
+      "scan_seconds": 2.475,
+      "stars": 372,
+      "license": "apache-2.0",
+      "commit_date": "2026-11-19T21:29:29+01:00"
+    },
+    "HoloInsight/holoinsight": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "aac23b0c2b0994964ec07dbf8f9881619fba20a0",
+      "eligible_files": 1811,
+      "excluded_files": 111,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 1811,
+      "copied_bytes": 12061140,
+      "files_scanned": 1810,
+      "copied_but_not_scanned": 1,
+      "components_total": 16,
+      "occurrences_total": 38,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 38,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 15,
+          "occurrences": 33
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 5
+        }
+      },
+      "copy_seconds": 0.136,
+      "scan_seconds": 16.073,
+      "stars": 352,
+      "license": "apache-2.0",
+      "commit_date": "2026-03-24T21:06:46+08:00"
+    },
+    "neo4j/neo4j-java-driver": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "3b3fcfa01b35f00206a16c47161f3f00657ae1ea",
+      "eligible_files": 713,
+      "excluded_files": 350,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 713,
+      "copied_bytes": 2326898,
+      "files_scanned": 565,
+      "copied_but_not_scanned": 148,
+      "components_total": 4,
+      "occurrences_total": 7,
+      "quantum_vulnerable_occurrences": 3,
+      "classically_weak_occurrences": 4,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.035,
+      "scan_seconds": 2.385,
+      "stars": 347,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-10T17:58:27Z"
+    }
+  },
+  "read_failures": [],
+  "scanner_skipped": [
+    {
+      "repo": "mathiasertl/django-ca",
+      "path": "devscripts/standalone/test-connectivity.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "mathiasertl/django-ca",
+      "path": "devscripts/standalone/test-imports.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "skydeadpeng/hongguo-android-cast",
+      "path": "android/app/src/androidTest/java/io/github/jackotom/hongguo/android/PlaybackFailureCategory.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "skydeadpeng/hongguo-android-cast",
+      "path": "android/app/src/androidTest/java/io/github/jackotom/hongguo/android/PlaybackFailureCategoryChecks.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "skydeadpeng/hongguo-android-cast",
+      "path": "android/app/src/androidTest/java/io/github/jackotom/hongguo/android/ProductionPlaybackInstrumentation.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "skydeadpeng/hongguo-android-cast",
+      "path": "server/login/internal/auth/testdata/AndroidHTTPSIntegration.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pingidentity/ldapsdk",
+      "path": "build-src/testngfileset/com/unboundid/buildtools/testngfileset/GenerateTestNGFilesetDescriptor.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "pingidentity/ldapsdk",
+      "path": "src/com/unboundid/util/LDAPTestUtils.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "HoloInsight/holoinsight",
+      "path": "server/home/home-task/src/main/java/io/holoinsight/server/home/task/eventengine/event/DelayTaskTestCase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/AsyncTransactionContextAdapter.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/AuthTokenUtil.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/CustomDriverError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/FrontendError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/InMemoryEncapsulatedKeyRecordRepository.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/ReactiveTransactionContextAdapter.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/ReactiveTransactionContextStreamsAdapter.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/ResponseQueueHanlder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/Runner.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/RxBufferedSubscriber.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/TransactionContextAdapter.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/AbstractResultHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/AbstractSessionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/AbstractTransactionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/AsyncSessionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/AsyncTransactionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/DriverHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveResultHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveResultStreamsHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveSessionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveSessionStreamsHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveTransactionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ReactiveTransactionStreamsHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ResultCursorHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/ResultHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/SessionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/holder/TransactionHolder.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/AbstractResultNext.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/VectorType.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AbstractBasicTestkitRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AbstractTestkitRequestWithTransactionConfig.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AuthTokenAndExpiration.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AuthTokenManagerClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AuthTokenManagerGetAuthCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AuthTokenManagerHandleSecurityExceptionCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/AuthorizationToken.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/BasicAuthTokenProviderCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/BearerAuthTokenProviderCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/BookmarkManagerClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/BookmarksConsumerCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/BookmarksSupplierCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/CheckDriverIsEncrypted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/CheckMultiDBSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/CheckSessionAuthSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ClientCertificate.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ClientCertificateProviderClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ClientCertificateProviderCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/CreateEncapsulatedKey.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/CypherTypeField.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/Decrypt.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/DomainNameResolutionCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/DriverClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRecord.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositoryCreateCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositoryDeleteCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositoryErrorCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositoryFindByAliasCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositoryFindByIdCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncapsulatedKeyRepositorySetAliasCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/EncryptToBytes.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ExecuteQuery.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/FakeTimeInstall.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/FakeTimeTick.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/FakeTimeUninstall.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/GetConnectionPoolMetrics.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/GetFeatures.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/GetRoutingTable.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewAuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewBasicAuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewBearerAuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewBookmarkManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewClientCertificateProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewDriver.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/NewSession.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResolverResolutionCompleted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResultConsume.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResultList.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResultNext.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResultPeek.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/ResultSingle.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/RetryableNegative.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/RetryablePositive.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionBeginTransaction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionLastBookmarks.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionReadTransaction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionRun.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SessionWriteTransaction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/SummaryUtil.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/TransactionClose.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/TransactionCommit.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/TransactionRollback.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/TransactionRun.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/VerifyAuthentication.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/VerifyConnectivity.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/deserializer/types/CypherDateTime.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/deserializer/types/CypherTime.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/requests/deserializer/types/CypherType.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/AuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/AuthTokenManagerGetAuthRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/AuthTokenManagerHandleSecurityExceptionRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/AuthTokenProviderRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BackendError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BasicAuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BasicAuthTokenProviderRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BearerAuthTokenManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BearerAuthTokenProviderRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BookmarkManager.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Bookmarks.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BookmarksConsumerRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/BookmarksSupplierRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/ClientCertificateProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/ClientCertificateProviderRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/ConnectionPoolMetrics.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/DecryptedValue.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/DomainNameResolutionRequired.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Driver.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/DriverError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/DriverIsAuthenticated.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/DriverIsEncrypted.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EagerResult.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKey.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKeyRepositoryCreateRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKeyRepositoryDeleteRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKeyRepositoryFindByAliasRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKeyRepositoryFindByIdRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncapsulatedKeyRepositorySetAliasRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/EncryptedValue.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/FakeTimeAck.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/FeatureList.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Field.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/FrontendError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/GqlError.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/MultiDBSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/NullRecord.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Record.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/RecordList.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/ResolverResolutionRequired.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Result.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/RetryableDone.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/RetryableTry.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/RoutingTable.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Session.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/SessionAuthSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Summary.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/Transaction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/serializer/GenUtils.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "neo4j/neo4j-java-driver",
+      "path": "testkit-backend/src/main/java/neo4j/org/testkit/backend/messages/responses/serializer/HexByteArraySerializer.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    }
+  ],
+  "non_regular_files": [],
+  "totals": {
+    "repos_total": 16,
+    "repos_with_findings": 12,
+    "eligible_files": 11151,
+    "excluded_files": 3425,
+    "copied_files": 11151,
+    "copied_bytes": 65042081,
+    "files_scanned": 10994,
+    "read_failures": 0,
+    "scanner_skipped_files": 157,
+    "non_regular_files": 0,
+    "components_total": 221,
+    "occurrences_total": 474,
+    "quantum_vulnerable_occurrences": 157,
+    "classically_weak_occurrences": 317,
+    "copy_seconds_total": 0.71,
+    "scan_seconds_total": 83.263
+  },
+  "by_rule": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "components": 1,
+      "occurrences": 2,
+      "repos_with_findings": 1
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "components": 8,
+      "occurrences": 10,
+      "repos_with_findings": 4
+    },
+    "QMIG-R03": {
+      "algorithm": "AES-128-CBC",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "components": 35,
+      "occurrences": 62,
+      "repos_with_findings": 7
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "components": 81,
+      "occurrences": 195,
+      "repos_with_findings": 11
+    },
+    "QMIG-R06": {
+      "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R07": {
+      "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "components": 47,
+      "occurrences": 97,
+      "repos_with_findings": 7
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "components": 11,
+      "occurrences": 28,
+      "repos_with_findings": 7
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "components": 10,
+      "occurrences": 20,
+      "repos_with_findings": 5
+    },
+    "QMIG-R11": {
+      "algorithm": "AESManaged (.NET)",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "components": 28,
+      "occurrences": 60,
+      "repos_with_findings": 6
+    }
+  },
+  "by_repo_totals": {
+    "dhondta/python-codext": {
+      "group": "python",
+      "stars": 307,
+      "license": "gpl-3.0",
+      "commit_sha": "10bff205dc59010393e64afad922599c63f2b168",
+      "eligible_files": 225,
+      "copied_files": 225,
+      "copied_bytes": 1394460,
+      "components_total": 18,
+      "occurrences_total": 32,
+      "scan_seconds": 1.742
+    },
+    "m32/endesive": {
+      "group": "python",
+      "stars": 279,
+      "license": "mit",
+      "commit_sha": "77b38207729b741c926048ea32ef836386a1c267",
+      "eligible_files": 44,
+      "copied_files": 44,
+      "copied_bytes": 318437,
+      "components_total": 15,
+      "occurrences_total": 25,
+      "scan_seconds": 0.442
+    },
+    "priyansh-anand/steganographer": {
+      "group": "python",
+      "stars": 171,
+      "license": "mit",
+      "commit_sha": "af19a5ddca7015dcdf519ded2993690c5b8f5bbd",
+      "eligible_files": 14,
+      "copied_files": 14,
+      "copied_bytes": 72993,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 0.098
+    },
+    "kpdyer/fteproxy": {
+      "group": "python",
+      "stars": 158,
+      "license": "mit",
+      "commit_sha": "eb5c80e3a49cb7757c281fc51e654d43e95b9536",
+      "eligible_files": 11,
+      "copied_files": 11,
+      "copied_bytes": 96498,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.129
+    },
+    "mathiasertl/django-ca": {
+      "group": "python",
+      "stars": 156,
+      "license": "gpl-3.0",
+      "commit_sha": "1f62ad9b144102b9bc9e3e05df7097432417e2ec",
+      "eligible_files": 159,
+      "copied_files": 159,
+      "copied_bytes": 1398126,
+      "components_total": 39,
+      "occurrences_total": 68,
+      "scan_seconds": 1.734
+    },
+    "izcoser/stegpy": {
+      "group": "python",
+      "stars": 140,
+      "license": "mit",
+      "commit_sha": "b98b44b820a40e0225b4ffb3955deb358c587b0a",
+      "eligible_files": 7,
+      "copied_files": 7,
+      "copied_bytes": 50305,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.081
+    },
+    "GianisTsol/python-p2p": {
+      "group": "python",
+      "stars": 125,
+      "license": "gpl-3.0",
+      "commit_sha": "6c9d5edbd52dd718ff9176b99dbe7428eba47ffd",
+      "eligible_files": 7,
+      "copied_files": 7,
+      "copied_bytes": 35044,
+      "components_total": 3,
+      "occurrences_total": 5,
+      "scan_seconds": 0.06
+    },
+    "katvio/fractum": {
+      "group": "python",
+      "stars": 115,
+      "license": "apache-2.0",
+      "commit_sha": "b34670d2f84ab442762f60a66f34ac35dce7cf6a",
+      "eligible_files": 16,
+      "copied_files": 16,
+      "copied_bytes": 88542,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.114
+    },
+    "binarywang/WxJava": {
+      "group": "java",
+      "stars": 33257,
+      "license": "apache-2.0",
+      "commit_sha": "79373278f03694905f7723feb10686b93d814844",
+      "eligible_files": 5956,
+      "copied_files": 5956,
+      "copied_bytes": 15335698,
+      "components_total": 48,
+      "occurrences_total": 79,
+      "scan_seconds": 20.147
+    },
+    "skydeadpeng/hongguo-android-cast": {
+      "group": "java",
+      "stars": 570,
+      "license": "gpl-3.0",
+      "commit_sha": "445e14348f19f08e1aa9ce2b8e02990208f9bc1b",
+      "eligible_files": 207,
+      "copied_files": 207,
+      "copied_bytes": 4484434,
+      "components_total": 36,
+      "occurrences_total": 93,
+      "scan_seconds": 5.027
+    },
+    "huahua132/skynet_fly": {
+      "group": "java",
+      "stars": 540,
+      "license": "mit",
+      "commit_sha": "616fc16cb450f8bc3cb8be68cfeab552a355e37f",
+      "eligible_files": 4,
+      "copied_files": 4,
+      "copied_bytes": 38651,
+      "components_total": 2,
+      "occurrences_total": 9,
+      "scan_seconds": 0.045
+    },
+    "scalar-labs/btm": {
+      "group": "java",
+      "stars": 429,
+      "license": "apache-2.0",
+      "commit_sha": "385b9a9af2663dc9baaa16e0d5141bbdb17d108e",
+      "eligible_files": 150,
+      "copied_files": 150,
+      "copied_bytes": 922576,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 1.098
+    },
+    "pingidentity/ldapsdk": {
+      "group": "java",
+      "stars": 377,
+      "license": "other",
+      "commit_sha": "36f7cd639a8ef3936458fa879efd7c42b6c152b9",
+      "eligible_files": 1483,
+      "copied_files": 1483,
+      "copied_bytes": 24329431,
+      "components_total": 37,
+      "occurrences_total": 115,
+      "scan_seconds": 31.613
+    },
+    "binjr/binjr": {
+      "group": "java",
+      "stars": 372,
+      "license": "apache-2.0",
+      "commit_sha": "67d5da280c2d37b3edbdfce6e7d7e9178b3fb675",
+      "eligible_files": 344,
+      "copied_files": 344,
+      "copied_bytes": 2088848,
+      "components_total": 2,
+      "occurrences_total": 2,
+      "scan_seconds": 2.475
+    },
+    "HoloInsight/holoinsight": {
+      "group": "java",
+      "stars": 352,
+      "license": "apache-2.0",
+      "commit_sha": "aac23b0c2b0994964ec07dbf8f9881619fba20a0",
+      "eligible_files": 1811,
+      "copied_files": 1811,
+      "copied_bytes": 12061140,
+      "components_total": 16,
+      "occurrences_total": 38,
+      "scan_seconds": 16.073
+    },
+    "neo4j/neo4j-java-driver": {
+      "group": "java",
+      "stars": 347,
+      "license": "apache-2.0",
+      "commit_sha": "3b3fcfa01b35f00206a16c47161f3f00657ae1ea",
+      "eligible_files": 713,
+      "copied_files": 713,
+      "copied_bytes": 2326898,
+      "components_total": 4,
+      "occurrences_total": 7,
+      "scan_seconds": 2.385
+    }
+  }
+}
