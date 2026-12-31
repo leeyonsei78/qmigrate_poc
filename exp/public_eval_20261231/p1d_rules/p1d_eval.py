@@ -312,7 +312,10 @@ def _fetch_repo(full_name: str, url: str, commit: str, dest: Path) -> dict:
             shutil.rmtree(ex, ignore_errors=True)
         ex.mkdir(parents=True)
         with tarfile.open(tgz, "r:gz") as tf:
-            tf.extractall(ex)
+            try:
+                tf.extractall(ex, filter="tar")  # CPython 3.12+: no deprecation warning; safe member filter
+            except TypeError:  # pragma: no cover - older CPython
+                tf.extractall(ex)
         inner = next(ex.iterdir())
         shutil.rmtree(dest, ignore_errors=True)
         inner.rename(dest)
