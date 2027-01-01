@@ -1,0 +1,405 @@
+{
+ "verdicts": {
+  "S001": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S002": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S003": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S004": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S005": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S006": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S007": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S008": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S009": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S010": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S011": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S012": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S013": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S014": [
+   "TP",
+   "실행 코드에서 hashlib.md5(public_key) 호출 — MD5 해시 연산이 파일명 파생에 실제로 쓰임"
+  ],
+  "S015": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") 실행 호출 — MD5 다이제스트 사용"
+  ],
+  "S016": [
+   "TP",
+   "앞서 생성한 MD5 MessageDigest 인스턴스의 md5.digest() 호출 — MD5 연산"
+  ],
+  "S017": [
+   "TP",
+   "KeyFactory.getInstance(\"RSA\") — RSA 키 API 실행"
+  ],
+  "S018": [
+   "TP",
+   "LEGACY_SIGNATURE_ALGORITHM = \"ECDSA_SECP256K1_SHA3_256_BASE85\" — 레거시 ECDSA 서명 알고리즘 이름 상수(알고리즘 이름 매핑); 스니펫만으로는 이 상수의 사용처는 보이지 않음"
+  ],
+  "S019": [
+   "TP",
+   "생성자 기본 인자 mode=AES.MODE_CBC — AES-CBC 모드를 기본값으로 지정(알고리즘을 지정하는 설정 기본값)"
+  ],
+  "S020": [
+   "TP",
+   "상수 RSA_ECB_PKCS1 = \"RSA/ECB/PKCS1Padding\" — RSA 변환 이름 상수(뒤 Cipher.getInstance에 사용)"
+  ],
+  "S021": [
+   "TP",
+   "상수 RSA = \"RSA\" — JCA 조회(KeyPairGenerator/KeyFactory)에 쓰이는 RSA 알고리즘 이름 상수"
+  ],
+  "S022": [
+   "TP",
+   "상수 AES_CBC_PKCS5 = \"AES/CBC/PKCS5Padding\" — AES-CBC 변환 이름 상수"
+  ],
+  "S023": [
+   "TP",
+   "Cipher.getInstance(AES_CBC_PKCS5) — AES-CBC 암호화 실행"
+  ],
+  "S024": [
+   "TP",
+   "Cipher.getInstance(AES_CBC_PKCS5) — AES-CBC 복호화 실행"
+  ],
+  "S025": [
+   "TP",
+   "KeyPairGenerator.getInstance(RSA) — RSA 키쌍 생성 실행"
+  ],
+  "S026": [
+   "TP",
+   "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 공개키 암호화 실행"
+  ],
+  "S027": [
+   "TP",
+   "직전 줄 RSA_ECB_PKCS1 Cipher의 cipher.init(ENCRYPT_MODE, publicKey) — RSA 연산"
+  ],
+  "S028": [
+   "TP",
+   "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 복호화 실행"
+  ],
+  "S029": [
+   "TP",
+   "직전 줄 RSA_ECB_PKCS1 Cipher의 cipher.init(DECRYPT_MODE, privateKey) — RSA 연산"
+  ],
+  "S030": [
+   "TP",
+   "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 개인키 암호화 실행"
+  ],
+  "S031": [
+   "TP",
+   "직전 줄 RSA_ECB_PKCS1 Cipher의 cipher.init(ENCRYPT_MODE, privateKey) — RSA 연산"
+  ],
+  "S032": [
+   "TP",
+   "직전 줄 RSA_ECB_PKCS1 Cipher의 cipher.init(DECRYPT_MODE, publicKey) — RSA 연산"
+  ],
+  "S033": [
+   "TP",
+   "KeyFactory.getInstance(RSA) — RSA 공개키 변환"
+  ],
+  "S034": [
+   "TP",
+   "KeyFactory.getInstance(RSA) — RSA 개인키 변환"
+  ],
+  "S035": [
+   "TP",
+   "MessageDigest.getInstance(\"MD5\") — MD5 파일 해시 실행"
+  ],
+  "S036": [
+   "TP",
+   "CryptoAlgorithm enum 상수 ECDSA_P256_SHA256(\"SHA256withECDSA\") — 레거시 ECDSA 알고리즘 이름 enum 매핑"
+  ],
+  "S037": [
+   "TP",
+   "CryptoAlgorithm enum 상수 ECDSA_P521_SHA512(\"SHA512withECDSA\") — ECDSA 알고리즘 이름 enum 매핑"
+  ],
+  "S038": [
+   "TP",
+   "CryptoAlgorithm enum 상수 RSA_PSS_SHA256(\"RSASSA-PSS\") — RSA 서명 알고리즘 enum 매핑"
+  ],
+  "S039": [
+   "TP",
+   "CryptoAlgorithm enum 상수 RSA_PSS_SHA512(\"RSASSA-PSS\") — RSA 서명 알고리즘 enum 매핑"
+  ],
+  "S040": [
+   "TP",
+   "CryptoAlgorithm enum 상수 RSA_V1_5_SHA256(\"SHA256withRSA\") — RSA 서명 알고리즘 enum 매핑"
+  ],
+  "S041": [
+   "TP",
+   "CryptoAlgorithm enum 상수 RSA_V1_5_SHA384(\"SHA384withRSA\") — RSA 서명 알고리즘 enum 매핑"
+  ],
+  "S042": [
+   "TP",
+   "CryptoAlgorithm enum 상수 RSA_V1_5_SHA512(\"SHA512withRSA\") — RSA 서명 알고리즘 enum 매핑"
+  ],
+  "S043": [
+   "TP",
+   "MessageDigest.getInstance(\"SHA-1\") — WebSocket accept key 계산에 SHA-1 실제 사용"
+  ],
+  "S044": [
+   "TP",
+   "sha1.digest(...) — SHA-1 다이제스트 연산"
+  ],
+  "S045": [
+   "FP",
+   "HTTP 헤더 키워드 목록의 문자열 \"MD5\"(Content-MD5 헤더 이름) — 알고리즘 연산이 아닌 헤더 이름 문자열"
+  ],
+  "S046": [
+   "TP",
+   "JwsAlgorithm enum 상수 ES256(\"ES256\", CryptoAlgorithm.ECDSA_P256_SHA256) — JWS ES256을 ECDSA 구현에 매핑"
+  ],
+  "S047": [
+   "TP",
+   "JwsAlgorithm enum 상수 ES512(\"ES512\", CryptoAlgorithm.ECDSA_P521_SHA512) — ECDSA 매핑"
+  ],
+  "S048": [
+   "TP",
+   "SignatureAlgorithm enum 상수 ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", …ECDSA_P256_SHA256) — 알고리즘 이름 enum 매핑"
+  ],
+  "S049": [
+   "TP",
+   "SignatureAlgorithm enum 상수 ECDSA_P384_SHA384 — ECDSA 이름 매핑"
+  ],
+  "S050": [
+   "TP",
+   "SignatureAlgorithm enum 상수 ECDSA_P521_SHA512 — ECDSA 이름 매핑"
+  ],
+  "S051": [
+   "TP",
+   "SignatureAlgorithm enum 상수 RSA_PSS_SHA256(\"rsa-pss-sha256\", …RSA_PSS_SHA256) — RSA 알고리즘 enum 매핑"
+  ],
+  "S052": [
+   "TP",
+   "SignatureAlgorithm enum 상수 RSA_PSS_SHA384 — RSA 알고리즘 enum 매핑"
+  ],
+  "S053": [
+   "TP",
+   "SignatureAlgorithm enum 상수 RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", …) — RSA 알고리즘 enum 매핑"
+  ],
+  "S054": [
+   "TP",
+   "SignatureAlgorithm enum 상수 RSA_V1_5_SHA384 — RSA 알고리즘 enum 매핑"
+  ],
+  "S055": [
+   "TP",
+   "SignatureAlgorithm enum 상수 RSA_V1_5_SHA512 — RSA 알고리즘 enum 매핑"
+  ],
+  "S056": [
+   "TP",
+   "SRP6CryptoParams.getInstance(2048, \"SHA-1\") — SRP 해시 알고리즘으로 SHA-1 선택"
+  ],
+  "S057": [
+   "TP",
+   "MessageDigest.getInstance((algorithm == null) ? \"SHA-1\" : algorithm) — SHA-1 기본값으로 실제 다이제스트 계산"
+  ],
+  "S058": [
+   "TP",
+   "KeyPairGenerator.getInstance(\"RSA\").generateKeyPair() — RSA 키쌍 생성 실행"
+  ],
+  "S059": [
+   "TP",
+   "certGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\") — 인증서 서명 알고리즘으로 RSA 설정"
+  ],
+  "S060": [
+   "TP",
+   "certGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\") — 인증서 서명 알고리즘으로 RSA 설정"
+  ],
+  "S061": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS7Padding\") — AES-CBC 암호화 실행"
+  ],
+  "S062": [
+   "TP",
+   "Cipher.getInstance(\"AES/CBC/PKCS7Padding\") — AES-CBC 복호화 실행"
+  ],
+  "S063": [
+   "TP",
+   "ec_curve_from_name의 name == \"P-256\" 분기 → ec.SECP256R1() — EC 곡선 이름 맵 분기"
+  ],
+  "S064": [
+   "TP",
+   "return ec.SECP256R1() — EC 곡선 객체를 실제 키 생성에 사용"
+  ],
+  "S065": [
+   "TP",
+   "name == \"P-384\" 분기 → ec.SECP384R1() — EC 곡선 이름 맵 분기"
+  ],
+  "S066": [
+   "TP",
+   "return ec.SECP384R1() — EC 곡선 객체 사용"
+  ],
+  "S067": [
+   "TP",
+   "return (\"P-384\", P384) — EC 곡선→COSE 이름 매핑 반환"
+  ],
+  "S068": [
+   "TP",
+   "rsa.generate_private_key(...) — RSA 키 생성 실행"
+  ],
+  "S069": [
+   "TP",
+   "key_size=2048 — RSA 키 생성 호출의 키 길이 파라미터(RSA-2048)"
+  ],
+  "S070": [
+   "TP",
+   "ec.generate_private_key(curve=ec_curve_from_name(...)) — EC 키 생성 실행"
+  ],
+  "S071": [
+   "TP",
+   "if kty == \"rsa\": → generate_rsa_keypair() — 키 타입 이름으로 RSA 경로 선택하는 분기"
+  ],
+  "S072": [
+   "TP",
+   "generate_ec_keypair(ec_curve or \"P-256\") — EC 키 생성의 기본 곡선 P-256 지정"
+  ],
+  "S073": [
+   "TP",
+   "RSAPrivateKey 판별 뒤 return \"rsa\" — 키 타입→알고리즘 이름 매핑(경계 사례: API 호출은 아님)"
+  ],
+  "S074": [
+   "TP",
+   "RSAPublicKey 판별 뒤 return \"rsa\" — 키 타입→알고리즘 이름 매핑(경계 사례: API 호출은 아님)"
+  ],
+  "S075": [
+   "TP",
+   "create_jwks 반환 JWK의 \"kty\": \"RSA\" — RSA 키 타입을 나타내는 알고리즘 식별자 문자열(경계 사례)"
+  ],
+  "S076": [
+   "TP",
+   "JWK 생성 시 \"kty\": \"RSA\" — RSA 공개키의 알고리즘 식별자 문자열(경계 사례)"
+  ],
+  "S077": [
+   "TP",
+   "curve_map의 P256: SECP256R1() — COSE 곡선을 EC 곡선 구현에 매핑"
+  ],
+  "S078": [
+   "TP",
+   "curve_map의 P384: SECP384R1() — EC 곡선 매핑"
+  ],
+  "S079": [
+   "TP",
+   "curve_map의 P521: SECP521R1() — EC 곡선 매핑"
+  ],
+  "S080": [
+   "FP",
+   "OpenAPI 문서 스키마의 example(\"P-256\") — API 문서화용 예시 문자열(알고리즘 연산 아님)"
+  ],
+  "S081": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\").generatePublic(...) — EC 공개키 변환 실행"
+  ],
+  "S082": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\").generatePrivate(...) — EC 개인키 변환 실행"
+  ],
+  "S083": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\").generatePublic(...) — EC 공개키 변환 실행"
+  ],
+  "S084": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\").generatePublic(...) — EC 공개키 변환 실행"
+  ],
+  "S085": [
+   "TP",
+   "KeyPairGenerator.getInstance(\"EC\") — EC 키쌍 생성 실행"
+  ],
+  "S086": [
+   "TP",
+   "ECGenParameterSpec(\"secp256r1\") — EC 곡선 파라미터 지정"
+  ],
+  "S087": [
+   "TP",
+   "KeyFactory.getInstance(\"EC\") — EC 키 변환 실행"
+  ],
+  "S088": [
+   "TP",
+   "CustomNamedCurves.getByName(\"secp256r1\")로 Q = s*G 계산 — EC 곡선 연산"
+  ],
+  "S089": [
+   "TP",
+   "상수 HMAC_ALGORITHM = \"HmacSHA1\" — TOTP용 HMAC-SHA1 알고리즘 이름 상수(Mac.getInstance에 사용)"
+  ],
+  "S090": [
+   "TP",
+   "otpauth URI의 \"&algorithm=SHA1\" — TOTP 알고리즘을 SHA1로 지정하는 기능성 설정 문자열(경계 사례)"
+  ],
+  "S091": [
+   "TP",
+   "Mac.getInstance(HMAC_ALGORITHM) — HMAC-SHA1 코드 계산 실행"
+  ],
+  "S092": [
+   "TP",
+   "Signature.getInstance(\"SHA256withECDSA\") — ECDSA 서명 실행"
+  ],
+  "S093": [
+   "TP",
+   "Signature.getInstance(\"SHA256withECDSA\") — ECDSA 서명 실행"
+  ],
+  "S094": [
+   "TP",
+   "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명 검증 실행"
+  ],
+  "S095": [
+   "TP",
+   "CLASSICAL_GROUPS = {\"X25519\", \"P-256\", \"P-384\"} — TLS 재시도용 named group 설정 배열에 EC P-256 포함(같은 줄이 R02로도 검출됨)"
+  ],
+  "S096": [
+   "TP",
+   "CLASSICAL_GROUPS 배열에 P-256/P-384 — TLS named group 설정(같은 줄이 R09로도 검출됨)"
+  ],
+  "S097": [
+   "TP",
+   "Digest 인증 algorithm 기본값을 \"md5\"로 선택 — MD5 알고리즘 분기"
+  ],
+  "S098": [
+   "TP",
+   "case \"md5\": algorithm = \"MD5\" — MD5 알고리즘 이름 매핑 분기"
+  ],
+  "S099": [
+   "TP",
+   "NAMED_GROUPS = {…, \"P-256\", \"P-384\"} — TLS named group 설정 배열에 EC 곡선 포함(같은 줄이 R02로도 검출됨)"
+  ],
+  "S100": [
+   "TP",
+   "NAMED_GROUPS 배열의 P-256/P-384 — TLS named group 설정(같은 줄이 R09로도 검출됨)"
+  ]
+ },
+ "sample_sha256": "27ba6a657f9a39421fb2737febe51751ccb6c41856fcd4d04337567566383a8d"
+}

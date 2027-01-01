@@ -1,0 +1,586 @@
+{
+ "verdicts": {
+  "R001": [
+   {
+    "line": 257,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 279,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 298,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 299,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 569,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 570,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 573,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 574,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 593,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 594,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 596,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 597,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 615,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 637,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 656,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   },
+   {
+    "line": 657,
+    "family": "MD5",
+    "desc": "hashlib.md5(public_key) 호출 — MD5 해시"
+   }
+  ],
+  "R002": [],
+  "R003": [],
+  "R004": [],
+  "R005": [],
+  "R006": [
+   {
+    "line": 403,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   },
+   {
+    "line": 404,
+    "family": "MD5",
+    "desc": "MD5 MessageDigest.update 호출"
+   },
+   {
+    "line": 405,
+    "family": "MD5",
+    "desc": "MD5 MessageDigest.digest 호출"
+   }
+  ],
+  "R007": [
+   {
+    "line": 94,
+    "family": "RSA",
+    "desc": "KeyFactory.getInstance(\"RSA\") — RSA 개인키 변환"
+   }
+  ],
+  "R008": [],
+  "R009": [],
+  "R010": [],
+  "R011": [],
+  "R012": [],
+  "R013": [],
+  "R014": [],
+  "R015": [],
+  "R016": [],
+  "R017": [],
+  "R018": [],
+  "R019": [],
+  "R020": [],
+  "R021": [],
+  "R022": [],
+  "R023": [],
+  "R024": [],
+  "R025": [],
+  "R026": [
+   {
+    "line": 18,
+    "family": "AES-CBC",
+    "desc": "생성자 기본 인자 mode=AES.MODE_CBC — AES-CBC 기본 모드"
+   }
+  ],
+  "R027": [],
+  "R028": [
+   {
+    "line": 88,
+    "family": "RSA",
+    "desc": "상수 RSA_ECB_PKCS1 = \"RSA/ECB/PKCS1Padding\""
+   },
+   {
+    "line": 89,
+    "family": "RSA",
+    "desc": "상수 RSA = \"RSA\" — JCA 조회용 알고리즘 상수"
+   },
+   {
+    "line": 93,
+    "family": "AES-CBC",
+    "desc": "상수 AES_CBC_PKCS5 = \"AES/CBC/PKCS5Padding\""
+   },
+   {
+    "line": 194,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(AES_CBC_PKCS5) — AES-CBC 암호화"
+   },
+   {
+    "line": 195,
+    "family": "AES-CBC",
+    "desc": "AES-CBC Cipher init(ENCRYPT_MODE, AES key, iv)"
+   },
+   {
+    "line": 234,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(AES_CBC_PKCS5) — AES-CBC 복호화"
+   },
+   {
+    "line": 235,
+    "family": "AES-CBC",
+    "desc": "AES-CBC Cipher init(DECRYPT_MODE, AES key, iv)"
+   },
+   {
+    "line": 655,
+    "family": "RSA",
+    "desc": "KeyPairGenerator.getInstance(RSA)"
+   },
+   {
+    "line": 689,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 공개키 암호화"
+   },
+   {
+    "line": 690,
+    "family": "RSA",
+    "desc": "RSA Cipher init(ENCRYPT_MODE, publicKey)"
+   },
+   {
+    "line": 708,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 개인키 복호화"
+   },
+   {
+    "line": 709,
+    "family": "RSA",
+    "desc": "RSA Cipher init(DECRYPT_MODE, privateKey)"
+   },
+   {
+    "line": 728,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 개인키 암호화"
+   },
+   {
+    "line": 729,
+    "family": "RSA",
+    "desc": "RSA Cipher init(ENCRYPT_MODE, privateKey)"
+   },
+   {
+    "line": 747,
+    "family": "RSA",
+    "desc": "Cipher.getInstance(RSA_ECB_PKCS1) — RSA 공개키 복호화"
+   },
+   {
+    "line": 748,
+    "family": "RSA",
+    "desc": "RSA Cipher init(DECRYPT_MODE, publicKey)"
+   },
+   {
+    "line": 763,
+    "family": "RSA",
+    "desc": "KeyFactory.getInstance(RSA) — RSA 공개키 변환"
+   },
+   {
+    "line": 776,
+    "family": "RSA",
+    "desc": "KeyFactory.getInstance(RSA) — RSA 개인키 변환"
+   },
+   {
+    "line": 938,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\")"
+   }
+  ],
+  "R029": [
+   {
+    "line": 802,
+    "family": "MD5",
+    "desc": "MessageDigest.getInstance(\"MD5\") — 파일 MD5 계산"
+   }
+  ],
+  "R030": [],
+  "R031": [],
+  "R032": [],
+  "R033": [],
+  "R034": [
+   {
+    "line": 183,
+    "family": "SHA-1",
+    "desc": "MessageDigest.getInstance(\"SHA-1\") — WebSocket accept key"
+   },
+   {
+    "line": 184,
+    "family": "SHA-1",
+    "desc": "sha1.digest(...) — SHA-1 해시 계산"
+   }
+  ],
+  "R035": [],
+  "R036": [],
+  "R037": [],
+  "R038": [],
+  "R039": [],
+  "R040": [
+   {
+    "line": 19,
+    "family": "ECDSA",
+    "desc": "SignatureAlgorithm enum ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", …ECDSA_P256_SHA256)"
+   },
+   {
+    "line": 20,
+    "family": "ECDSA",
+    "desc": "SignatureAlgorithm enum ECDSA_P384_SHA384"
+   },
+   {
+    "line": 21,
+    "family": "ECDSA",
+    "desc": "SignatureAlgorithm enum ECDSA_P521_SHA512"
+   },
+   {
+    "line": 23,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_PSS_SHA256(\"rsa-pss-sha256\", …)"
+   },
+   {
+    "line": 24,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_PSS_SHA384"
+   },
+   {
+    "line": 25,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_PSS_SHA512"
+   },
+   {
+    "line": 27,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", …)"
+   },
+   {
+    "line": 28,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_V1_5_SHA384"
+   },
+   {
+    "line": 29,
+    "family": "RSA",
+    "desc": "SignatureAlgorithm enum RSA_V1_5_SHA512"
+   }
+  ],
+  "R041": [],
+  "R042": [],
+  "R043": [],
+  "R044": [],
+  "R045": [
+   {
+    "line": 120,
+    "family": "SHA-1",
+    "desc": "SRP6CryptoParams.getInstance(2048, \"SHA-1\") — SRP 해시로 SHA-1 선택"
+   }
+  ],
+  "R046": [],
+  "R047": [],
+  "R048": [],
+  "R049": [],
+  "R050": [
+   {
+    "line": 135,
+    "family": "SHA-1",
+    "desc": "MessageDigest.getInstance(기본값 \"SHA-1\") — SHA-1 다이제스트 계산"
+   }
+  ],
+  "R051": [],
+  "R052": [
+   {
+    "line": 124,
+    "family": "RSA",
+    "desc": "KeyPairGenerator.getInstance(\"RSA\").generateKeyPair()"
+   }
+  ],
+  "R053": [
+   {
+    "line": 67,
+    "family": "RSA",
+    "desc": "KeyPairGenerator.getInstance(\"RSA\")"
+   }
+  ],
+  "R054": [],
+  "R055": [],
+  "R056": [],
+  "R057": [
+   {
+    "line": 35,
+    "family": "AES-CBC",
+    "desc": "KeyGenParameterSpec.setBlockModes(KeyProperties.BLOCK_MODE_CBC) — AES 키에 CBC 모드 지정"
+   },
+   {
+    "line": 49,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS7Padding\") — AES-CBC 암호화"
+   },
+   {
+    "line": 50,
+    "family": "AES-CBC",
+    "desc": "AES-CBC Cipher init(ENCRYPT_MODE, sk)"
+   },
+   {
+    "line": 68,
+    "family": "AES-CBC",
+    "desc": "Cipher.getInstance(\"AES/CBC/PKCS7Padding\") — AES-CBC 복호화"
+   },
+   {
+    "line": 70,
+    "family": "AES-CBC",
+    "desc": "AES-CBC Cipher init(DECRYPT_MODE, sk, iv)"
+   }
+  ],
+  "R058": [
+   {
+    "line": 94,
+    "family": "EC",
+    "desc": "ec_curve_from_name: name == \"P-256\" 분기"
+   },
+   {
+    "line": 95,
+    "family": "EC",
+    "desc": "return ec.SECP256R1()"
+   },
+   {
+    "line": 103,
+    "family": "EC",
+    "desc": "isinstance(curve, ec.SECP256R1) 분기"
+   },
+   {
+    "line": 104,
+    "family": "EC",
+    "desc": "return (\"P-256\", P256) — 곡선 이름 매핑"
+   },
+   {
+    "line": 112,
+    "family": "RSA",
+    "desc": "rsa.generate_private_key(...) — RSA 키 생성"
+   },
+   {
+    "line": 157,
+    "family": "RSA",
+    "desc": "if kty == \"rsa\": → generate_rsa_keypair()"
+   },
+   {
+    "line": 160,
+    "family": "EC",
+    "desc": "generate_ec_keypair(ec_curve or \"P-256\") — 기본 곡선 P-256"
+   },
+   {
+    "line": 273,
+    "family": "RSA",
+    "desc": "get_priv_key_type: RSAPrivateKey 판별 뒤 return \"rsa\""
+   },
+   {
+    "line": 284,
+    "family": "RSA",
+    "desc": "get_pub_key_type: RSAPublicKey 판별 뒤 return \"rsa\""
+   },
+   {
+    "line": 370,
+    "family": "RSA",
+    "desc": "create_jwks의 JWK \"kty\": \"RSA\" 식별자"
+   },
+   {
+    "line": 383,
+    "family": "EC",
+    "desc": "isinstance(key.curve, ec.SECP256R1) 분기"
+   },
+   {
+    "line": 518,
+    "family": "RSA",
+    "desc": "JWK 생성 시 \"kty\": \"RSA\" 식별자"
+   }
+  ],
+  "R059": [],
+  "R060": [
+   {
+    "line": 149,
+    "family": "EC",
+    "desc": "curve_map P256: SECP256R1() — COSE 곡선→EC 곡선 매핑"
+   },
+   {
+    "line": 150,
+    "family": "EC",
+    "desc": "curve_map P384: SECP384R1()"
+   },
+   {
+    "line": 151,
+    "family": "EC",
+    "desc": "curve_map P521: SECP521R1()"
+   }
+  ],
+  "R061": [],
+  "R062": [],
+  "R063": [],
+  "R064": [
+   {
+    "line": 574,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\").generatePublic(...) — EC 공개키 변환"
+   },
+   {
+    "line": 592,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\").generatePrivate(...) — EC 개인키 변환"
+   },
+   {
+    "line": 704,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\").generatePublic(...) — EC 공개키 변환"
+   }
+  ],
+  "R065": [
+   {
+    "line": 211,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\").generatePublic(...)"
+   },
+   {
+    "line": 220,
+    "family": "EC",
+    "desc": "KeyPairGenerator.getInstance(\"EC\") — EC 키쌍 생성"
+   },
+   {
+    "line": 221,
+    "family": "EC",
+    "desc": "ECGenParameterSpec(\"secp256r1\") — EC 곡선 지정"
+   },
+   {
+    "line": 241,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\")"
+   },
+   {
+    "line": 262,
+    "family": "EC",
+    "desc": "KeyFactory.getInstance(\"EC\")"
+   },
+   {
+    "line": 268,
+    "family": "EC",
+    "desc": "CustomNamedCurves.getByName(\"secp256r1\") — Q=s*G 계산"
+   },
+   {
+    "line": 313,
+    "family": "EC",
+    "desc": "JWK 문자열의 \"kty\":\"EC\",\"crv\":\"P-256\" 식별자"
+   }
+  ],
+  "R066": [],
+  "R067": [],
+  "R068": [],
+  "R069": [],
+  "R070": [],
+  "R071": [
+   {
+    "line": 40,
+    "family": "SHA-1",
+    "desc": "상수 HMAC_ALGORITHM = \"HmacSHA1\" — Mac.getInstance에 사용"
+   },
+   {
+    "line": 64,
+    "family": "SHA-1",
+    "desc": "otpauth URI의 \"&algorithm=SHA1\" — TOTP 알고리즘 설정 문자열"
+   }
+  ],
+  "R072": [],
+  "R073": [
+   {
+    "line": 95,
+    "family": "ECDSA",
+    "desc": "Signature.getInstance(\"SHA256withECDSA\") — JWT 서명"
+   },
+   {
+    "line": 118,
+    "family": "ECDSA",
+    "desc": "Signature.getInstance(\"SHA256withECDSA\") — 원장 항목 서명"
+   },
+   {
+    "line": 149,
+    "family": "ECDSA",
+    "desc": "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 검증"
+   }
+  ],
+  "R074": [],
+  "R075": [],
+  "R076": [],
+  "R077": [
+   {
+    "line": 74,
+    "family": "EC",
+    "desc": "CLASSICAL_GROUPS = {\"X25519\", \"P-256\", \"P-384\"} — TLS named group 설정에 EC 곡선 포함"
+   }
+  ],
+  "R078": [
+   {
+    "line": 302,
+    "family": "MD5",
+    "desc": "Digest 인증 algorithm 기본값 \"md5\" 선택"
+   },
+   {
+    "line": 306,
+    "family": "MD5",
+    "desc": "case \"md5\": algorithm = \"MD5\" — MD5 이름 매핑 분기"
+   }
+  ],
+  "R079": [
+   {
+    "line": 61,
+    "family": "EC",
+    "desc": "NAMED_GROUPS = {\"X25519MLKEM768\", \"X25519\", \"P-256\", \"P-384\"} — TLS named group 설정에 EC 곡선 포함"
+   }
+  ],
+  "R080": [],
+  "R081": [],
+  "R082": [],
+  "R083": [],
+  "R084": []
+ },
+ "sample_sha256": "de678bfaf356b0e7404d48bdc06fb2ce616523ac81fe0db623b4c18c26c086fb"
+}
