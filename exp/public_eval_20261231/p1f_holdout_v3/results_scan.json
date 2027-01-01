@@ -1,0 +1,3160 @@
+{
+  "meta": {
+    "experiment": "E4-P1f held-out v3 evaluation — frozen P1f extended scanner + P1e/P1f guards on a new public-repository corpus",
+    "run_tag": "holdout_v3",
+    "protocol": "exp/public_eval_20261231/p1f_holdout_v3/holdout_v3_protocol.md",
+    "date": "2026-12-31",
+    "scanner_source": "poc/src/scanner.py (extended rules v3 + P1e guards e4-p1e-v1 + P1f guards e4-p1f-v1, include_extended_rules=True, include_p1e_guards=True, include_p1f_guards=True, FROZEN)",
+    "scanner_version": "0.2.0",
+    "p1e_guards_version": null,
+    "p1f_guards_version": "e4-p1f-v1",
+    "scanner_sha256": "40f9df1a8240623734d15b5da92734a966a21404f32f932d438b26f48d698ed4",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1f-holdout-v3-<owner__name>', include_extended_languages=<group=='java'>, include_extended_rules=True, include_p1e_guards=True, include_p1f_guards=True)",
+    "fixture_layout": "<tmp>/legacy_code/<owner__name>/<repo-relative path>",
+    "exclusion_rule": {
+      "description": "same test/vendor exclusion as E4-P1/E4-P1b/E4-P1c: dir components + standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "encoding_rule": "files are read strictly as UTF-8; non-UTF-8 files are excluded and counted in read_failures; non-regular files are counted in non_regular_files",
+    "repos_dir_not_committed": "C:\\work\\qmigrate_poc\\.e4p1f_cache\\holdout_v3_repos"
+  },
+  "repos": {
+    "karan51ngh/RedditRefresh": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "b95ca4356247e0a58560a784275c76863e4e812c",
+      "eligible_files": 6,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 6,
+      "copied_bytes": 13598,
+      "files_scanned": 6,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.011,
+      "scan_seconds": 0.142,
+      "stars": 54,
+      "license": "gpl-3.0",
+      "commit_date": "2026-01-13T10:27:57+05:30"
+    },
+    "dispel/jak": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "61427bbecf6c2740efb475c4a6513641daca9836",
+      "eligible_files": 12,
+      "excluded_files": 9,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 12,
+      "copied_bytes": 43152,
+      "files_scanned": 12,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.023,
+      "scan_seconds": 0.312,
+      "stars": 51,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-09T14:20:40-05:00"
+    },
+    "microsoft/scitt-ccf-ledger": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "833d3f7298a0f620b8916cf7df024fb7affec384",
+      "eligible_files": 25,
+      "excluded_files": 36,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 25,
+      "copied_bytes": 188808,
+      "files_scanned": 25,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 4,
+      "p1e_suppressed_by_guard": {
+        "G2_python_isinstance_typecheck": 4
+      },
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 6,
+      "occurrences_total": 18,
+      "quantum_vulnerable_occurrences": 18,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R01": {
+          "algorithm": "RSA-2048",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 5
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 6
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 6
+        }
+      },
+      "copy_seconds": 0.042,
+      "scan_seconds": 1.049,
+      "stars": 51,
+      "license": "mit",
+      "commit_date": "2026-12-30T00:42:48-08:00"
+    },
+    "techlinn/WhatThePy": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "9bcf1b6eedbce7bea8e7bfc12b583c6bf1596202",
+      "eligible_files": 18,
+      "excluded_files": 2,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 18,
+      "copied_bytes": 88726,
+      "files_scanned": 18,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.027,
+      "scan_seconds": 0.591,
+      "stars": 48,
+      "license": "mit",
+      "commit_date": "2026-07-18T20:50:24+02:00"
+    },
+    "Anish-M-code/pqcrypt": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "3e4254890f2b7a2ec0ae2a873d0700cd90cb7901",
+      "eligible_files": 1,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 1,
+      "copied_bytes": 37732,
+      "files_scanned": 1,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 16,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 16,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 16
+        }
+      },
+      "copy_seconds": 0.003,
+      "scan_seconds": 0.186,
+      "stars": 45,
+      "license": "mit",
+      "commit_date": "2026-03-07T21:49:37+05:30"
+    },
+    "tmo1/fidovault": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "99bbea49e014e911f86a6ac212c0347d0f20a8b5",
+      "eligible_files": 1,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 1,
+      "copied_bytes": 18621,
+      "files_scanned": 1,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.002,
+      "scan_seconds": 0.085,
+      "stars": 43,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-24T15:27:21-05:00"
+    },
+    "frispete/keyrings.cryptfile": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "9b60e4657229cbb4f378ef38cc60d0dac9547287",
+      "eligible_files": 8,
+      "excluded_files": 3,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 8,
+      "copied_bytes": 29446,
+      "files_scanned": 8,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.029,
+      "scan_seconds": 0.206,
+      "stars": 42,
+      "license": "mit",
+      "commit_date": "2026-12-07T16:48:33+01:00"
+    },
+    "Omophagos/International-Dollar": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "8c36817251d4b17b40fd09ca3c1e8369d4c6591d",
+      "eligible_files": 87,
+      "excluded_files": 45,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 87,
+      "copied_bytes": 1962067,
+      "files_scanned": 87,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 1,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.147,
+      "scan_seconds": 9.628,
+      "stars": 40,
+      "license": "mit",
+      "commit_date": "2026-07-01T00:33:13+02:00"
+    },
+    "seqra/opentaint": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "b6a965110406fba5d1356075c663a22780294d76",
+      "eligible_files": 272,
+      "excluded_files": 172,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 272,
+      "copied_bytes": 367252,
+      "files_scanned": 272,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.43,
+      "scan_seconds": 3.985,
+      "stars": 184,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-23T18:26:35+03:00"
+    },
+    "sysoppl/Calendar-CE": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "848255812d13ba3fab178c87a5f0e6a5fb3f5e5d",
+      "eligible_files": 64,
+      "excluded_files": 45,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 64,
+      "copied_bytes": 428586,
+      "files_scanned": 63,
+      "copied_but_not_scanned": 1,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 1,
+      "components_total": 5,
+      "occurrences_total": 6,
+      "quantum_vulnerable_occurrences": 4,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 0.103,
+      "scan_seconds": 2.536,
+      "stars": 108,
+      "license": "agpl-3.0",
+      "commit_date": "2026-12-22T11:45:09+01:00"
+    },
+    "dora4/dora": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "9b91346c4ebb01ce06488699232739b227a1ea9a",
+      "eligible_files": 110,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 110,
+      "copied_bytes": 764625,
+      "files_scanned": 110,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 2,
+      "p1f_suppressed_by_guard": {
+        "F3_method_declaration_name": 2
+      },
+      "scanner_skipped_files": 0,
+      "components_total": 4,
+      "occurrences_total": 18,
+      "quantum_vulnerable_occurrences": 13,
+      "classically_weak_occurrences": 5,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 13
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.173,
+      "scan_seconds": 4.518,
+      "stars": 101,
+      "license": "apache-2.0",
+      "commit_date": "2026-10-28T18:03:20+07:00"
+    },
+    "harimoradiya/androidtvremote": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "16c68f0bb9d23f929ee8240f105fdb9000262d85",
+      "eligible_files": 211,
+      "excluded_files": 2,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 211,
+      "copied_bytes": 2938988,
+      "files_scanned": 211,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 4,
+      "occurrences_total": 6,
+      "quantum_vulnerable_occurrences": 4,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 4
+        }
+      },
+      "copy_seconds": 0.343,
+      "scan_seconds": 15.291,
+      "stars": 95,
+      "license": "apache-2.0",
+      "commit_date": "2026-09-29T09:49:23+05:30"
+    },
+    "enkan/enkan": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "dc69ed1d2367839f5808e377c6a5b0c8ff518c2a",
+      "eligible_files": 388,
+      "excluded_files": 175,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 388,
+      "copied_bytes": 1277487,
+      "files_scanned": 388,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 7,
+      "occurrences_total": 24,
+      "quantum_vulnerable_occurrences": 21,
+      "classically_weak_occurrences": 3,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 12
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 3,
+          "occurrences": 9
+        }
+      },
+      "copy_seconds": 0.728,
+      "scan_seconds": 9.793,
+      "stars": 88,
+      "license": "epl-2.0",
+      "commit_date": "2026-07-10T15:41:10+09:00"
+    },
+    "marcocorvi/topodroid": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "8723c707bdeb035bf2414cd07a8ee50ba6ffb3c7",
+      "eligible_files": 750,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 750,
+      "copied_bytes": 8950789,
+      "files_scanned": 750,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 2,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 2
+        }
+      },
+      "copy_seconds": 1.077,
+      "scan_seconds": 41.609,
+      "stars": 82,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-31T04:47:55+01:00"
+    },
+    "FgForrest/evitaDB": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "8d60bcb742399123077c72f32fdfd424fdc24836",
+      "eligible_files": 4653,
+      "excluded_files": 3668,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 4653,
+      "copied_bytes": 41502099,
+      "files_scanned": 4270,
+      "copied_but_not_scanned": 383,
+      "p1e_path_excluded_files": 2,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 12,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 369,
+      "components_total": 2,
+      "occurrences_total": 3,
+      "quantum_vulnerable_occurrences": 1,
+      "classically_weak_occurrences": 2,
+      "by_rule": {
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 2
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 7.776,
+      "scan_seconds": 189.123,
+      "stars": 71,
+      "license": "other",
+      "commit_date": "2026-12-30T16:51:09+01:00"
+    },
+    "philterd/philter": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "b8df61b5cc95b5e6b04174f3deb52ec1d0abd82a",
+      "eligible_files": 414,
+      "excluded_files": 277,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 414,
+      "copied_bytes": 2352851,
+      "files_scanned": 414,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "scanner_skipped_files": 0,
+      "components_total": 6,
+      "occurrences_total": 16,
+      "quantum_vulnerable_occurrences": 13,
+      "classically_weak_occurrences": 3,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 2,
+          "occurrences": 3
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 3
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 7
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.617,
+      "scan_seconds": 11.033,
+      "stars": 69,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-29T11:03:45-05:00"
+    }
+  },
+  "read_failures": [],
+  "scanner_skipped": [
+    {
+      "repo": "sysoppl/Calendar-CE",
+      "path": "android/app/src/androidTest/java/pl/patrykpro/calendar/vault/DeviceKeys.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/config/Config.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/Attribute.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/Entity.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/Facet.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/LowerEntity.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/Price.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/model/Value.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/nosql/spike_tests/src/main/java/io/evitadb/referential/nosql/repository/EntityRepository.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "documentation/research/en/sql/assets/query_testing/queries_measurement/src/main/java/io/evitadb/referential/sql/spike_test/queries_measurement/QueriesMeasurementApplication.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/core/query/algebra/base/RangeCountKernelBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/ArtificialTestRunner.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/BenchmarkRunner.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/AbstractArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/ArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/ArtificialEntitiesBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/ArtificialEntitiesLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/ArtificialEntitiesThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/ArtificialFullDatabaseBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/AbstractArtificialState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialAttributeBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialBulkWriteBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialBulkWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialHierarchyBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialPriceBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialTransactionalWriteBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/artificial/state/ArtificialTransactionalWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/check/SanityChecker.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/check/Statistics.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/ClientDataFullDatabaseState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/ClientDataState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientBulkWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientSyntheticTestState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/client/state/ClientTransactionalWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/committhroughput/CommitThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/committhroughput/state/CommitThroughputBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/conditionalindex/ConditionalHistogramTriggerBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/conditionalindex/state/ConditionalHistogramTriggerBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/emptyquery/EmptyQueryPlanningBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/emptyquery/state/EmptyQueryPlanningState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/GraphQLArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/GraphQLArtificialEntitiesBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/GraphQLArtificialEntitiesLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/GraphQLArtificialEntitiesThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/GraphQLArtificialFullDatabaseBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/AbstractGraphQLArtificialState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialAttributeBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialHierarchyBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialPriceBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/artificial/state/GraphQLArtificialSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/documentCache/GraphQLDocumentCacheBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/graphql/documentCache/GraphQLDocumentCacheBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/GrpcArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/GrpcArtificialEntitiesBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/GrpcArtificialEntitiesLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/GrpcArtificialEntitiesThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/GrpcArtificialFullDatabaseBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/JmhClientSessionInterceptor.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/AbstractGrpcArtificialState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialAttributeBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialHierarchyBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialPriceBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/grpc/artificial/state/GrpcArtificialSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/JavaDriverArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/JavaDriverArtificialEntitiesBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/JavaDriverArtificialEntitiesLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/JavaDriverArtificialEntitiesThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/JavaDriverArtificialFullDatabaseBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/AbstractJavaDriverArtificialState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialAttributeBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialHierarchyBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialPriceBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/javaDriver/artificial/state/JavaDriverArtificialSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/RestArtificialBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/RestArtificialEntitiesBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/RestArtificialEntitiesLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/RestArtificialEntitiesThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/RestArtificialFullDatabaseBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/AbstractRestArtificialState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialAttributeBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialHierarchyBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialPriceBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/rest/artificial/state/RestArtificialSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/ConcurrentRoutingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/EndpointRoutingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/LiteralRoutingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/PrefixRoutingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/RoutingBenchmarkFixtures.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/SubstringRoutingReference.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/externalApi/routing/ThreeLevelRoutingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/fetch/DirectEntityFetchBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/generators/RandomQueryGenerator.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/index/range/RangeQueryBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/PriceHeavyCatalogBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/PriceHeavyCatalogDataSource.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/PriceHeavyCatalogLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/PriceHeavyCatalogThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogBulkWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogSyntheticTestState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/priceHeavyCatalog/state/PriceHeavyCatalogTransactionalWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/schemacapability/SchemaCapabilityUsageBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/schemacapability/state/SchemaCapabilityUsageState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/setup/BenchmarkForkArgs.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/setup/CatalogSetup.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/setup/EvitaCatalogReusableSetup.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/setup/EvitaCatalogSetup.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/SinglePriceCatalogBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/SinglePriceCatalogDataSource.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/SinglePriceCatalogLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/SinglePriceCatalogThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogBulkWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogSyntheticTestState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/singlePriceCatalog/state/SinglePriceCatalogTransactionalWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/sortattribute/SortAttributeIngestBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/sortattribute/state/SortAttributeIngestBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/storage/offsetIndex/OffsetIndexCompactionBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/storage/offsetIndex/OffsetIndexCompactionBenchmarkState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/storage/offsetIndex/RawBytesStoragePart.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/storage/offsetIndex/RawBytesStoragePartSerializer.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/SubstringEagerFoldBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/SubstringQueryBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringCatalogFixture.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringCorpus.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringEagerFoldState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringIndexArm.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringPatternClass.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/substring/state/SubstringQueryState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/VariantHeavyCatalogBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/VariantHeavyCatalogDataSource.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/VariantHeavyCatalogLatencyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/VariantHeavyCatalogThroughputBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogAttributeAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogAttributeFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogAttributeHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogBulkWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogFacetAndHierarchyFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogFacetAndHierarchyFilteringAndSummarizingImpactState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogFacetAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogFacetFilteringAndSummarizingCountState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogFacetFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogHierarchyStatisticsComputationState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogPageReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogPriceAndHierarchyFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogPriceFilteringState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogPriceHistogramState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogSingleReadState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogSyntheticTestState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/variantHeavyCatalog/state/VariantHeavyCatalogTransactionalWriteState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/walreplay/WalReplayBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/walreplay/state/WalReplayState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/performance/warmupload/IsolatedWarmupLoadBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ArrayOrHashMap.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ArrayOrRoaringBitmap.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/BPlusTreeCursorAllocationBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/BucketBPlusTreePayloadBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ChampVsHashMapBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/CollatorTieBreakBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/CompositeIntArrayOrArrayList.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/CompositeObjectArrayOrLinkedList.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ConditionalFacetMembershipReport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ConditionalFacetPartitionCensus.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ConditionalFacetPartitionExistenceProbe.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ConditionalFacetReverseIndexFootprint.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ConditionalFacetSiblingResolverReport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/Crc32CombineCacheBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/DirectWriteOrOperationLog.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/EqualizedHistogramCruncherBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/FormulaCostMeasurement.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/FrontCodedFindKeyBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/FrontCodedSerializationBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/FrontCodedTreeQueryBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/Http2ConnectionMonitorBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/IntKeyedBPlusTreeMiddleInsertBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/InvertedIndexBlockSizeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/PrimitiveColumnSerializationBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/QuickSortOrPresort.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/RangeIndexBlockSizeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ReferenceHavingNullBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ReferenceNarrowingDecodeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ReferencePickFirstSortBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/ReferencePlanningLatencyReport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/RoaringBitmapGroup.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/RoaringBitmapInsert.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/RoaringQueryMixTiming.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortAnchorExtractor.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexAliveWriteReport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexArrayVsBPlusTreeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexBenchSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexChurnReport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexCommittedSnapshotCacheBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexResolvePositionsBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/SortIndexTimingBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingBenchSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingExportInterferenceBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingFlushBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingIndexBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingReadBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/TrafficRecordingWriteBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/UniqueAttributeLookupBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/UnorderedLookupTreeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/WarmUpAtomicityIngestBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/WarmUpSavepointStructureCostBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/WarmupCopyCatalogBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/footprint/BitmapFootprintSpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/footprint/BitmapHeapSizeCostBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/footprint/BucketBPlusTreeHeapSizeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/footprint/FootprintSpikeSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/footprint/IndexMemoryFootprintSpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/ArrayBitmapState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/BucketsRecordState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/EntityIdsState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/EntityIdsWithPriceRecordsRecordState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/InnerRecordIdsWithPriceRecordsRecordState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/IntegerBitmapState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/MockEntityIdsFormula.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/MockInnerRecordIdsFormula.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/MockPriceListAndCurrencyPriceIndex.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/MockPriceListAndCurrencyPriceSuperIndex.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/PriceBucketRecordState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/mock/PriceIdsWithPriceRecordsRecordState.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/radixtrie/BucketStoreMemorySpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/radixtrie/RadixTrie.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/radixtrie/RadixTrieMemorySpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/radixtrie/TrieKeyCodec.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/ArrayIntersectKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/BitmapWordKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/ExtractKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/HashKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/ProbeKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringHashBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringKernelBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringOperandFlagBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringPersistentMergeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringPersistentReplayBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringReplayBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringScatterShapeBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringSparseExtractBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringUnionBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/RoaringUnionReplayBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/ScatterKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/roaring/UnionKernels.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/AttributeIndexScaffoldingProbe.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/CatalogIndexFootprintCensus.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/PriceIndexFootprintProbe.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/RangeIndexFootprintProbe.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/SpikeTrigramCodec.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramArmSweep.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramCorpusExtractor.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramCorpusStatistics.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramKeyIndex.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramOrdinalMap.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramPostingStoreSpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/TrigramReplicationCensus.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/ValueDedupCensus.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/ValueDedupReadBenchmark.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_performance_tests/src/main/java/io/evitadb/spike/trigram/ValueDedupRepresentationSpike.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "FgForrest/evitaDB",
+      "path": "evita_test/evita_test_support/src/main/java/module-info.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    }
+  ],
+  "non_regular_files": [],
+  "p1e_guards": {
+    "karan51ngh/RedditRefresh": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "dispel/jak": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "microsoft/scitt-ccf-ledger": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [
+        {
+          "file": "pyscitt/pyscitt/crypto.py",
+          "line": 103,
+          "rule_id": "QMIG-R02",
+          "guards": [
+            "G2_python_isinstance_typecheck"
+          ]
+        },
+        {
+          "file": "pyscitt/pyscitt/crypto.py",
+          "line": 105,
+          "rule_id": "QMIG-R09",
+          "guards": [
+            "G2_python_isinstance_typecheck"
+          ]
+        },
+        {
+          "file": "pyscitt/pyscitt/crypto.py",
+          "line": 383,
+          "rule_id": "QMIG-R02",
+          "guards": [
+            "G2_python_isinstance_typecheck"
+          ]
+        },
+        {
+          "file": "pyscitt/pyscitt/crypto.py",
+          "line": 385,
+          "rule_id": "QMIG-R09",
+          "guards": [
+            "G2_python_isinstance_typecheck"
+          ]
+        }
+      ],
+      "suppressed_by_guard": {
+        "G2_python_isinstance_typecheck": 4
+      }
+    },
+    "techlinn/WhatThePy": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Anish-M-code/pqcrypt": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "tmo1/fidovault": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "frispete/keyrings.cryptfile": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Omophagos/International-Dollar": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "seqra/opentaint": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "sysoppl/Calendar-CE": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "dora4/dora": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "harimoradiya/androidtvremote": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "enkan/enkan": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "marcocorvi/topodroid": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "FgForrest/evitaDB": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [
+        {
+          "file": "tools/fixtures/GenerateRelease2026_1SortParts.java",
+          "guard": "G1_fixture_dir"
+        },
+        {
+          "file": "tools/fixtures/GenerateReleaseFixtures.java",
+          "guard": "G1_fixture_dir"
+        }
+      ],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "philterd/philter": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    }
+  },
+  "p1f_guards": {
+    "karan51ngh/RedditRefresh": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "dispel/jak": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "microsoft/scitt-ccf-ledger": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "techlinn/WhatThePy": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Anish-M-code/pqcrypt": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "tmo1/fidovault": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "frispete/keyrings.cryptfile": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Omophagos/International-Dollar": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "seqra/opentaint": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "sysoppl/Calendar-CE": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "dora4/dora": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [
+        {
+          "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+          "line": 936,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        },
+        {
+          "file": "dora-mvvm/src/main/java/dora/util/IoUtils.java",
+          "line": 799,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        }
+      ],
+      "suppressed_by_guard": {
+        "F3_method_declaration_name": 2
+      }
+    },
+    "harimoradiya/androidtvremote": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "enkan/enkan": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "marcocorvi/topodroid": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "FgForrest/evitaDB": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELBaseListener.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELBaseVisitor.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELLexer.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELListener.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELParser.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/expression/parser/grammar/EvitaELVisitor.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLBaseListener.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLBaseVisitor.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLLexer.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLListener.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLParser.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "evita_query/src/main/java/io/evitadb/api/query/parser/grammar/EvitaQLVisitor.java",
+          "guard": "F1_generated_parser_file"
+        }
+      ],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "philterd/philter": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    }
+  },
+  "totals": {
+    "repos_total": 16,
+    "repos_with_findings": 11,
+    "eligible_files": 7020,
+    "excluded_files": 4434,
+    "copied_files": 7020,
+    "copied_bytes": 60964827,
+    "files_scanned": 6636,
+    "read_failures": 0,
+    "scanner_skipped_files": 370,
+    "non_regular_files": 0,
+    "p1e_path_excluded_files": 2,
+    "p1e_suppressed_occurrences": 4,
+    "p1f_path_excluded_files": 12,
+    "p1f_suppressed_occurrences": 2,
+    "components_total": 38,
+    "occurrences_total": 111,
+    "quantum_vulnerable_occurrences": 75,
+    "classically_weak_occurrences": 36,
+    "copy_seconds_total": 11.531,
+    "scan_seconds_total": 290.087
+  },
+  "by_rule": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "components": 1,
+      "occurrences": 1,
+      "repos_with_findings": 1
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "components": 6,
+      "occurrences": 10,
+      "repos_with_findings": 3
+    },
+    "QMIG-R03": {
+      "algorithm": "AES-128-CBC",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "components": 4,
+      "occurrences": 7,
+      "repos_with_findings": 3
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "components": 6,
+      "occurrences": 23,
+      "repos_with_findings": 5
+    },
+    "QMIG-R06": {
+      "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R07": {
+      "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "components": 7,
+      "occurrences": 36,
+      "repos_with_findings": 5
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "components": 6,
+      "occurrences": 15,
+      "repos_with_findings": 3
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "components": 5,
+      "occurrences": 13,
+      "repos_with_findings": 3
+    },
+    "QMIG-R11": {
+      "algorithm": "AESManaged (.NET)",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "components": 3,
+      "occurrences": 6,
+      "repos_with_findings": 3
+    }
+  },
+  "p1e_guard_totals": {
+    "version": null,
+    "path_excluded_files": 2,
+    "suppressed_occurrences": 4,
+    "suppressed_by_guard": {
+      "G2_python_isinstance_typecheck": 4
+    }
+  },
+  "p1f_guard_totals": {
+    "version": "e4-p1f-v1",
+    "path_excluded_files": 12,
+    "suppressed_occurrences": 2,
+    "suppressed_by_guard": {
+      "F3_method_declaration_name": 2
+    }
+  },
+  "by_repo_totals": {
+    "karan51ngh/RedditRefresh": {
+      "group": "python",
+      "stars": 54,
+      "license": "gpl-3.0",
+      "commit_sha": "b95ca4356247e0a58560a784275c76863e4e812c",
+      "eligible_files": 6,
+      "copied_files": 6,
+      "copied_bytes": 13598,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.142
+    },
+    "dispel/jak": {
+      "group": "python",
+      "stars": 51,
+      "license": "apache-2.0",
+      "commit_sha": "61427bbecf6c2740efb475c4a6513641daca9836",
+      "eligible_files": 12,
+      "copied_files": 12,
+      "copied_bytes": 43152,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 0.312
+    },
+    "microsoft/scitt-ccf-ledger": {
+      "group": "python",
+      "stars": 51,
+      "license": "mit",
+      "commit_sha": "833d3f7298a0f620b8916cf7df024fb7affec384",
+      "eligible_files": 25,
+      "copied_files": 25,
+      "copied_bytes": 188808,
+      "components_total": 6,
+      "occurrences_total": 18,
+      "scan_seconds": 1.049
+    },
+    "techlinn/WhatThePy": {
+      "group": "python",
+      "stars": 48,
+      "license": "mit",
+      "commit_sha": "9bcf1b6eedbce7bea8e7bfc12b583c6bf1596202",
+      "eligible_files": 18,
+      "copied_files": 18,
+      "copied_bytes": 88726,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.591
+    },
+    "Anish-M-code/pqcrypt": {
+      "group": "python",
+      "stars": 45,
+      "license": "mit",
+      "commit_sha": "3e4254890f2b7a2ec0ae2a873d0700cd90cb7901",
+      "eligible_files": 1,
+      "copied_files": 1,
+      "copied_bytes": 37732,
+      "components_total": 1,
+      "occurrences_total": 16,
+      "scan_seconds": 0.186
+    },
+    "tmo1/fidovault": {
+      "group": "python",
+      "stars": 43,
+      "license": "gpl-3.0",
+      "commit_sha": "99bbea49e014e911f86a6ac212c0347d0f20a8b5",
+      "eligible_files": 1,
+      "copied_files": 1,
+      "copied_bytes": 18621,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.085
+    },
+    "frispete/keyrings.cryptfile": {
+      "group": "python",
+      "stars": 42,
+      "license": "mit",
+      "commit_sha": "9b60e4657229cbb4f378ef38cc60d0dac9547287",
+      "eligible_files": 8,
+      "copied_files": 8,
+      "copied_bytes": 29446,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.206
+    },
+    "Omophagos/International-Dollar": {
+      "group": "python",
+      "stars": 40,
+      "license": "mit",
+      "commit_sha": "8c36817251d4b17b40fd09ca3c1e8369d4c6591d",
+      "eligible_files": 87,
+      "copied_files": 87,
+      "copied_bytes": 1962067,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 9.628
+    },
+    "seqra/opentaint": {
+      "group": "java",
+      "stars": 184,
+      "license": "apache-2.0",
+      "commit_sha": "b6a965110406fba5d1356075c663a22780294d76",
+      "eligible_files": 272,
+      "copied_files": 272,
+      "copied_bytes": 367252,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 3.985
+    },
+    "sysoppl/Calendar-CE": {
+      "group": "java",
+      "stars": 108,
+      "license": "agpl-3.0",
+      "commit_sha": "848255812d13ba3fab178c87a5f0e6a5fb3f5e5d",
+      "eligible_files": 64,
+      "copied_files": 64,
+      "copied_bytes": 428586,
+      "components_total": 5,
+      "occurrences_total": 6,
+      "scan_seconds": 2.536
+    },
+    "dora4/dora": {
+      "group": "java",
+      "stars": 101,
+      "license": "apache-2.0",
+      "commit_sha": "9b91346c4ebb01ce06488699232739b227a1ea9a",
+      "eligible_files": 110,
+      "copied_files": 110,
+      "copied_bytes": 764625,
+      "components_total": 4,
+      "occurrences_total": 18,
+      "scan_seconds": 4.518
+    },
+    "harimoradiya/androidtvremote": {
+      "group": "java",
+      "stars": 95,
+      "license": "apache-2.0",
+      "commit_sha": "16c68f0bb9d23f929ee8240f105fdb9000262d85",
+      "eligible_files": 211,
+      "copied_files": 211,
+      "copied_bytes": 2938988,
+      "components_total": 4,
+      "occurrences_total": 6,
+      "scan_seconds": 15.291
+    },
+    "enkan/enkan": {
+      "group": "java",
+      "stars": 88,
+      "license": "epl-2.0",
+      "commit_sha": "dc69ed1d2367839f5808e377c6a5b0c8ff518c2a",
+      "eligible_files": 388,
+      "copied_files": 388,
+      "copied_bytes": 1277487,
+      "components_total": 7,
+      "occurrences_total": 24,
+      "scan_seconds": 9.793
+    },
+    "marcocorvi/topodroid": {
+      "group": "java",
+      "stars": 82,
+      "license": "gpl-3.0",
+      "commit_sha": "8723c707bdeb035bf2414cd07a8ee50ba6ffb3c7",
+      "eligible_files": 750,
+      "copied_files": 750,
+      "copied_bytes": 8950789,
+      "components_total": 1,
+      "occurrences_total": 2,
+      "scan_seconds": 41.609
+    },
+    "FgForrest/evitaDB": {
+      "group": "java",
+      "stars": 71,
+      "license": "other",
+      "commit_sha": "8d60bcb742399123077c72f32fdfd424fdc24836",
+      "eligible_files": 4653,
+      "copied_files": 4653,
+      "copied_bytes": 41502099,
+      "components_total": 2,
+      "occurrences_total": 3,
+      "scan_seconds": 189.123
+    },
+    "philterd/philter": {
+      "group": "java",
+      "stars": 69,
+      "license": "apache-2.0",
+      "commit_sha": "b8df61b5cc95b5e6b04174f3deb52ec1d0abd82a",
+      "eligible_files": 414,
+      "copied_files": 414,
+      "copied_bytes": 2352851,
+      "components_total": 6,
+      "occurrences_total": 16,
+      "scan_seconds": 11.033
+    }
+  }
+}

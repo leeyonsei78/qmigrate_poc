@@ -1,0 +1,1339 @@
+{
+ "run_tag": "p1f_holdout_v3",
+ "seed": 20270302,
+ "universe_files": 7020,
+ "pool_size": 84,
+ "sample_size": 84,
+ "strata": {
+  "cap_fraction": 0.2,
+  "cap": 17,
+  "capacity": 84,
+  "per_repo_counts": {
+   "Anish-M-code/pqcrypt": 1,
+   "FgForrest/evitaDB": 9,
+   "Omophagos/International-Dollar": 15,
+   "dispel/jak": 1,
+   "dora4/dora": 3,
+   "enkan/enkan": 12,
+   "frispete/keyrings.cryptfile": 3,
+   "harimoradiya/androidtvremote": 9,
+   "karan51ngh/RedditRefresh": 3,
+   "marcocorvi/topodroid": 1,
+   "microsoft/scitt-ccf-ledger": 3,
+   "philterd/philter": 13,
+   "seqra/opentaint": 1,
+   "sysoppl/Calendar-CE": 8,
+   "techlinn/WhatThePy": 2
+  },
+  "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending"
+ },
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending; sampled file list then sorted by (repo, path) for numbering",
+ "blinding": "no scanner occurrences are included in this file or in the review sheet",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "n_lines": 1080,
+   "keyword_lines": [
+    28,
+    222,
+    257,
+    279,
+    298,
+    299,
+    569,
+    570,
+    573,
+    574,
+    593,
+    594,
+    596,
+    597,
+    615,
+    637,
+    656,
+    657,
+    690,
+    809,
+    816
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/exception/EvitaError.java",
+   "n_lines": 65,
+   "keyword_lines": [
+    39
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/exception/EvitaInternalError.java",
+   "n_lines": 116,
+   "keyword_lines": [
+    44
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 4,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/exception/EvitaInvalidUsageException.java",
+   "n_lines": 121,
+   "keyword_lines": [
+    46
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 5,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/utils/CertificateUtils.java",
+   "n_lines": 115,
+   "keyword_lines": [
+    27,
+    107
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 6,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/utils/StringUtils.java",
+   "n_lines": 930,
+   "keyword_lines": [
+    35,
+    398,
+    403,
+    404,
+    405
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 7,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_external_api/evita_external_api_core/src/main/java/io/evitadb/externalApi/certificate/CertificatesLoader.java",
+   "n_lines": 170,
+   "keyword_lines": [
+    94
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 8,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_query/src/main/java/io/evitadb/api/query/SourceHash.java",
+   "n_lines": 52,
+   "keyword_lines": [
+    33,
+    47
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "tools/fixtures/GenerateReleaseFixtures.java",
+   "n_lines": 723,
+   "keyword_lines": [
+    38,
+    284,
+    286
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "tools/storage-verify/EntityFetchVerifier.java",
+   "n_lines": 430,
+   "keyword_lines": [
+    52,
+    213,
+    408,
+    410
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/auto_update.py",
+   "n_lines": 769,
+   "keyword_lines": [
+    2,
+    498
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/binary_v3.py",
+   "n_lines": 242,
+   "keyword_lines": [
+    4
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 13,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/genesis_manifest_v3.py",
+   "n_lines": 450,
+   "keyword_lines": [
+    5
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/keys_v3.py",
+   "n_lines": 171,
+   "keyword_lines": [
+    4
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 15,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/protocol.py",
+   "n_lines": 952,
+   "keyword_lines": [
+    11
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 16,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/transparency_client.py",
+   "n_lines": 5188,
+   "keyword_lines": [
+    15
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/transport.py",
+   "n_lines": 349,
+   "keyword_lines": [
+    3,
+    192
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "ind/wallet_crypto.py",
+   "n_lines": 311,
+   "keyword_lines": [
+    94,
+    101
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 19,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/finalize_mainnet_treasury_bundle.py",
+   "n_lines": 728,
+   "keyword_lines": [
+    15
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 20,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/offline_genesis_bundle/genesis_manifest_v3_offline.py",
+   "n_lines": 848,
+   "keyword_lines": [
+    13
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 21,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/operator_admission.py",
+   "n_lines": 741,
+   "keyword_lines": [
+    21
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 22,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/testnet_backup.py",
+   "n_lines": 476,
+   "keyword_lines": [
+    8,
+    119,
+    231,
+    249,
+    391,
+    393
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 23,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/v3_operator_fanout_probe.py",
+   "n_lines": 324,
+   "keyword_lines": [
+    10
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/v3_public_wallet_e2e.py",
+   "n_lines": 942,
+   "keyword_lines": [
+    12
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 25,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "tools/v3_vps_public_wallet_e2e.py",
+   "n_lines": 1145,
+   "keyword_lines": [
+    12,
+    71
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 26,
+   "repo": "dispel/jak",
+   "group": "python",
+   "file": "jak/aes_cipher.py",
+   "n_lines": 137,
+   "keyword_lines": [
+    9,
+    16,
+    18,
+    22,
+    24
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 27,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/security/SignUtils.java",
+   "n_lines": 96,
+   "keyword_lines": [
+    10,
+    79
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "n_lines": 961,
+   "keyword_lines": [
+    38,
+    39,
+    57,
+    68,
+    69,
+    71,
+    72,
+    75,
+    78,
+    79,
+    82,
+    86,
+    88,
+    89,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    100,
+    115,
+    136,
+    182,
+    185,
+    194,
+    195,
+    205,
+    213,
+    214,
+    224,
+    234,
+    235,
+    245,
+    254,
+    255,
+    265,
+    285,
+    300,
+    319,
+    332,
+    345,
+    364,
+    377,
+    395,
+    408,
+    421,
+    422,
+    430,
+    432,
+    433,
+    456,
+    457,
+    475,
+    476,
+    496,
+    497,
+    516,
+    517,
+    542,
+    587,
+    619,
+    620,
+    628,
+    631,
+    642,
+    645,
+    651,
+    652,
+    653,
+    655,
+    657,
+    659,
+    660,
+    683,
+    689,
+    690,
+    691,
+    702,
+    708,
+    709,
+    710,
+    722,
+    728,
+    729,
+    730,
+    741,
+    747,
+    748,
+    749,
+    757,
+    763,
+    769,
+    776,
+    785,
+    787,
+    938
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 29,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/IoUtils.java",
+   "n_lines": 997,
+   "keyword_lines": [
+    52,
+    793,
+    797,
+    802
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "n_lines": 80,
+   "keyword_lines": [
+    40,
+    42,
+    45,
+    57,
+    59,
+    66
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 31,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/EcdsaUtils.java",
+   "n_lines": 157,
+   "keyword_lines": [
+    4,
+    26,
+    104
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/JcaSigner.java",
+   "n_lines": 85,
+   "keyword_lines": [
+    15,
+    67,
+    80
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 33,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/JcaVerifier.java",
+   "n_lines": 79,
+   "keyword_lines": [
+    14,
+    16,
+    60,
+    70
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-repl-server/src/main/java/enkan/system/repl/websocket/WebSocketServer.java",
+   "n_lines": 240,
+   "keyword_lines": [
+    8,
+    183,
+    184,
+    187
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-system/src/main/java/enkan/component/builtin/HmacEncoder.java",
+   "n_lines": 92,
+   "keyword_lines": [
+    41,
+    70
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/collection/Headers.java",
+   "n_lines": 190,
+   "keyword_lines": [
+    21
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/http/fields/digest/DigestFields.java",
+   "n_lines": 106,
+   "keyword_lines": [
+    5,
+    45,
+    47
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 38,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/middleware/AntiForgeryMiddleware.java",
+   "n_lines": 99,
+   "keyword_lines": [
+    15,
+    73
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 39,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/middleware/DigestValidationMiddleware.java",
+   "n_lines": 141,
+   "keyword_lines": [
+    134
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 40,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "n_lines": 62,
+   "keyword_lines": [
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 41,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/util/ETagUtils.java",
+   "n_lines": 144,
+   "keyword_lines": [
+    4,
+    28,
+    46,
+    48
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "frispete/keyrings.cryptfile",
+   "group": "python",
+   "file": "keyrings/cryptfile/convert.py",
+   "n_lines": 146,
+   "keyword_lines": [
+    34
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 43,
+   "repo": "frispete/keyrings.cryptfile",
+   "group": "python",
+   "file": "keyrings/cryptfile/cryptfile.py",
+   "n_lines": 178,
+   "keyword_lines": [
+    22,
+    43,
+    47,
+    58,
+    63,
+    65,
+    68,
+    69,
+    70,
+    71,
+    82,
+    100,
+    147,
+    152
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "frispete/keyrings.cryptfile",
+   "group": "python",
+   "file": "keyrings/cryptfile/file.py",
+   "n_lines": 251,
+   "keyword_lines": [
+    52,
+    55,
+    82,
+    225,
+    227
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 45,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/AirPlayAuth.java",
+   "n_lines": 254,
+   "keyword_lines": [
+    16,
+    24,
+    33,
+    81,
+    120,
+    188,
+    189,
+    193,
+    201,
+    202,
+    203,
+    233,
+    234,
+    238,
+    242,
+    243
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 46,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/crypt/srp6/AppleSRP6ClientSessionImpl.java",
+   "n_lines": 59,
+   "keyword_lines": [
+    9,
+    37
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/crypt/srp6/ClientEvidenceRoutineImpl.java",
+   "n_lines": 62,
+   "keyword_lines": [
+    7,
+    26,
+    28
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/crypt/srp6/HashedKeysRoutineImpl.java",
+   "n_lines": 29,
+   "keyword_lines": [
+    9,
+    18,
+    20
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 49,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/crypt/srp6/ServerEvidenceRoutineImpl.java",
+   "n_lines": 34,
+   "keyword_lines": [
+    6,
+    21,
+    23
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/webos/lgcast/common/utils/AppUtil.java",
+   "n_lines": 377,
+   "keyword_lines": [
+    135
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 51,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/pairing/PairingChallengeResponse.java",
+   "n_lines": 175,
+   "keyword_lines": [
+    8,
+    49,
+    55,
+    57
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/ssl/KeyStoreManager.java",
+   "n_lines": 316,
+   "keyword_lines": [
+    12,
+    124
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 53,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/ssl/SslUtil.java",
+   "n_lines": 377,
+   "keyword_lines": [
+    39,
+    60,
+    64,
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "karan51ngh/RedditRefresh",
+   "group": "python",
+   "file": "RedditRefresh.py",
+   "n_lines": 163,
+   "keyword_lines": [
+    93,
+    103,
+    139,
+    149
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 55,
+   "repo": "karan51ngh/RedditRefresh",
+   "group": "python",
+   "file": "aesEncryptDecrypt.py",
+   "n_lines": 23,
+   "keyword_lines": [
+    2,
+    4,
+    7,
+    14,
+    22
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "karan51ngh/RedditRefresh",
+   "group": "python",
+   "file": "manageText.py",
+   "n_lines": 22,
+   "keyword_lines": [
+    1,
+    5,
+    17
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "marcocorvi/topodroid",
+   "group": "java",
+   "file": "src/com/topodroid/util/TDKey.java",
+   "n_lines": 73,
+   "keyword_lines": [
+    17,
+    35,
+    49,
+    50,
+    68,
+    70
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 58,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "n_lines": 710,
+   "keyword_lines": [
+    6,
+    21,
+    32,
+    94,
+    95,
+    103,
+    104,
+    112,
+    157,
+    160,
+    273,
+    284,
+    323,
+    370,
+    383,
+    455,
+    518,
+    653,
+    669
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/receipt.py",
+   "n_lines": 511,
+   "keyword_lines": [
+    6,
+    377,
+    378,
+    430
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/verify.py",
+   "n_lines": 472,
+   "keyword_lines": [
+    9,
+    140,
+    149
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/api/controllers/SigningApiController.java",
+   "n_lines": 180,
+   "keyword_lines": [
+    68
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/config/ApiDocumentationConfig.java",
+   "n_lines": 345,
+   "keyword_lines": [
+    97,
+    99
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/entities/LedgerEntity.java",
+   "n_lines": 313,
+   "keyword_lines": [
+    20,
+    171
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 64,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/mongodb/MongoImport.java",
+   "n_lines": 754,
+   "keyword_lines": [
+    574,
+    592,
+    704
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 65,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "n_lines": 339,
+   "keyword_lines": [
+    33,
+    34,
+    39,
+    177,
+    211,
+    220,
+    221,
+    241,
+    252,
+    253,
+    262,
+    265,
+    268,
+    313,
+    318
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/cache/SealedCacheBackend.java",
+   "n_lines": 235,
+   "keyword_lines": [
+    22,
+    40,
+    59,
+    79,
+    172,
+    173,
+    197,
+    198
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 67,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/encryption/EncryptedBytes.java",
+   "n_lines": 26,
+   "keyword_lines": [
+    22
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 68,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/encryption/EncryptionService.java",
+   "n_lines": 93,
+   "keyword_lines": [
+    45,
+    57,
+    59
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 69,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/encryption/LocalEncryptionService.java",
+   "n_lines": 227,
+   "keyword_lines": [
+    21,
+    57,
+    78,
+    80,
+    85,
+    87,
+    88,
+    114,
+    119,
+    121,
+    122,
+    146,
+    149,
+    164,
+    165,
+    179,
+    182,
+    185,
+    201,
+    203,
+    218
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 70,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/encryption/LocalKeyProvider.java",
+   "n_lines": 155,
+   "keyword_lines": [
+    19,
+    28,
+    38,
+    61,
+    65,
+    109,
+    110,
+    138,
+    139,
+    152
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 71,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/mfa/TotpService.java",
+   "n_lines": 145,
+   "keyword_lines": [
+    40,
+    64
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/models/PhEyeModels.java",
+   "n_lines": 256,
+   "keyword_lines": [
+    35,
+    129,
+    131
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/signing/SigningService.java",
+   "n_lines": 209,
+   "keyword_lines": [
+    23,
+    33,
+    95,
+    118,
+    149,
+    169,
+    178
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 74,
+   "repo": "seqra/opentaint",
+   "group": "java",
+   "file": "core/opentaint-java-querylang/samples/src/main/java/issues/i76/BenchmarkTest00005_min.java",
+   "n_lines": 11,
+   "keyword_lines": [
+    6,
+    9
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 75,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/reminders/ReminderStore.java",
+   "n_lines": 737,
+   "keyword_lines": [
+    10,
+    565
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 76,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/CertificateBlocklist.java",
+   "n_lines": 215,
+   "keyword_lines": [
+    6,
+    127
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/ClassicalRetry.java",
+   "n_lines": 258,
+   "keyword_lines": [
+    54,
+    74
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/DavAuth.java",
+   "n_lines": 825,
+   "keyword_lines": [
+    5,
+    29,
+    264,
+    302,
+    306,
+    402,
+    424
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/TlsProvider.java",
+   "n_lines": 129,
+   "keyword_lines": [
+    25,
+    37,
+    61
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 80,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/vault/KeystoreKeys.java",
+   "n_lines": 158,
+   "keyword_lines": [
+    18
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/vault/SecretVault.java",
+   "n_lines": 210,
+   "keyword_lines": [
+    11,
+    21,
+    45,
+    114,
+    116,
+    185,
+    186
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 82,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/widgets/SnapshotStore.java",
+   "n_lines": 78,
+   "keyword_lines": [
+    12
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "techlinn/WhatThePy",
+   "group": "python",
+   "file": "whatthepy/crypto.py",
+   "n_lines": 96,
+   "keyword_lines": [
+    3,
+    30,
+    38,
+    55,
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "techlinn/WhatThePy",
+   "group": "python",
+   "file": "whatthepy/shapes.py",
+   "n_lines": 161,
+   "keyword_lines": [
+    3,
+    27,
+    34,
+    37,
+    40,
+    55,
+    65,
+    68,
+    72,
+    92,
+    98,
+    101,
+    105,
+    106,
+    118,
+    132,
+    136,
+    156
+   ],
+   "usages": []
+  }
+ ]
+}

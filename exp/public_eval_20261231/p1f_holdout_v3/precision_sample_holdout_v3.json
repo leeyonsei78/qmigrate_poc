@@ -1,0 +1,4928 @@
+{
+ "run_tag": "p1f_holdout_v3",
+ "seed": 20270301,
+ "population_size": 111,
+ "sample_size": 100,
+ "strata": {
+  "cap_fraction": 0.2,
+  "cap": 20,
+  "capacity": 107,
+  "per_repo_counts": {
+   "Anish-M-code/pqcrypt": 14,
+   "FgForrest/evitaDB": 3,
+   "Omophagos/International-Dollar": 1,
+   "dispel/jak": 1,
+   "dora4/dora": 16,
+   "enkan/enkan": 20,
+   "harimoradiya/androidtvremote": 5,
+   "marcocorvi/topodroid": 2,
+   "microsoft/scitt-ccf-ledger": 17,
+   "philterd/philter": 15,
+   "sysoppl/Calendar-CE": 6
+  },
+  "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending"
+ },
+ "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 257,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 254,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 255,
+     "text": "        with oqs.KeyEncapsulation(kemalg) as client:",
+     "is_match": false
+    },
+    {
+     "lineno": 256,
+     "text": "            public_key = client.generate_keypair()",
+     "is_match": false
+    },
+    {
+     "lineno": 257,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 258,
+     "text": "            cursor = connect.cursor()",
+     "is_match": false
+    },
+    {
+     "lineno": 259,
+     "text": "            cursor.execute(\"\"\"create table map (",
+     "is_match": false
+    },
+    {
+     "lineno": 260,
+     "text": "                        algo  varchar(25) not null,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 2,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 279,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".sec\")",
+   "context": [
+    {
+     "lineno": 276,
+     "text": "            aesgcm = AESGCM(key)",
+     "is_match": false
+    },
+    {
+     "lineno": 277,
+     "text": "            ciphertext = aesgcm.encrypt(iv, secret_key, salt + bytes(kemalg, \"utf-8\"))",
+     "is_match": false
+    },
+    {
+     "lineno": 278,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 279,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".sec\")",
+     "is_match": true
+    },
+    {
+     "lineno": 280,
+     "text": "            cursor = connect.cursor()",
+     "is_match": false
+    },
+    {
+     "lineno": 281,
+     "text": "            cursor.execute(\"\"\"create table map (",
+     "is_match": false
+    },
+    {
+     "lineno": 282,
+     "text": "                        algo varchar(25),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 3,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 298,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 295,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 296,
+     "text": "            choice = input(\"Do you need ASCII armoured public key?(Y/N):\")",
+     "is_match": false
+    },
+    {
+     "lineno": 297,
+     "text": "            if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 298,
+     "text": "                binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 299,
+     "text": "                os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 300,
+     "text": "            complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 301,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 4,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 299,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 296,
+     "text": "            choice = input(\"Do you need ASCII armoured public key?(Y/N):\")",
+     "is_match": false
+    },
+    {
+     "lineno": 297,
+     "text": "            if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 298,
+     "text": "                binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 299,
+     "text": "                os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 300,
+     "text": "            complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 301,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 302,
+     "text": "    # Encryption Function",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 5,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 569,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "check(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 566,
+     "text": "        public_key = content[0][3]",
+     "is_match": false
+    },
+    {
+     "lineno": 567,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 568,
+     "text": "        if secretkey.endswith(\".sec\"):",
+     "is_match": false
+    },
+    {
+     "lineno": 569,
+     "text": "            check(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 570,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 571,
+     "text": "            count = 1",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "        elif secretkey.endswith(\".ssec\"):",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 6,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 573,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "check(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 570,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 571,
+     "text": "            count = 1",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "        elif secretkey.endswith(\".ssec\"):",
+     "is_match": false
+    },
+    {
+     "lineno": 573,
+     "text": "            check(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 574,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 575,
+     "text": "            count = 2",
+     "is_match": false
+    },
+    {
+     "lineno": 576,
+     "text": "        cursor = connect.cursor()",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 7,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 593,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 590,
+     "text": "    choice = input(\"Do you need ASCII armoured public key?(Y/N):\")",
+     "is_match": false
+    },
+    {
+     "lineno": 591,
+     "text": "    if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 592,
+     "text": "        if count == 1:",
+     "is_match": false
+    },
+    {
+     "lineno": 593,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 594,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 595,
+     "text": "        elif count == 2:",
+     "is_match": false
+    },
+    {
+     "lineno": 596,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 8,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 594,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+   "context": [
+    {
+     "lineno": 591,
+     "text": "    if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 592,
+     "text": "        if count == 1:",
+     "is_match": false
+    },
+    {
+     "lineno": 593,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 594,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 595,
+     "text": "        elif count == 2:",
+     "is_match": false
+    },
+    {
+     "lineno": 596,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 597,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 9,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 596,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 593,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 594,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 595,
+     "text": "        elif count == 2:",
+     "is_match": false
+    },
+    {
+     "lineno": 596,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 597,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 598,
+     "text": "    complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 599,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 10,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 597,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 594,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".pub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 595,
+     "text": "        elif count == 2:",
+     "is_match": false
+    },
+    {
+     "lineno": 596,
+     "text": "            binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 597,
+     "text": "            os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 598,
+     "text": "    complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 599,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 600,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 11,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 615,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 612,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 613,
+     "text": "        with oqs.Signature(sigalg) as client:",
+     "is_match": false
+    },
+    {
+     "lineno": 614,
+     "text": "            public_key = client.generate_keypair()",
+     "is_match": false
+    },
+    {
+     "lineno": 615,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 616,
+     "text": "            cursor = connect.cursor()",
+     "is_match": false
+    },
+    {
+     "lineno": 617,
+     "text": "            cursor.execute(\"\"\"create table map (",
+     "is_match": false
+    },
+    {
+     "lineno": 618,
+     "text": "                        algo  varchar(25) not null,",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 12,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 637,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".ssec\")",
+   "context": [
+    {
+     "lineno": 634,
+     "text": "            aesgcm = AESGCM(key)",
+     "is_match": false
+    },
+    {
+     "lineno": 635,
+     "text": "            ciphertext = aesgcm.encrypt(iv, secret_key, salt + bytes(sigalg, \"utf-8\"))",
+     "is_match": false
+    },
+    {
+     "lineno": 636,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 637,
+     "text": "            connect = sqlite3.connect(hashlib.md5(public_key).hexdigest() + \".ssec\")",
+     "is_match": true
+    },
+    {
+     "lineno": 638,
+     "text": "            cursor = connect.cursor()",
+     "is_match": false
+    },
+    {
+     "lineno": 639,
+     "text": "            cursor.execute(\"\"\"create table map (",
+     "is_match": false
+    },
+    {
+     "lineno": 640,
+     "text": "                        algo varchar(25),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 13,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 656,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 653,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 654,
+     "text": "            choice = input(\"Do you need ASCII armoured public key?(Y/N):\")",
+     "is_match": false
+    },
+    {
+     "lineno": 655,
+     "text": "            if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 656,
+     "text": "                binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 657,
+     "text": "                os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 658,
+     "text": "            complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 659,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 14,
+   "repo": "Anish-M-code/pqcrypt",
+   "group": "python",
+   "file": "pqcrypt.py",
+   "line": 657,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+   "context": [
+    {
+     "lineno": 654,
+     "text": "            choice = input(\"Do you need ASCII armoured public key?(Y/N):\")",
+     "is_match": false
+    },
+    {
+     "lineno": 655,
+     "text": "            if choice.lower() == \"y\":",
+     "is_match": false
+    },
+    {
+     "lineno": 656,
+     "text": "                binary2ascii_publickey(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": false
+    },
+    {
+     "lineno": 657,
+     "text": "                os.remove(hashlib.md5(public_key).hexdigest() + \".spub\")",
+     "is_match": true
+    },
+    {
+     "lineno": 658,
+     "text": "            complete()",
+     "is_match": false
+    },
+    {
+     "lineno": 659,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 660,
+     "text": "    # Function to Verify Digital Signature",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 15,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/utils/StringUtils.java",
+   "line": 403,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "final MessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+   "context": [
+    {
+     "lineno": 400,
+     "text": "\t@Nonnull",
+     "is_match": false
+    },
+    {
+     "lineno": 401,
+     "text": "\tpublic static String hashChars(@Nonnull String string) {",
+     "is_match": false
+    },
+    {
+     "lineno": 402,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 403,
+     "text": "\t\t\tfinal MessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 404,
+     "text": "\t\t\tmd5.update(string.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 405,
+     "text": "\t\t\treturn HexFormat.of().formatHex(md5.digest());",
+     "is_match": false
+    },
+    {
+     "lineno": 406,
+     "text": "\t\t} catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 16,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_common/src/main/java/io/evitadb/utils/StringUtils.java",
+   "line": 405,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "return HexFormat.of().formatHex(md5.digest());",
+   "context": [
+    {
+     "lineno": 402,
+     "text": "\t\ttry {",
+     "is_match": false
+    },
+    {
+     "lineno": 403,
+     "text": "\t\t\tfinal MessageDigest md5 = MessageDigest.getInstance(\"MD5\");",
+     "is_match": false
+    },
+    {
+     "lineno": 404,
+     "text": "\t\t\tmd5.update(string.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 405,
+     "text": "\t\t\treturn HexFormat.of().formatHex(md5.digest());",
+     "is_match": true
+    },
+    {
+     "lineno": 406,
+     "text": "\t\t} catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 407,
+     "text": "\t\t\tthrow new RuntimeException(e);",
+     "is_match": false
+    },
+    {
+     "lineno": 408,
+     "text": "\t\t}",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 17,
+   "repo": "FgForrest/evitaDB",
+   "group": "java",
+   "file": "evita_external_api/evita_external_api_core/src/main/java/io/evitadb/externalApi/certificate/CertificatesLoader.java",
+   "line": 94,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "final KeyFactory keyFactory = KeyFactory.getInstance(\"RSA\");",
+   "context": [
+    {
+     "lineno": 91,
+     "text": "\t\tAssert.isTrue(certificatePrivateKey.exists(), () -> \"Certificate private key file `\" + certificatePath.privateKey() + \"` doesn't exists!\");",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "\t\ttry (PemReader privateKeyReader = new PemReader(new FileReader(certificatePrivateKey))) {",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "\t\t\tfinal PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(privateKeyReader.readPemObject().getContent());",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "\t\t\tfinal KeyFactory keyFactory = KeyFactory.getInstance(\"RSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 95,
+     "text": "\t\t\tprivateKey = keyFactory.generatePrivate(keySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "\t\t} catch (IOException | NoSuchAlgorithmException | InvalidKeySpecException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "\t\t\tthrow new EvitaInvalidUsageException(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 18,
+   "repo": "Omophagos/International-Dollar",
+   "group": "python",
+   "file": "operator_tools/gossip_archive.py",
+   "line": 26,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "LEGACY_SIGNATURE_ALGORITHM = \"ECDSA_SECP256K1_SHA3_256_BASE85\"",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "GOSSIP_ARCHIVE_SIGNATURE_DOMAIN = \"IND_PUBLIC_GOSSIP_ARCHIVE_MANIFEST_V3\"",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "SEGMENT_HASH_ALGORITHM = \"sha3_256\"",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "SIGNATURE_ALGORITHM = \"ED25519_BASE85\"",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "LEGACY_SIGNATURE_ALGORITHM = \"ECDSA_SECP256K1_SHA3_256_BASE85\"",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "DEFAULT_ARCHIVE_DIR = \"operator_tools/gossip-archive\"",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "DEFAULT_SEGMENT_SIZE = 1000",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 19,
+   "repo": "dispel/jak",
+   "group": "python",
+   "file": "jak/aes_cipher.py",
+   "line": 18,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "def __init__(self, key, mode=AES.MODE_CBC):",
+   "context": [
+    {
+     "lineno": 15,
+     "text": "class AES256Cipher:",
+     "is_match": false
+    },
+    {
+     "lineno": 16,
+     "text": "    \"\"\"AES256 using CBC mode and a 16bit block size.\"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "    def __init__(self, key, mode=AES.MODE_CBC):",
+     "is_match": true
+    },
+    {
+     "lineno": 19,
+     "text": "        \"\"\"You can override the mode if you want, But you had better know",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "        what you are doing.\"\"\"",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 20,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 88,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "public static final String RSA_ECB_PKCS1 = \"RSA/ECB/PKCS1Padding\";",
+   "context": [
+    {
+     "lineno": 85,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 86,
+     "text": "    public static final String AES = \"AES\";",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "    public static final String DES = \"DES\";",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "    public static final String RSA_ECB_PKCS1 = \"RSA/ECB/PKCS1Padding\";",
+     "is_match": true
+    },
+    {
+     "lineno": 89,
+     "text": "    public static final String RSA = \"RSA\";",
+     "is_match": false
+    },
+    {
+     "lineno": 90,
+     "text": "    public static final String PRIVATE_KEY = \"privateKey\";",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "    public static final String PUBLIC_KEY = \"publicKey\";",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 21,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 89,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "public static final String RSA = \"RSA\";",
+   "context": [
+    {
+     "lineno": 86,
+     "text": "    public static final String AES = \"AES\";",
+     "is_match": false
+    },
+    {
+     "lineno": 87,
+     "text": "    public static final String DES = \"DES\";",
+     "is_match": false
+    },
+    {
+     "lineno": 88,
+     "text": "    public static final String RSA_ECB_PKCS1 = \"RSA/ECB/PKCS1Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 89,
+     "text": "    public static final String RSA = \"RSA\";",
+     "is_match": true
+    },
+    {
+     "lineno": 90,
+     "text": "    public static final String PRIVATE_KEY = \"privateKey\";",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "    public static final String PUBLIC_KEY = \"publicKey\";",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "    public static final String AES_ECB_PKCS5 = \"AES/ECB/PKCS5Padding\";",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 22,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 93,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "public static final String AES_CBC_PKCS5 = \"AES/CBC/PKCS5Padding\";",
+   "context": [
+    {
+     "lineno": 90,
+     "text": "    public static final String PRIVATE_KEY = \"privateKey\";",
+     "is_match": false
+    },
+    {
+     "lineno": 91,
+     "text": "    public static final String PUBLIC_KEY = \"publicKey\";",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "    public static final String AES_ECB_PKCS5 = \"AES/ECB/PKCS5Padding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "    public static final String AES_CBC_PKCS5 = \"AES/CBC/PKCS5Padding\";",
+     "is_match": true
+    },
+    {
+     "lineno": 94,
+     "text": "    public static final String AES_CTR = \"AES/CTR/NoPadding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "    public static final String AES_GCM = \"AES/GCM/NoPadding\";",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "    public static final String AES_CFB_PKCS5 = \"AES/CFB/PKCS5Padding\";",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 23,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 194,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(AES_CBC_PKCS5);",
+   "context": [
+    {
+     "lineno": 191,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 192,
+     "text": "    public static String encryptAES(String secretKey, IvParameterSpec iv, String data) {",
+     "is_match": false
+    },
+    {
+     "lineno": 193,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 194,
+     "text": "            Cipher cipher = Cipher.getInstance(AES_CBC_PKCS5);",
+     "is_match": true
+    },
+    {
+     "lineno": 195,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE, getSecretKey(secretKey, AES), iv);",
+     "is_match": false
+    },
+    {
+     "lineno": 196,
+     "text": "            byte[] encryptByte = cipher.doFinal(data.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 197,
+     "text": "            return base64Encode(encryptByte);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 24,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 234,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance(AES_CBC_PKCS5);",
+   "context": [
+    {
+     "lineno": 231,
+     "text": "    public static String decryptAES(String secretKey, IvParameterSpec iv, String base64Data) {",
+     "is_match": false
+    },
+    {
+     "lineno": 232,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 233,
+     "text": "            byte[] data = base64Decode(base64Data);",
+     "is_match": false
+    },
+    {
+     "lineno": 234,
+     "text": "            Cipher cipher = Cipher.getInstance(AES_CBC_PKCS5);",
+     "is_match": true
+    },
+    {
+     "lineno": 235,
+     "text": "            cipher.init(Cipher.DECRYPT_MODE, getSecretKey(secretKey, AES), iv);",
+     "is_match": false
+    },
+    {
+     "lineno": 236,
+     "text": "            byte[] result = cipher.doFinal(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 237,
+     "text": "            return new String(result, StandardCharsets.UTF_8);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 25,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 655,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "kpg = KeyPairGenerator.getInstance(RSA);",
+   "context": [
+    {
+     "lineno": 652,
+     "text": "        // 简体中文：为RSA算法创建一个KeyPairGenerator对象",
+     "is_match": false
+    },
+    {
+     "lineno": 653,
+     "text": "        KeyPairGenerator kpg;",
+     "is_match": false
+    },
+    {
+     "lineno": 654,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 655,
+     "text": "            kpg = KeyPairGenerator.getInstance(RSA);",
+     "is_match": true
+    },
+    {
+     "lineno": 656,
+     "text": "        } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 657,
+     "text": "            throw new IllegalArgumentException(\"No such algorithm-->[RSA]\");",
+     "is_match": false
+    },
+    {
+     "lineno": 658,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 26,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 689,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+   "context": [
+    {
+     "lineno": 686,
+     "text": "    public static String encryptByPublic(String rsaPublic, String content) {",
+     "is_match": false
+    },
+    {
+     "lineno": 687,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 688,
+     "text": "            RSAPublicKey publicKey = getPublicKey(rsaPublic);",
+     "is_match": false
+    },
+    {
+     "lineno": 689,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": true
+    },
+    {
+     "lineno": 690,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE, publicKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 691,
+     "text": "            return base64Encode(rsaSplitCodec(cipher, Cipher.ENCRYPT_MODE, content.getBytes(StandardCharsets.UTF_8),",
+     "is_match": false
+    },
+    {
+     "lineno": 692,
+     "text": "                    publicKey.getModulus().bitLength()));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 27,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 690,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "cipher.init(Cipher.ENCRYPT_MODE, publicKey);",
+   "context": [
+    {
+     "lineno": 687,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 688,
+     "text": "            RSAPublicKey publicKey = getPublicKey(rsaPublic);",
+     "is_match": false
+    },
+    {
+     "lineno": 689,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": false
+    },
+    {
+     "lineno": 690,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE, publicKey);",
+     "is_match": true
+    },
+    {
+     "lineno": 691,
+     "text": "            return base64Encode(rsaSplitCodec(cipher, Cipher.ENCRYPT_MODE, content.getBytes(StandardCharsets.UTF_8),",
+     "is_match": false
+    },
+    {
+     "lineno": 692,
+     "text": "                    publicKey.getModulus().bitLength()));",
+     "is_match": false
+    },
+    {
+     "lineno": 693,
+     "text": "        } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 28,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 708,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+   "context": [
+    {
+     "lineno": 705,
+     "text": "    public static String decryptByPrivate(String rsaPrivate, String content) {",
+     "is_match": false
+    },
+    {
+     "lineno": 706,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 707,
+     "text": "            RSAPrivateKey privateKey = getPrivateKey(rsaPrivate);",
+     "is_match": false
+    },
+    {
+     "lineno": 708,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": true
+    },
+    {
+     "lineno": 709,
+     "text": "            cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 710,
+     "text": "            return new String(rsaSplitCodec(cipher, Cipher.DECRYPT_MODE, base64Decode(content), privateKey.getModulus().bitLength()),",
+     "is_match": false
+    },
+    {
+     "lineno": 711,
+     "text": "                    StandardCharsets.UTF_8);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 29,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 709,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+   "context": [
+    {
+     "lineno": 706,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 707,
+     "text": "            RSAPrivateKey privateKey = getPrivateKey(rsaPrivate);",
+     "is_match": false
+    },
+    {
+     "lineno": 708,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": false
+    },
+    {
+     "lineno": 709,
+     "text": "            cipher.init(Cipher.DECRYPT_MODE, privateKey);",
+     "is_match": true
+    },
+    {
+     "lineno": 710,
+     "text": "            return new String(rsaSplitCodec(cipher, Cipher.DECRYPT_MODE, base64Decode(content), privateKey.getModulus().bitLength()),",
+     "is_match": false
+    },
+    {
+     "lineno": 711,
+     "text": "                    StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 712,
+     "text": "        } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 30,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 728,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+   "context": [
+    {
+     "lineno": 725,
+     "text": "    public static String encryptByPrivate(String rsaPrivate, String content) {",
+     "is_match": false
+    },
+    {
+     "lineno": 726,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 727,
+     "text": "            RSAPrivateKey privateKey = getPrivateKey(rsaPrivate);",
+     "is_match": false
+    },
+    {
+     "lineno": 728,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": true
+    },
+    {
+     "lineno": 729,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE, privateKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 730,
+     "text": "            return base64Encode(rsaSplitCodec(cipher, Cipher.ENCRYPT_MODE, content.getBytes(StandardCharsets.UTF_8), privateKey.getModulus().bitLength()));",
+     "is_match": false
+    },
+    {
+     "lineno": 731,
+     "text": "        } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 31,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 729,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "cipher.init(Cipher.ENCRYPT_MODE, privateKey);",
+   "context": [
+    {
+     "lineno": 726,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 727,
+     "text": "            RSAPrivateKey privateKey = getPrivateKey(rsaPrivate);",
+     "is_match": false
+    },
+    {
+     "lineno": 728,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": false
+    },
+    {
+     "lineno": 729,
+     "text": "            cipher.init(Cipher.ENCRYPT_MODE, privateKey);",
+     "is_match": true
+    },
+    {
+     "lineno": 730,
+     "text": "            return base64Encode(rsaSplitCodec(cipher, Cipher.ENCRYPT_MODE, content.getBytes(StandardCharsets.UTF_8), privateKey.getModulus().bitLength()));",
+     "is_match": false
+    },
+    {
+     "lineno": 731,
+     "text": "        } catch (Exception e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 732,
+     "text": "            e.printStackTrace();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 32,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 748,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "cipher.init(Cipher.DECRYPT_MODE, publicKey);",
+   "context": [
+    {
+     "lineno": 745,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 746,
+     "text": "            RSAPublicKey publicKey = getPublicKey(rsaPublic);",
+     "is_match": false
+    },
+    {
+     "lineno": 747,
+     "text": "            Cipher cipher = Cipher.getInstance(RSA_ECB_PKCS1);",
+     "is_match": false
+    },
+    {
+     "lineno": 748,
+     "text": "            cipher.init(Cipher.DECRYPT_MODE, publicKey);",
+     "is_match": true
+    },
+    {
+     "lineno": 749,
+     "text": "            return new String(rsaSplitCodec(cipher, Cipher.DECRYPT_MODE, base64Decode(content),",
+     "is_match": false
+    },
+    {
+     "lineno": 750,
+     "text": "                    publicKey.getModulus().bitLength()), StandardCharsets.UTF_8);",
+     "is_match": false
+    },
+    {
+     "lineno": 751,
+     "text": "        } catch (Exception e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 33,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 763,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "KeyFactory keyFactory = KeyFactory.getInstance(RSA);",
+   "context": [
+    {
+     "lineno": 760,
+     "text": "    public static RSAPublicKey getPublicKey(String publicKey) throws NoSuchAlgorithmException, InvalidKeySpecException {",
+     "is_match": false
+    },
+    {
+     "lineno": 761,
+     "text": "        // Obtain the public key object from the Key instruction encoded in X509 format.",
+     "is_match": false
+    },
+    {
+     "lineno": 762,
+     "text": "        // 简体中文：通过X509编码的Key指令获得公钥对象",
+     "is_match": false
+    },
+    {
+     "lineno": 763,
+     "text": "        KeyFactory keyFactory = KeyFactory.getInstance(RSA);",
+     "is_match": true
+    },
+    {
+     "lineno": 764,
+     "text": "        X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec(base64Decode(publicKey));",
+     "is_match": false
+    },
+    {
+     "lineno": 765,
+     "text": "        return (RSAPublicKey) keyFactory.generatePublic(x509KeySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 766,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 34,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/CryptoUtils.java",
+   "line": 776,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "KeyFactory keyFactory = KeyFactory.getInstance(RSA);",
+   "context": [
+    {
+     "lineno": 773,
+     "text": "        // Obtain a private key object through a Key instruction encoded in PKCS#8 format; PKCS#1",
+     "is_match": false
+    },
+    {
+     "lineno": 774,
+     "text": "        // is not currently considered in Android.",
+     "is_match": false
+    },
+    {
+     "lineno": 775,
+     "text": "        // 简体中文：通过PKCS#8编码的Key指令获得私钥对象，安卓中暂不考虑PKCS#1",
+     "is_match": false
+    },
+    {
+     "lineno": 776,
+     "text": "        KeyFactory keyFactory = KeyFactory.getInstance(RSA);",
+     "is_match": true
+    },
+    {
+     "lineno": 777,
+     "text": "        PKCS8EncodedKeySpec pkcs8KeySpec = new PKCS8EncodedKeySpec(base64Decode(privateKey));",
+     "is_match": false
+    },
+    {
+     "lineno": 778,
+     "text": "        return (RSAPrivateKey) keyFactory.generatePrivate(pkcs8KeySpec);",
+     "is_match": false
+    },
+    {
+     "lineno": 779,
+     "text": "    }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 35,
+   "repo": "dora4/dora",
+   "group": "java",
+   "file": "dora-mvvm/src/main/java/dora/util/IoUtils.java",
+   "line": 802,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+   "context": [
+    {
+     "lineno": 799,
+     "text": "    public static String getMD5(File file) {",
+     "is_match": false
+    },
+    {
+     "lineno": 800,
+     "text": "        FileInputStream fis = null;",
+     "is_match": false
+    },
+    {
+     "lineno": 801,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 802,
+     "text": "            MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+     "is_match": true
+    },
+    {
+     "lineno": 803,
+     "text": "            fis = new FileInputStream(file);",
+     "is_match": false
+    },
+    {
+     "lineno": 804,
+     "text": "            byte[] buffer = new byte[2048];",
+     "is_match": false
+    },
+    {
+     "lineno": 805,
+     "text": "            int length;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 36,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 24,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_P256_SHA256(\"SHA256withECDSA\", Type.ASYMMETRIC, true),",
+   "context": [
+    {
+     "lineno": 21,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "    ED25519(\"Ed25519\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    ECDSA_P256_SHA256(\"SHA256withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": true
+    },
+    {
+     "lineno": 25,
+     "text": "    ECDSA_P384_SHA384(\"SHA384withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "    ECDSA_P521_SHA512(\"SHA512withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 37,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 26,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_P521_SHA512(\"SHA512withECDSA\", Type.ASYMMETRIC, true),",
+   "context": [
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    ECDSA_P256_SHA256(\"SHA256withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "    ECDSA_P384_SHA384(\"SHA384withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "    ECDSA_P521_SHA512(\"SHA512withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": true
+    },
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_PSS_SHA256(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_PSS_SHA384(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 38,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 28,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_PSS_SHA256(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "    ECDSA_P384_SHA384(\"SHA384withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "    ECDSA_P521_SHA512(\"SHA512withECDSA\", Type.ASYMMETRIC, true),",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_PSS_SHA256(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_PSS_SHA384(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    RSA_PSS_SHA512(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 39,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 30,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_PSS_SHA512(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+   "context": [
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_PSS_SHA256(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_PSS_SHA384(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    RSA_PSS_SHA512(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": true
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    RSA_V1_5_SHA256(\"SHA256withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "    RSA_V1_5_SHA384(\"SHA384withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 40,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 32,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA256(\"SHA256withRSA\", Type.ASYMMETRIC, false),",
+   "context": [
+    {
+     "lineno": 29,
+     "text": "    RSA_PSS_SHA384(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    RSA_PSS_SHA512(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    RSA_V1_5_SHA256(\"SHA256withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": true
+    },
+    {
+     "lineno": 33,
+     "text": "    RSA_V1_5_SHA384(\"SHA384withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "    RSA_V1_5_SHA512(\"SHA512withRSA\", Type.ASYMMETRIC, false);",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 41,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 33,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA384(\"SHA384withRSA\", Type.ASYMMETRIC, false),",
+   "context": [
+    {
+     "lineno": 30,
+     "text": "    RSA_PSS_SHA512(\"RSASSA-PSS\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    RSA_V1_5_SHA256(\"SHA256withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "    RSA_V1_5_SHA384(\"SHA384withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": true
+    },
+    {
+     "lineno": 34,
+     "text": "    RSA_V1_5_SHA512(\"SHA512withRSA\", Type.ASYMMETRIC, false);",
+     "is_match": false
+    },
+    {
+     "lineno": 35,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "    public enum Type { SYMMETRIC, ASYMMETRIC }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 42,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-core/src/main/java/enkan/security/crypto/CryptoAlgorithm.java",
+   "line": 34,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA512(\"SHA512withRSA\", Type.ASYMMETRIC, false);",
+   "context": [
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    RSA_V1_5_SHA256(\"SHA256withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "    RSA_V1_5_SHA384(\"SHA384withRSA\", Type.ASYMMETRIC, false),",
+     "is_match": false
+    },
+    {
+     "lineno": 34,
+     "text": "    RSA_V1_5_SHA512(\"SHA512withRSA\", Type.ASYMMETRIC, false);",
+     "is_match": true
+    },
+    {
+     "lineno": 35,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 36,
+     "text": "    public enum Type { SYMMETRIC, ASYMMETRIC }",
+     "is_match": false
+    },
+    {
+     "lineno": 37,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 43,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-repl-server/src/main/java/enkan/system/repl/websocket/WebSocketServer.java",
+   "line": 183,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "MessageDigest sha1 = MessageDigest.getInstance(\"SHA-1\");",
+   "context": [
+    {
+     "lineno": 180,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 181,
+     "text": "    private static String computeAcceptKey(String wsKey) {",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "            MessageDigest sha1 = MessageDigest.getInstance(\"SHA-1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 184,
+     "text": "            byte[] hash = sha1.digest((wsKey + WS_MAGIC_STRING).getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 185,
+     "text": "            return Base64.getEncoder().encodeToString(hash);",
+     "is_match": false
+    },
+    {
+     "lineno": 186,
+     "text": "        } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 44,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-repl-server/src/main/java/enkan/system/repl/websocket/WebSocketServer.java",
+   "line": 184,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "byte[] hash = sha1.digest((wsKey + WS_MAGIC_STRING).getBytes(StandardCharsets.UTF_8));",
+   "context": [
+    {
+     "lineno": 181,
+     "text": "    private static String computeAcceptKey(String wsKey) {",
+     "is_match": false
+    },
+    {
+     "lineno": 182,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 183,
+     "text": "            MessageDigest sha1 = MessageDigest.getInstance(\"SHA-1\");",
+     "is_match": false
+    },
+    {
+     "lineno": 184,
+     "text": "            byte[] hash = sha1.digest((wsKey + WS_MAGIC_STRING).getBytes(StandardCharsets.UTF_8));",
+     "is_match": true
+    },
+    {
+     "lineno": 185,
+     "text": "            return Base64.getEncoder().encodeToString(hash);",
+     "is_match": false
+    },
+    {
+     "lineno": 186,
+     "text": "        } catch (NoSuchAlgorithmException e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 187,
+     "text": "            throw new RuntimeException(\"SHA-1 not available\", e);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 45,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/collection/Headers.java",
+   "line": 21,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "private static final Map<String, String> KEYWORDS = Stream.of(\"CSP\", \"ATT\", \"WAP\", \"IP\", \"HTTP\", \"CPU\", \"DNT\", \"SSL\", \"UA\", \"TE\", \"WWW\", \"XSS\", \"MD5\")",
+   "context": [
+    {
+     "lineno": 18,
+     "text": " * @author kawasima",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": " */",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "public class Headers extends Parameters {",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "    private static final Map<String, String> KEYWORDS = Stream.of(\"CSP\", \"ATT\", \"WAP\", \"IP\", \"HTTP\", \"CPU\", \"DNT\", \"SSL\", \"UA\", \"TE\", \"WWW\", \"XSS\", \"MD5\")",
+     "is_match": true
+    },
+    {
+     "lineno": 22,
+     "text": "            .collect(Collectors.toMap(k -> k, k -> k));",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    private static final Pattern HYPHEN = Pattern.compile(\"-\");",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 46,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/jwt/JwsAlgorithm.java",
+   "line": 28,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ES256(\"ES256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "    PS384(\"PS384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "    PS512(\"PS512\", CryptoAlgorithm.RSA_PSS_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    ES256(\"ES256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "    ES384(\"ES384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    ES512(\"ES512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 47,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/jwt/JwsAlgorithm.java",
+   "line": 30,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ES512(\"ES512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+   "context": [
+    {
+     "lineno": 27,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    ES256(\"ES256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    ES384(\"ES384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "    ES512(\"ES512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": true
+    },
+    {
+     "lineno": 31,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    EdDSA(\"EdDSA\", CryptoAlgorithm.ED25519);",
+     "is_match": false
+    },
+    {
+     "lineno": 33,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 48,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 19,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+   "context": [
+    {
+     "lineno": 16,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 17,
+     "text": "    ED25519(\"ed25519\", CryptoAlgorithm.ED25519),",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+     "is_match": true
+    },
+    {
+     "lineno": 20,
+     "text": "    ECDSA_P384_SHA384(\"ecdsa-p384-sha384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "    ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 49,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 20,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_P384_SHA384(\"ecdsa-p384-sha384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+   "context": [
+    {
+     "lineno": 17,
+     "text": "    ED25519(\"ed25519\", CryptoAlgorithm.ED25519),",
+     "is_match": false
+    },
+    {
+     "lineno": 18,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    ECDSA_P384_SHA384(\"ecdsa-p384-sha384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": true
+    },
+    {
+     "lineno": 21,
+     "text": "    ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "    RSA_PSS_SHA256(\"rsa-pss-sha256\", CryptoAlgorithm.RSA_PSS_SHA256),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 50,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 21,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+   "context": [
+    {
+     "lineno": 18,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 19,
+     "text": "    ECDSA_P256_SHA256(\"ecdsa-p256-sha256\", CryptoAlgorithm.ECDSA_P256_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 20,
+     "text": "    ECDSA_P384_SHA384(\"ecdsa-p384-sha384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "    ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": true
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "    RSA_PSS_SHA256(\"rsa-pss-sha256\", CryptoAlgorithm.RSA_PSS_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    RSA_PSS_SHA384(\"rsa-pss-sha384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 51,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 23,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_PSS_SHA256(\"rsa-pss-sha256\", CryptoAlgorithm.RSA_PSS_SHA256),",
+   "context": [
+    {
+     "lineno": 20,
+     "text": "    ECDSA_P384_SHA384(\"ecdsa-p384-sha384\", CryptoAlgorithm.ECDSA_P384_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 21,
+     "text": "    ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "    RSA_PSS_SHA256(\"rsa-pss-sha256\", CryptoAlgorithm.RSA_PSS_SHA256),",
+     "is_match": true
+    },
+    {
+     "lineno": 24,
+     "text": "    RSA_PSS_SHA384(\"rsa-pss-sha384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "    RSA_PSS_SHA512(\"rsa-pss-sha512\", CryptoAlgorithm.RSA_PSS_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 52,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 24,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_PSS_SHA384(\"rsa-pss-sha384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+   "context": [
+    {
+     "lineno": 21,
+     "text": "    ECDSA_P521_SHA512(\"ecdsa-p521-sha512\", CryptoAlgorithm.ECDSA_P521_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 22,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 23,
+     "text": "    RSA_PSS_SHA256(\"rsa-pss-sha256\", CryptoAlgorithm.RSA_PSS_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 24,
+     "text": "    RSA_PSS_SHA384(\"rsa-pss-sha384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+     "is_match": true
+    },
+    {
+     "lineno": 25,
+     "text": "    RSA_PSS_SHA512(\"rsa-pss-sha512\", CryptoAlgorithm.RSA_PSS_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", CryptoAlgorithm.RSA_V1_5_SHA256),",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 53,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 27,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", CryptoAlgorithm.RSA_V1_5_SHA256),",
+   "context": [
+    {
+     "lineno": 24,
+     "text": "    RSA_PSS_SHA384(\"rsa-pss-sha384\", CryptoAlgorithm.RSA_PSS_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 25,
+     "text": "    RSA_PSS_SHA512(\"rsa-pss-sha512\", CryptoAlgorithm.RSA_PSS_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", CryptoAlgorithm.RSA_V1_5_SHA256),",
+     "is_match": true
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_V1_5_SHA384(\"rsa-v1_5-sha384\", CryptoAlgorithm.RSA_V1_5_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_V1_5_SHA512(\"rsa-v1_5-sha512\", CryptoAlgorithm.RSA_V1_5_SHA512);",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 54,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 28,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA384(\"rsa-v1_5-sha384\", CryptoAlgorithm.RSA_V1_5_SHA384),",
+   "context": [
+    {
+     "lineno": 25,
+     "text": "    RSA_PSS_SHA512(\"rsa-pss-sha512\", CryptoAlgorithm.RSA_PSS_SHA512),",
+     "is_match": false
+    },
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", CryptoAlgorithm.RSA_V1_5_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_V1_5_SHA384(\"rsa-v1_5-sha384\", CryptoAlgorithm.RSA_V1_5_SHA384),",
+     "is_match": true
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_V1_5_SHA512(\"rsa-v1_5-sha512\", CryptoAlgorithm.RSA_V1_5_SHA512);",
+     "is_match": false
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "    private final String sfName;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 55,
+   "repo": "enkan/enkan",
+   "group": "java",
+   "file": "enkan-web/src/main/java/enkan/web/signature/SignatureAlgorithm.java",
+   "line": 29,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "RSA_V1_5_SHA512(\"rsa-v1_5-sha512\", CryptoAlgorithm.RSA_V1_5_SHA512);",
+   "context": [
+    {
+     "lineno": 26,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 27,
+     "text": "    RSA_V1_5_SHA256(\"rsa-v1_5-sha256\", CryptoAlgorithm.RSA_V1_5_SHA256),",
+     "is_match": false
+    },
+    {
+     "lineno": 28,
+     "text": "    RSA_V1_5_SHA384(\"rsa-v1_5-sha384\", CryptoAlgorithm.RSA_V1_5_SHA384),",
+     "is_match": false
+    },
+    {
+     "lineno": 29,
+     "text": "    RSA_V1_5_SHA512(\"rsa-v1_5-sha512\", CryptoAlgorithm.RSA_V1_5_SHA512);",
+     "is_match": true
+    },
+    {
+     "lineno": 30,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 31,
+     "text": "    private final String sfName;",
+     "is_match": false
+    },
+    {
+     "lineno": 32,
+     "text": "    private final CryptoAlgorithm crypto;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 56,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/airplay/auth/AirPlayAuth.java",
+   "line": 120,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "srp6ClientSession.step2(SRP6CryptoParams.getInstance(2048, \"SHA-1\"), BigIntegerUtils.bigIntegerFromBytes(pairSetupPin1Response.SALT), BigIntegerUtils.bigIntegerFromBytes(pairSetupPin1Response.PK));",
+   "context": [
+    {
+     "lineno": 117,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "        final SRP6ClientSession srp6ClientSession = new AppleSRP6ClientSessionImpl();",
+     "is_match": false
+    },
+    {
+     "lineno": 119,
+     "text": "        srp6ClientSession.step1(clientId, pin);",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "        srp6ClientSession.step2(SRP6CryptoParams.getInstance(2048, \"SHA-1\"), BigIntegerUtils.bigIntegerFromBytes(pairSetupPin1Response.SALT), BigIntegerUtils.bigIntegerFromBytes(pairSetupPin1Response.PK));",
+     "is_match": true
+    },
+    {
+     "lineno": 121,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "        PairSetupPin2Response pairSetupPin2Response = doPairSetupPin2(socket, BigIntegerUtils.bigIntegerToBytes(srp6ClientSession.getPublicClientValue()), BigIntegerUtils.bigIntegerToBytes(srp6ClientSession.getClientEvidenceMessage()));",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 57,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "ConnectSDK/src/main/java/com/connectsdk/service/webos/lgcast/common/utils/AppUtil.java",
+   "line": 135,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "java.security.MessageDigest md = java.security.MessageDigest.getInstance((algorithm == null) ? \"SHA-1\" : algorithm);",
+   "context": [
+    {
+     "lineno": 132,
+     "text": "            Signature[] signatures = (packageInfo != null) ? packageInfo.signatures : new Signature[0];",
+     "is_match": false
+    },
+    {
+     "lineno": 133,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 134,
+     "text": "            for (Signature signature : signatures) {",
+     "is_match": false
+    },
+    {
+     "lineno": 135,
+     "text": "                java.security.MessageDigest md = java.security.MessageDigest.getInstance((algorithm == null) ? \"SHA-1\" : algorithm);",
+     "is_match": true
+    },
+    {
+     "lineno": 136,
+     "text": "                md.update(signature.toByteArray());",
+     "is_match": false
+    },
+    {
+     "lineno": 137,
+     "text": "                return md.digest();",
+     "is_match": false
+    },
+    {
+     "lineno": 138,
+     "text": "            }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 58,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/ssl/KeyStoreManager.java",
+   "line": 124,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "KeyPair generateKeyPair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();",
+   "context": [
+    {
+     "lineno": 121,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 123,
+     "text": "    private void createIdentity(KeyStore keyStore, String str, String str2) throws GeneralSecurityException {",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "        KeyPair generateKeyPair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();",
+     "is_match": true
+    },
+    {
+     "lineno": 125,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "            keyStore.setKeyEntry(str, generateKeyPair.getPrivate(), null, new Certificate[]{SslUtil.generateX509V3Certificate(generateKeyPair, getCertificateName(str2))});",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "        } catch (IllegalArgumentException unused) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 59,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/ssl/SslUtil.java",
+   "line": 122,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "certGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\");",
+   "context": [
+    {
+     "lineno": 119,
+     "text": "\t\tcertGen.setNotAfter(expiryDate);",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "\t\tcertGen.setSubjectDN(dnName); // note: same as issuer",
+     "is_match": false
+    },
+    {
+     "lineno": 121,
+     "text": "\t\tcertGen.setPublicKey(pair.getPublic());",
+     "is_match": false
+    },
+    {
+     "lineno": 122,
+     "text": "\t\tcertGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\");",
+     "is_match": true
+    },
+    {
+     "lineno": 123,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 124,
+     "text": "\t\t// This method is deprecated, but Android Eclair does not provide the",
+     "is_match": false
+    },
+    {
+     "lineno": 125,
+     "text": "\t\t// generate() methods.",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 60,
+   "repo": "harimoradiya/androidtvremote",
+   "group": "java",
+   "file": "app/src/main/java/com/hari/androidtvremote/androidLib/ssl/SslUtil.java",
+   "line": 166,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "certGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\");",
+   "context": [
+    {
+     "lineno": 163,
+     "text": "\t\tcertGen.setNotBefore(notBefore);",
+     "is_match": false
+    },
+    {
+     "lineno": 164,
+     "text": "\t\tcertGen.setNotAfter(notAfter);",
+     "is_match": false
+    },
+    {
+     "lineno": 165,
+     "text": "\t\tcertGen.setPublicKey(pair.getPublic());",
+     "is_match": false
+    },
+    {
+     "lineno": 166,
+     "text": "\t\tcertGen.setSignatureAlgorithm(\"SHA256WithRSAEncryption\");",
+     "is_match": true
+    },
+    {
+     "lineno": 167,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 168,
+     "text": "\t\t// For self-signed certificates, OpenSSL 0.9.6 has specific requirements",
+     "is_match": false
+    },
+    {
+     "lineno": 169,
+     "text": "\t\t// about certificate and extension content. Quoting the `man verify`:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 61,
+   "repo": "marcocorvi/topodroid",
+   "group": "java",
+   "file": "src/com/topodroid/util/TDKey.java",
+   "line": 49,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance( \"AES/CBC/PKCS7Padding\" );",
+   "context": [
+    {
+     "lineno": 46,
+     "text": "    SecretKey sk = (SecretKey)key_store.getKey( GEMINI_KEY_ALIAS, null );",
+     "is_match": false
+    },
+    {
+     "lineno": 47,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 48,
+     "text": "    // TDLog.v(\"Encrypting <\" + plain + \">\" );",
+     "is_match": false
+    },
+    {
+     "lineno": 49,
+     "text": "    Cipher cipher = Cipher.getInstance( \"AES/CBC/PKCS7Padding\" );",
+     "is_match": true
+    },
+    {
+     "lineno": 50,
+     "text": "    cipher.init( Cipher.ENCRYPT_MODE, sk );",
+     "is_match": false
+    },
+    {
+     "lineno": 51,
+     "text": "    byte[] iv = cipher.getIV();",
+     "is_match": false
+    },
+    {
+     "lineno": 52,
+     "text": "    byte[] enc = cipher.doFinal( plain.getBytes(\"UTF-8\") );",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 62,
+   "repo": "marcocorvi/topodroid",
+   "group": "java",
+   "file": "src/com/topodroid/util/TDKey.java",
+   "line": 68,
+   "rule_id": "QMIG-R12",
+   "algorithm": "AES-CBC",
+   "snippet": "Cipher cipher = Cipher.getInstance( \"AES/CBC/PKCS7Padding\" );",
+   "context": [
+    {
+     "lineno": 65,
+     "text": "    checkKey( key_store );",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "    SecretKey sk = (SecretKey)key_store.getKey( GEMINI_KEY_ALIAS, null );",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 68,
+     "text": "    Cipher cipher = Cipher.getInstance( \"AES/CBC/PKCS7Padding\" );",
+     "is_match": true
+    },
+    {
+     "lineno": 69,
+     "text": "    IvParameterSpec spec = new IvParameterSpec( iv );",
+     "is_match": false
+    },
+    {
+     "lineno": 70,
+     "text": "    cipher.init( Cipher.DECRYPT_MODE, sk, spec );",
+     "is_match": false
+    },
+    {
+     "lineno": 71,
+     "text": "    return new String( cipher.doFinal( enc ), \"UTF-8\" );",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 63,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 94,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "if name == \"P-256\":",
+   "context": [
+    {
+     "lineno": 91,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 92,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "def ec_curve_from_name(name: str) -> EllipticCurve:",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "    if name == \"P-256\":",
+     "is_match": true
+    },
+    {
+     "lineno": 95,
+     "text": "        return ec.SECP256R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "    elif name == \"P-384\":",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        return ec.SECP384R1()",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 64,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 95,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return ec.SECP256R1()",
+   "context": [
+    {
+     "lineno": 92,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "def ec_curve_from_name(name: str) -> EllipticCurve:",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "    if name == \"P-256\":",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        return ec.SECP256R1()",
+     "is_match": true
+    },
+    {
+     "lineno": 96,
+     "text": "    elif name == \"P-384\":",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        return ec.SECP384R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "    else:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 65,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 96,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "elif name == \"P-384\":",
+   "context": [
+    {
+     "lineno": 93,
+     "text": "def ec_curve_from_name(name: str) -> EllipticCurve:",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "    if name == \"P-256\":",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        return ec.SECP256R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "    elif name == \"P-384\":",
+     "is_match": true
+    },
+    {
+     "lineno": 97,
+     "text": "        return ec.SECP384R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "    else:",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "        raise ValueError(f\"Unsupported EC curve: {name}\")",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 66,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 97,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "return ec.SECP384R1()",
+   "context": [
+    {
+     "lineno": 94,
+     "text": "    if name == \"P-256\":",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        return ec.SECP256R1()",
+     "is_match": false
+    },
+    {
+     "lineno": 96,
+     "text": "    elif name == \"P-384\":",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        return ec.SECP384R1()",
+     "is_match": true
+    },
+    {
+     "lineno": 98,
+     "text": "    else:",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "        raise ValueError(f\"Unsupported EC curve: {name}\")",
+     "is_match": false
+    },
+    {
+     "lineno": 100,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 67,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 106,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "return (\"P-384\", P384)",
+   "context": [
+    {
+     "lineno": 103,
+     "text": "    if isinstance(curve, ec.SECP256R1):",
+     "is_match": false
+    },
+    {
+     "lineno": 104,
+     "text": "        return (\"P-256\", P256)",
+     "is_match": false
+    },
+    {
+     "lineno": 105,
+     "text": "    elif isinstance(curve, ec.SECP384R1):",
+     "is_match": false
+    },
+    {
+     "lineno": 106,
+     "text": "        return (\"P-384\", P384)",
+     "is_match": true
+    },
+    {
+     "lineno": 107,
+     "text": "    else:",
+     "is_match": false
+    },
+    {
+     "lineno": 108,
+     "text": "        raise ValueError(f\"Unsupported EC curve: {curve}\")",
+     "is_match": false
+    },
+    {
+     "lineno": 109,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 68,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 112,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "priv = rsa.generate_private_key(",
+   "context": [
+    {
+     "lineno": 109,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 110,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 111,
+     "text": "def generate_rsa_keypair() -> Tuple[Pem, Pem]:",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "    priv = rsa.generate_private_key(",
+     "is_match": true
+    },
+    {
+     "lineno": 113,
+     "text": "        public_exponent=RECOMMENDED_RSA_PUBLIC_EXPONENT,",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "        key_size=2048,",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "    )",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 69,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 114,
+   "rule_id": "QMIG-R01",
+   "algorithm": "RSA-2048",
+   "snippet": "key_size=2048,",
+   "context": [
+    {
+     "lineno": 111,
+     "text": "def generate_rsa_keypair() -> Tuple[Pem, Pem]:",
+     "is_match": false
+    },
+    {
+     "lineno": 112,
+     "text": "    priv = rsa.generate_private_key(",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "        public_exponent=RECOMMENDED_RSA_PUBLIC_EXPONENT,",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "        key_size=2048,",
+     "is_match": true
+    },
+    {
+     "lineno": 115,
+     "text": "    )",
+     "is_match": false
+    },
+    {
+     "lineno": 116,
+     "text": "    pub = priv.public_key()",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "    priv_pem = priv.private_bytes(",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 70,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 127,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "priv = ec.generate_private_key(curve=ec_curve_from_name(curve_name))",
+   "context": [
+    {
+     "lineno": 124,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 125,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 126,
+     "text": "def generate_ec_keypair(curve_name: str) -> Tuple[Pem, Pem]:",
+     "is_match": false
+    },
+    {
+     "lineno": 127,
+     "text": "    priv = ec.generate_private_key(curve=ec_curve_from_name(curve_name))",
+     "is_match": true
+    },
+    {
+     "lineno": 128,
+     "text": "    pub = priv.public_key()",
+     "is_match": false
+    },
+    {
+     "lineno": 129,
+     "text": "    priv_pem = priv.private_bytes(",
+     "is_match": false
+    },
+    {
+     "lineno": 130,
+     "text": "        Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 71,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 157,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "if kty == \"rsa\":",
+   "context": [
+    {
+     "lineno": 154,
+     "text": "    *,",
+     "is_match": false
+    },
+    {
+     "lineno": 155,
+     "text": "    ec_curve: Optional[str] = None,",
+     "is_match": false
+    },
+    {
+     "lineno": 156,
+     "text": ") -> Tuple[str, str]:",
+     "is_match": false
+    },
+    {
+     "lineno": 157,
+     "text": "    if kty == \"rsa\":",
+     "is_match": true
+    },
+    {
+     "lineno": 158,
+     "text": "        return generate_rsa_keypair()",
+     "is_match": false
+    },
+    {
+     "lineno": 159,
+     "text": "    elif kty == \"ec\":",
+     "is_match": false
+    },
+    {
+     "lineno": 160,
+     "text": "        return generate_ec_keypair(ec_curve or \"P-256\")",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 72,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 160,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "return generate_ec_keypair(ec_curve or \"P-256\")",
+   "context": [
+    {
+     "lineno": 157,
+     "text": "    if kty == \"rsa\":",
+     "is_match": false
+    },
+    {
+     "lineno": 158,
+     "text": "        return generate_rsa_keypair()",
+     "is_match": false
+    },
+    {
+     "lineno": 159,
+     "text": "    elif kty == \"ec\":",
+     "is_match": false
+    },
+    {
+     "lineno": 160,
+     "text": "        return generate_ec_keypair(ec_curve or \"P-256\")",
+     "is_match": true
+    },
+    {
+     "lineno": 161,
+     "text": "    elif kty == \"ed25519\":",
+     "is_match": false
+    },
+    {
+     "lineno": 162,
+     "text": "        return generate_ed25519_keypair()",
+     "is_match": false
+    },
+    {
+     "lineno": 163,
+     "text": "    else:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 73,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 273,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "return \"rsa\"",
+   "context": [
+    {
+     "lineno": 270,
+     "text": "def get_priv_key_type(priv_pem: str) -> str:",
+     "is_match": false
+    },
+    {
+     "lineno": 271,
+     "text": "    key = load_pem_private_key(priv_pem.encode(\"ascii\"), None)",
+     "is_match": false
+    },
+    {
+     "lineno": 272,
+     "text": "    if isinstance(key, RSAPrivateKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 273,
+     "text": "        return \"rsa\"",
+     "is_match": true
+    },
+    {
+     "lineno": 274,
+     "text": "    elif isinstance(key, EllipticCurvePrivateKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 275,
+     "text": "        return \"ec\"",
+     "is_match": false
+    },
+    {
+     "lineno": 276,
+     "text": "    elif isinstance(key, Ed25519PrivateKey):",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 74,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 284,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "return \"rsa\"",
+   "context": [
+    {
+     "lineno": 281,
+     "text": "def get_pub_key_type(pub_pem: str) -> str:",
+     "is_match": false
+    },
+    {
+     "lineno": 282,
+     "text": "    key = load_pem_public_key(pub_pem.encode(\"ascii\"))",
+     "is_match": false
+    },
+    {
+     "lineno": 283,
+     "text": "    if isinstance(key, RSAPublicKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 284,
+     "text": "        return \"rsa\"",
+     "is_match": true
+    },
+    {
+     "lineno": 285,
+     "text": "    elif isinstance(key, EllipticCurvePublicKey):",
+     "is_match": false
+    },
+    {
+     "lineno": 286,
+     "text": "        return \"ec\"",
+     "is_match": false
+    },
+    {
+     "lineno": 287,
+     "text": "    elif isinstance(key, Ed25519PublicKey):",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 75,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 370,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "return {\"keys\": [{\"kty\": \"RSA\", \"kid\": kid, \"x5c\": [der_b64]}]}",
+   "context": [
+    {
+     "lineno": 367,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 368,
+     "text": "def create_jwks(cert_pem: str, kid: str):",
+     "is_match": false
+    },
+    {
+     "lineno": 369,
+     "text": "    der_b64 = base64.b64encode(cert_pem_to_der(cert_pem)).decode(\"ascii\")",
+     "is_match": false
+    },
+    {
+     "lineno": 370,
+     "text": "    return {\"keys\": [{\"kty\": \"RSA\", \"kid\": kid, \"x5c\": [der_b64]}]}",
+     "is_match": true
+    },
+    {
+     "lineno": 371,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 372,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 373,
+     "text": "def default_algorithm_for_key(key) -> str:",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 76,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/crypto.py",
+   "line": 518,
+   "rule_id": "QMIG-R08",
+   "algorithm": "RSA (legacy API)",
+   "snippet": "\"kty\": \"RSA\",",
+   "context": [
+    {
+     "lineno": 515,
+     "text": "            return base64.urlsafe_b64encode(b).decode(\"ascii\")",
+     "is_match": false
+    },
+    {
+     "lineno": 516,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 517,
+     "text": "        jwk = {",
+     "is_match": false
+    },
+    {
+     "lineno": 518,
+     "text": "            \"kty\": \"RSA\",",
+     "is_match": true
+    },
+    {
+     "lineno": 519,
+     "text": "            \"n\": encode_pub_num_jwk(pub_nums.n),",
+     "is_match": false
+    },
+    {
+     "lineno": 520,
+     "text": "            \"e\": encode_pub_num_jwk(pub_nums.e),",
+     "is_match": false
+    },
+    {
+     "lineno": 521,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 77,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/verify.py",
+   "line": 149,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "P256: SECP256R1(),",
+   "context": [
+    {
+     "lineno": 146,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "        # Map COSE curve to cryptography curve",
+     "is_match": false
+    },
+    {
+     "lineno": 148,
+     "text": "        curve_map = {",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "            P256: SECP256R1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 150,
+     "text": "            P384: SECP384R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "            P521: SECP521R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 152,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 78,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/verify.py",
+   "line": 150,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "P384: SECP384R1(),",
+   "context": [
+    {
+     "lineno": 147,
+     "text": "        # Map COSE curve to cryptography curve",
+     "is_match": false
+    },
+    {
+     "lineno": 148,
+     "text": "        curve_map = {",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "            P256: SECP256R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "            P384: SECP384R1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 151,
+     "text": "            P521: SECP521R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 152,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 79,
+   "repo": "microsoft/scitt-ccf-ledger",
+   "group": "python",
+   "file": "pyscitt/pyscitt/verify.py",
+   "line": 151,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "P521: SECP521R1(),",
+   "context": [
+    {
+     "lineno": 148,
+     "text": "        curve_map = {",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "            P256: SECP256R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 150,
+     "text": "            P384: SECP384R1(),",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "            P521: SECP521R1(),",
+     "is_match": true
+    },
+    {
+     "lineno": 152,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 153,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 154,
+     "text": "        curve = curve_map.get(cose_key.crv)  # type: ignore[attr-defined] # CodeQL [SM04458] The curve_map is using the approved cryptographic curves P256, P384, and P521. Anything other than it will be rejected and not used for verification, so it does not pose a security risk.",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 80,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/config/ApiDocumentationConfig.java",
+   "line": 99,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "\"crv\", new StringSchema().example(\"P-256\"), \"x\", new StringSchema(), \"y\", new StringSchema());",
+   "context": [
+    {
+     "lineno": 96,
+     "text": "                            \"changes\", new ArraySchema().items(change))));",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "            // A JSON Web Key (RFC 7517) for the P-256 key Philter signs with.",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "            final Schema<?> jwk = object(\"kid\", new StringSchema(), \"kty\", new StringSchema().example(\"EC\"),",
+     "is_match": false
+    },
+    {
+     "lineno": 99,
+     "text": "                    \"crv\", new StringSchema().example(\"P-256\"), \"x\", new StringSchema(), \"y\", new StringSchema());",
+     "is_match": true
+    },
+    {
+     "lineno": 100,
+     "text": "            response(op(api, \"/api/signing-key\", \"get\"), \"200\", \"Active public signing key.\",",
+     "is_match": false
+    },
+    {
+     "lineno": 101,
+     "text": "                    content(\"application/json\", object(\"keyId\", new StringSchema(), \"pem\", new StringSchema(),",
+     "is_match": false
+    },
+    {
+     "lineno": 102,
+     "text": "                            \"jwk\", jwk, \"fingerprint\", new StringSchema())));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 81,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/mongodb/MongoImport.java",
+   "line": 574,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(",
+   "context": [
+    {
+     "lineno": 571,
+     "text": "        for (final Document key : keys.find()) {",
+     "is_match": false
+    },
+    {
+     "lineno": 572,
+     "text": "            final String keyId = key.getString(\"key_id\");",
+     "is_match": false
+    },
+    {
+     "lineno": 573,
+     "text": "            try {",
+     "is_match": false
+    },
+    {
+     "lineno": 574,
+     "text": "                KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(",
+     "is_match": true
+    },
+    {
+     "lineno": 575,
+     "text": "                        SigningKeyDocuments.publicPartFromDocument(key).getPublicKeyEncoded()));",
+     "is_match": false
+    },
+    {
+     "lineno": 576,
+     "text": "            } catch (final Exception ex) {",
+     "is_match": false
+    },
+    {
+     "lineno": 577,
+     "text": "                problems.add(\"The public half of signing key \" + keyId + \" cannot be read: \" + ex.getMessage());",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 82,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/mongodb/MongoImport.java",
+   "line": 592,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "KeyFactory.getInstance(\"EC\").generatePrivate(new java.security.spec.PKCS8EncodedKeySpec(entity.getPrivateKeyEncoded()));",
+   "context": [
+    {
+     "lineno": 589,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 590,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 591,
+     "text": "            final SigningKeyEntity entity = SigningKeyDocuments.fromDocument(key, encryptionService);",
+     "is_match": false
+    },
+    {
+     "lineno": 592,
+     "text": "            KeyFactory.getInstance(\"EC\").generatePrivate(new java.security.spec.PKCS8EncodedKeySpec(entity.getPrivateKeyEncoded()));",
+     "is_match": true
+    },
+    {
+     "lineno": 593,
+     "text": "        } catch (final Exception ex) {",
+     "is_match": false
+    },
+    {
+     "lineno": 594,
+     "text": "            problems.add(\"The active signing key \" + activeKeyId + \" cannot be decrypted: \" + ex.getMessage());",
+     "is_match": false
+    },
+    {
+     "lineno": 595,
+     "text": "        }",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 83,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/mongodb/MongoImport.java",
+   "line": 704,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "return KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(",
+   "context": [
+    {
+     "lineno": 701,
+     "text": "                return null;",
+     "is_match": false
+    },
+    {
+     "lineno": 702,
+     "text": "            }",
+     "is_match": false
+    },
+    {
+     "lineno": 703,
+     "text": "            try {",
+     "is_match": false
+    },
+    {
+     "lineno": 704,
+     "text": "                return KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(",
+     "is_match": true
+    },
+    {
+     "lineno": 705,
+     "text": "                        SigningKeyDocuments.publicPartFromDocument(key).getPublicKeyEncoded()));",
+     "is_match": false
+    },
+    {
+     "lineno": 706,
+     "text": "            } catch (final Exception ex) {",
+     "is_match": false
+    },
+    {
+     "lineno": 707,
+     "text": "                return null;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 84,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "line": 211,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "return KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(encoded));",
+   "context": [
+    {
+     "lineno": 208,
+     "text": "            return null;",
+     "is_match": false
+    },
+    {
+     "lineno": 209,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 210,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 211,
+     "text": "            return KeyFactory.getInstance(\"EC\").generatePublic(new X509EncodedKeySpec(encoded));",
+     "is_match": true
+    },
+    {
+     "lineno": 212,
+     "text": "        } catch (final Exception e) {",
+     "is_match": false
+    },
+    {
+     "lineno": 213,
+     "text": "            LOGGER.warn(\"Stored signing key {} could not be read.\", keyId, e);",
+     "is_match": false
+    },
+    {
+     "lineno": 214,
+     "text": "            return null;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 85,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "line": 220,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "final KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 217,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 218,
+     "text": "    private ActiveKey generateAndPersist() {",
+     "is_match": false
+    },
+    {
+     "lineno": 219,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "            final KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 221,
+     "text": "            kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));",
+     "is_match": false
+    },
+    {
+     "lineno": 222,
+     "text": "            final KeyPair kp = kpg.generateKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 223,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 86,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "line": 221,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));",
+   "context": [
+    {
+     "lineno": 218,
+     "text": "    private ActiveKey generateAndPersist() {",
+     "is_match": false
+    },
+    {
+     "lineno": 219,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 220,
+     "text": "            final KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");",
+     "is_match": false
+    },
+    {
+     "lineno": 221,
+     "text": "            kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));",
+     "is_match": true
+    },
+    {
+     "lineno": 222,
+     "text": "            final KeyPair kp = kpg.generateKeyPair();",
+     "is_match": false
+    },
+    {
+     "lineno": 223,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 224,
+     "text": "            final SigningKeyEntity entity = new SigningKeyEntity();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 87,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "line": 241,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "final KeyFactory kf = KeyFactory.getInstance(\"EC\");",
+   "context": [
+    {
+     "lineno": 238,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 239,
+     "text": "    private static KeyPair fromEntity(final SigningKeyEntity entity) {",
+     "is_match": false
+    },
+    {
+     "lineno": 240,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 241,
+     "text": "            final KeyFactory kf = KeyFactory.getInstance(\"EC\");",
+     "is_match": true
+    },
+    {
+     "lineno": 242,
+     "text": "            final PrivateKey privateKey = kf.generatePrivate(new PKCS8EncodedKeySpec(entity.getPrivateKeyEncoded()));",
+     "is_match": false
+    },
+    {
+     "lineno": 243,
+     "text": "            final PublicKey publicKey = kf.generatePublic(new X509EncodedKeySpec(entity.getPublicKeyEncoded()));",
+     "is_match": false
+    },
+    {
+     "lineno": 244,
+     "text": "            return new KeyPair(publicKey, privateKey);",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 88,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/data/services/StoredSigningKeyDataService.java",
+   "line": 268,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "final X9ECParameters x9 = CustomNamedCurves.getByName(\"secp256r1\");",
+   "context": [
+    {
+     "lineno": 265,
+     "text": "        // Derive Q = s * G using BouncyCastle's secp256r1 parameters (bcprov-jdk18on is already a dependency).",
+     "is_match": false
+    },
+    {
+     "lineno": 266,
+     "text": "        final ECPrivateKey ecPriv = (ECPrivateKey) privateKey;",
+     "is_match": false
+    },
+    {
+     "lineno": 267,
+     "text": "        final BigInteger s = ecPriv.getS();",
+     "is_match": false
+    },
+    {
+     "lineno": 268,
+     "text": "        final X9ECParameters x9 = CustomNamedCurves.getByName(\"secp256r1\");",
+     "is_match": true
+    },
+    {
+     "lineno": 269,
+     "text": "        final org.bouncycastle.math.ec.ECPoint Q = x9.getG().multiply(s).normalize();",
+     "is_match": false
+    },
+    {
+     "lineno": 270,
+     "text": "        final BigInteger qx = Q.getAffineXCoord().toBigInteger();",
+     "is_match": false
+    },
+    {
+     "lineno": 271,
+     "text": "        final BigInteger qy = Q.getAffineYCoord().toBigInteger();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 89,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/mfa/TotpService.java",
+   "line": 40,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "private static final String HMAC_ALGORITHM = \"HmacSHA1\";",
+   "context": [
+    {
+     "lineno": 37,
+     "text": "public class TotpService {",
+     "is_match": false
+    },
+    {
+     "lineno": 38,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 39,
+     "text": "    private static final String ISSUER = \"Philter\";",
+     "is_match": false
+    },
+    {
+     "lineno": 40,
+     "text": "    private static final String HMAC_ALGORITHM = \"HmacSHA1\";",
+     "is_match": true
+    },
+    {
+     "lineno": 41,
+     "text": "    private static final long TIME_STEP_SECONDS = 30L;",
+     "is_match": false
+    },
+    {
+     "lineno": 42,
+     "text": "    private static final int DIGITS = 6;",
+     "is_match": false
+    },
+    {
+     "lineno": 43,
+     "text": "    /** How many adjacent 30-second windows on each side of \"now\" are accepted (clock-skew tolerance). */",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 90,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/mfa/TotpService.java",
+   "line": 64,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "+ \"&algorithm=SHA1&digits=\" + DIGITS + \"&period=\" + TIME_STEP_SECONDS;",
+   "context": [
+    {
+     "lineno": 61,
+     "text": "        return \"otpauth://totp/\" + label",
+     "is_match": false
+    },
+    {
+     "lineno": 62,
+     "text": "                + \"?secret=\" + secret",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "                + \"&issuer=\" + encode(ISSUER)",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "                + \"&algorithm=SHA1&digits=\" + DIGITS + \"&period=\" + TIME_STEP_SECONDS;",
+     "is_match": true
+    },
+    {
+     "lineno": 65,
+     "text": "    }",
+     "is_match": false
+    },
+    {
+     "lineno": 66,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 67,
+     "text": "    /** The code matched no step. */",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 91,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/mfa/TotpService.java",
+   "line": 115,
+   "rule_id": "QMIG-R04",
+   "algorithm": "SHA-1",
+   "snippet": "final Mac mac = Mac.getInstance(HMAC_ALGORITHM);",
+   "context": [
+    {
+     "lineno": 112,
+     "text": "    private String generateCode(final byte[] key, final long timeStep) {",
+     "is_match": false
+    },
+    {
+     "lineno": 113,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 114,
+     "text": "            final byte[] data = ByteBuffer.allocate(Long.BYTES).putLong(timeStep).array();",
+     "is_match": false
+    },
+    {
+     "lineno": 115,
+     "text": "            final Mac mac = Mac.getInstance(HMAC_ALGORITHM);",
+     "is_match": true
+    },
+    {
+     "lineno": 116,
+     "text": "            mac.init(new SecretKeySpec(key, HMAC_ALGORITHM));",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "            final byte[] hash = mac.doFinal(data);",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "            final int offset = hash[hash.length - 1] & 0x0F;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 92,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/signing/SigningService.java",
+   "line": 95,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "final Signature signer = Signature.getInstance(\"SHA256withECDSA\");",
+   "context": [
+    {
+     "lineno": 92,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 93,
+     "text": "        final String signingInput = header + \".\" + payload;",
+     "is_match": false
+    },
+    {
+     "lineno": 94,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 95,
+     "text": "        final Signature signer = Signature.getInstance(\"SHA256withECDSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 96,
+     "text": "        signer.initSign(key.privateKey());",
+     "is_match": false
+    },
+    {
+     "lineno": 97,
+     "text": "        signer.update(signingInput.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 98,
+     "text": "        final byte[] derSig = signer.sign();",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 93,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/signing/SigningService.java",
+   "line": 118,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "final Signature signer = Signature.getInstance(\"SHA256withECDSA\");",
+   "context": [
+    {
+     "lineno": 115,
+     "text": "        // One read: taken separately, a rotation between them stamps the wrong id.",
+     "is_match": false
+    },
+    {
+     "lineno": 116,
+     "text": "        final SigningKeyDataService.SigningKey key = signingKeyDataService.currentSigningKey();",
+     "is_match": false
+    },
+    {
+     "lineno": 117,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 118,
+     "text": "        final Signature signer = Signature.getInstance(\"SHA256withECDSA\");",
+     "is_match": true
+    },
+    {
+     "lineno": 119,
+     "text": "        signer.initSign(key.privateKey());",
+     "is_match": false
+    },
+    {
+     "lineno": 120,
+     "text": "        signer.update(entryHash.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 121,
+     "text": "",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 94,
+   "repo": "philterd/philter",
+   "group": "java",
+   "file": "src/main/java/ai/philterd/philter/services/signing/SigningService.java",
+   "line": 149,
+   "rule_id": "QMIG-R10",
+   "algorithm": "ECDSA (legacy API)",
+   "snippet": "final Signature verifier = Signature.getInstance(\"SHA256withECDSAinP1363Format\");",
+   "context": [
+    {
+     "lineno": 146,
+     "text": "            return false;",
+     "is_match": false
+    },
+    {
+     "lineno": 147,
+     "text": "        }",
+     "is_match": false
+    },
+    {
+     "lineno": 148,
+     "text": "        try {",
+     "is_match": false
+    },
+    {
+     "lineno": 149,
+     "text": "            final Signature verifier = Signature.getInstance(\"SHA256withECDSAinP1363Format\");",
+     "is_match": true
+    },
+    {
+     "lineno": 150,
+     "text": "            verifier.initVerify(publicKey);",
+     "is_match": false
+    },
+    {
+     "lineno": 151,
+     "text": "            verifier.update(entryHash.getBytes(StandardCharsets.UTF_8));",
+     "is_match": false
+    },
+    {
+     "lineno": 152,
+     "text": "            return verifier.verify(Base64.getUrlDecoder().decode(signature));",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 95,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/ClassicalRetry.java",
+   "line": 74,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "static final String[] CLASSICAL_GROUPS = { \"X25519\", \"P-256\", \"P-384\" };",
+   "context": [
+    {
+     "lineno": 71,
+     "text": " */",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "final class ClassicalRetry implements Interceptor, EventListener.Factory {",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "    /** The groups of the retry: the hybrid one left out, the classical ones in the same order. */",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "    static final String[] CLASSICAL_GROUPS = { \"X25519\", \"P-256\", \"P-384\" };",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    /** At most this many hosts are remembered; the oldest goes first. */",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "    static final int MAX_HOSTS = 256;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 96,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/ClassicalRetry.java",
+   "line": 74,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "static final String[] CLASSICAL_GROUPS = { \"X25519\", \"P-256\", \"P-384\" };",
+   "context": [
+    {
+     "lineno": 71,
+     "text": " */",
+     "is_match": false
+    },
+    {
+     "lineno": 72,
+     "text": "final class ClassicalRetry implements Interceptor, EventListener.Factory {",
+     "is_match": false
+    },
+    {
+     "lineno": 73,
+     "text": "    /** The groups of the retry: the hybrid one left out, the classical ones in the same order. */",
+     "is_match": false
+    },
+    {
+     "lineno": 74,
+     "text": "    static final String[] CLASSICAL_GROUPS = { \"X25519\", \"P-256\", \"P-384\" };",
+     "is_match": true
+    },
+    {
+     "lineno": 75,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 76,
+     "text": "    /** At most this many hosts are remembered; the oldest goes first. */",
+     "is_match": false
+    },
+    {
+     "lineno": 77,
+     "text": "    static final int MAX_HOSTS = 256;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 97,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/DavAuth.java",
+   "line": 302,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "String algorithm = (name == null ? \"md5\" : name).toLowerCase(Locale.ROOT);",
+   "context": [
+    {
+     "lineno": 299,
+     "text": "            if (realm == null || nonce == null || nonce.isEmpty()) return null;",
+     "is_match": false
+    },
+    {
+     "lineno": 300,
+     "text": "            if (realm.indexOf('\\uFFFD') >= 0 || nonce.indexOf('\\uFFFD') >= 0 || (opaque != null && opaque.indexOf('\\uFFFD') >= 0)) return null;",
+     "is_match": false
+    },
+    {
+     "lineno": 301,
+     "text": "            String name = p.get(\"algorithm\");",
+     "is_match": false
+    },
+    {
+     "lineno": 302,
+     "text": "            String algorithm = (name == null ? \"md5\" : name).toLowerCase(Locale.ROOT);",
+     "is_match": true
+    },
+    {
+     "lineno": 303,
+     "text": "            boolean sess = algorithm.endsWith(\"-sess\");",
+     "is_match": false
+    },
+    {
+     "lineno": 304,
+     "text": "            if (sess) algorithm = algorithm.substring(0, algorithm.length() - 5);",
+     "is_match": false
+    },
+    {
+     "lineno": 305,
+     "text": "            switch (algorithm) {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 98,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/DavAuth.java",
+   "line": 306,
+   "rule_id": "QMIG-R05",
+   "algorithm": "MD5",
+   "snippet": "case \"md5\": algorithm = \"MD5\"; break;",
+   "context": [
+    {
+     "lineno": 303,
+     "text": "            boolean sess = algorithm.endsWith(\"-sess\");",
+     "is_match": false
+    },
+    {
+     "lineno": 304,
+     "text": "            if (sess) algorithm = algorithm.substring(0, algorithm.length() - 5);",
+     "is_match": false
+    },
+    {
+     "lineno": 305,
+     "text": "            switch (algorithm) {",
+     "is_match": false
+    },
+    {
+     "lineno": 306,
+     "text": "                case \"md5\": algorithm = \"MD5\"; break;",
+     "is_match": true
+    },
+    {
+     "lineno": 307,
+     "text": "                case \"sha-256\": algorithm = \"SHA-256\"; break;",
+     "is_match": false
+    },
+    {
+     "lineno": 308,
+     "text": "                case \"sha-512-256\": algorithm = \"SHA-512-256\"; break;",
+     "is_match": false
+    },
+    {
+     "lineno": 309,
+     "text": "                default: return null;",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 99,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/TlsProvider.java",
+   "line": 61,
+   "rule_id": "QMIG-R02",
+   "algorithm": "ECDSA-P256",
+   "snippet": "static final String[] NAMED_GROUPS = { \"X25519MLKEM768\", \"X25519\", \"P-256\", \"P-384\" };",
+   "context": [
+    {
+     "lineno": 58,
+     "text": "     * than left to the library's default, so that an update of it or a",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "     * {@code jdk.tls.namedGroups} property cannot change what goes out.",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "    static final String[] NAMED_GROUPS = { \"X25519MLKEM768\", \"X25519\", \"P-256\", \"P-384\" };",
+     "is_match": true
+    },
+    {
+     "lineno": 62,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    /** The socket factory chosen, and why. */",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    static final class Choice {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "sample_no": 100,
+   "repo": "sysoppl/Calendar-CE",
+   "group": "java",
+   "file": "android/app/src/main/java/pl/patrykpro/calendar/util/TlsProvider.java",
+   "line": 61,
+   "rule_id": "QMIG-R09",
+   "algorithm": "EC (legacy API)",
+   "snippet": "static final String[] NAMED_GROUPS = { \"X25519MLKEM768\", \"X25519\", \"P-256\", \"P-384\" };",
+   "context": [
+    {
+     "lineno": 58,
+     "text": "     * than left to the library's default, so that an update of it or a",
+     "is_match": false
+    },
+    {
+     "lineno": 59,
+     "text": "     * {@code jdk.tls.namedGroups} property cannot change what goes out.",
+     "is_match": false
+    },
+    {
+     "lineno": 60,
+     "text": "     */",
+     "is_match": false
+    },
+    {
+     "lineno": 61,
+     "text": "    static final String[] NAMED_GROUPS = { \"X25519MLKEM768\", \"X25519\", \"P-256\", \"P-384\" };",
+     "is_match": true
+    },
+    {
+     "lineno": 62,
+     "text": "",
+     "is_match": false
+    },
+    {
+     "lineno": 63,
+     "text": "    /** The socket factory chosen, and why. */",
+     "is_match": false
+    },
+    {
+     "lineno": 64,
+     "text": "    static final class Choice {",
+     "is_match": false
+    }
+   ],
+   "verdict": null,
+   "reason": null
+  }
+ ]
+}
