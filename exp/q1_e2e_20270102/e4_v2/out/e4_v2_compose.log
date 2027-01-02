@@ -1,0 +1,10 @@
+ Container q1e4v2-postgres-1  Running
+ Container q1e4v2-keystore-1  Running
+ Container q1e4v2-keystore-proxy-1  Running
+ Container q1e4v2-app-1  Running
+ Container q1e4v2-controller-1  Running
+ Container q1e4v2-postgres-1  Waiting
+ Container q1e4v2-postgres-1  Healthy
+
+
+--- lock client ---

@@ -1,0 +1,89 @@
+name: q1e4v2
+
+x-base: &base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: q1-e4-v2:local
+  environment: &db-env
+    PGHOST: postgres
+    PGPORT: "5432"
+    PGDATABASE: q1e4v2
+    PGUSER: q1e4v2
+    PGPASSWORD: q1e4v2-password
+  volumes:
+    - .:/work:rw
+    - ./out:/work/out
+  networks: [e4v2]
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: q1e4v2-password
+      POSTGRES_DB: q1e4v2
+      POSTGRES_USER: q1e4v2
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U q1e4v2 -d q1e4v2"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    networks: [e4v2]
+
+  keystore:
+    <<: *base
+    command: ["python3", "/work/keystore.py"]
+    restart: unless-stopped
+    ports:
+      - "17070:7070"
+
+  keystore-proxy:
+    <<: *base
+    command: ["python3", "/work/keystore_proxy.py"]
+    depends_on:
+      - keystore
+    restart: unless-stopped
+    ports:
+      - "18082:8081"
+
+  app:
+    <<: *base
+    command: ["python3", "/work/app.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keystore-proxy:
+        condition: service_started
+    restart: on-failure
+    environment:
+      <<: *db-env
+      KEYSTORE_HOST: keystore-proxy
+      KEYSTORE_PORT: "7071"
+    ports:
+      - "18081:8080"
+
+  controller:
+    <<: *base
+    command: ["python3", "/work/controller.py"]
+    depends_on:
+      app:
+        condition: service_started
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+      APP_HOST: app
+      APP_PORT: "8080"
+      PLAN_SECRET: q1-e4-v2-plan-secret
+    ports:
+      - "18080:8080"
+
+  client:
+    <<: *base
+    command: ["python3", "/work/lock_baseline.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  e4v2:
+    driver: bridge

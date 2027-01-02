@@ -1,0 +1,5345 @@
+{
+  "schema": "q1.e4_v2.fault_matrix.v1",
+  "rows": [
+    {
+      "id": "F1",
+      "run": 1,
+      "run_id": "f1-01",
+      "status": "pass",
+      "setup_ms": 408.109,
+      "fault_trigger_to_recovery_ms": 1662.389,
+      "rto_pure_ms": 1662.389,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 0, \"forwarded\": 532, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 533}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 1,
+          "forwarded": 533,
+          "last_fault": "",
+          "mode": "none",
+          "total": 534
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-01",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "1f46b3c195046945ff1b5ac887a94789448d464d1cf564904f884ff6d9578290",
+      "final_sha256": "1f46b3c195046945ff1b5ac887a94789448d464d1cf564904f884ff6d9578290",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32561891228600
+    },
+    {
+      "id": "F1",
+      "run": 2,
+      "run_id": "f1-02",
+      "status": "pass",
+      "setup_ms": 361.656,
+      "fault_trigger_to_recovery_ms": 1349.047,
+      "rto_pure_ms": 1349.047,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 1, \"forwarded\": 534, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 535}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 2,
+          "forwarded": 534,
+          "last_fault": "",
+          "mode": "none",
+          "total": 536
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-02",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "a9c32af0737060f3998c4287a1718083c07fb521cb748316d2979d0d82c33d05",
+      "final_sha256": "a9c32af0737060f3998c4287a1718083c07fb521cb748316d2979d0d82c33d05",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32563858597800
+    },
+    {
+      "id": "F1",
+      "run": 3,
+      "run_id": "f1-03",
+      "status": "pass",
+      "setup_ms": 412.848,
+      "fault_trigger_to_recovery_ms": 1379.531,
+      "rto_pure_ms": 1379.531,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 2, \"forwarded\": 537, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 539}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 3,
+          "forwarded": 537,
+          "last_fault": "",
+          "mode": "none",
+          "total": 540
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-03",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "1c5921e9e8ebb662fb9f060d79bbc0ccc0de1fe6e0246b67664c934450034fd9",
+      "final_sha256": "1c5921e9e8ebb662fb9f060d79bbc0ccc0de1fe6e0246b67664c934450034fd9",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32565747730300
+    },
+    {
+      "id": "F1",
+      "run": 4,
+      "run_id": "f1-04",
+      "status": "pass",
+      "setup_ms": 385.411,
+      "fault_trigger_to_recovery_ms": 1343.531,
+      "rto_pure_ms": 1343.531,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 3, \"forwarded\": 540, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 543}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 4,
+          "forwarded": 540,
+          "last_fault": "",
+          "mode": "none",
+          "total": 544
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-04",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "85ee7e9bd6f329b03c4db53e0f8e2c2145e6f58d8e8df3138d52d9423377c85a",
+      "final_sha256": "85ee7e9bd6f329b03c4db53e0f8e2c2145e6f58d8e8df3138d52d9423377c85a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32567628378600
+    },
+    {
+      "id": "F1",
+      "run": 5,
+      "run_id": "f1-05",
+      "status": "pass",
+      "setup_ms": 353.897,
+      "fault_trigger_to_recovery_ms": 1383.499,
+      "rto_pure_ms": 1383.499,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 4, \"forwarded\": 543, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 547}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 5,
+          "forwarded": 543,
+          "last_fault": "",
+          "mode": "none",
+          "total": 548
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-05",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "fd0133a73f6e270b7fc8d2311c701d74b310729f642b435b31c7350917aa7ce2",
+      "final_sha256": "fd0133a73f6e270b7fc8d2311c701d74b310729f642b435b31c7350917aa7ce2",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32569500655900
+    },
+    {
+      "id": "F1",
+      "run": 6,
+      "run_id": "f1-06",
+      "status": "pass",
+      "setup_ms": 358.378,
+      "fault_trigger_to_recovery_ms": 1498.328,
+      "rto_pure_ms": 1498.328,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 5, \"forwarded\": 544, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 550}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 6,
+          "forwarded": 545,
+          "last_fault": "",
+          "mode": "none",
+          "total": 551
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-06",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4c86300990a842299e1b3b864b36623a25d61625001a8c53f4315252c32c6e57",
+      "final_sha256": "4c86300990a842299e1b3b864b36623a25d61625001a8c53f4315252c32c6e57",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32571454855800
+    },
+    {
+      "id": "F1",
+      "run": 7,
+      "run_id": "f1-07",
+      "status": "pass",
+      "setup_ms": 387.261,
+      "fault_trigger_to_recovery_ms": 1333.678,
+      "rto_pure_ms": 1333.678,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 6, \"forwarded\": 545, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 551}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 7,
+          "forwarded": 545,
+          "last_fault": "",
+          "mode": "none",
+          "total": 552
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-07",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9bc0184a2062ee20918542f9ccebbac6328b7a059575eb83f4bb843c8e821e54",
+      "final_sha256": "9bc0184a2062ee20918542f9ccebbac6328b7a059575eb83f4bb843c8e821e54",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32573282735000
+    },
+    {
+      "id": "F1",
+      "run": 8,
+      "run_id": "f1-08",
+      "status": "pass",
+      "setup_ms": 380.558,
+      "fault_trigger_to_recovery_ms": 1434.155,
+      "rto_pure_ms": 1434.155,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 7, \"forwarded\": 548, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 556}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 8,
+          "forwarded": 549,
+          "last_fault": "",
+          "mode": "none",
+          "total": 557
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-08",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "ca2dddabf0e5929cd9d68b54567ef68084410e2f241915ae0a657c12447eee80",
+      "final_sha256": "ca2dddabf0e5929cd9d68b54567ef68084410e2f241915ae0a657c12447eee80",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32575214206100
+    },
+    {
+      "id": "F1",
+      "run": 9,
+      "run_id": "f1-09",
+      "status": "pass",
+      "setup_ms": 376.153,
+      "fault_trigger_to_recovery_ms": 1390.357,
+      "rto_pure_ms": 1390.357,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 8, \"forwarded\": 553, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 561}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 9,
+          "forwarded": 553,
+          "last_fault": "",
+          "mode": "none",
+          "total": 562
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-09",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "083615b7600148df2752935da7e6ea37add4ba80acd6d6ef94fba74ccd923c0e",
+      "final_sha256": "083615b7600148df2752935da7e6ea37add4ba80acd6d6ef94fba74ccd923c0e",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32577104439600
+    },
+    {
+      "id": "F1",
+      "run": 10,
+      "run_id": "f1-10",
+      "status": "pass",
+      "setup_ms": 359.429,
+      "fault_trigger_to_recovery_ms": 1383.365,
+      "rto_pure_ms": 1383.365,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 9, \"forwarded\": 556, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 565}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 10,
+          "forwarded": 556,
+          "last_fault": "",
+          "mode": "none",
+          "total": 566
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-10",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6a0c75e99d0ac669815f9711b2179c78695deeec7313b61f9431443662833f28",
+      "final_sha256": "6a0c75e99d0ac669815f9711b2179c78695deeec7313b61f9431443662833f28",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32578963596200
+    },
+    {
+      "id": "F1",
+      "run": 11,
+      "run_id": "f1-11",
+      "status": "pass",
+      "setup_ms": 374.82,
+      "fault_trigger_to_recovery_ms": 1422.894,
+      "rto_pure_ms": 1422.894,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 10, \"forwarded\": 559, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 569}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 11,
+          "forwarded": 559,
+          "last_fault": "",
+          "mode": "none",
+          "total": 570
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-11",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "85343db979a0d1099b4d2d214c9337233f85d6f546cdf3998995b64cb3025689",
+      "final_sha256": "85343db979a0d1099b4d2d214c9337233f85d6f546cdf3998995b64cb3025689",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32580850939700
+    },
+    {
+      "id": "F1",
+      "run": 12,
+      "run_id": "f1-12",
+      "status": "pass",
+      "setup_ms": 388.829,
+      "fault_trigger_to_recovery_ms": 1462.395,
+      "rto_pure_ms": 1462.395,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 11, \"forwarded\": 562, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 573}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 12,
+          "forwarded": 562,
+          "last_fault": "",
+          "mode": "none",
+          "total": 574
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-12",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6b3a0d4689168f10567c5c877243090288561eb4897111d4e7105aeb2de22118",
+      "final_sha256": "6b3a0d4689168f10567c5c877243090288561eb4897111d4e7105aeb2de22118",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32582844622000
+    },
+    {
+      "id": "F1",
+      "run": 13,
+      "run_id": "f1-13",
+      "status": "pass",
+      "setup_ms": 376.719,
+      "fault_trigger_to_recovery_ms": 1415.746,
+      "rto_pure_ms": 1415.746,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 12, \"forwarded\": 565, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 577}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 13,
+          "forwarded": 565,
+          "last_fault": "",
+          "mode": "none",
+          "total": 578
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-13",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c03814f1347cfa30e07312177e56eca3f8ca1ba6a2422ade142fa0258ac42934",
+      "final_sha256": "c03814f1347cfa30e07312177e56eca3f8ca1ba6a2422ade142fa0258ac42934",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32584724664000
+    },
+    {
+      "id": "F1",
+      "run": 14,
+      "run_id": "f1-14",
+      "status": "pass",
+      "setup_ms": 376.635,
+      "fault_trigger_to_recovery_ms": 1374.25,
+      "rto_pure_ms": 1374.25,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 13, \"forwarded\": 568, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 581}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 14,
+          "forwarded": 568,
+          "last_fault": "",
+          "mode": "none",
+          "total": 582
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-14",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "129f38f489a0086f46f459f05df0e690ecefe92d65307347f385b941a35fddb4",
+      "final_sha256": "129f38f489a0086f46f459f05df0e690ecefe92d65307347f385b941a35fddb4",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32586641838000
+    },
+    {
+      "id": "F1",
+      "run": 15,
+      "run_id": "f1-15",
+      "status": "pass",
+      "setup_ms": 383.317,
+      "fault_trigger_to_recovery_ms": 1394.884,
+      "rto_pure_ms": 1394.884,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 14, \"forwarded\": 571, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 585}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 15,
+          "forwarded": 571,
+          "last_fault": "",
+          "mode": "none",
+          "total": 586
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-15",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "554b00dd7ecd31ec0b92f3c39304a624d3f4caed1c515bbe554bee94ed00d8fc",
+      "final_sha256": "554b00dd7ecd31ec0b92f3c39304a624d3f4caed1c515bbe554bee94ed00d8fc",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32588528102700
+    },
+    {
+      "id": "F1",
+      "run": 16,
+      "run_id": "f1-16",
+      "status": "pass",
+      "setup_ms": 384.561,
+      "fault_trigger_to_recovery_ms": 1530.225,
+      "rto_pure_ms": 1530.225,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 15, \"forwarded\": 572, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 588}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 16,
+          "forwarded": 573,
+          "last_fault": "",
+          "mode": "none",
+          "total": 589
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-16",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "43fc993f71d90c82ae1ffff08610ac08634de5c0b0c5ad898f6292740fa638d9",
+      "final_sha256": "43fc993f71d90c82ae1ffff08610ac08634de5c0b0c5ad898f6292740fa638d9",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32590547051200
+    },
+    {
+      "id": "F1",
+      "run": 17,
+      "run_id": "f1-17",
+      "status": "pass",
+      "setup_ms": 375.504,
+      "fault_trigger_to_recovery_ms": 1342.957,
+      "rto_pure_ms": 1342.957,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 16, \"forwarded\": 573, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 589}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 17,
+          "forwarded": 573,
+          "last_fault": "",
+          "mode": "none",
+          "total": 590
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-17",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "3837ff22f8987fa00f32ed5a2ab0b42b069a56e0fcd80b2e19d0e2d2ac56b692",
+      "final_sha256": "3837ff22f8987fa00f32ed5a2ab0b42b069a56e0fcd80b2e19d0e2d2ac56b692",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32592379908600
+    },
+    {
+      "id": "F1",
+      "run": 18,
+      "run_id": "f1-18",
+      "status": "pass",
+      "setup_ms": 412.071,
+      "fault_trigger_to_recovery_ms": 1413.934,
+      "rto_pure_ms": 1413.934,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 17, \"forwarded\": 577, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 595}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 18,
+          "forwarded": 578,
+          "last_fault": "",
+          "mode": "none",
+          "total": 596
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-18",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9c82ae0ef696cfea6bc34dcd959c013181cb912496c11ccca85b2cd8cb000432",
+      "final_sha256": "9c82ae0ef696cfea6bc34dcd959c013181cb912496c11ccca85b2cd8cb000432",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32594301697800
+    },
+    {
+      "id": "F1",
+      "run": 19,
+      "run_id": "f1-19",
+      "status": "pass",
+      "setup_ms": 381.527,
+      "fault_trigger_to_recovery_ms": 1381.245,
+      "rto_pure_ms": 1381.245,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 18, \"forwarded\": 580, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 598}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 19,
+          "forwarded": 580,
+          "last_fault": "",
+          "mode": "none",
+          "total": 599
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-19",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b72e8796c9921665b6174a8a048f20f4c15bd352a991a12fa763e0ad83860ee1",
+      "final_sha256": "b72e8796c9921665b6174a8a048f20f4c15bd352a991a12fa763e0ad83860ee1",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32596162729800
+    },
+    {
+      "id": "F1",
+      "run": 20,
+      "run_id": "f1-20",
+      "status": "pass",
+      "setup_ms": 361.871,
+      "fault_trigger_to_recovery_ms": 1378.508,
+      "rto_pure_ms": 1378.508,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "proxy_mode": "drop",
+        "response": "{\"delay_ms\": 0.0, \"dropped\": 19, \"forwarded\": 583, \"last_fault\": \"\", \"mode\": \"drop\", \"total\": 602}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 0.0,
+          "dropped": 20,
+          "forwarded": 583,
+          "last_fault": "",
+          "mode": "none",
+          "total": 603
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f1-20",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "147ed7c4f24e60a340aec9610d173684de3b18a291220d02eb272b579a2a7bf5",
+      "final_sha256": "147ed7c4f24e60a340aec9610d173684de3b18a291220d02eb272b579a2a7bf5",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32598044127400
+    },
+    {
+      "id": "F2",
+      "run": 1,
+      "run_id": "f2-01",
+      "status": "pass",
+      "setup_ms": 427.381,
+      "fault_trigger_to_recovery_ms": 3175.95,
+      "rto_pure_ms": 3175.95,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 584, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 604}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 584,
+          "last_fault": "",
+          "mode": "none",
+          "total": 605
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-01",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9b3d693e85cae7995f7fbd3b199a414f36b11a679a39506edd2a3c82a73c8b69",
+      "final_sha256": "9b3d693e85cae7995f7fbd3b199a414f36b11a679a39506edd2a3c82a73c8b69",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32601818516500
+    },
+    {
+      "id": "F2",
+      "run": 2,
+      "run_id": "f2-02",
+      "status": "pass",
+      "setup_ms": 401.052,
+      "fault_trigger_to_recovery_ms": 3208.189,
+      "rto_pure_ms": 3208.189,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 586, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 607}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 587,
+          "last_fault": "",
+          "mode": "none",
+          "total": 608
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-02",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "2be4780829b0dc9554f6320c414998c1d9853c8ad5b4b95a57162ca08b2104fb",
+      "final_sha256": "2be4780829b0dc9554f6320c414998c1d9853c8ad5b4b95a57162ca08b2104fb",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32605534052900
+    },
+    {
+      "id": "F2",
+      "run": 3,
+      "run_id": "f2-03",
+      "status": "pass",
+      "setup_ms": 402.563,
+      "fault_trigger_to_recovery_ms": 3462.854,
+      "rto_pure_ms": 3462.854,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 591, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 611}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 591,
+          "last_fault": "",
+          "mode": "none",
+          "total": 612
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-03",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "7d83bdcc81e6d33052ad4f5d4298e2bd0e2b14f7edf4e766a8ba8b65637e8885",
+      "final_sha256": "7d83bdcc81e6d33052ad4f5d4298e2bd0e2b14f7edf4e766a8ba8b65637e8885",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32609512363800
+    },
+    {
+      "id": "F2",
+      "run": 4,
+      "run_id": "f2-04",
+      "status": "pass",
+      "setup_ms": 387.654,
+      "fault_trigger_to_recovery_ms": 3251.613,
+      "rto_pure_ms": 3251.613,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 595, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 615}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 595,
+          "last_fault": "",
+          "mode": "none",
+          "total": 616
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-04",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "3ddd7d1b0d5787497666049e0bb7be69c444cc1520ae451ef596a5305f28ba6a",
+      "final_sha256": "3ddd7d1b0d5787497666049e0bb7be69c444cc1520ae451ef596a5305f28ba6a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32613254538900
+    },
+    {
+      "id": "F2",
+      "run": 5,
+      "run_id": "f2-05",
+      "status": "pass",
+      "setup_ms": 399.921,
+      "fault_trigger_to_recovery_ms": 3264.761,
+      "rto_pure_ms": 3264.761,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 597, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 618}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 598,
+          "last_fault": "",
+          "mode": "none",
+          "total": 619
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-05",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "ad96a26cef2c7afc2f86b5b4478a88c309c2f9ecd9ac32b465a87efa37d31bb8",
+      "final_sha256": "ad96a26cef2c7afc2f86b5b4478a88c309c2f9ecd9ac32b465a87efa37d31bb8",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32617058173900
+    },
+    {
+      "id": "F2",
+      "run": 6,
+      "run_id": "f2-06",
+      "status": "pass",
+      "setup_ms": 375.08,
+      "fault_trigger_to_recovery_ms": 3195.367,
+      "rto_pure_ms": 3195.367,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 603, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 624}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 604,
+          "last_fault": "",
+          "mode": "none",
+          "total": 625
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-06",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "5aaa11f8a555dfd46584956ad64dc3a99f77db636bc575b60b29efad6553eee7",
+      "final_sha256": "5aaa11f8a555dfd46584956ad64dc3a99f77db636bc575b60b29efad6553eee7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32620766321700
+    },
+    {
+      "id": "F2",
+      "run": 7,
+      "run_id": "f2-07",
+      "status": "pass",
+      "setup_ms": 369.449,
+      "fault_trigger_to_recovery_ms": 3251.961,
+      "rto_pure_ms": 3251.961,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 608, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 628}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 608,
+          "last_fault": "",
+          "mode": "none",
+          "total": 629
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-07",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6a808bd6d6f316c42eafcd6dfb49818dc472f66d5089282b3a3e89ed5d63929e",
+      "final_sha256": "6a808bd6d6f316c42eafcd6dfb49818dc472f66d5089282b3a3e89ed5d63929e",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32624531170000
+    },
+    {
+      "id": "F2",
+      "run": 8,
+      "run_id": "f2-08",
+      "status": "pass",
+      "setup_ms": 398.815,
+      "fault_trigger_to_recovery_ms": 3205.927,
+      "rto_pure_ms": 3205.927,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 613, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 634}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 614,
+          "last_fault": "",
+          "mode": "none",
+          "total": 635
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-08",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "fbf516aeab93865df3399a4ccf516ab913264e6d3d0c25be60a598511ccee4bb",
+      "final_sha256": "fbf516aeab93865df3399a4ccf516ab913264e6d3d0c25be60a598511ccee4bb",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32628277393100
+    },
+    {
+      "id": "F2",
+      "run": 9,
+      "run_id": "f2-09",
+      "status": "pass",
+      "setup_ms": 393.82,
+      "fault_trigger_to_recovery_ms": 2304.41,
+      "rto_pure_ms": 2304.41,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 615, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 635}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 615,
+          "last_fault": "",
+          "mode": "none",
+          "total": 636
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-09",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4fa2b90c40b27018ae23b0ae84f9efa059a6c9e9b552e1b419012379f9a6662d",
+      "final_sha256": "4fa2b90c40b27018ae23b0ae84f9efa059a6c9e9b552e1b419012379f9a6662d",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32631052609000
+    },
+    {
+      "id": "F2",
+      "run": 10,
+      "run_id": "f2-10",
+      "status": "pass",
+      "setup_ms": 391.24,
+      "fault_trigger_to_recovery_ms": 3245.376,
+      "rto_pure_ms": 3245.376,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 618, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 639}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 619,
+          "last_fault": "",
+          "mode": "none",
+          "total": 640
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-10",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f8697f6e9077ee6e1a942c75509886d528232e0d13645e51ad0c1e631c3101f3",
+      "final_sha256": "f8697f6e9077ee6e1a942c75509886d528232e0d13645e51ad0c1e631c3101f3",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32634750021400
+    },
+    {
+      "id": "F2",
+      "run": 11,
+      "run_id": "f2-11",
+      "status": "pass",
+      "setup_ms": 361.132,
+      "fault_trigger_to_recovery_ms": 3202.94,
+      "rto_pure_ms": 3202.94,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 623, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 644}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 624,
+          "last_fault": "",
+          "mode": "none",
+          "total": 645
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-11",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4b93a088b040852f1df528dba9a5e69fd2881a7919a7705212907be5c8e4ff67",
+      "final_sha256": "4b93a088b040852f1df528dba9a5e69fd2881a7919a7705212907be5c8e4ff67",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32638464941200
+    },
+    {
+      "id": "F2",
+      "run": 12,
+      "run_id": "f2-12",
+      "status": "pass",
+      "setup_ms": 370.365,
+      "fault_trigger_to_recovery_ms": 3270.933,
+      "rto_pure_ms": 3270.933,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 627, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 648}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 628,
+          "last_fault": "",
+          "mode": "none",
+          "total": 649
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-12",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f9fc34f78ed70d8b6a29ea601a13b7320129cacee4e9f0ba59cc7eec81f497ee",
+      "final_sha256": "f9fc34f78ed70d8b6a29ea601a13b7320129cacee4e9f0ba59cc7eec81f497ee",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32642214794800
+    },
+    {
+      "id": "F2",
+      "run": 13,
+      "run_id": "f2-13",
+      "status": "pass",
+      "setup_ms": 371.354,
+      "fault_trigger_to_recovery_ms": 3239.95,
+      "rto_pure_ms": 3239.95,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 632, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 652}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 632,
+          "last_fault": "",
+          "mode": "none",
+          "total": 653
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-13",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "070da9dbc3d2b76c805053cd0290aa06b65b5eedda189305c29b7e8c54e4a1ce",
+      "final_sha256": "070da9dbc3d2b76c805053cd0290aa06b65b5eedda189305c29b7e8c54e4a1ce",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32645929945700
+    },
+    {
+      "id": "F2",
+      "run": 14,
+      "run_id": "f2-14",
+      "status": "pass",
+      "setup_ms": 371.282,
+      "fault_trigger_to_recovery_ms": 3379.078,
+      "rto_pure_ms": 3379.078,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 636, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 656}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 636,
+          "last_fault": "",
+          "mode": "none",
+          "total": 657
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-14",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b9cafa2f18cc3d8124a381985f144bac533bdaf2916f98dbd9ac8455ef1497af",
+      "final_sha256": "b9cafa2f18cc3d8124a381985f144bac533bdaf2916f98dbd9ac8455ef1497af",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32649804263200
+    },
+    {
+      "id": "F2",
+      "run": 15,
+      "run_id": "f2-15",
+      "status": "pass",
+      "setup_ms": 403.861,
+      "fault_trigger_to_recovery_ms": 3167.482,
+      "rto_pure_ms": 3167.482,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 640, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 660}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 640,
+          "last_fault": "",
+          "mode": "none",
+          "total": 661
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-15",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9b2f2a5bef908a15e63a083a379a26da74d6180b63b2267b1459ef5ba2525985",
+      "final_sha256": "9b2f2a5bef908a15e63a083a379a26da74d6180b63b2267b1459ef5ba2525985",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32653518738100
+    },
+    {
+      "id": "F2",
+      "run": 16,
+      "run_id": "f2-16",
+      "status": "pass",
+      "setup_ms": 376.134,
+      "fault_trigger_to_recovery_ms": 3456.702,
+      "rto_pure_ms": 3456.702,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 645, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 666}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 646,
+          "last_fault": "",
+          "mode": "none",
+          "total": 667
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-16",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "548bbed8a08781cb0f5688dbcd786c55b074ba0bea743817772af56fb0fc3a45",
+      "final_sha256": "548bbed8a08781cb0f5688dbcd786c55b074ba0bea743817772af56fb0fc3a45",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32657471020300
+    },
+    {
+      "id": "F2",
+      "run": 17,
+      "run_id": "f2-17",
+      "status": "pass",
+      "setup_ms": 382.17,
+      "fault_trigger_to_recovery_ms": 3184.7,
+      "rto_pure_ms": 3184.7,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 649, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 670}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 650,
+          "last_fault": "",
+          "mode": "none",
+          "total": 671
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-17",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b739597177801b602f249a863cc0240547f695adcfbe2ac5eee2130f8aeec952",
+      "final_sha256": "b739597177801b602f249a863cc0240547f695adcfbe2ac5eee2130f8aeec952",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32661159732100
+    },
+    {
+      "id": "F2",
+      "run": 18,
+      "run_id": "f2-18",
+      "status": "pass",
+      "setup_ms": 391.764,
+      "fault_trigger_to_recovery_ms": 3448.741,
+      "rto_pure_ms": 3448.741,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 652, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 673}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 653,
+          "last_fault": "",
+          "mode": "none",
+          "total": 674
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-18",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "89e400e638da3fa21e7e0d61e16abf9f99584ea10f79ea4826e4b33ed2cb4128",
+      "final_sha256": "89e400e638da3fa21e7e0d61e16abf9f99584ea10f79ea4826e4b33ed2cb4128",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32665116825900
+    },
+    {
+      "id": "F2",
+      "run": 19,
+      "run_id": "f2-19",
+      "status": "pass",
+      "setup_ms": 376.331,
+      "fault_trigger_to_recovery_ms": 3345.66,
+      "rto_pure_ms": 3345.66,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 657, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 677}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 657,
+          "last_fault": "",
+          "mode": "none",
+          "total": 678
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-19",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4402ea0678adb57a77e71764512ff504e0c9dc4695505c0fa2011ea0d1e65fe2",
+      "final_sha256": "4402ea0678adb57a77e71764512ff504e0c9dc4695505c0fa2011ea0d1e65fe2",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32668937289100
+    },
+    {
+      "id": "F2",
+      "run": 20,
+      "run_id": "f2-20",
+      "status": "pass",
+      "setup_ms": 366.188,
+      "fault_trigger_to_recovery_ms": 3146.606,
+      "rto_pure_ms": 3146.606,
+      "fault_exception": "watchdog_observation: {\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "injection": {
+        "proxy_mode": "delay",
+        "response": "{\"delay_ms\": 2500.0, \"dropped\": 20, \"forwarded\": 661, \"last_fault\": \"\", \"mode\": \"delay\", \"total\": 681}",
+        "post_fault_proxy_stats": {
+          "delay_ms": 2500.0,
+          "dropped": 20,
+          "forwarded": 661,
+          "last_fault": "",
+          "mode": "none",
+          "total": 682
+        }
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f2-20",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "a440aff30d2ffc388da2699ffc6993c7fe430eb2992244b9c4878c9f0a946d66",
+      "final_sha256": "a440aff30d2ffc388da2699ffc6993c7fe430eb2992244b9c4878c9f0a946d66",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32672582129100
+    },
+    {
+      "id": "F3",
+      "run": 1,
+      "run_id": "f3-01",
+      "status": "pass",
+      "setup_ms": 360.66,
+      "fault_trigger_to_recovery_ms": 4109.473,
+      "rto_pure_ms": 4109.473,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-01",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b81f8ad7a851c038ef65b9f15f67138a2bbde73141f6dac280cd503f71e72bc2",
+      "final_sha256": "b81f8ad7a851c038ef65b9f15f67138a2bbde73141f6dac280cd503f71e72bc2",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32677139844400
+    },
+    {
+      "id": "F3",
+      "run": 2,
+      "run_id": "f3-02",
+      "status": "pass",
+      "setup_ms": 432.867,
+      "fault_trigger_to_recovery_ms": 3882.558,
+      "rto_pure_ms": 3882.558,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-02",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "8ecb4e0be20dbe400ecd6b53e8270f0631debd8f17379687fe68587d435a4597",
+      "final_sha256": "8ecb4e0be20dbe400ecd6b53e8270f0631debd8f17379687fe68587d435a4597",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32681619423100
+    },
+    {
+      "id": "F3",
+      "run": 3,
+      "run_id": "f3-03",
+      "status": "pass",
+      "setup_ms": 377.918,
+      "fault_trigger_to_recovery_ms": 3852.425,
+      "rto_pure_ms": 3852.425,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-03",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c7c1025346016c4ff47227f1ffcfcdc7c529538c7a9cb51a727147c4ac1f43cf",
+      "final_sha256": "c7c1025346016c4ff47227f1ffcfcdc7c529538c7a9cb51a727147c4ac1f43cf",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32685902565900
+    },
+    {
+      "id": "F3",
+      "run": 4,
+      "run_id": "f3-04",
+      "status": "pass",
+      "setup_ms": 372.333,
+      "fault_trigger_to_recovery_ms": 3848.922,
+      "rto_pure_ms": 3848.922,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-04",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "bf2896b69c45655090c422c569838b2ea54526d42c7f7204b6f45684bce6f649",
+      "final_sha256": "bf2896b69c45655090c422c569838b2ea54526d42c7f7204b6f45684bce6f649",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32690247665000
+    },
+    {
+      "id": "F3",
+      "run": 5,
+      "run_id": "f3-05",
+      "status": "pass",
+      "setup_ms": 352.979,
+      "fault_trigger_to_recovery_ms": 3892.651,
+      "rto_pure_ms": 3892.651,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-05",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "8f8711d4384a700d1e231087e4afda892150e11eace6317070b111cc236a6da6",
+      "final_sha256": "8f8711d4384a700d1e231087e4afda892150e11eace6317070b111cc236a6da6",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32694626256900
+    },
+    {
+      "id": "F3",
+      "run": 6,
+      "run_id": "f3-06",
+      "status": "pass",
+      "setup_ms": 412.764,
+      "fault_trigger_to_recovery_ms": 3955.889,
+      "rto_pure_ms": 3955.889,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-06",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "af9f2b6168c5f8a7ef6e28b4cf19ae7ee42e04438d2f4804ad5054f0a25f479b",
+      "final_sha256": "af9f2b6168c5f8a7ef6e28b4cf19ae7ee42e04438d2f4804ad5054f0a25f479b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32699095187800
+    },
+    {
+      "id": "F3",
+      "run": 7,
+      "run_id": "f3-07",
+      "status": "pass",
+      "setup_ms": 347.919,
+      "fault_trigger_to_recovery_ms": 3945.266,
+      "rto_pure_ms": 3945.266,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-07",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "7aea3c49ddbe897937961bc0e0a82d3ef2841f5bcba1d29ebf7ba1063cfef935",
+      "final_sha256": "7aea3c49ddbe897937961bc0e0a82d3ef2841f5bcba1d29ebf7ba1063cfef935",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32703504864700
+    },
+    {
+      "id": "F3",
+      "run": 8,
+      "run_id": "f3-08",
+      "status": "pass",
+      "setup_ms": 377.262,
+      "fault_trigger_to_recovery_ms": 3948.098,
+      "rto_pure_ms": 3948.098,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-08",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "3aa4e33f417532d842599ae4d0a93277f3752e9fcf1700227f963d03374c6fcb",
+      "final_sha256": "3aa4e33f417532d842599ae4d0a93277f3752e9fcf1700227f963d03374c6fcb",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32707944594000
+    },
+    {
+      "id": "F3",
+      "run": 9,
+      "run_id": "f3-09",
+      "status": "pass",
+      "setup_ms": 432.222,
+      "fault_trigger_to_recovery_ms": 4035.683,
+      "rto_pure_ms": 4035.683,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-09",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9922c7e8364bac56e3d4044f076542caef4dbea62a4e5c4e1d977301837002b7",
+      "final_sha256": "9922c7e8364bac56e3d4044f076542caef4dbea62a4e5c4e1d977301837002b7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32712491478400
+    },
+    {
+      "id": "F3",
+      "run": 10,
+      "run_id": "f3-10",
+      "status": "pass",
+      "setup_ms": 374.205,
+      "fault_trigger_to_recovery_ms": 3951.954,
+      "rto_pure_ms": 3951.954,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-10",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "30333de0ea5244bfe5dd25dc3820bf7ff0ba35f3bad5647f41242116ad7a18bd",
+      "final_sha256": "30333de0ea5244bfe5dd25dc3820bf7ff0ba35f3bad5647f41242116ad7a18bd",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32716937073100
+    },
+    {
+      "id": "F3",
+      "run": 11,
+      "run_id": "f3-11",
+      "status": "pass",
+      "setup_ms": 361.203,
+      "fault_trigger_to_recovery_ms": 3783.946,
+      "rto_pure_ms": 3783.946,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-11",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "0d277cf4a13ef4ff72154b3ef70ee74c90d96f974757cbf1765eab30afad75a2",
+      "final_sha256": "0d277cf4a13ef4ff72154b3ef70ee74c90d96f974757cbf1765eab30afad75a2",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32721163495000
+    },
+    {
+      "id": "F3",
+      "run": 12,
+      "run_id": "f3-12",
+      "status": "pass",
+      "setup_ms": 364.155,
+      "fault_trigger_to_recovery_ms": 4059.09,
+      "rto_pure_ms": 4059.09,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-12",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "d64b6a466b8b9ebb577750d9330689dd13dd3559cd6744cef9a1937f6de33065",
+      "final_sha256": "d64b6a466b8b9ebb577750d9330689dd13dd3559cd6744cef9a1937f6de33065",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32725682055200
+    },
+    {
+      "id": "F3",
+      "run": 13,
+      "run_id": "f3-13",
+      "status": "pass",
+      "setup_ms": 358.57,
+      "fault_trigger_to_recovery_ms": 3892.781,
+      "rto_pure_ms": 3892.781,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-13",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "deeb22e7f708ad5c95bb4835066ebe373988303a85b8c1b23b4da2ce766c696a",
+      "final_sha256": "deeb22e7f708ad5c95bb4835066ebe373988303a85b8c1b23b4da2ce766c696a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32730021861200
+    },
+    {
+      "id": "F3",
+      "run": 14,
+      "run_id": "f3-14",
+      "status": "pass",
+      "setup_ms": 367.185,
+      "fault_trigger_to_recovery_ms": 3968.077,
+      "rto_pure_ms": 3968.077,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-14",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "3ab53c2bf8cf0a2b6544473c53f7047dad223a9750f490c3594dabe889de7bd9",
+      "final_sha256": "3ab53c2bf8cf0a2b6544473c53f7047dad223a9750f490c3594dabe889de7bd9",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32734465580700
+    },
+    {
+      "id": "F3",
+      "run": 15,
+      "run_id": "f3-15",
+      "status": "pass",
+      "setup_ms": 399.308,
+      "fault_trigger_to_recovery_ms": 3992.007,
+      "rto_pure_ms": 3992.007,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-15",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "457199f1015c96f18db9ce604ace4c85e3e171e6e96bfb87faf265d3840c8bb0",
+      "final_sha256": "457199f1015c96f18db9ce604ace4c85e3e171e6e96bfb87faf265d3840c8bb0",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32738955978800
+    },
+    {
+      "id": "F3",
+      "run": 16,
+      "run_id": "f3-16",
+      "status": "pass",
+      "setup_ms": 439.815,
+      "fault_trigger_to_recovery_ms": 3990.384,
+      "rto_pure_ms": 3990.384,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-16",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f621057ec7c21213c8e5ea9a120060fedf801f49b8a0ffcf6ae57e34f68f9070",
+      "final_sha256": "f621057ec7c21213c8e5ea9a120060fedf801f49b8a0ffcf6ae57e34f68f9070",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32743536139400
+    },
+    {
+      "id": "F3",
+      "run": 17,
+      "run_id": "f3-17",
+      "status": "pass",
+      "setup_ms": 370.96,
+      "fault_trigger_to_recovery_ms": 3941.877,
+      "rto_pure_ms": 3941.877,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-17",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "7b4903b3471857866c9246bf1ed8b8c01bbd999370f81f3e8dbf786fd47a9424",
+      "final_sha256": "7b4903b3471857866c9246bf1ed8b8c01bbd999370f81f3e8dbf786fd47a9424",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32747944627500
+    },
+    {
+      "id": "F3",
+      "run": 18,
+      "run_id": "f3-18",
+      "status": "pass",
+      "setup_ms": 422.553,
+      "fault_trigger_to_recovery_ms": 4014.82,
+      "rto_pure_ms": 4014.82,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-18",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "9286dbeda948b8fa54d4c929d49d92c6ed56b5c147bcaa87c422b0ccdfec272b",
+      "final_sha256": "9286dbeda948b8fa54d4c929d49d92c6ed56b5c147bcaa87c422b0ccdfec272b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32752553295200
+    },
+    {
+      "id": "F3",
+      "run": 19,
+      "run_id": "f3-19",
+      "status": "pass",
+      "setup_ms": 403.297,
+      "fault_trigger_to_recovery_ms": 3832.267,
+      "rto_pure_ms": 3832.267,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-19",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "a5c9922608d914b2d55da773dc16c529e93c70428b23ecd9c5bdfea9f8f6b669",
+      "final_sha256": "a5c9922608d914b2d55da773dc16c529e93c70428b23ecd9c5bdfea9f8f6b669",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32756882962200
+    },
+    {
+      "id": "F3",
+      "run": 20,
+      "run_id": "f3-20",
+      "status": "pass",
+      "setup_ms": 362.51,
+      "fault_trigger_to_recovery_ms": 3953.086,
+      "rto_pure_ms": 3953.086,
+      "fault_exception": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-app-1  Killing\n Container q1e4v2-app-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f3-20",
+        "status": "rolled_back",
+        "fault_text": ""
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"stale app heartbeat\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "238ddd41383e54846b234aee8ce9fbf3b84af888cdc48423c6fd210607a47913",
+      "final_sha256": "238ddd41383e54846b234aee8ce9fbf3b84af888cdc48423c6fd210607a47913",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32761347465000
+    },
+    {
+      "id": "F4",
+      "run": 1,
+      "run_id": "f4-01",
+      "status": "pass",
+      "setup_ms": 360.466,
+      "fault_trigger_to_recovery_ms": 1675.632,
+      "rto_pure_ms": 1675.632,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-01",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "2a71890f69d318f088910f7f8fc4ec675c027a003ee9c2b79101ae262ccc38a9",
+      "final_sha256": "2a71890f69d318f088910f7f8fc4ec675c027a003ee9c2b79101ae262ccc38a9",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32763374295100
+    },
+    {
+      "id": "F4",
+      "run": 2,
+      "run_id": "f4-02",
+      "status": "pass",
+      "setup_ms": 374.852,
+      "fault_trigger_to_recovery_ms": 1690.361,
+      "rto_pure_ms": 1690.361,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-02",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "0a4965fcaf1b7f6c412d3c7c6ca9572d39fe8f4210eb0ac1f7396dff592dfeaf",
+      "final_sha256": "0a4965fcaf1b7f6c412d3c7c6ca9572d39fe8f4210eb0ac1f7396dff592dfeaf",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32765459664600
+    },
+    {
+      "id": "F4",
+      "run": 3,
+      "run_id": "f4-03",
+      "status": "pass",
+      "setup_ms": 359.868,
+      "fault_trigger_to_recovery_ms": 1676.769,
+      "rto_pure_ms": 1676.769,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-03",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c7ae4b3e2f68ac3862792e72f04ea95a2fb50de17f4fa547c82407774694078c",
+      "final_sha256": "c7ae4b3e2f68ac3862792e72f04ea95a2fb50de17f4fa547c82407774694078c",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32767468284400
+    },
+    {
+      "id": "F4",
+      "run": 4,
+      "run_id": "f4-04",
+      "status": "pass",
+      "setup_ms": 412.004,
+      "fault_trigger_to_recovery_ms": 1795.78,
+      "rto_pure_ms": 1795.78,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-04",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "015f7d6df2fe2222aa21e6da3afc78f8a0e2823b8ef332273daf1d4025e2c418",
+      "final_sha256": "015f7d6df2fe2222aa21e6da3afc78f8a0e2823b8ef332273daf1d4025e2c418",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32769691066000
+    },
+    {
+      "id": "F4",
+      "run": 5,
+      "run_id": "f4-05",
+      "status": "pass",
+      "setup_ms": 362.249,
+      "fault_trigger_to_recovery_ms": 1675.183,
+      "rto_pure_ms": 1675.183,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-05",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "7ec8cd7ceeac163a0710e51a8e07fc9f0a32c3455a94c3b840b0923d32e3d289",
+      "final_sha256": "7ec8cd7ceeac163a0710e51a8e07fc9f0a32c3455a94c3b840b0923d32e3d289",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32771725650700
+    },
+    {
+      "id": "F4",
+      "run": 6,
+      "run_id": "f4-06",
+      "status": "pass",
+      "setup_ms": 389.87,
+      "fault_trigger_to_recovery_ms": 1705.691,
+      "rto_pure_ms": 1705.691,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-06",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6ae6c6974af3020a01b145feda5dca79b130f1e700d62c8c0b0f1ccf32828400",
+      "final_sha256": "6ae6c6974af3020a01b145feda5dca79b130f1e700d62c8c0b0f1ccf32828400",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32773809438800
+    },
+    {
+      "id": "F4",
+      "run": 7,
+      "run_id": "f4-07",
+      "status": "pass",
+      "setup_ms": 439.213,
+      "fault_trigger_to_recovery_ms": 1816.611,
+      "rto_pure_ms": 1816.611,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-07",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "cafc780cd3f436973940c6222949b502db8b97a53fa9967585f4d1c922cef722",
+      "final_sha256": "cafc780cd3f436973940c6222949b502db8b97a53fa9967585f4d1c922cef722",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32776099073700
+    },
+    {
+      "id": "F4",
+      "run": 8,
+      "run_id": "f4-08",
+      "status": "pass",
+      "setup_ms": 360.934,
+      "fault_trigger_to_recovery_ms": 1698.767,
+      "rto_pure_ms": 1698.767,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-08",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "988cfb99a875091e872aa9063522ec0ed2e77dc047eabc5d58066a8cbef50146",
+      "final_sha256": "988cfb99a875091e872aa9063522ec0ed2e77dc047eabc5d58066a8cbef50146",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32778171028600
+    },
+    {
+      "id": "F4",
+      "run": 9,
+      "run_id": "f4-09",
+      "status": "pass",
+      "setup_ms": 368.76,
+      "fault_trigger_to_recovery_ms": 1717.513,
+      "rto_pure_ms": 1717.513,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-09",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "1b5e73b8c5351c968105455ce8686c9a559b8b75bb85411bd70f6ba492a1f132",
+      "final_sha256": "1b5e73b8c5351c968105455ce8686c9a559b8b75bb85411bd70f6ba492a1f132",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32780265149100
+    },
+    {
+      "id": "F4",
+      "run": 10,
+      "run_id": "f4-10",
+      "status": "pass",
+      "setup_ms": 368.142,
+      "fault_trigger_to_recovery_ms": 1693.904,
+      "rto_pure_ms": 1693.904,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-10",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "caaaa3e08529f4462fecfb52b7e0270a7e95d82cd21d84af32c7bcb11ac7909b",
+      "final_sha256": "caaaa3e08529f4462fecfb52b7e0270a7e95d82cd21d84af32c7bcb11ac7909b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32782319278700
+    },
+    {
+      "id": "F4",
+      "run": 11,
+      "run_id": "f4-11",
+      "status": "pass",
+      "setup_ms": 400.072,
+      "fault_trigger_to_recovery_ms": 1992.744,
+      "rto_pure_ms": 1992.744,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-11",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b6282800e3f717fa5f0ef28f17f0610a221ce4dd6b5234d42851dfaf051c443c",
+      "final_sha256": "b6282800e3f717fa5f0ef28f17f0610a221ce4dd6b5234d42851dfaf051c443c",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32784709028900
+    },
+    {
+      "id": "F4",
+      "run": 12,
+      "run_id": "f4-12",
+      "status": "pass",
+      "setup_ms": 450.587,
+      "fault_trigger_to_recovery_ms": 2082.42,
+      "rto_pure_ms": 2082.42,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-12",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "e3f3c987afe0f9d345704fe7a7c44cb5c55a05bfcc0dd0c9e208a2a505e18a5f",
+      "final_sha256": "e3f3c987afe0f9d345704fe7a7c44cb5c55a05bfcc0dd0c9e208a2a505e18a5f",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32787267921900
+    },
+    {
+      "id": "F4",
+      "run": 13,
+      "run_id": "f4-13",
+      "status": "pass",
+      "setup_ms": 387.753,
+      "fault_trigger_to_recovery_ms": 1682.12,
+      "rto_pure_ms": 1682.12,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-13",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "833d193e3c62fca80f3b15ac8b8245e7d990634dd990a9dd44a0175e9611ead0",
+      "final_sha256": "833d193e3c62fca80f3b15ac8b8245e7d990634dd990a9dd44a0175e9611ead0",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32789321154600
+    },
+    {
+      "id": "F4",
+      "run": 14,
+      "run_id": "f4-14",
+      "status": "pass",
+      "setup_ms": 381.878,
+      "fault_trigger_to_recovery_ms": 1699.388,
+      "rto_pure_ms": 1699.388,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-14",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b1e9a810b1975f16551bf8692e37a34656c3fe4893a05a477fd8168e8fb82eb5",
+      "final_sha256": "b1e9a810b1975f16551bf8692e37a34656c3fe4893a05a477fd8168e8fb82eb5",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32791421443700
+    },
+    {
+      "id": "F4",
+      "run": 15,
+      "run_id": "f4-15",
+      "status": "pass",
+      "setup_ms": 365.69,
+      "fault_trigger_to_recovery_ms": 1708.115,
+      "rto_pure_ms": 1708.115,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-15",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "707fcf0473ab4b39100e2a2207108f00c84897be8b8101f4771e7f884c21830a",
+      "final_sha256": "707fcf0473ab4b39100e2a2207108f00c84897be8b8101f4771e7f884c21830a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32793462168200
+    },
+    {
+      "id": "F4",
+      "run": 16,
+      "run_id": "f4-16",
+      "status": "pass",
+      "setup_ms": 368.949,
+      "fault_trigger_to_recovery_ms": 1706.336,
+      "rto_pure_ms": 1706.336,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-16",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "2e8aef1dacb83f4600f06e75ada7d2e848097df7ebb3a224433c742c246e4e0d",
+      "final_sha256": "2e8aef1dacb83f4600f06e75ada7d2e848097df7ebb3a224433c742c246e4e0d",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32795567073600
+    },
+    {
+      "id": "F4",
+      "run": 17,
+      "run_id": "f4-17",
+      "status": "pass",
+      "setup_ms": 376.616,
+      "fault_trigger_to_recovery_ms": 1706.1,
+      "rto_pure_ms": 1706.1,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-17",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "a0eb731c88a49b62ffd73c1093052e0a691e4778bc22a42260f52890c04ebd77",
+      "final_sha256": "a0eb731c88a49b62ffd73c1093052e0a691e4778bc22a42260f52890c04ebd77",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32797648231000
+    },
+    {
+      "id": "F4",
+      "run": 18,
+      "run_id": "f4-18",
+      "status": "pass",
+      "setup_ms": 371.303,
+      "fault_trigger_to_recovery_ms": 1732.952,
+      "rto_pure_ms": 1732.952,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-18",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6e42bc0ea0bec176a9f0e4269d26753c14ce3a2514c8e6bec31a760af48c2cfc",
+      "final_sha256": "6e42bc0ea0bec176a9f0e4269d26753c14ce3a2514c8e6bec31a760af48c2cfc",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32799739021900
+    },
+    {
+      "id": "F4",
+      "run": 19,
+      "run_id": "f4-19",
+      "status": "pass",
+      "setup_ms": 387.596,
+      "fault_trigger_to_recovery_ms": 1882.515,
+      "rto_pure_ms": 1882.515,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-19",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c0619b1ec2c4d8b6e865fa2993da4db4d0ed20cf1c7fb39eb6bdd8d8cbd47b86",
+      "final_sha256": "c0619b1ec2c4d8b6e865fa2993da4db4d0ed20cf1c7fb39eb6bdd8d8cbd47b86",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32801955127800
+    },
+    {
+      "id": "F4",
+      "run": 20,
+      "run_id": "f4-20",
+      "status": "pass",
+      "setup_ms": 432.347,
+      "fault_trigger_to_recovery_ms": 2047.341,
+      "rto_pure_ms": 2047.341,
+      "fault_exception": "client disconnect observed on controller socket",
+      "injection": {},
+      "controller_status_after_recovery": {
+        "run_id": "f4-20",
+        "status": "rolled_back",
+        "fault_text": "client disconnect observed on controller socket"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f74738dea82975e005dc5dad4f02a76b10472a99fbf38e2730aea29f79978d60",
+      "final_sha256": "f74738dea82975e005dc5dad4f02a76b10472a99fbf38e2730aea29f79978d60",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32804516127500
+    },
+    {
+      "id": "F5",
+      "run": 1,
+      "run_id": "f5-01",
+      "status": "pass",
+      "setup_ms": 394.224,
+      "fault_trigger_to_recovery_ms": 1651.59,
+      "rto_pure_ms": 1651.59,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 22608,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-01",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "27fc55758865a9828a4510e80b1f1659098eb50f763b0a8623ed3d3b6c211f82",
+      "final_sha256": "27fc55758865a9828a4510e80b1f1659098eb50f763b0a8623ed3d3b6c211f82",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32806692988600
+    },
+    {
+      "id": "F5",
+      "run": 2,
+      "run_id": "f5-02",
+      "status": "pass",
+      "setup_ms": 403.786,
+      "fault_trigger_to_recovery_ms": 1615.26,
+      "rto_pure_ms": 1615.26,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 22738,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-02",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "d54836564879227163d87185927f587d5dddf3dcf0537920c074e985ea0f692b",
+      "final_sha256": "d54836564879227163d87185927f587d5dddf3dcf0537920c074e985ea0f692b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32808857832300
+    },
+    {
+      "id": "F5",
+      "run": 3,
+      "run_id": "f5-03",
+      "status": "pass",
+      "setup_ms": 353.96,
+      "fault_trigger_to_recovery_ms": 1671.664,
+      "rto_pure_ms": 1671.664,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 22864,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-03",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "061a5d74344bd0c3777c19bc024853ff8526e65f0396f04a10a9aad3e3b19be0",
+      "final_sha256": "061a5d74344bd0c3777c19bc024853ff8526e65f0396f04a10a9aad3e3b19be0",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32811013713800
+    },
+    {
+      "id": "F5",
+      "run": 4,
+      "run_id": "f5-04",
+      "status": "pass",
+      "setup_ms": 435.134,
+      "fault_trigger_to_recovery_ms": 1661.515,
+      "rto_pure_ms": 1661.515,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 22993,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-04",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "0957f3caa14876688a908c0e6a71d865559e0a3248cf2886e9e349d520367c95",
+      "final_sha256": "0957f3caa14876688a908c0e6a71d865559e0a3248cf2886e9e349d520367c95",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32813318307000
+    },
+    {
+      "id": "F5",
+      "run": 5,
+      "run_id": "f5-05",
+      "status": "pass",
+      "setup_ms": 383.329,
+      "fault_trigger_to_recovery_ms": 1657.795,
+      "rto_pure_ms": 1657.795,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23121,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-05",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f7539109576ed52459ef67caf44b847ef9803e2b1fc38cfa8939589f64d2d076",
+      "final_sha256": "f7539109576ed52459ef67caf44b847ef9803e2b1fc38cfa8939589f64d2d076",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32815487948700
+    },
+    {
+      "id": "F5",
+      "run": 6,
+      "run_id": "f5-06",
+      "status": "pass",
+      "setup_ms": 351.102,
+      "fault_trigger_to_recovery_ms": 1624.172,
+      "rto_pure_ms": 1624.172,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23255,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-06",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6d97291d4964c9a4b2eb9d6c2cd6ecc54d139dfe01b934e412938c9fb1fbf00b",
+      "final_sha256": "6d97291d4964c9a4b2eb9d6c2cd6ecc54d139dfe01b934e412938c9fb1fbf00b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32817609900600
+    },
+    {
+      "id": "F5",
+      "run": 7,
+      "run_id": "f5-07",
+      "status": "pass",
+      "setup_ms": 365.461,
+      "fault_trigger_to_recovery_ms": 1630.386,
+      "rto_pure_ms": 1630.386,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23381,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-07",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "fbb00551f31a1385649466d3b51eccbe594db9474b125348ac260daa30954f86",
+      "final_sha256": "fbb00551f31a1385649466d3b51eccbe594db9474b125348ac260daa30954f86",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32819752215700
+    },
+    {
+      "id": "F5",
+      "run": 8,
+      "run_id": "f5-08",
+      "status": "pass",
+      "setup_ms": 371.739,
+      "fault_trigger_to_recovery_ms": 1672.475,
+      "rto_pure_ms": 1672.475,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23508,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-08",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "71c4ae6527cef8c08f2674335f4bb702b9de8037647e99eb10d6f2910d5e9118",
+      "final_sha256": "71c4ae6527cef8c08f2674335f4bb702b9de8037647e99eb10d6f2910d5e9118",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32821937934700
+    },
+    {
+      "id": "F5",
+      "run": 9,
+      "run_id": "f5-09",
+      "status": "pass",
+      "setup_ms": 421.155,
+      "fault_trigger_to_recovery_ms": 1638.288,
+      "rto_pure_ms": 1638.288,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23635,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-09",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "636442f0f797a42fe7d22d2c97e3b8468aa69f871b0a5abc4bd07d05324483d8",
+      "final_sha256": "636442f0f797a42fe7d22d2c97e3b8468aa69f871b0a5abc4bd07d05324483d8",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32824135274700
+    },
+    {
+      "id": "F5",
+      "run": 10,
+      "run_id": "f5-10",
+      "status": "pass",
+      "setup_ms": 376.963,
+      "fault_trigger_to_recovery_ms": 1660.866,
+      "rto_pure_ms": 1660.866,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23761,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-10",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "015e3be23e764b27710b7a893f0a66ed78f46a6be3a0c550d9bb8436a1f9eca1",
+      "final_sha256": "015e3be23e764b27710b7a893f0a66ed78f46a6be3a0c550d9bb8436a1f9eca1",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32826280441800
+    },
+    {
+      "id": "F5",
+      "run": 11,
+      "run_id": "f5-11",
+      "status": "pass",
+      "setup_ms": 370.491,
+      "fault_trigger_to_recovery_ms": 1648.882,
+      "rto_pure_ms": 1648.882,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 23888,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-11",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c4a7db31403910768909ea30a5747724b9a5f9c4508d1364dcf19ae575bdce28",
+      "final_sha256": "c4a7db31403910768909ea30a5747724b9a5f9c4508d1364dcf19ae575bdce28",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32828439208600
+    },
+    {
+      "id": "F5",
+      "run": 12,
+      "run_id": "f5-12",
+      "status": "pass",
+      "setup_ms": 355.315,
+      "fault_trigger_to_recovery_ms": 1654.354,
+      "rto_pure_ms": 1654.354,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24014,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-12",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "5edfe56e02325e38c65c92cafdf64d0adb4e427fbd236a060fda300b29a4151a",
+      "final_sha256": "5edfe56e02325e38c65c92cafdf64d0adb4e427fbd236a060fda300b29a4151a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32830571348900
+    },
+    {
+      "id": "F5",
+      "run": 13,
+      "run_id": "f5-13",
+      "status": "pass",
+      "setup_ms": 362.586,
+      "fault_trigger_to_recovery_ms": 1740.72,
+      "rto_pure_ms": 1740.72,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24141,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-13",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "30c19c4e9af284dca0ec0579ab797b5cdc8004a337eab7a3176965a6b3dec842",
+      "final_sha256": "30c19c4e9af284dca0ec0579ab797b5cdc8004a337eab7a3176965a6b3dec842",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32832765134400
+    },
+    {
+      "id": "F5",
+      "run": 14,
+      "run_id": "f5-14",
+      "status": "pass",
+      "setup_ms": 435.856,
+      "fault_trigger_to_recovery_ms": 1676.334,
+      "rto_pure_ms": 1676.334,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24271,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-14",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4b2a10bc48ddc3f43d999a91da8d5493db18fba1e552e9647fd3f250cbf45001",
+      "final_sha256": "4b2a10bc48ddc3f43d999a91da8d5493db18fba1e552e9647fd3f250cbf45001",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32835048027800
+    },
+    {
+      "id": "F5",
+      "run": 15,
+      "run_id": "f5-15",
+      "status": "pass",
+      "setup_ms": 367.311,
+      "fault_trigger_to_recovery_ms": 1646.276,
+      "rto_pure_ms": 1646.276,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24399,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-15",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "ba4231dd1d8f2d8b69fdd048688d79ec6b9cebaa1734de0d10cc16bcf1c9ee59",
+      "final_sha256": "ba4231dd1d8f2d8b69fdd048688d79ec6b9cebaa1734de0d10cc16bcf1c9ee59",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32837207062000
+    },
+    {
+      "id": "F5",
+      "run": 16,
+      "run_id": "f5-16",
+      "status": "pass",
+      "setup_ms": 351.92,
+      "fault_trigger_to_recovery_ms": 1650.041,
+      "rto_pure_ms": 1650.041,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24525,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-16",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "95f41b44586f886a9c676620d6474eab42ceddb3aa1fd729d12abc0f6b1176af",
+      "final_sha256": "95f41b44586f886a9c676620d6474eab42ceddb3aa1fd729d12abc0f6b1176af",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32839374289900
+    },
+    {
+      "id": "F5",
+      "run": 17,
+      "run_id": "f5-17",
+      "status": "pass",
+      "setup_ms": 371.386,
+      "fault_trigger_to_recovery_ms": 1606.076,
+      "rto_pure_ms": 1606.076,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24660,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-17",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "420e96571c59be1b0445873b0282c248d1e3f8ebdc23ab1dec33afbad8478e62",
+      "final_sha256": "420e96571c59be1b0445873b0282c248d1e3f8ebdc23ab1dec33afbad8478e62",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32841516712900
+    },
+    {
+      "id": "F5",
+      "run": 18,
+      "run_id": "f5-18",
+      "status": "pass",
+      "setup_ms": 366.41,
+      "fault_trigger_to_recovery_ms": 1619.644,
+      "rto_pure_ms": 1619.644,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24787,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-18",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4e3441963d837bd91d0ff90e07d9fc3a468b8aa0147424fb1214f1e86e1a8d42",
+      "final_sha256": "4e3441963d837bd91d0ff90e07d9fc3a468b8aa0147424fb1214f1e86e1a8d42",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32843650629600
+    },
+    {
+      "id": "F5",
+      "run": 19,
+      "run_id": "f5-19",
+      "status": "pass",
+      "setup_ms": 381.956,
+      "fault_trigger_to_recovery_ms": 1640.455,
+      "rto_pure_ms": 1640.455,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 24914,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-19",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c3ec69a2b9ee0bfc42e77d41fa48bf1a647ced724dbc069460c7cb7a979bc7f7",
+      "final_sha256": "c3ec69a2b9ee0bfc42e77d41fa48bf1a647ced724dbc069460c7cb7a979bc7f7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32845782273100
+    },
+    {
+      "id": "F5",
+      "run": 20,
+      "run_id": "f5-20",
+      "status": "pass",
+      "setup_ms": 403.344,
+      "fault_trigger_to_recovery_ms": 1636.758,
+      "rto_pure_ms": 1636.758,
+      "fault_exception": "BrokenPipeError: [Errno 32] Broken pipe",
+      "injection": {
+        "backend_pid": 25041,
+        "pg_terminate_backend_returncode": 0,
+        "pg_terminate_backend_stdout_stderr": "t\n",
+        "terminated": true
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f5-20",
+        "status": "rolled_back",
+        "fault_text": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "15bee468ea259c0f24ae98e31cc4bfc9c07778c028166ad2d58d75bc8fc8a940",
+      "final_sha256": "15bee468ea259c0f24ae98e31cc4bfc9c07778c028166ad2d58d75bc8fc8a940",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32847942653300
+    },
+    {
+      "id": "F6",
+      "run": 1,
+      "run_id": "f6-01",
+      "status": "pass",
+      "setup_ms": 368.612,
+      "fault_trigger_to_recovery_ms": 3315.773,
+      "rto_pure_ms": 3315.773,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-01",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "1b90e99132c1026a8dc9cf16601a82804b7374953ce0c78eaa5d9c0ad5be1ed7",
+      "final_sha256": "1b90e99132c1026a8dc9cf16601a82804b7374953ce0c78eaa5d9c0ad5be1ed7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32851732161600
+    },
+    {
+      "id": "F6",
+      "run": 2,
+      "run_id": "f6-02",
+      "status": "pass",
+      "setup_ms": 391.669,
+      "fault_trigger_to_recovery_ms": 3159.679,
+      "rto_pure_ms": 3159.679,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-02",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "fccb23a1d4d986229dcc95d1cbcc22617ef4b0b09710011055eb65ca5ee5ff38",
+      "final_sha256": "fccb23a1d4d986229dcc95d1cbcc22617ef4b0b09710011055eb65ca5ee5ff38",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32855366898200
+    },
+    {
+      "id": "F6",
+      "run": 3,
+      "run_id": "f6-03",
+      "status": "pass",
+      "setup_ms": 371.705,
+      "fault_trigger_to_recovery_ms": 3131.696,
+      "rto_pure_ms": 3131.696,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-03",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "8fcd5fcc895e0103e5e3c128b1d50f2bb99ecbe69081d2f3a210995ba708f518",
+      "final_sha256": "8fcd5fcc895e0103e5e3c128b1d50f2bb99ecbe69081d2f3a210995ba708f518",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32859008595800
+    },
+    {
+      "id": "F6",
+      "run": 4,
+      "run_id": "f6-04",
+      "status": "pass",
+      "setup_ms": 460.736,
+      "fault_trigger_to_recovery_ms": 3077.822,
+      "rto_pure_ms": 3077.822,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-04",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "f1dabe4eec96be8b7a99697da0d79668b8e23bcc031a598bea9beffdb6f92c61",
+      "final_sha256": "f1dabe4eec96be8b7a99697da0d79668b8e23bcc031a598bea9beffdb6f92c61",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32862591341300
+    },
+    {
+      "id": "F6",
+      "run": 5,
+      "run_id": "f6-05",
+      "status": "pass",
+      "setup_ms": 393.968,
+      "fault_trigger_to_recovery_ms": 3225.731,
+      "rto_pure_ms": 3225.731,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-05",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "65f9da7471e84120045f2dc02ba48e46dd12333af16921b94ad60eef27754e8c",
+      "final_sha256": "65f9da7471e84120045f2dc02ba48e46dd12333af16921b94ad60eef27754e8c",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32866379131000
+    },
+    {
+      "id": "F6",
+      "run": 6,
+      "run_id": "f6-06",
+      "status": "pass",
+      "setup_ms": 360.502,
+      "fault_trigger_to_recovery_ms": 3075.335,
+      "rto_pure_ms": 3075.335,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-06",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "61bdd1a69f2352cbef99db524f9e076bf10fe92602d582e0b6eda7c4499a7bb7",
+      "final_sha256": "61bdd1a69f2352cbef99db524f9e076bf10fe92602d582e0b6eda7c4499a7bb7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32869929999400
+    },
+    {
+      "id": "F6",
+      "run": 7,
+      "run_id": "f6-07",
+      "status": "pass",
+      "setup_ms": 377.98,
+      "fault_trigger_to_recovery_ms": 3162.032,
+      "rto_pure_ms": 3162.032,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-07",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "2041210c7ea6dd23912be51dfd10b265d2a95ae944074a6dff4c98bc6321d729",
+      "final_sha256": "2041210c7ea6dd23912be51dfd10b265d2a95ae944074a6dff4c98bc6321d729",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32873598652900
+    },
+    {
+      "id": "F6",
+      "run": 8,
+      "run_id": "f6-08",
+      "status": "pass",
+      "setup_ms": 412.119,
+      "fault_trigger_to_recovery_ms": 3059.323,
+      "rto_pure_ms": 3059.323,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-08",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "2b849fc88f07285464a92e0446251d2d5879a570ed1c8b560df4c6f11665a557",
+      "final_sha256": "2b849fc88f07285464a92e0446251d2d5879a570ed1c8b560df4c6f11665a557",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32877164167200
+    },
+    {
+      "id": "F6",
+      "run": 9,
+      "run_id": "f6-09",
+      "status": "pass",
+      "setup_ms": 367.946,
+      "fault_trigger_to_recovery_ms": 3132.734,
+      "rto_pure_ms": 3132.734,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-09",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "e99c2a8c0634d59234b3207b05e4a5a3c9843d03b57fbcf292506ead6cb3af50",
+      "final_sha256": "e99c2a8c0634d59234b3207b05e4a5a3c9843d03b57fbcf292506ead6cb3af50",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32880799608800
+    },
+    {
+      "id": "F6",
+      "run": 10,
+      "run_id": "f6-10",
+      "status": "pass",
+      "setup_ms": 385.51,
+      "fault_trigger_to_recovery_ms": 2998.189,
+      "rto_pure_ms": 2998.189,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-10",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "8d7ab10acbaa0bb2638ffa3510483f2bdb916eb7c4ea3084d82697c0c3da731f",
+      "final_sha256": "8d7ab10acbaa0bb2638ffa3510483f2bdb916eb7c4ea3084d82697c0c3da731f",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32884312601900
+    },
+    {
+      "id": "F6",
+      "run": 11,
+      "run_id": "f6-11",
+      "status": "pass",
+      "setup_ms": 373.91,
+      "fault_trigger_to_recovery_ms": 3017.745,
+      "rto_pure_ms": 3017.745,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-11",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "aad8808f43931da5ecd2371499674a843783404171ced7d554dab52d962ec2e9",
+      "final_sha256": "aad8808f43931da5ecd2371499674a843783404171ced7d554dab52d962ec2e9",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32887820071900
+    },
+    {
+      "id": "F6",
+      "run": 12,
+      "run_id": "f6-12",
+      "status": "pass",
+      "setup_ms": 364.184,
+      "fault_trigger_to_recovery_ms": 3078.101,
+      "rto_pure_ms": 3078.101,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-12",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "589e983309dd40fb16a8185b5595bd1defbdd906647af969b96336b212896327",
+      "final_sha256": "589e983309dd40fb16a8185b5595bd1defbdd906647af969b96336b212896327",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32891319180900
+    },
+    {
+      "id": "F6",
+      "run": 13,
+      "run_id": "f6-13",
+      "status": "pass",
+      "setup_ms": 364.851,
+      "fault_trigger_to_recovery_ms": 3169.567,
+      "rto_pure_ms": 3169.567,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-13",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "18f86bd305278c465fda48e2903e9f9e16429592236803ea07f14714bd6e1f8e",
+      "final_sha256": "18f86bd305278c465fda48e2903e9f9e16429592236803ea07f14714bd6e1f8e",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32894935295900
+    },
+    {
+      "id": "F6",
+      "run": 14,
+      "run_id": "f6-14",
+      "status": "pass",
+      "setup_ms": 369.255,
+      "fault_trigger_to_recovery_ms": 3062.958,
+      "rto_pure_ms": 3062.958,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-14",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "e8d133f9766a2da0f724f89a34f2b2700c817856d96a825f5928553497117699",
+      "final_sha256": "e8d133f9766a2da0f724f89a34f2b2700c817856d96a825f5928553497117699",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32898486769700
+    },
+    {
+      "id": "F6",
+      "run": 15,
+      "run_id": "f6-15",
+      "status": "pass",
+      "setup_ms": 363.246,
+      "fault_trigger_to_recovery_ms": 3113.444,
+      "rto_pure_ms": 3113.444,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-15",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "fff99f084628709e075cd8803c7bd6472ca65788bb8903e1077c1f4b83c36938",
+      "final_sha256": "fff99f084628709e075cd8803c7bd6472ca65788bb8903e1077c1f4b83c36938",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32902019443000
+    },
+    {
+      "id": "F6",
+      "run": 16,
+      "run_id": "f6-16",
+      "status": "pass",
+      "setup_ms": 384.767,
+      "fault_trigger_to_recovery_ms": 3275.961,
+      "rto_pure_ms": 3275.961,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-16",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "191c3a581d3c2170da583242e8bcfec09e4bd0f11030ef04ce50cc0b5dec0cf5",
+      "final_sha256": "191c3a581d3c2170da583242e8bcfec09e4bd0f11030ef04ce50cc0b5dec0cf5",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32905772399800
+    },
+    {
+      "id": "F6",
+      "run": 17,
+      "run_id": "f6-17",
+      "status": "pass",
+      "setup_ms": 385.685,
+      "fault_trigger_to_recovery_ms": 3048.949,
+      "rto_pure_ms": 3048.949,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-17",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "ff958790790606a41391e7a3da83c9e590adeb0ab9dc628d55a726ed079ee8ab",
+      "final_sha256": "ff958790790606a41391e7a3da83c9e590adeb0ab9dc628d55a726ed079ee8ab",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32909320856800
+    },
+    {
+      "id": "F6",
+      "run": 18,
+      "run_id": "f6-18",
+      "status": "pass",
+      "setup_ms": 377.916,
+      "fault_trigger_to_recovery_ms": 3333.228,
+      "rto_pure_ms": 3333.228,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-18",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4c1ca7d8c7407d84ebf9121ec92a488c21fe5f851c3eee1d91a1ffdbeddc83d7",
+      "final_sha256": "4c1ca7d8c7407d84ebf9121ec92a488c21fe5f851c3eee1d91a1ffdbeddc83d7",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32913128135300
+    },
+    {
+      "id": "F6",
+      "run": 19,
+      "run_id": "f6-19",
+      "status": "pass",
+      "setup_ms": 416.678,
+      "fault_trigger_to_recovery_ms": 3090.164,
+      "rto_pure_ms": 3090.164,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-19",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "4a656360e59997061d59eb1586b8375d170108107af08cdecae12f39ce70c27d",
+      "final_sha256": "4a656360e59997061d59eb1586b8375d170108107af08cdecae12f39ce70c27d",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32916770349200
+    },
+    {
+      "id": "F6",
+      "run": 20,
+      "run_id": "f6-20",
+      "status": "pass",
+      "setup_ms": 387.562,
+      "fault_trigger_to_recovery_ms": 3007.761,
+      "rto_pure_ms": 3007.761,
+      "fault_exception": "ConnectionError: keystore returned an empty response",
+      "injection": {
+        "docker_kill_returncode": 0,
+        "docker_kill_output": " Container q1e4v2-keystore-1  Killing\n Container q1e4v2-keystore-1  Killed\n"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f6-20",
+        "status": "rolled_back",
+        "fault_text": "ConnectionError: keystore returned an empty response"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b2984989842215219685a9bfd92765bd15e44f3d3de8f26fd20338d08814d842",
+      "final_sha256": "b2984989842215219685a9bfd92765bd15e44f3d3de8f26fd20338d08814d842",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32920238639100
+    },
+    {
+      "id": "F7",
+      "run": 1,
+      "run_id": "f7-01",
+      "status": "pass",
+      "setup_ms": 372.594,
+      "fault_trigger_to_recovery_ms": 1371.778,
+      "rto_pure_ms": 1371.778,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-01",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-01",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-01"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-01",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-01"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "71a1959b88266db0ab39b45bdb3c3535a796ae30aeac40686c6633f832f95e61",
+      "final_sha256": "71a1959b88266db0ab39b45bdb3c3535a796ae30aeac40686c6633f832f95e61",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32922457782800
+    },
+    {
+      "id": "F7",
+      "run": 2,
+      "run_id": "f7-02",
+      "status": "pass",
+      "setup_ms": 390.11,
+      "fault_trigger_to_recovery_ms": 1432.917,
+      "rto_pure_ms": 1432.917,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-02",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-02",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-02"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-02",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-02"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "538bfbf3fe0617909bf03e79a4933686965c6f3f2178f2142ab010793198a3fa",
+      "final_sha256": "538bfbf3fe0617909bf03e79a4933686965c6f3f2178f2142ab010793198a3fa",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32924705357900
+    },
+    {
+      "id": "F7",
+      "run": 3,
+      "run_id": "f7-03",
+      "status": "pass",
+      "setup_ms": 440.131,
+      "fault_trigger_to_recovery_ms": 1439.165,
+      "rto_pure_ms": 1439.165,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-03",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-03",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-03"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-03",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-03"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "81cd679ec2232dbde5fd381e5a42768f45722c46620b461f5afafe5e039b0098",
+      "final_sha256": "81cd679ec2232dbde5fd381e5a42768f45722c46620b461f5afafe5e039b0098",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32927120808600
+    },
+    {
+      "id": "F7",
+      "run": 4,
+      "run_id": "f7-04",
+      "status": "pass",
+      "setup_ms": 354.863,
+      "fault_trigger_to_recovery_ms": 1625.966,
+      "rto_pure_ms": 1625.966,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-04",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-04",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-04"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-04",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-04"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "1855496d25d0bfe32a22aeb6009f23a0defbdc4152da2d01fe9bb9013dfb3499",
+      "final_sha256": "1855496d25d0bfe32a22aeb6009f23a0defbdc4152da2d01fe9bb9013dfb3499",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32929556093400
+    },
+    {
+      "id": "F7",
+      "run": 5,
+      "run_id": "f7-05",
+      "status": "pass",
+      "setup_ms": 380.35,
+      "fault_trigger_to_recovery_ms": 1414.798,
+      "rto_pure_ms": 1414.798,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-05",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-05",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-05"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-05",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-05"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "e42608f65f336351d7e721aa0f5dcb3ee1e941ce5fbc1a6c699b58576bd66b9b",
+      "final_sha256": "e42608f65f336351d7e721aa0f5dcb3ee1e941ce5fbc1a6c699b58576bd66b9b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32931847337900
+    },
+    {
+      "id": "F7",
+      "run": 6,
+      "run_id": "f7-06",
+      "status": "pass",
+      "setup_ms": 372.156,
+      "fault_trigger_to_recovery_ms": 1371.835,
+      "rto_pure_ms": 1371.835,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-06",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-06",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-06"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-06",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-06"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "31c73fd9b298f4f7e7b7b1008008f1016e5356d0a8f882c10968682b5cc593df",
+      "final_sha256": "31c73fd9b298f4f7e7b7b1008008f1016e5356d0a8f882c10968682b5cc593df",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32934046580400
+    },
+    {
+      "id": "F7",
+      "run": 7,
+      "run_id": "f7-07",
+      "status": "pass",
+      "setup_ms": 400.047,
+      "fault_trigger_to_recovery_ms": 1430.943,
+      "rto_pure_ms": 1430.943,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-07",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-07",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-07"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-07",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-07"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "d8f1bfb2a09609cb401eb64f303ebff254a489781d607c30480c76d50cdbac74",
+      "final_sha256": "d8f1bfb2a09609cb401eb64f303ebff254a489781d607c30480c76d50cdbac74",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32936318517700
+    },
+    {
+      "id": "F7",
+      "run": 8,
+      "run_id": "f7-08",
+      "status": "pass",
+      "setup_ms": 353.401,
+      "fault_trigger_to_recovery_ms": 1396.532,
+      "rto_pure_ms": 1396.532,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-08",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-08",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-08"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-08",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-08"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "68b778c1aba0ac9d3167fcfff1544fc9e7c9388e77efb3762eeaa336adc6458c",
+      "final_sha256": "68b778c1aba0ac9d3167fcfff1544fc9e7c9388e77efb3762eeaa336adc6458c",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32938558789400
+    },
+    {
+      "id": "F7",
+      "run": 9,
+      "run_id": "f7-09",
+      "status": "pass",
+      "setup_ms": 409.158,
+      "fault_trigger_to_recovery_ms": 1662.25,
+      "rto_pure_ms": 1662.25,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-09",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-09",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-09"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-09",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-09"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "e492e66e11bcc6088bcc80b43539b574ff5f4e05ab488f308f58b75d5f4a7bcc",
+      "final_sha256": "e492e66e11bcc6088bcc80b43539b574ff5f4e05ab488f308f58b75d5f4a7bcc",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32941013261300
+    },
+    {
+      "id": "F7",
+      "run": 10,
+      "run_id": "f7-10",
+      "status": "pass",
+      "setup_ms": 448.783,
+      "fault_trigger_to_recovery_ms": 1603.3,
+      "rto_pure_ms": 1603.3,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-10",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-10",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-10"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-10",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-10"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "470fa53587615210b83dcc6382c55dd9640d0ee14816aca069acd3a2e2f90037",
+      "final_sha256": "470fa53587615210b83dcc6382c55dd9640d0ee14816aca069acd3a2e2f90037",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32943651400200
+    },
+    {
+      "id": "F7",
+      "run": 11,
+      "run_id": "f7-11",
+      "status": "pass",
+      "setup_ms": 370.434,
+      "fault_trigger_to_recovery_ms": 1452.685,
+      "rto_pure_ms": 1452.685,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-11",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-11",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-11"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-11",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-11"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "c939e3168369332343271e670686426dd036a7d582ac68e889a5617bbbce3315",
+      "final_sha256": "c939e3168369332343271e670686426dd036a7d582ac68e889a5617bbbce3315",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32945934561800
+    },
+    {
+      "id": "F7",
+      "run": 12,
+      "run_id": "f7-12",
+      "status": "pass",
+      "setup_ms": 357.58,
+      "fault_trigger_to_recovery_ms": 1385.742,
+      "rto_pure_ms": 1385.742,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-12",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-12",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-12"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-12",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-12"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "eae5dfd731c0870d7081a41f9160a49eabc0ff8deac05ce0f809333a4a0f5dc8",
+      "final_sha256": "eae5dfd731c0870d7081a41f9160a49eabc0ff8deac05ce0f809333a4a0f5dc8",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32948173360800
+    },
+    {
+      "id": "F7",
+      "run": 13,
+      "run_id": "f7-13",
+      "status": "pass",
+      "setup_ms": 365.927,
+      "fault_trigger_to_recovery_ms": 1404.773,
+      "rto_pure_ms": 1404.773,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-13",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-13",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-13"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-13",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-13"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "7e059e72c17bf3c08ace53d37b4fb4248936acd8074a4a97999e86e35882f11b",
+      "final_sha256": "7e059e72c17bf3c08ace53d37b4fb4248936acd8074a4a97999e86e35882f11b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32950410203400
+    },
+    {
+      "id": "F7",
+      "run": 14,
+      "run_id": "f7-14",
+      "status": "pass",
+      "setup_ms": 373.083,
+      "fault_trigger_to_recovery_ms": 1381.826,
+      "rto_pure_ms": 1381.826,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-14",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-14",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-14"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-14",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-14"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "b220ea8464c042f3252ac8f950a11cc2f7498e5b931f923abe4db344aff7abfe",
+      "final_sha256": "b220ea8464c042f3252ac8f950a11cc2f7498e5b931f923abe4db344aff7abfe",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32952668439100
+    },
+    {
+      "id": "F7",
+      "run": 15,
+      "run_id": "f7-15",
+      "status": "pass",
+      "setup_ms": 374.287,
+      "fault_trigger_to_recovery_ms": 1410.578,
+      "rto_pure_ms": 1410.578,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-15",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-15",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-15"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-15",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-15"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6743d0be596af9415fe0f477f2bee775c06d1c1713d096794e44da38fd25389b",
+      "final_sha256": "6743d0be596af9415fe0f477f2bee775c06d1c1713d096794e44da38fd25389b",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32954868879300
+    },
+    {
+      "id": "F7",
+      "run": 16,
+      "run_id": "f7-16",
+      "status": "pass",
+      "setup_ms": 392.098,
+      "fault_trigger_to_recovery_ms": 1562.441,
+      "rto_pure_ms": 1562.441,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-16",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-16",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-16"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-16",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-16"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "bb0a7aef7464d6d71425167c56b77cd187dece389083746ab64fe0d1e780b589",
+      "final_sha256": "bb0a7aef7464d6d71425167c56b77cd187dece389083746ab64fe0d1e780b589",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32957317238800
+    },
+    {
+      "id": "F7",
+      "run": 17,
+      "run_id": "f7-17",
+      "status": "pass",
+      "setup_ms": 356.239,
+      "fault_trigger_to_recovery_ms": 1424.724,
+      "rto_pure_ms": 1424.724,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-17",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-17",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-17"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-17",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-17"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "84dd7aeb716f4133f6e36198cdecbbad2055a9168330b495696128d5c6378783",
+      "final_sha256": "84dd7aeb716f4133f6e36198cdecbbad2055a9168330b495696128d5c6378783",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32959659665000
+    },
+    {
+      "id": "F7",
+      "run": 18,
+      "run_id": "f7-18",
+      "status": "pass",
+      "setup_ms": 400.222,
+      "fault_trigger_to_recovery_ms": 1386.726,
+      "rto_pure_ms": 1386.726,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-18",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-18",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-18"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-18",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-18"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "6d0716e5fc0f678c7cb9d8ee608c5e5b4a6cdf829238d34713bba190b7828fb1",
+      "final_sha256": "6d0716e5fc0f678c7cb9d8ee608c5e5b4a6cdf829238d34713bba190b7828fb1",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32961929857100
+    },
+    {
+      "id": "F7",
+      "run": 19,
+      "run_id": "f7-19",
+      "status": "pass",
+      "setup_ms": 383.055,
+      "fault_trigger_to_recovery_ms": 1376.476,
+      "rto_pure_ms": 1376.476,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-19",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-19",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-19"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-19",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-19"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "737f4e03aba00ad3de0e6999913650fcb05d78853a385e94331076047a348f4e",
+      "final_sha256": "737f4e03aba00ad3de0e6999913650fcb05d78853a385e94331076047a348f4e",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32964173539900
+    },
+    {
+      "id": "F7",
+      "run": 20,
+      "run_id": "f7-20",
+      "status": "pass",
+      "setup_ms": 386.416,
+      "fault_trigger_to_recovery_ms": 1471.493,
+      "rto_pure_ms": 1471.493,
+      "fault_exception": "ValueError: plaintext mismatch for cutover-f7-20",
+      "injection": {
+        "tamper_response": "TAMPER updated=cutover-f7-20",
+        "verify_response": "ERROR ValueError: plaintext mismatch for cutover-f7-20"
+      },
+      "controller_status_after_recovery": {
+        "run_id": "f7-20",
+        "status": "rolled_back",
+        "fault_text": "ValueError: plaintext mismatch for cutover-f7-20"
+      },
+      "autonomous_rollback": true,
+      "rollback_audit_detail": "{\"reason\" : \"app health failure\", \"remaining_pqc\" : 0}",
+      "rpo_lost_commits": 0,
+      "sha256_invariant": true,
+      "baseline_sha256": "84a89a728a5f5f0f9f7012f08408f977a037066d5a77dda305a5fdfa148f4d9a",
+      "final_sha256": "84a89a728a5f5f0f9f7012f08408f977a037066d5a77dda305a5fdfa148f4d9a",
+      "baseline_row_count": 25,
+      "row_count_before_recovery_write": 25,
+      "recovery_read_count": 1,
+      "assertions": {
+        "rollback_audit": true,
+        "sha256": true,
+        "rpo": true,
+        "recovery_write_read": true,
+        "fault_observed": true
+      },
+      "recovery_write_started_ns": 32966558209600
+    }
+  ]
+}

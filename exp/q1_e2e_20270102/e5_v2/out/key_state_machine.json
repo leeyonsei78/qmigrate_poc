@@ -1,0 +1,129 @@
+{
+  "states": [
+    "pre_activation",
+    "active",
+    "suspended",
+    "deactivated",
+    "compromised",
+    "destroyed"
+  ],
+  "allowed_transitions": {
+    "pre_activation": [
+      "active",
+      "destroyed"
+    ],
+    "active": [
+      "compromised",
+      "deactivated",
+      "suspended"
+    ],
+    "suspended": [
+      "active",
+      "compromised",
+      "deactivated"
+    ],
+    "deactivated": [
+      "compromised",
+      "destroyed"
+    ],
+    "compromised": [
+      "destroyed"
+    ],
+    "destroyed": []
+  },
+  "model_check": {
+    "states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "ordered_state_pairs": 36,
+    "legal_pairs": 11,
+    "illegal_pairs": 25,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "all_rejected": true
+  },
+  "drills": [
+    {
+      "drill": 1,
+      "old_key": "v1",
+      "new_key": "v2",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 57,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 36.498,
+      "rotation_wall_ms": 519.611,
+      "compromised_to_rotation_ms": 1.801,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    },
+    {
+      "drill": 2,
+      "old_key": "v2",
+      "new_key": "v3",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 128,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 20.554,
+      "rotation_wall_ms": 607.781,
+      "compromised_to_rotation_ms": 1.495,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    },
+    {
+      "drill": 3,
+      "old_key": "v1",
+      "new_key": "v3",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 100,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 36.614,
+      "rotation_wall_ms": 570.151,
+      "compromised_to_rotation_ms": 1.328,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    }
+  ],
+  "dts2": {
+    "refused": true,
+    "db_active_wrapped_dek_reference_count": 100,
+    "hsm_object_count_before": 1,
+    "hsm_object_count_after": 1,
+    "destroy_attempted": true,
+    "destroy_called": false
+  }
+}

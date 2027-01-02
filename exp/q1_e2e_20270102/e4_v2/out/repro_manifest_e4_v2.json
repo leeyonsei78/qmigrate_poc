@@ -1,0 +1,26 @@
+{
+  "schema": "q1.e4_v2.repro_manifest.v1",
+  "experiment": "Q1-E4v2 real faults, autonomous rollback, and lock baseline",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.4"
+  },
+  "code_hashes": {
+    "Dockerfile": "aa5834b53b424546186d80ac6c09b58b9fceb5950a349e002998068f4bb93a73",
+    "docker-compose.yml": "4e62d039c9d2ff37b74d5bb54baac04b3c15a209e8463e0132e4534f12d9804b",
+    "keystore.py": "062f58af6077e9b6012d3836041548803af1691b834ee7bdf7e9273c40d092c6",
+    "keystore_proxy.py": "4f28c29f5943ae141d6ba7695616cb30677a6974d4c1abfa18d77fd10f78fc54",
+    "app.py": "058857c239f792e4848ed67605f91fd4dd1b37a594e854e78b7e1b2962ad2944",
+    "controller.py": "35ff2bae0b74b8c46c392949571d844a91b2bd3bdca644fa185004f79b6456f8",
+    "lock_baseline.py": "bb43e86461970e9cb598b525edb76c6168cd9c009c3871cb580406c3c3b63d9e",
+    "run_e4_v2.py": "a73fc200c1a51243dd09fd478e6433ad753dee845b805eeb19002cba20639a97"
+  },
+  "artifact_hashes": {
+    "e4_v2_compose.log": "cbf7916de58e1a3ada3bf84da59d6d90d26dc95d1d1c31f6ced01689ab107bfd",
+    "fault_matrix.json": "37247f4e805b081d2cd7d7a88820b702704e2ff95b395c39d44f86135d9cb808",
+    "lock_baseline.json": "c08f293854b68549a50a9fd166fb445e2cc0f9264355de0e91872b71cb2a6a08",
+    "repro_manifest_e4_v2.json": "43b3c0266f73ea19380c3071ed879bf0aa64a0d322026bcd81417ec0b2050488",
+    "results_e4_v2.json": "bb20aa8965660fb11f5be7950b974ceabbc1698de87da9c4e7b77160810e2c38"
+  },
+  "sealed_utc": "2027-01-02T09:54:26.863236+00:00"
+}

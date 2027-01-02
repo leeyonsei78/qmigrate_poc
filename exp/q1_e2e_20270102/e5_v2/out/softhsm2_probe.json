@@ -1,0 +1,19 @@
+{
+  "backend": "SoftHSM2",
+  "module": "/usr/lib/softhsm/libsofthsm2.so",
+  "token_label": "q1e5v2",
+  "python_pkcs11_installed": true,
+  "initialized": true,
+  "real_key_labels": [
+    "q1e5-v1",
+    "q1e5-v2",
+    "q1e5-v3"
+  ],
+  "real_key_object_counts": {
+    "q1e5-v1": 1,
+    "q1e5-v2": 1,
+    "q1e5-v3": 1
+  },
+  "probe_roundtrip_verified": true,
+  "status": "pass"
+}

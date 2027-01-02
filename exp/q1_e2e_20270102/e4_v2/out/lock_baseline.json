@@ -1,0 +1,160 @@
+{
+  "schema": "q1.e4_v2.lock_baseline.v1",
+  "table": "e4_lock_records",
+  "operation": "LOCK TABLE ... IN ACCESS EXCLUSIVE MODE plus AES-256-GCM decrypt/re-encrypt/UPDATE",
+  "rows": [
+    {
+      "run": 1,
+      "status": "pass",
+      "rows_seeded": 10000,
+      "rows_updated_observed": 10000,
+      "rows_verified_byte_for_byte": 10000,
+      "batch_reencrypted_ms": 1986.837,
+      "blocked_client_wait_ms": {
+        "count": 12,
+        "p50": 1972.847,
+        "p95": 1974.872,
+        "samples": [
+          1970.986,
+          1970.047,
+          1971.986,
+          1971.638,
+          1972.041,
+          1972.847,
+          1974.468,
+          1973.461,
+          1974.718,
+          1973.835,
+          1973.623,
+          1974.872
+        ]
+      },
+      "concurrent_errors": [],
+      "setup_ms": 938.217
+    },
+    {
+      "run": 2,
+      "status": "pass",
+      "rows_seeded": 10000,
+      "rows_updated_observed": 10000,
+      "rows_verified_byte_for_byte": 10000,
+      "batch_reencrypted_ms": 1905.531,
+      "blocked_client_wait_ms": {
+        "count": 12,
+        "p50": 1899.265,
+        "p95": 1901.865,
+        "samples": [
+          1896.969,
+          1897.795,
+          1897.522,
+          1899.114,
+          1899.259,
+          1900.223,
+          1900.261,
+          1900.147,
+          1899.265,
+          1900.1,
+          1901.865,
+          1901.619
+        ]
+      },
+      "concurrent_errors": [],
+      "setup_ms": 766.451
+    },
+    {
+      "run": 3,
+      "status": "pass",
+      "rows_seeded": 10000,
+      "rows_updated_observed": 10000,
+      "rows_verified_byte_for_byte": 10000,
+      "batch_reencrypted_ms": 1902.328,
+      "blocked_client_wait_ms": {
+        "count": 12,
+        "p50": 1888.808,
+        "p95": 1890.341,
+        "samples": [
+          1887.273,
+          1885.874,
+          1887.754,
+          1887.033,
+          1888.808,
+          1889.28,
+          1889.348,
+          1889.923,
+          1889.386,
+          1889.304,
+          1890.341,
+          1887.885
+        ]
+      },
+      "concurrent_errors": [],
+      "setup_ms": 745.161
+    },
+    {
+      "run": 4,
+      "status": "pass",
+      "rows_seeded": 10000,
+      "rows_updated_observed": 10000,
+      "rows_verified_byte_for_byte": 10000,
+      "batch_reencrypted_ms": 2035.008,
+      "blocked_client_wait_ms": {
+        "count": 12,
+        "p50": 2023.325,
+        "p95": 2024.491,
+        "samples": [
+          2020.906,
+          2022.395,
+          2023.469,
+          2022.147,
+          2022.489,
+          2023.469,
+          2023.958,
+          2023.325,
+          2022.288,
+          2023.879,
+          2024.491,
+          2023.721
+        ]
+      },
+      "concurrent_errors": [],
+      "setup_ms": 784.063
+    },
+    {
+      "run": 5,
+      "status": "pass",
+      "rows_seeded": 10000,
+      "rows_updated_observed": 10000,
+      "rows_verified_byte_for_byte": 10000,
+      "batch_reencrypted_ms": 1949.218,
+      "blocked_client_wait_ms": {
+        "count": 12,
+        "p50": 1934.9,
+        "p95": 1937.169,
+        "samples": [
+          1933.254,
+          1935.021,
+          1934.562,
+          1934.598,
+          1934.513,
+          1934.9,
+          1935.875,
+          1936.701,
+          1937.169,
+          1936.335,
+          1936.268,
+          1933.358
+        ]
+      },
+      "concurrent_errors": [],
+      "setup_ms": 817.89
+    }
+  ],
+  "summary": {
+    "runs": 5,
+    "pass": 5,
+    "p50_ms": 1934.9,
+    "p95_ms": 2023.721,
+    "observed_wait_samples": 60,
+    "median_batch_ms": 1949.218
+  }
+}

@@ -1,0 +1,12 @@
+name: q1e5v2
+
+services:
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: q1-e5-v2:local
+    command: ["python3", "/work/e5_harness.py"]
+    volumes:
+      - .:/work:rw
+      - ./out:/work/out

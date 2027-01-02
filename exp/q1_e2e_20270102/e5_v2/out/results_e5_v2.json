@@ -1,0 +1,163 @@
+{
+  "schema": "q1.e5_v2.results.v1",
+  "experiment": "Q1-E5v2 real SoftHSM2 re-encryption and rotation",
+  "data_label": "e5-v2-real-pkcs11-sqlite",
+  "states": [
+    "pre_activation",
+    "active",
+    "suspended",
+    "deactivated",
+    "compromised",
+    "destroyed"
+  ],
+  "soft_hsm2": {
+    "backend": "SoftHSM2",
+    "module": "/usr/lib/softhsm/libsofthsm2.so",
+    "token_label": "q1e5v2",
+    "python_pkcs11_installed": true,
+    "initialized": true,
+    "real_key_labels": [
+      "q1e5-v1",
+      "q1e5-v2",
+      "q1e5-v3"
+    ],
+    "real_key_object_counts": {
+      "q1e5-v1": 1,
+      "q1e5-v2": 1,
+      "q1e5-v3": 1
+    },
+    "probe_roundtrip_verified": true,
+    "status": "pass"
+  },
+  "model_check": {
+    "states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "ordered_state_pairs": 36,
+    "legal_pairs": 11,
+    "illegal_pairs": 25,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "all_rejected": true
+  },
+  "rotation_drills": [
+    {
+      "drill": 1,
+      "old_key": "v1",
+      "new_key": "v2",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 57,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 36.498,
+      "rotation_wall_ms": 519.611,
+      "compromised_to_rotation_ms": 1.801,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    },
+    {
+      "drill": 2,
+      "old_key": "v2",
+      "new_key": "v3",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 128,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 20.554,
+      "rotation_wall_ms": 607.781,
+      "compromised_to_rotation_ms": 1.495,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    },
+    {
+      "drill": 3,
+      "old_key": "v1",
+      "new_key": "v3",
+      "rows_seeded_observed": 100,
+      "records_reencrypted": 100,
+      "records_observed_after_rotation": 100,
+      "records_verified_byte_for_byte": 100,
+      "real_dek_unwrap_operations": 100,
+      "real_dek_wrap_operations": 100,
+      "real_hsm_updates": 100,
+      "verification_ratio": 1.0,
+      "concurrent_operations": 100,
+      "concurrent_errors": 0,
+      "concurrent_error_samples": [],
+      "concurrent_p95_ms": 36.614,
+      "rotation_wall_ms": 570.151,
+      "compromised_to_rotation_ms": 1.328,
+      "compromise_roundtrip_verified": true,
+      "active_wrapped_reference_count": 100,
+      "dual_active_rejected": true,
+      "status": "pass"
+    }
+  ],
+  "dts2": {
+    "refused": true,
+    "db_active_wrapped_dek_reference_count": 100,
+    "hsm_object_count_before": 1,
+    "hsm_object_count_after": 1,
+    "destroy_attempted": true,
+    "destroy_called": false
+  },
+  "audit_chain": {
+    "clean_chain_ok": true,
+    "clean_message": "ok (48 entries)",
+    "tamper_bytes_changed": 1,
+    "tamper_detected": true,
+    "tampered_chain_ok": false,
+    "tampered_message": "entry 24: hash mismatch"
+  },
+  "metrics": {
+    "real_reencryption": [
+      100,
+      100,
+      100
+    ],
+    "real_rotation_ms": [
+      1.801,
+      1.495,
+      1.328
+    ],
+    "concurrent_errors": 0,
+    "dts2_db_refuse": 1,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "tamper_detected": 1
+  },
+  "gates": {
+    "soft_hsm2": true,
+    "six_state_model": true,
+    "real_rotations": true,
+    "concurrent_load": true,
+    "dts2": true,
+    "audit_chain": true,
+    "gate_pass": true
+  },
+  "generated_utc": "2027-01-02T09:15:11.695436+00:00",
+  "deterministic_summary_sha256": "c60a8bbad001716d4acbfec1af3f619eacbb9b71997f7e3a9fb6a5d1bf7470ed"
+}

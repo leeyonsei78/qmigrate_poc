@@ -1,0 +1,23 @@
+{
+  "schema": "q1.e5_v2.repro_manifest.v1",
+  "experiment": "Q1-E5v2 real SoftHSM2 re-encryption and rotation",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.4"
+  },
+  "code_hashes": {
+    "Dockerfile": "9fa61309e20271bc874edc45efb056e0dd8d2944eb99e48a57471e6d5145b002",
+    "docker-compose.yml": "60a6a8b9c26a3fe448408985112aa8eef15e71df56b29a4ac62cdd25be04dc53",
+    "e5_harness.py": "08e5a60d07ec2a32a1d4445f65385078d9a5c2d24e487a332dd9df373f16c22b",
+    "run_e5_v2.py": "49f4fcf6d8e73a62a5729b41ff1eefc6487f41d11df24a11caf09a9a8644cbbd"
+  },
+  "artifact_hashes": {
+    "audit_chain.jsonl": "6eccd18768748bd30aa2bf8cdec0bd896342991a8204c7ab37703fa015b10cd6",
+    "e5_v2_docker.log": "0b4a24fe8f3ec9917f83fbf6c5015277471726a64d0616a341ae775968484262",
+    "key_state_machine.json": "352ef8880b6298b1b761903b855bbe89954dc803192e53920930906ee9193143",
+    "repro_manifest_e5_v2.json": "7b7f6ea32b24f3cd1593692ec3e6817cad39cf5def3032934d7fff1b454141a8",
+    "results_e5_v2.json": "aa2ac6564dbf5e922f8f4fc71230a60ffbb4f4e240e95aaa9fb22d06fc05f71f",
+    "softhsm2_probe.json": "3930dea542e678f14d0dd1a9ac3feba29a6e48baa1b367d3221392d4731228f7"
+  },
+  "sealed_utc": "2027-01-02T09:15:12.299914+00:00"
+}
