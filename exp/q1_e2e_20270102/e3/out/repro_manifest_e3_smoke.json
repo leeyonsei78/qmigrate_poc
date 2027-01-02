@@ -1,0 +1,48 @@
+{
+ "schema": "q1.e3.repro_manifest.v1",
+ "experiment": "Q1-E3 Docker TLS 1.3 hybrid-AND / downgrade / MTU",
+ "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md §4.3 (frozen 2027-01-02)",
+ "run_mode": "smoke",
+ "tag": "smoke",
+ "data_label": "smoke-not-e3-primary",
+ "host": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "system": "Windows",
+  "release": "11",
+  "version": "10.0.26300",
+  "machine": "AMD64",
+  "python_version": "3.13.4",
+  "cpu_count": 16,
+  "hostname": "DESKTOP-AVQK1DP",
+  "collected_utc": "2027-01-02T02:12:13Z"
+ },
+ "docker": {
+  "docker_version": "28.0.4",
+  "compose_version": "2.34.0-desktop.1",
+  "docker_server_os": "linux/x86_64",
+  "docker_operating_system": "Docker Desktop",
+  "built_image_id": "sha256:2b16de4e560e6f1d23409892291dd563cfe3fecef015192e9e97fabe60a22811",
+  "alpine_3122_image_id": "ERROR(rc=1): Error response from daemon: No such image: alpine:3.22",
+  "alpine_3122_repo_digest": "ERROR(rc=1): Error response from daemon: No such image: alpine:3.22",
+  "openssl_in_image": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+ },
+ "artifact_hashes": {
+  "results_e3_smoke.json": "18636324dd3ab10c2c101656f0b3ce02d6facfeeff2159d885d584a532bbc5d9",
+  "alerts_audit_smoke.jsonl": "65070caf4763476245bf1597e214c189029f0a7c978991f33d2bb7f79d288bd4",
+  "e3_compose_smoke.log": "e832019b95c2c4fb82aa2d3cdf044cad145e67bd6811beceb7576b0729c36384"
+ },
+ "script_hashes": {
+  "Dockerfile": "a2a636f8ec820e7201a46e11efab1db8d4ea9bd3c66809db83d31bc466713b6b",
+  "docker-compose.yml": "60836bcdc4b3d62eb5f94bf7abc213f0ef67df4ca1fc54dc4eb493b701dfe8c2",
+  "e3_pki_setup.sh": "3e42e3a55204464be5375a09b6cba236ccb5b4022332bce1ec9edbcc44cc3aa5",
+  "e3_server.sh": "0d26d714dd9f7b4f7f5956b4e8f53cc0542bdb9b96144a8456a9b2a7aee7831b",
+  "e3_harness.py": "fcafa32469800e3351499f728d33827e72585cd05a5503060f358dfc2efecf41",
+  "e3_downgrade_variants.json": "3ae4e456b193cad1ca6f858c3362212753d23de68179a750b5080b79d0e343d1",
+  "run_e3_docker.py": "321e3266127029c7f0af0652c5b029bfbfa47876a9f423152706bf2ef47cc8cb"
+ },
+ "policy_module_sha256": "4ae0a673833c2b5344eee3630d3ab61be60395dbd9f8badac8eb7b915550d97a",
+ "deterministic_summary_sha256": "8f6fd814d104e68c88a9f661cc9f1abc1cafd68195bd1b6623906045d23dd327",
+ "compose_exit_code": 0,
+ "compose_log_tail": "================ E3 HARNESS SUMMARY ================\nRUN_MODE smoke TAG smoke DATA_LABEL smoke-not-e3-primary\nOPENSSL OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nHYBRID_TOTAL 60/60\nMTU 1500 observed=1500 accepted=20/20 rate=1.0000 p50=8.241ms p95=8.816ms\nMTU 1280 observed=1280 accepted=20/20 rate=1.0000 p50=8.294ms p95=8.7972ms\nMTU 9000 observed=9000 accepted=20/20 rate=1.0000 p50=7.9729ms p95=8.5604ms\nDOWNGRADE 24/24 rejected (accepted=0; policy_gate=4; server=14; client_verify=6)\nDOWNGRADED_TLS_SESSIONS_REFUSED_BY_GATE 4\nALERTS_AUDIT_LOGGED 24/24\nDETERMINISTIC_SUMMARY_SHA256 8f6fd814d104e68c88a9f661cc9f1abc1cafd68195bd1b6623906045d23dd327\nSMOKE_PASS True FULL_SCALE False GATE PASS\n====================================================\n",
+ "sealed_utc": "2027-01-02T02:12:15Z"
+}

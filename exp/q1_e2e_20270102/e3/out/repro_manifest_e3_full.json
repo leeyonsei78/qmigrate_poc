@@ -1,0 +1,48 @@
+{
+ "schema": "q1.e3.repro_manifest.v1",
+ "experiment": "Q1-E3 Docker TLS 1.3 hybrid-AND / downgrade / MTU",
+ "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md §4.3 (frozen 2027-01-02)",
+ "run_mode": "full",
+ "tag": "full",
+ "data_label": "e3-docker-run",
+ "host": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "system": "Windows",
+  "release": "11",
+  "version": "10.0.26300",
+  "machine": "AMD64",
+  "python_version": "3.13.4",
+  "cpu_count": 16,
+  "hostname": "DESKTOP-AVQK1DP",
+  "collected_utc": "2027-01-02T02:13:03Z"
+ },
+ "docker": {
+  "docker_version": "28.0.4",
+  "compose_version": "2.34.0-desktop.1",
+  "docker_server_os": "linux/x86_64",
+  "docker_operating_system": "Docker Desktop",
+  "built_image_id": "sha256:1a147b3d079c3e71cfec1961fe0844a123177b116a122cf82ddbc53694a49196",
+  "alpine_3122_image_id": "ERROR(rc=1): Error response from daemon: No such image: alpine:3.22",
+  "alpine_3122_repo_digest": "ERROR(rc=1): Error response from daemon: No such image: alpine:3.22",
+  "openssl_in_image": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+ },
+ "artifact_hashes": {
+  "results_e3_full.json": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+  "alerts_audit_full.jsonl": "c7366be9108147e118308a2cc5b9a06876a0b649ced7618f0369f293cb54e71c",
+  "e3_compose_full.log": "151f09e46918b34de56160b51641941b5098e3237cc0c2b1df09713306e4d67f"
+ },
+ "script_hashes": {
+  "Dockerfile": "a2a636f8ec820e7201a46e11efab1db8d4ea9bd3c66809db83d31bc466713b6b",
+  "docker-compose.yml": "60836bcdc4b3d62eb5f94bf7abc213f0ef67df4ca1fc54dc4eb493b701dfe8c2",
+  "e3_pki_setup.sh": "3e42e3a55204464be5375a09b6cba236ccb5b4022332bce1ec9edbcc44cc3aa5",
+  "e3_server.sh": "0d26d714dd9f7b4f7f5956b4e8f53cc0542bdb9b96144a8456a9b2a7aee7831b",
+  "e3_harness.py": "fcafa32469800e3351499f728d33827e72585cd05a5503060f358dfc2efecf41",
+  "e3_downgrade_variants.json": "3ae4e456b193cad1ca6f858c3362212753d23de68179a750b5080b79d0e343d1",
+  "run_e3_docker.py": "321e3266127029c7f0af0652c5b029bfbfa47876a9f423152706bf2ef47cc8cb"
+ },
+ "policy_module_sha256": "4ae0a673833c2b5344eee3630d3ab61be60395dbd9f8badac8eb7b915550d97a",
+ "deterministic_summary_sha256": "bae1069ed61a74b65ef4ce9de34ca1ae08e20b0c3edad2848e8e6b9fd37cb089",
+ "compose_exit_code": 0,
+ "compose_log_tail": "================ E3 HARNESS SUMMARY ================\nRUN_MODE full TAG full DATA_LABEL e3-docker-run\nOPENSSL OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nHYBRID_TOTAL 3000/3000\nMTU 1500 observed=1500 accepted=1000/1000 rate=1.0000 p50=7.4893ms p95=8.3373ms\nMTU 1280 observed=1280 accepted=1000/1000 rate=1.0000 p50=7.4523ms p95=8.3373ms\nMTU 9000 observed=9000 accepted=1000/1000 rate=1.0000 p50=7.5007ms p95=8.851ms\nDOWNGRADE 240/240 rejected (accepted=0; policy_gate=40; server=140; client_verify=60)\nDOWNGRADED_TLS_SESSIONS_REFUSED_BY_GATE 40\nALERTS_AUDIT_LOGGED 240/240\nDETERMINISTIC_SUMMARY_SHA256 bae1069ed61a74b65ef4ce9de34ca1ae08e20b0c3edad2848e8e6b9fd37cb089\nSMOKE_PASS True FULL_SCALE True GATE PASS\n====================================================\n",
+ "sealed_utc": "2027-01-02T02:13:05Z"
+}
