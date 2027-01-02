@@ -114,8 +114,8 @@ def docker_info() -> dict:
     return info
 
 
-def write_manifest_and_sums(tag: str, mode: str, results_path: Path, audit_path: Path, compose_rc: int,
-                            compose_log_tail: str) -> tuple[Path, Path]:
+def write_manifest_and_sums(tag: str, mode: str, results_path: Path, audit_path: Path, log_path: Path,
+                            compose_rc: int, compose_log_tail: str) -> tuple[Path, Path]:
     results = json.loads(results_path.read_text(encoding="utf-8"))
     manifest = {
         "schema": "q1.e3.repro_manifest.v1",
@@ -129,6 +129,7 @@ def write_manifest_and_sums(tag: str, mode: str, results_path: Path, audit_path:
         "artifact_hashes": {
             results_path.name: sha256_file(results_path),
             audit_path.name: sha256_file(audit_path),
+            log_path.name: sha256_file(log_path),
         },
         "script_hashes": {rel: sha256_file(HERE / rel) for rel in SEAL_FILES if (HERE / rel).exists()},
         "policy_module_sha256": sha256_file(REPO / "poc" / "src" / "q1_tls_policy.py"),
@@ -146,7 +147,7 @@ def write_manifest_and_sums(tag: str, mode: str, results_path: Path, audit_path:
         if p.exists():
             lines.append(f"{sha256_file(p)}  {rel}")
     for p in sorted(OUT.glob("*")):
-        if p.is_file() and p.name != "SHA256SUMS_e3.txt" and not p.name.endswith(".log"):
+        if p.is_file() and p.name != "SHA256SUMS_e3.txt":
             lines.append(f"{sha256_file(p)}  out/{p.name}")
     sums_path = HERE / "SHA256SUMS_e3.txt"
     sums_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
@@ -196,7 +197,8 @@ def run_mode(mode: str, tag: str, hybrid_n: int | None, variant_n: int | None, n
 
     log_path = OUT / f"e3_compose_{tag}.log"
     log_path.write_text(client_log + "\n--- up ---\n" + log, encoding="utf-8", newline="\n")
-    manifest_path, sums_path = write_manifest_and_sums(tag, mode, results_path, audit_path, rc, client_log)
+    manifest_path, sums_path = write_manifest_and_sums(tag, mode, results_path, audit_path, log_path,
+                                                       rc, client_log)
     results = json.loads(results_path.read_text(encoding="utf-8"))
     gates = results.get("gates", {})
     lines = [
