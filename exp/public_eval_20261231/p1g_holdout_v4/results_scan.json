@@ -1,0 +1,3236 @@
+{
+  "meta": {
+    "experiment": "E4-P1g held-out v4 evaluation — frozen P1g extended scanner + P1e/P1f/P1g guards on a new public-repository corpus",
+    "run_tag": "holdout_v4",
+    "protocol": "exp/public_eval_20261231/p1g_holdout_v4/holdout_v4_protocol.md",
+    "date": "2027-01-02",
+    "scanner_source": "poc/src/scanner.py (extended rules v3 + P1e guards e4-p1e-v1 + P1f guards e4-p1f-v1 + P1g refinement e4-p1g-v1, include_extended_rules=True, include_p1e_guards=True, include_p1f_guards=True, include_p1g_guards=True, FROZEN)",
+    "scanner_version": "0.2.0",
+    "p1e_guards_version": "e4-p1e-v1",
+    "p1f_guards_version": "e4-p1f-v1",
+    "p1g_version": "e4-p1g-v1",
+    "scanner_sha256": "463d2bb9aef5994007a01d84da5ef3a3dde62975ff10332614b8ec80d5b2e0bd",
+    "call": "scan_fixtures(<tmp>, application_name='e4p1g-holdout-v4-<owner__name>', include_extended_languages=<group=='java'>, include_extended_rules=True, include_p1e_guards=True, include_p1f_guards=True, include_p1g_guards=True)",
+    "fixture_layout": "<tmp>/legacy_code/<owner__name>/<repo-relative path>",
+    "exclusion_rule": {
+      "description": "same test/vendor exclusion as E4-P1/E4-P1b/E4-P1c: dir components + standard test-file names",
+      "dir_names": [
+        "docs",
+        "examples",
+        "generated",
+        "node_modules",
+        "selftest",
+        "selftests",
+        "test",
+        "testing",
+        "tests",
+        "third_party",
+        "vendor"
+      ],
+      "file_test_patterns": {
+        "python": [
+          "^test_.*\\.py$",
+          ".*_test\\.py$",
+          "^conftest\\.py$"
+        ],
+        "java": [
+          "^Test.*\\.java$",
+          ".*(Test|Tests|IT)\\.java$"
+        ]
+      },
+      "vcs": ".git directory excluded from traversal",
+      "suffix": {
+        "python": ".py",
+        "java": ".java"
+      }
+    },
+    "encoding_rule": "files are read strictly as UTF-8; non-UTF-8 files are excluded and counted in read_failures; non-regular files are counted in non_regular_files",
+    "repos_dir_not_committed": "C:\\work\\qmigrate_poc\\.e4p1g_cache\\holdout_v4_repos"
+  },
+  "repos": {
+    "Delta-Sec/StegX": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "77ab32ebdd8e924d9d3311047726d949cf32d58f",
+      "eligible_files": 28,
+      "excluded_files": 37,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 28,
+      "copied_bytes": 213927,
+      "files_scanned": 28,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.03,
+      "scan_seconds": 0.968,
+      "stars": 37,
+      "license": "mit",
+      "commit_date": "2026-06-14T15:06:10+03:00"
+    },
+    "MuradIsazade777/CryptoTracker": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "0652f76d1facd1e0c18fe9f628ef9d6a8313e840",
+      "eligible_files": 18,
+      "excluded_files": 4,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 18,
+      "copied_bytes": 10900,
+      "files_scanned": 18,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.021,
+      "scan_seconds": 0.118,
+      "stars": 31,
+      "license": "other",
+      "commit_date": "2026-05-13T16:19:12+04:00"
+    },
+    "Tethik/burn-after-reading": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "6639938a31fb38a8239da86c9de47f5f72d5eadc",
+      "eligible_files": 8,
+      "excluded_files": 3,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 8,
+      "copied_bytes": 12826,
+      "files_scanned": 8,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.009,
+      "scan_seconds": 0.088,
+      "stars": 31,
+      "license": "mit",
+      "commit_date": "2026-11-02T12:42:55+01:00"
+    },
+    "arn-c0de/GPG-Meister": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "7400a26c24617dc89829979901865f3caf0b8e4b",
+      "eligible_files": 110,
+      "excluded_files": 68,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 110,
+      "copied_bytes": 747219,
+      "files_scanned": 100,
+      "copied_but_not_scanned": 10,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 10,
+      "components_total": 8,
+      "occurrences_total": 8,
+      "quantum_vulnerable_occurrences": 8,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 5,
+          "occurrences": 5
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 3,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.118,
+      "scan_seconds": 2.698,
+      "stars": 31,
+      "license": "mit",
+      "commit_date": "2027-01-01T19:45:05+01:00"
+    },
+    "wrogistefan/desktop-2fa": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "49e952f32fa2d1a3ae19efed6e126d7268df7531",
+      "eligible_files": 117,
+      "excluded_files": 82,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 117,
+      "copied_bytes": 716906,
+      "files_scanned": 117,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 3,
+      "p1e_suppressed_by_guard": {
+        "G2_python_typing_literal": 3
+      },
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 9,
+      "occurrences_total": 15,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 15,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 9,
+          "occurrences": 15
+        }
+      },
+      "copy_seconds": 0.129,
+      "scan_seconds": 3.269,
+      "stars": 30,
+      "license": "apache-2.0",
+      "commit_date": "2026-12-10T13:35:51+01:00"
+    },
+    "mr-grj/ciphermoth": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "d0d5db8e6961b03a8dcbaa28df4b129da42d5fcc",
+      "eligible_files": 80,
+      "excluded_files": 54,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 80,
+      "copied_bytes": 578471,
+      "files_scanned": 79,
+      "copied_but_not_scanned": 1,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 1,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "quantum_vulnerable_occurrences": 2,
+      "classically_weak_occurrences": 1,
+      "by_rule": {
+        "QMIG-R01": {
+          "algorithm": "RSA-2048",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.102,
+      "scan_seconds": 2.52,
+      "stars": 28,
+      "license": "mit",
+      "commit_date": "2026-12-05T00:01:05+02:00"
+    },
+    "krishnakanthb13/password_generator": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "f41b7cde1fb37bd1016d87c860ef398d8a412746",
+      "eligible_files": 36,
+      "excluded_files": 5,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 36,
+      "copied_bytes": 193310,
+      "files_scanned": 36,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 5,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 5,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 5
+        }
+      },
+      "copy_seconds": 0.054,
+      "scan_seconds": 1.043,
+      "stars": 25,
+      "license": "other",
+      "commit_date": "2026-02-11T22:18:25+05:30"
+    },
+    "muc111/OTRv4Plus": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "fe172f3cef37d376d3e622bcd7ed8c040e9ec0c2",
+      "eligible_files": 157,
+      "excluded_files": 397,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 157,
+      "copied_bytes": 3901762,
+      "files_scanned": 157,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 5,
+      "occurrences_total": 6,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 6,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 5,
+          "occurrences": 6
+        }
+      },
+      "copy_seconds": 0.179,
+      "scan_seconds": 14.528,
+      "stars": 25,
+      "license": "other",
+      "commit_date": "2026-12-19T00:27:35Z"
+    },
+    "bitdust-io/devel": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "2832bca4795ed841b44a2cb7b28faec7ebf6cb21",
+      "eligible_files": 502,
+      "excluded_files": 46,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 502,
+      "copied_bytes": 6533043,
+      "files_scanned": 501,
+      "copied_but_not_scanned": 1,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 1,
+      "components_total": 64,
+      "occurrences_total": 139,
+      "quantum_vulnerable_occurrences": 62,
+      "classically_weak_occurrences": 77,
+      "by_rule": {
+        "QMIG-R01": {
+          "algorithm": "RSA-2048",
+          "components": 3,
+          "occurrences": 3
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 23,
+          "occurrences": 50
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 14,
+          "occurrences": 23
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 15,
+          "occurrences": 47
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 7,
+          "occurrences": 12
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 2,
+          "occurrences": 4
+        }
+      },
+      "copy_seconds": 0.521,
+      "scan_seconds": 24.419,
+      "stars": 24,
+      "license": "agpl-3.0",
+      "commit_date": "2026-02-20T11:17:49+01:00"
+    },
+    "mattijsmoens/sovereign-shield": {
+      "group": "python",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "1e4bb91b1001e46fc4dee956c40446fca4b95feb",
+      "eligible_files": 23,
+      "excluded_files": 11,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 23,
+      "copied_bytes": 283862,
+      "files_scanned": 23,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "quantum_vulnerable_occurrences": 1,
+      "classically_weak_occurrences": 0,
+      "by_rule": {
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.025,
+      "scan_seconds": 1.149,
+      "stars": 21,
+      "license": "other",
+      "commit_date": "2026-12-29T02:21:17+01:00"
+    },
+    "ThinkOffApp/tensorfold-android": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "feeed0ec64f270fa69efc16fe688071b1db505f1",
+      "eligible_files": 238,
+      "excluded_files": 120,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 238,
+      "copied_bytes": 3117519,
+      "files_scanned": 238,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.276,
+      "scan_seconds": 11.956,
+      "stars": 176,
+      "license": "agpl-3.0",
+      "commit_date": "2027-01-01T19:52:59+02:00"
+    },
+    "Osiris-Team/AutoPlug-Client": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "c8a2bd6dc39a1be7d0d6d98288c57278b1b68d42",
+      "eligible_files": 289,
+      "excluded_files": 84,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 289,
+      "copied_bytes": 2800300,
+      "files_scanned": 289,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 5,
+      "p1f_suppressed_by_guard": {
+        "F3_method_declaration_name": 5
+      },
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 19,
+      "occurrences_total": 42,
+      "quantum_vulnerable_occurrences": 1,
+      "classically_weak_occurrences": 41,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 12,
+          "occurrences": 28
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 5,
+          "occurrences": 12
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 1
+        }
+      },
+      "copy_seconds": 0.303,
+      "scan_seconds": 12.134,
+      "stars": 66,
+      "license": "mit",
+      "commit_date": "2026-12-31T04:41:56+01:00"
+    },
+    "SEMOSS/Semoss": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "e82e01c648ea48a1b13c28fa0caf9ecb16af7c64",
+      "eligible_files": 3790,
+      "excluded_files": 923,
+      "read_failures": 3,
+      "non_regular_files": 0,
+      "copied_files": 3787,
+      "copied_bytes": 35602907,
+      "files_scanned": 3540,
+      "copied_but_not_scanned": 247,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 247,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 2,
+      "p1g_added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 2
+      },
+      "scanner_skipped_files": 0,
+      "components_total": 10,
+      "occurrences_total": 14,
+      "quantum_vulnerable_occurrences": 6,
+      "classically_weak_occurrences": 8,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 2,
+          "occurrences": 3
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 4
+        }
+      },
+      "copy_seconds": 3.737,
+      "scan_seconds": 146.636,
+      "stars": 59,
+      "license": "apache-2.0",
+      "commit_date": "2027-01-01T19:41:49-05:00"
+    },
+    "cryostatio/cryostat": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "7a58a498779d7abf3a8409c2fb37d0c4c030aca6",
+      "eligible_files": 210,
+      "excluded_files": 156,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 210,
+      "copied_bytes": 1616515,
+      "files_scanned": 210,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.217,
+      "scan_seconds": 7.115,
+      "stars": 59,
+      "license": "other",
+      "commit_date": "2026-12-08T15:30:34-05:00"
+    },
+    "Webforgelabs-projects/Notes": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "c214891165005285b43c565561f8b17d6187f6e2",
+      "eligible_files": 24,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 24,
+      "copied_bytes": 525330,
+      "files_scanned": 24,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.028,
+      "scan_seconds": 1.876,
+      "stars": 53,
+      "license": "agpl-3.0",
+      "commit_date": "2026-12-11T16:55:19+05:00"
+    },
+    "mbleron/ExcelTable": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "3d54a2e102009760506cbdcde2160807d452b338",
+      "eligible_files": 28,
+      "excluded_files": 2,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 28,
+      "copied_bytes": 78641,
+      "files_scanned": 28,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 0,
+      "by_rule": {},
+      "copy_seconds": 0.048,
+      "scan_seconds": 0.497,
+      "stars": 48,
+      "license": "mit",
+      "commit_date": "2024-01-18T11:53:53+01:00"
+    },
+    "boltcard/bolt-nfc-android-app": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "2f269a562204f30dbe19a75c3db1269fd1afc86f",
+      "eligible_files": 11,
+      "excluded_files": 0,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 11,
+      "copied_bytes": 80795,
+      "files_scanned": 11,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 1,
+      "p1g_added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 1
+      },
+      "scanner_skipped_files": 0,
+      "components_total": 4,
+      "occurrences_total": 14,
+      "quantum_vulnerable_occurrences": 7,
+      "classically_weak_occurrences": 7,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 1,
+          "occurrences": 3
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 1,
+          "occurrences": 7
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 3
+        }
+      },
+      "copy_seconds": 0.017,
+      "scan_seconds": 0.336,
+      "stars": 45,
+      "license": "mit",
+      "commit_date": "2026-08-12T13:49:36+12:00"
+    },
+    "eclipse-scout/scout.rt": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "d5347c19c41dc7e8c661c1a8fc430c1d84547c96",
+      "eligible_files": 3210,
+      "excluded_files": 1479,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 3210,
+      "copied_bytes": 12914982,
+      "files_scanned": 3159,
+      "copied_but_not_scanned": 51,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 51,
+      "components_total": 5,
+      "occurrences_total": 15,
+      "quantum_vulnerable_occurrences": 6,
+      "classically_weak_occurrences": 9,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R05": {
+          "algorithm": "MD5",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 2,
+          "occurrences": 5
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 1,
+          "occurrences": 8
+        }
+      },
+      "copy_seconds": 3.473,
+      "scan_seconds": 69.561,
+      "stars": 45,
+      "license": "epl-2.0",
+      "commit_date": "2026-12-18T17:01:34+01:00"
+    },
+    "molecule-dev/molecule": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "79711705fea2b41031769a0757a257a861aacdb0",
+      "eligible_files": 335,
+      "excluded_files": 158,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 335,
+      "copied_bytes": 2167479,
+      "files_scanned": 335,
+      "copied_but_not_scanned": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 0,
+      "p1g_added_by_pattern": {},
+      "scanner_skipped_files": 0,
+      "components_total": 18,
+      "occurrences_total": 37,
+      "quantum_vulnerable_occurrences": 30,
+      "classically_weak_occurrences": 7,
+      "by_rule": {
+        "QMIG-R02": {
+          "algorithm": "ECDSA-P256",
+          "components": 1,
+          "occurrences": 1
+        },
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 6,
+          "occurrences": 7
+        },
+        "QMIG-R08": {
+          "algorithm": "RSA (legacy API)",
+          "components": 6,
+          "occurrences": 22
+        },
+        "QMIG-R09": {
+          "algorithm": "EC (legacy API)",
+          "components": 2,
+          "occurrences": 2
+        },
+        "QMIG-R10": {
+          "algorithm": "ECDSA (legacy API)",
+          "components": 3,
+          "occurrences": 5
+        }
+      },
+      "copy_seconds": 0.346,
+      "scan_seconds": 11.409,
+      "stars": 45,
+      "license": "apache-2.0",
+      "commit_date": "2027-01-01T15:11:16+02:00"
+    },
+    "jimvixx/ShortMessageSecure": {
+      "group": "java",
+      "scan_ok": true,
+      "error": null,
+      "commit_sha": "fef4e78c4882887fe832422d9fa4e79d634db2bf",
+      "eligible_files": 493,
+      "excluded_files": 84,
+      "read_failures": 0,
+      "non_regular_files": 0,
+      "copied_files": 493,
+      "copied_bytes": 3290263,
+      "files_scanned": 483,
+      "copied_but_not_scanned": 10,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 0,
+      "p1e_suppressed_by_guard": {},
+      "p1f_path_excluded_files": 0,
+      "p1f_suppressed_occurrences": 0,
+      "p1f_suppressed_by_guard": {},
+      "p1g_added_occurrences": 5,
+      "p1g_added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 5
+      },
+      "scanner_skipped_files": 10,
+      "components_total": 16,
+      "occurrences_total": 31,
+      "quantum_vulnerable_occurrences": 0,
+      "classically_weak_occurrences": 31,
+      "by_rule": {
+        "QMIG-R04": {
+          "algorithm": "SHA-1",
+          "components": 9,
+          "occurrences": 16
+        },
+        "QMIG-R12": {
+          "algorithm": "AES-CBC",
+          "components": 7,
+          "occurrences": 15
+        }
+      },
+      "copy_seconds": 0.531,
+      "scan_seconds": 15.106,
+      "stars": 43,
+      "license": "gpl-3.0",
+      "commit_date": "2026-12-31T20:01:37+03:00"
+    }
+  },
+  "read_failures": [
+    {
+      "repo": "SEMOSS/Semoss",
+      "path": "src/prerna/reactor/engine/GetUsageStatisticsReactor.java",
+      "bytes": 5993,
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 3735: invalid start byte"
+    },
+    {
+      "repo": "SEMOSS/Semoss",
+      "path": "src/prerna/reactor/export/FormattingUtility.java",
+      "bytes": 28953,
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf3 in position 19168: invalid continuation byte"
+    },
+    {
+      "repo": "SEMOSS/Semoss",
+      "path": "src/prerna/reactor/export/snowflake/SnowflakeCopyIntoReactor.java",
+      "bytes": 11606,
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x92 in position 11508: invalid start byte"
+    }
+  ],
+  "scanner_skipped": [
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/__init__.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/card_admin_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/first_launch_wizard.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/key_create_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/key_create_viewmodel.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/key_detail_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/key_list_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/key_list_viewmodel.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/public_key_import_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "arn-c0de/GPG-Meister",
+      "path": "src/gpg_meister/ui/keys/smartcard_view.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "mr-grj/ciphermoth",
+      "path": "testdata/clients/cli_v1_4_7.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "bitdust-io/devel",
+      "path": "bitdust_forks/txrestapi/txrestapi/tests.py",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.client.test/src/main/java/org/eclipse/scout/rt/client/ui/desktop/hybrid/CreateDummyWidgetHybridAction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.client.test/src/main/java/org/eclipse/scout/rt/client/ui/desktop/hybrid/DummyDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.client.test/src/main/java/org/eclipse/scout/rt/client/ui/desktop/hybrid/DummyForm.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.client.test/src/main/java/org/eclipse/scout/rt/client/ui/desktop/hybrid/OpenDummyFormHybridAction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.client.test/src/main/java/org/eclipse/scout/rt/client/ui/desktop/hybrid/PingHybridAction.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureBooleanId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureComposite2Id.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureComposite3Id.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureCompositeId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureDateId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureEnum.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureEnumWithCustomResolve.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureHierarchicalLookupRowDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureIntegerId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureLongId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureLongIdWithoutTypeName.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixturePartsCompositeId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureString2Id.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureStringId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureUuId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureUuIdWithCustomFromString.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/fixture/FixtureWrapperCompositeId.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/lookup/fixture/FixtureDataLookupRestrictionDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/lookup/fixture/FixtureDataLookupRowDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.dataobject.test/src/main/java/org/eclipse/scout/rt/dataobject/migration/ConstantUuidProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/EchoServletParameters.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/JerseyTestAccessControlService.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/JerseyTestApplication.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/JerseyTestRestClientHelper.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/LanguageAndCorrelationIdRestRequestFilter.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/ProxyServletParameters.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/RequestSynchronizer.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/RestClientHttpProxyServlet.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/RestClientTestEchoDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/RestClientTestEchoResponse.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/RestClientTestEchoServlet.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/ChunkedDataResource.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/FixtureDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/SerializationRequest.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/SerializationResource.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/SerializationResponse.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.jersey.test/src/main/java/org/eclipse/scout/rt/rest/jersey/fixture/SingleIdDo.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.test/src/main/java/org/eclipse/scout/rt/rest/fixture/FixtureRuntimeDelegate.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.rest.test/src/main/java/org/eclipse/scout/rt/rest/resource/RestResourceAnnotationTestSupport.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.jaxws.test/src/main/java/org/eclipse/scout/rt/server/jaxws/consumer/JaxWsConsumerTestClient.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.jaxws.test/src/main/java/org/eclipse/scout/rt/server/jaxws/consumer/JaxWsConsumerTestServiceProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.jaxws.test/src/main/java/org/eclipse/scout/rt/server/jaxws/consumer/JaxWsPingTestClient.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.jaxws.test/src/main/java/org/eclipse/scout/rt/server/jaxws/consumer/JaxWsPingTestServiceProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.jaxws.test/src/main/java/org/eclipse/scout/rt/server/jaxws/consumer/JaxWsTestProviderInstaller.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.server.test/src/main/java/org/eclipse/scout/rt/server/servicetunnel/EchoService.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "eclipse-scout/scout.rt",
+      "path": "org.eclipse.scout.rt.shared.test/src/main/java/org/eclipse/scout/extension/AbstractLocalExtensionTestCase.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "app/src/androidTest/java/org/jimvixx/smsecure/migration/silence/SilenceExportTestProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/jobs/PersistentTestJob.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/jobs/RequirementDeferringTestJob.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/jobs/RequirementTestJob.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/MockRequirement.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/MockRequirementProvider.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/PersistentMockRequirement.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/PersistentRequirement.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/PersistentResult.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    },
+    {
+      "repo": "jimvixx/ShortMessageSecure",
+      "path": "libs/org.whispersystems.jobmanager/src/androidTest/java/org/whispersystems/jobqueue/util/RunnableThrowable.java",
+      "reason": "scanner skip rule (filename in SKIP_FILES or path part keys/__pycache__)"
+    }
+  ],
+  "non_regular_files": [],
+  "p1e_guards": {
+    "Delta-Sec/StegX": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "MuradIsazade777/CryptoTracker": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Tethik/burn-after-reading": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "arn-c0de/GPG-Meister": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "wrogistefan/desktop-2fa": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [
+        {
+          "file": "src/desktop_2fa/app/add_account.py",
+          "line": 44,
+          "rule_id": "QMIG-R04",
+          "guards": [
+            "G2_python_typing_literal"
+          ]
+        },
+        {
+          "file": "src/desktop_2fa/entry_service.py",
+          "line": 16,
+          "rule_id": "QMIG-R04",
+          "guards": [
+            "G2_python_typing_literal"
+          ]
+        },
+        {
+          "file": "src/desktop_2fa/entry_service.py",
+          "line": 83,
+          "rule_id": "QMIG-R04",
+          "guards": [
+            "G2_python_typing_literal"
+          ]
+        }
+      ],
+      "suppressed_by_guard": {
+        "G2_python_typing_literal": 3
+      }
+    },
+    "mr-grj/ciphermoth": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "krishnakanthb13/password_generator": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "muc111/OTRv4Plus": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "bitdust-io/devel": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mattijsmoens/sovereign-shield": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "ThinkOffApp/tensorfold-android": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Osiris-Team/AutoPlug-Client": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "SEMOSS/Semoss": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "cryostatio/cryostat": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Webforgelabs-projects/Notes": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mbleron/ExcelTable": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "boltcard/bolt-nfc-android-app": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "eclipse-scout/scout.rt": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "molecule-dev/molecule": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "jimvixx/ShortMessageSecure": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    }
+  },
+  "p1f_guards": {
+    "Delta-Sec/StegX": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "MuradIsazade777/CryptoTracker": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Tethik/burn-after-reading": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "arn-c0de/GPG-Meister": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "wrogistefan/desktop-2fa": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mr-grj/ciphermoth": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "krishnakanthb13/password_generator": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "muc111/OTRv4Plus": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "bitdust-io/devel": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mattijsmoens/sovereign-shield": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "ThinkOffApp/tensorfold-android": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Osiris-Team/AutoPlug-Client": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [
+        {
+          "file": "src/main/java/com/osiris/autoplug/client/tasks/updater/TaskDownload.java",
+          "line": 113,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        },
+        {
+          "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+          "line": 49,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        },
+        {
+          "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+          "line": 125,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        },
+        {
+          "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+          "line": 139,
+          "rule_id": "QMIG-R05",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        },
+        {
+          "file": "src/main/java/com/osiris/autoplug/client/worlds/MinecraftServerInstaller.java",
+          "line": 192,
+          "rule_id": "QMIG-R04",
+          "guards": [
+            "F3_method_declaration_name"
+          ]
+        }
+      ],
+      "suppressed_by_guard": {
+        "F3_method_declaration_name": 5
+      }
+    },
+    "SEMOSS/Semoss": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [
+        {
+          "file": "src/prerna/sablecc2/analysis/Analysis.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/analysis/AnalysisAdapter.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/analysis/DepthFirstAdapter.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/analysis/ReversedDepthFirstAdapter.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/lexer/IPushbackReader.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/lexer/Lexer.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/lexer/LexerException.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AAsop.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AAssignment.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AAssignmentSubRoutineOptions.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AAssignRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABaseAssignment.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABaseExprExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABaseSimpleComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABaseSubExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABaseSubScript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABasicAndComparisonTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABasicComparisonTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABasicOrComparisonTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABooleanScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABothComplexAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ABothComplexOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AChainSubRoutineOptions.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ACommentExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AComparisonGroup.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AComparisonGroupComparisonExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AComparisonMasterExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AComplexAndComparisonExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AComplexOrComparisonExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ACsvRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ADivBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ADotcol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ADotcolRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmbeddedAssignmentExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmbeddedRoutineExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmbeddedScriptchainExprComponent.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmptyConfiguration.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmptyList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AEmptyroutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExplicitComparatorRelationship.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExplicitRel.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExplicitRelationship.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExplicitRelComparator.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExprColDef.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AExprComponentBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AFilledList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AFormula.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AFormulaRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AFractionDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AFractionDecimalDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AGenRow.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AHelpExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AIdWordOrId.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AImplicitRel.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AImplicitRelationship.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AInputOpInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ALeftComplexAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ALeftComplexOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AListMapExtendedInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AListRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AListValues.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMainCommentRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMandatoryScriptchain.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMap.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapEntry.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapListExtend.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapNegNum.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapNegNumMapBaseInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapOperationValues.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapVar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMapVarMapBaseInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMetaAssignmentMetaRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMetaRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMetaScriptMetaRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMinusBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AModBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AMultBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANegTermTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANestedMapMapExtendedInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANestedMapValues.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANormalMasterExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANormalScalarMapBaseInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANoun.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANounOpInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANoValuesList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANullScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ANumScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOperation.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOperationRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOthercol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOtherExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOtherMapEntry.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOtherOpInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOtherscript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AOutputRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APlusBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APosTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APosTermTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APower.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APowerExprComponent.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APropMap.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APropMapColDef.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APropScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/APropScalarColDef.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARcol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARefRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARegTermTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARelationColDef.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARepeatingAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARepeatingOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARightComplexAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARightComplexOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ARoutineConfiguration.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AScalarMapExtendedInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AScalarRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AScript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ASimpleCaseAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ASimpleCaseOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ASimpleSubRoutineOptions.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ASimpleValues.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ASubRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ATermComparisonExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/ATermExprComponent.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AValuesList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AVarMapKey.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AWholeDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AWholeDecimalDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AWordMapKey.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AWordOrIdScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/AWordWordOrId.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/EOF.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/InvalidToken.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/Node.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PAsop.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PAssignment.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PBaseAssignment.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PBaseExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PBaseSimpleComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PBaseSubExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PBaseSubScript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PColDef.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PComparisonExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PComparisonGroup.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PComparisonTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PConfiguration.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PDotcol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PEmptyroutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PExplicitRel.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PExplicitRelComparator.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PExprComponent.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PFormula.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PFractionDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PGenRow.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PImplicitRel.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMandatoryScriptchain.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMap.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapBaseInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapEntry.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapExtendedInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapKey.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapListExtend.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapNegNum.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMapVar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMasterExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PMetaRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PNegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PNoun.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PNoValuesList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POperation.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POpInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POthercol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POtherExpr.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POtherMapEntry.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POtherOpInput.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/POtherscript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PPosTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PPower.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PProp.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PPropMap.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PPropScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PPropValue.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRcol.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRegTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRelationship.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRepeatingAndComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRepeatingOrComparison.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PScalar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PScript.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PSubRoutine.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PSubRoutineOptions.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PTerm.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PValues.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PValuesList.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PWholeDecimal.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/PWordOrId.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/Start.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/Switch.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/Switchable.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TAndComparator.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TAsOp.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TBlank.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TBoolean.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TColon.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TComma.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TComment.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TComparator.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TDiv.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TDot.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TEqual.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TFrameid.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TFrameprefix.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/THelpToken.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TId.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TLBrac.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TLCurl.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TLPar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TMeta.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TMinus.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TMod.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TMult.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TNull.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TNumber.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/Token.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TOrComparator.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TPipe.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TPlus.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TPow.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TRBrac.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TRCurl.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TRelType.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TRPar.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TSemicolon.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/node/TWord.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/parser/Parser.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/parser/ParserException.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/parser/State.java",
+          "guard": "F1_generated_parser_file"
+        },
+        {
+          "file": "src/prerna/sablecc2/parser/TokenIndex.java",
+          "guard": "F1_generated_parser_file"
+        }
+      ],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "cryostatio/cryostat": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "Webforgelabs-projects/Notes": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "mbleron/ExcelTable": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "boltcard/bolt-nfc-android-app": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "eclipse-scout/scout.rt": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "molecule-dev/molecule": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    },
+    "jimvixx/ShortMessageSecure": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": [],
+      "suppressed_occurrences": [],
+      "suppressed_by_guard": {}
+    }
+  },
+  "p1g_refinement": {
+    "Delta-Sec/StegX": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "MuradIsazade777/CryptoTracker": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "Tethik/burn-after-reading": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "arn-c0de/GPG-Meister": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "wrogistefan/desktop-2fa": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "mr-grj/ciphermoth": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "krishnakanthb13/password_generator": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "muc111/OTRv4Plus": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "bitdust-io/devel": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "mattijsmoens/sovereign-shield": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "ThinkOffApp/tensorfold-android": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "Osiris-Team/AutoPlug-Client": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "SEMOSS/Semoss": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [
+        {
+          "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+          "line": 139,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+          "line": 182,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        }
+      ],
+      "added_count": 2,
+      "added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 2
+      }
+    },
+    "cryostatio/cryostat": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "Webforgelabs-projects/Notes": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "mbleron/ExcelTable": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "boltcard/bolt-nfc-android-app": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [
+        {
+          "file": "android/app/src/main/java/com/lightningnfcapp/MainActivity.java",
+          "line": 617,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        }
+      ],
+      "added_count": 1,
+      "added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 1
+      }
+    },
+    "eclipse-scout/scout.rt": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "molecule-dev/molecule": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [],
+      "added_count": 0,
+      "added_by_pattern": {}
+    },
+    "jimvixx/ShortMessageSecure": {
+      "version": "e4-p1g-v1",
+      "added_occurrences": [
+        {
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/AttachmentCipherInputStream.java",
+          "line": 82,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/DecryptingPartInputStream.java",
+          "line": 203,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/EncryptingPartOutputStream.java",
+          "line": 109,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+          "line": 180,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+          "line": 197,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        }
+      ],
+      "added_count": 5,
+      "added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 5
+      }
+    }
+  },
+  "totals": {
+    "repos_total": 20,
+    "repos_with_findings": 14,
+    "eligible_files": 9707,
+    "excluded_files": 3713,
+    "copied_files": 9704,
+    "copied_bytes": 75386957,
+    "files_scanned": 9384,
+    "read_failures": 3,
+    "scanner_skipped_files": 73,
+    "non_regular_files": 0,
+    "p1e_path_excluded_files": 0,
+    "p1e_suppressed_occurrences": 3,
+    "p1f_path_excluded_files": 247,
+    "p1f_suppressed_occurrences": 5,
+    "p1g_added_occurrences": 8,
+    "components_total": 164,
+    "occurrences_total": 331,
+    "quantum_vulnerable_occurrences": 123,
+    "classically_weak_occurrences": 208,
+    "copy_seconds_total": 10.164,
+    "scan_seconds_total": 327.426
+  },
+  "by_rule": {
+    "QMIG-R01": {
+      "algorithm": "RSA-2048",
+      "components": 4,
+      "occurrences": 4,
+      "repos_with_findings": 2
+    },
+    "QMIG-R02": {
+      "algorithm": "ECDSA-P256",
+      "components": 3,
+      "occurrences": 3,
+      "repos_with_findings": 3
+    },
+    "QMIG-R03": {
+      "algorithm": "AES-128-CBC",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R04": {
+      "algorithm": "SHA-1",
+      "components": 69,
+      "occurrences": 133,
+      "repos_with_findings": 11
+    },
+    "QMIG-R05": {
+      "algorithm": "MD5",
+      "components": 23,
+      "occurrences": 40,
+      "repos_with_findings": 5
+    },
+    "QMIG-R06": {
+      "algorithm": "TLS-ECDHE-RSA-AES128-CBC-SHA",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R07": {
+      "algorithm": "TLS-RSA-AES128-CBC-SHA256",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R08": {
+      "algorithm": "RSA (legacy API)",
+      "components": 31,
+      "occurrences": 85,
+      "repos_with_findings": 7
+    },
+    "QMIG-R09": {
+      "algorithm": "EC (legacy API)",
+      "components": 3,
+      "occurrences": 3,
+      "repos_with_findings": 2
+    },
+    "QMIG-R10": {
+      "algorithm": "ECDSA (legacy API)",
+      "components": 18,
+      "occurrences": 28,
+      "repos_with_findings": 6
+    },
+    "QMIG-R11": {
+      "algorithm": "AESManaged (.NET)",
+      "components": 0,
+      "occurrences": 0,
+      "repos_with_findings": 0
+    },
+    "QMIG-R12": {
+      "algorithm": "AES-CBC",
+      "components": 13,
+      "occurrences": 35,
+      "repos_with_findings": 6
+    }
+  },
+  "p1e_guard_totals": {
+    "version": "e4-p1e-v1",
+    "path_excluded_files": 0,
+    "suppressed_occurrences": 3,
+    "suppressed_by_guard": {
+      "G2_python_typing_literal": 3
+    }
+  },
+  "p1f_guard_totals": {
+    "version": "e4-p1f-v1",
+    "path_excluded_files": 247,
+    "suppressed_occurrences": 5,
+    "suppressed_by_guard": {
+      "F3_method_declaration_name": 5
+    }
+  },
+  "p1g_refinement_totals": {
+    "version": "e4-p1g-v1",
+    "added_count": 8,
+    "added_by_pattern": {
+      "P1G1_aes_cbc_cipher_init": 8
+    },
+    "added_occurrences": [
+      {
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+        "line": 139,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+        "line": 182,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/MainActivity.java",
+        "line": 617,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/AttachmentCipherInputStream.java",
+        "line": 82,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/DecryptingPartInputStream.java",
+        "line": 203,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/EncryptingPartOutputStream.java",
+        "line": 109,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+        "line": 180,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      },
+      {
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+        "line": 197,
+        "rule_id": "QMIG-R12",
+        "pattern": "P1G1_aes_cbc_cipher_init"
+      }
+    ]
+  },
+  "by_repo_totals": {
+    "Delta-Sec/StegX": {
+      "group": "python",
+      "stars": 37,
+      "license": "mit",
+      "commit_sha": "77ab32ebdd8e924d9d3311047726d949cf32d58f",
+      "eligible_files": 28,
+      "copied_files": 28,
+      "copied_bytes": 213927,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 0.968
+    },
+    "MuradIsazade777/CryptoTracker": {
+      "group": "python",
+      "stars": 31,
+      "license": "other",
+      "commit_sha": "0652f76d1facd1e0c18fe9f628ef9d6a8313e840",
+      "eligible_files": 18,
+      "copied_files": 18,
+      "copied_bytes": 10900,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.118
+    },
+    "Tethik/burn-after-reading": {
+      "group": "python",
+      "stars": 31,
+      "license": "mit",
+      "commit_sha": "6639938a31fb38a8239da86c9de47f5f72d5eadc",
+      "eligible_files": 8,
+      "copied_files": 8,
+      "copied_bytes": 12826,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.088
+    },
+    "arn-c0de/GPG-Meister": {
+      "group": "python",
+      "stars": 31,
+      "license": "mit",
+      "commit_sha": "7400a26c24617dc89829979901865f3caf0b8e4b",
+      "eligible_files": 110,
+      "copied_files": 110,
+      "copied_bytes": 747219,
+      "components_total": 8,
+      "occurrences_total": 8,
+      "scan_seconds": 2.698
+    },
+    "wrogistefan/desktop-2fa": {
+      "group": "python",
+      "stars": 30,
+      "license": "apache-2.0",
+      "commit_sha": "49e952f32fa2d1a3ae19efed6e126d7268df7531",
+      "eligible_files": 117,
+      "copied_files": 117,
+      "copied_bytes": 716906,
+      "components_total": 9,
+      "occurrences_total": 15,
+      "scan_seconds": 3.269
+    },
+    "mr-grj/ciphermoth": {
+      "group": "python",
+      "stars": 28,
+      "license": "mit",
+      "commit_sha": "d0d5db8e6961b03a8dcbaa28df4b129da42d5fcc",
+      "eligible_files": 80,
+      "copied_files": 80,
+      "copied_bytes": 578471,
+      "components_total": 3,
+      "occurrences_total": 3,
+      "scan_seconds": 2.52
+    },
+    "krishnakanthb13/password_generator": {
+      "group": "python",
+      "stars": 25,
+      "license": "other",
+      "commit_sha": "f41b7cde1fb37bd1016d87c860ef398d8a412746",
+      "eligible_files": 36,
+      "copied_files": 36,
+      "copied_bytes": 193310,
+      "components_total": 1,
+      "occurrences_total": 5,
+      "scan_seconds": 1.043
+    },
+    "muc111/OTRv4Plus": {
+      "group": "python",
+      "stars": 25,
+      "license": "other",
+      "commit_sha": "fe172f3cef37d376d3e622bcd7ed8c040e9ec0c2",
+      "eligible_files": 157,
+      "copied_files": 157,
+      "copied_bytes": 3901762,
+      "components_total": 5,
+      "occurrences_total": 6,
+      "scan_seconds": 14.528
+    },
+    "bitdust-io/devel": {
+      "group": "python",
+      "stars": 24,
+      "license": "agpl-3.0",
+      "commit_sha": "2832bca4795ed841b44a2cb7b28faec7ebf6cb21",
+      "eligible_files": 502,
+      "copied_files": 502,
+      "copied_bytes": 6533043,
+      "components_total": 64,
+      "occurrences_total": 139,
+      "scan_seconds": 24.419
+    },
+    "mattijsmoens/sovereign-shield": {
+      "group": "python",
+      "stars": 21,
+      "license": "other",
+      "commit_sha": "1e4bb91b1001e46fc4dee956c40446fca4b95feb",
+      "eligible_files": 23,
+      "copied_files": 23,
+      "copied_bytes": 283862,
+      "components_total": 1,
+      "occurrences_total": 1,
+      "scan_seconds": 1.149
+    },
+    "ThinkOffApp/tensorfold-android": {
+      "group": "java",
+      "stars": 176,
+      "license": "agpl-3.0",
+      "commit_sha": "feeed0ec64f270fa69efc16fe688071b1db505f1",
+      "eligible_files": 238,
+      "copied_files": 238,
+      "copied_bytes": 3117519,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 11.956
+    },
+    "Osiris-Team/AutoPlug-Client": {
+      "group": "java",
+      "stars": 66,
+      "license": "mit",
+      "commit_sha": "c8a2bd6dc39a1be7d0d6d98288c57278b1b68d42",
+      "eligible_files": 289,
+      "copied_files": 289,
+      "copied_bytes": 2800300,
+      "components_total": 19,
+      "occurrences_total": 42,
+      "scan_seconds": 12.134
+    },
+    "SEMOSS/Semoss": {
+      "group": "java",
+      "stars": 59,
+      "license": "apache-2.0",
+      "commit_sha": "e82e01c648ea48a1b13c28fa0caf9ecb16af7c64",
+      "eligible_files": 3790,
+      "copied_files": 3787,
+      "copied_bytes": 35602907,
+      "components_total": 10,
+      "occurrences_total": 14,
+      "scan_seconds": 146.636
+    },
+    "cryostatio/cryostat": {
+      "group": "java",
+      "stars": 59,
+      "license": "other",
+      "commit_sha": "7a58a498779d7abf3a8409c2fb37d0c4c030aca6",
+      "eligible_files": 210,
+      "copied_files": 210,
+      "copied_bytes": 1616515,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 7.115
+    },
+    "Webforgelabs-projects/Notes": {
+      "group": "java",
+      "stars": 53,
+      "license": "agpl-3.0",
+      "commit_sha": "c214891165005285b43c565561f8b17d6187f6e2",
+      "eligible_files": 24,
+      "copied_files": 24,
+      "copied_bytes": 525330,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 1.876
+    },
+    "mbleron/ExcelTable": {
+      "group": "java",
+      "stars": 48,
+      "license": "mit",
+      "commit_sha": "3d54a2e102009760506cbdcde2160807d452b338",
+      "eligible_files": 28,
+      "copied_files": 28,
+      "copied_bytes": 78641,
+      "components_total": 0,
+      "occurrences_total": 0,
+      "scan_seconds": 0.497
+    },
+    "boltcard/bolt-nfc-android-app": {
+      "group": "java",
+      "stars": 45,
+      "license": "mit",
+      "commit_sha": "2f269a562204f30dbe19a75c3db1269fd1afc86f",
+      "eligible_files": 11,
+      "copied_files": 11,
+      "copied_bytes": 80795,
+      "components_total": 4,
+      "occurrences_total": 14,
+      "scan_seconds": 0.336
+    },
+    "eclipse-scout/scout.rt": {
+      "group": "java",
+      "stars": 45,
+      "license": "epl-2.0",
+      "commit_sha": "d5347c19c41dc7e8c661c1a8fc430c1d84547c96",
+      "eligible_files": 3210,
+      "copied_files": 3210,
+      "copied_bytes": 12914982,
+      "components_total": 5,
+      "occurrences_total": 15,
+      "scan_seconds": 69.561
+    },
+    "molecule-dev/molecule": {
+      "group": "java",
+      "stars": 45,
+      "license": "apache-2.0",
+      "commit_sha": "79711705fea2b41031769a0757a257a861aacdb0",
+      "eligible_files": 335,
+      "copied_files": 335,
+      "copied_bytes": 2167479,
+      "components_total": 18,
+      "occurrences_total": 37,
+      "scan_seconds": 11.409
+    },
+    "jimvixx/ShortMessageSecure": {
+      "group": "java",
+      "stars": 43,
+      "license": "gpl-3.0",
+      "commit_sha": "fef4e78c4882887fe832422d9fa4e79d634db2bf",
+      "eligible_files": 493,
+      "copied_files": 493,
+      "copied_bytes": 3290263,
+      "components_total": 16,
+      "occurrences_total": 31,
+      "scan_seconds": 15.106
+    }
+  }
+}

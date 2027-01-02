@@ -1,0 +1,1447 @@
+{
+ "run_tag": "p1g_holdout_v4",
+ "seed": 20270402,
+ "universe_files": 9704,
+ "pool_size": 365,
+ "sample_size": 100,
+ "strata": {
+  "cap_fraction": 0.1,
+  "cap": 10,
+  "capacity": 147,
+  "per_repo_counts": {
+   "Delta-Sec/StegX": 2,
+   "Osiris-Team/AutoPlug-Client": 10,
+   "SEMOSS/Semoss": 10,
+   "Tethik/burn-after-reading": 1,
+   "ThinkOffApp/tensorfold-android": 6,
+   "Webforgelabs-projects/Notes": 2,
+   "arn-c0de/GPG-Meister": 6,
+   "bitdust-io/devel": 10,
+   "cryostatio/cryostat": 1,
+   "eclipse-scout/scout.rt": 2,
+   "jimvixx/ShortMessageSecure": 7,
+   "krishnakanthb13/password_generator": 1,
+   "mattijsmoens/sovereign-shield": 5,
+   "mbleron/ExcelTable": 2,
+   "molecule-dev/molecule": 10,
+   "mr-grj/ciphermoth": 5,
+   "muc111/OTRv4Plus": 10,
+   "wrogistefan/desktop-2fa": 10
+  },
+  "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending"
+ },
+ "keyword_regex": "hashlib|\\bRSA\\b|\\brsa\\b|\\bCipher\\b|MessageDigest|KeyPairGenerator|\\bAES\\b|\\bAes\\b|SHA-?1\\b|\\bSHA1\\b|sha1\\b|\\bMD5\\b|\\bmd5\\b|\\bMd5\\b|\\bCBC\\b|MODE_CBC|\\bECDSA\\b|ecdsa|secp256r1|SECP256R1|SECP256r1|\\bP-256\\b|prime256v1|\\bECGenParameterSpec\\b|\\bKeyAgreement\\b|Signature\\.getInstance|getInstance\\s*\\(\\s*\"(EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish)\"",
+ "keyword_list": [
+  "hashlib",
+  "RSA/rsa",
+  "Cipher",
+  "MessageDigest",
+  "KeyPairGenerator",
+  "AES/Aes",
+  "SHA-1/SHA1/sha1",
+  "MD5/md5/Md5",
+  "CBC/MODE_CBC",
+  "ECDSA/ecdsa",
+  "secp256r1/SECP256R1/SECP256r1",
+  "P-256/prime256v1",
+  "ECGenParameterSpec",
+  "KeyAgreement",
+  "Signature.getInstance",
+  "getInstance(\"EC|RSA|AES|DES|DESede|3DES|RC4|Blowfish\")"
+ ],
+ "draw": "repository-stratified draw with a per-repository cap of ceil(0.20 * n) items (n=100 -> at most 20 items per repository); random.Random(seed).randrange over the shrinking remaining-index list; a repository that reaches the cap is removed from the remaining pool and its share is reassigned to other repositories; selected indices are returned sorted ascending; sampled file list then sorted by (repo, path) for numbering",
+ "blinding": "no scanner occurrences are included in this file or in the review sheet",
+ "records": [
+  {
+   "sample_no": 1,
+   "repo": "Delta-Sec/StegX",
+   "group": "python",
+   "file": "src/stegx/cli.py",
+   "n_lines": 1436,
+   "keyword_lines": [
+    342,
+    348,
+    1198,
+    1205,
+    1241,
+    1243,
+    1252,
+    1310
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 2,
+   "repo": "Delta-Sec/StegX",
+   "group": "python",
+   "file": "src/stegx/fips.py",
+   "n_lines": 71,
+   "keyword_lines": [
+    63
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 3,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/com/osiris/autoplug/client/configs/BackupConfig.java",
+   "n_lines": 218,
+   "keyword_lines": [
+    146
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 4,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/com/osiris/autoplug/client/profiles/ArtifactCache.java",
+   "n_lines": 59,
+   "keyword_lines": [
+    6,
+    49
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 5,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/com/osiris/autoplug/client/tasks/updater/TaskDownload.java",
+   "n_lines": 169,
+   "keyword_lines": [
+    117
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 6,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+   "n_lines": 1278,
+   "keyword_lines": [
+    21,
+    37,
+    229,
+    568,
+    601,
+    608,
+    677,
+    689,
+    694,
+    703,
+    743,
+    904,
+    905,
+    914,
+    1159,
+    1162,
+    1170
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 7,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+   "n_lines": 293,
+   "keyword_lines": [
+    3,
+    13,
+    19,
+    43,
+    46,
+    47,
+    58,
+    61,
+    62,
+    64,
+    102,
+    120,
+    122,
+    123,
+    130,
+    132,
+    134,
+    139,
+    140,
+    144,
+    146,
+    147,
+    153,
+    154,
+    167,
+    181,
+    190,
+    191,
+    194,
+    195,
+    198,
+    199,
+    204,
+    207,
+    208,
+    209,
+    211,
+    213,
+    218,
+    228,
+    280,
+    282,
+    284
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 8,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/io/github/projectunified/mcserverupdater/api/GithubReleaseUpdater.java",
+   "n_lines": 209,
+   "keyword_lines": [
+    16,
+    177,
+    180,
+    181,
+    182
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 9,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/io/github/projectunified/mcserverupdater/api/checksum/FileDigestChecksum.java",
+   "n_lines": 24,
+   "keyword_lines": [
+    7,
+    10,
+    14
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 10,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/io/github/projectunified/mcserverupdater/updater/LeavesUpdater.java",
+   "n_lines": 38,
+   "keyword_lines": [
+    7,
+    35,
+    36
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 11,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/io/github/projectunified/mcserverupdater/updater/MultiPaperUpdater.java",
+   "n_lines": 45,
+   "keyword_lines": [
+    7,
+    42,
+    43
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 12,
+   "repo": "Osiris-Team/AutoPlug-Client",
+   "group": "java",
+   "file": "src/main/java/io/github/projectunified/mcserverupdater/updater/PandaSpigotUpdater.java",
+   "n_lines": 38,
+   "keyword_lines": [
+    7,
+    35,
+    36
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 13,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/auth/utils/reactors/admin/AdminMigrateImagesToCouchReactor.java",
+   "n_lines": 226,
+   "keyword_lines": [
+    34,
+    79,
+    85,
+    186,
+    188
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 14,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/cache/InsightCacheUtility.java",
+   "n_lines": 604,
+   "keyword_lines": [
+    44,
+    62,
+    137,
+    139,
+    183,
+    388,
+    482
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 15,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/collaboration/EmailAttachmentFiles.java",
+   "n_lines": 124,
+   "keyword_lines": [
+    33,
+    78
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 16,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/ds/nativeframe/NativeFrame.java",
+   "n_lines": 533,
+   "keyword_lines": [
+    51,
+    438,
+    465
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 17,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/ds/rdbms/h2/H2Frame.java",
+   "n_lines": 264,
+   "keyword_lines": [
+    45,
+    147,
+    178,
+    187
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 18,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/engine/impl/model/desktop/DesktopStepRequestWriter.java",
+   "n_lines": 1140,
+   "keyword_lines": [
+    39,
+    971
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 19,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/io/connector/antivirus/virustotal/VirusTotalScannerUtils.java",
+   "n_lines": 962,
+   "keyword_lines": [
+    289,
+    290
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 20,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/reactor/agent/skill/SkillStager.java",
+   "n_lines": 643,
+   "keyword_lines": [
+    39,
+    474,
+    492,
+    505,
+    507
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 21,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/sablecc2/PixelStreamUtility.java",
+   "n_lines": 967,
+   "keyword_lines": [
+    42,
+    186,
+    202
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 22,
+   "repo": "SEMOSS/Semoss",
+   "group": "java",
+   "file": "src/prerna/util/pptx/PptxRenderService.java",
+   "n_lines": 331,
+   "keyword_lines": [
+    37,
+    313,
+    323
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 23,
+   "repo": "Tethik/burn-after-reading",
+   "group": "python",
+   "file": "burn/storage.py",
+   "n_lines": 212,
+   "keyword_lines": [
+    8,
+    55
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 24,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/AppUpdates.java",
+   "n_lines": 177,
+   "keyword_lines": [
+    16,
+    114
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 25,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/BuiltInSearchCore.java",
+   "n_lines": 243,
+   "keyword_lines": [
+    8,
+    55
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 26,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/ModelCheck.java",
+   "n_lines": 169,
+   "keyword_lines": [
+    6,
+    135
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 27,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/ModelDownloader.java",
+   "n_lines": 924,
+   "keyword_lines": [
+    24,
+    857
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 28,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/SlackConnection.java",
+   "n_lines": 299,
+   "keyword_lines": [
+    25,
+    69,
+    70,
+    79,
+    80
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 29,
+   "repo": "ThinkOffApp/tensorfold-android",
+   "group": "java",
+   "file": "app/src/main/java/com/thinkoff/tensorfold/SlackCore.java",
+   "n_lines": 266,
+   "keyword_lines": [
+    7,
+    141
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 30,
+   "repo": "Webforgelabs-projects/Notes",
+   "group": "java",
+   "file": "app/src/main/java/app/polya/notes/AutomaticBackup.java",
+   "n_lines": 462,
+   "keyword_lines": [
+    14,
+    134,
+    143
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 31,
+   "repo": "Webforgelabs-projects/Notes",
+   "group": "java",
+   "file": "app/src/main/java/app/polya/notes/MainActivity.java",
+   "n_lines": 4177,
+   "keyword_lines": [
+    21,
+    1887,
+    1888,
+    1945
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 32,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/security/aead.py",
+   "n_lines": 80,
+   "keyword_lines": [
+    4
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 33,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/services/gpg_parsing.py",
+   "n_lines": 401,
+   "keyword_lines": [
+    50,
+    52,
+    55
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 34,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/services/vault_service.py",
+   "n_lines": 731,
+   "keyword_lines": [
+    18,
+    188,
+    717
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 35,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/storage/audit_log.py",
+   "n_lines": 449,
+   "keyword_lines": [
+    32,
+    268,
+    330,
+    420
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 36,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/ui/help/help_view.py",
+   "n_lines": 199,
+   "keyword_lines": [
+    72,
+    137
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 37,
+   "repo": "arn-c0de/GPG-Meister",
+   "group": "python",
+   "file": "src/gpg_meister/ui/keys/public_key_import_view.py",
+   "n_lines": 167,
+   "keyword_lines": [
+    5,
+    122,
+    142
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 38,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust/blockchain/bismuth_pool.py",
+   "n_lines": 859,
+   "keyword_lines": [
+    4,
+    15,
+    144,
+    147,
+    612,
+    696
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 39,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust/coins/mine_old.py",
+   "n_lines": 206,
+   "keyword_lines": [
+    36,
+    72
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 40,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust/crypt/key.py",
+   "n_lines": 439,
+   "keyword_lines": [
+    230,
+    241,
+    272,
+    275,
+    277,
+    282,
+    284,
+    293,
+    306,
+    311
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 41,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust/lib/net_misc.py",
+   "n_lines": 1042,
+   "keyword_lines": [
+    1020,
+    1024
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 42,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust/userid/identity.py",
+   "n_lines": 1093,
+   "keyword_lines": [
+    50
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 43,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust_forks/Bismuth/bismuthclient/bismuthwallet.py",
+   "n_lines": 117,
+   "keyword_lines": [
+    13,
+    17,
+    45,
+    80
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 44,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust_forks/Bismuth/mempool.py",
+   "n_lines": 698,
+   "keyword_lines": [
+    7,
+    21
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 45,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+   "n_lines": 102,
+   "keyword_lines": [
+    9,
+    13,
+    19,
+    20,
+    30,
+    43,
+    62,
+    69,
+    75,
+    79
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 46,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust_forks/CodernityDB/indexcreator.py",
+   "n_lines": 649,
+   "keyword_lines": [
+    67,
+    615
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 47,
+   "repo": "bitdust-io/devel",
+   "group": "python",
+   "file": "bitdust_forks/parallelp/pp/ppserver.py",
+   "n_lines": 357,
+   "keyword_lines": [
+    61,
+    62
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 48,
+   "repo": "cryostatio/cryostat",
+   "group": "java",
+   "file": "src/main/java/io/cryostat/security/rbac/SsarClientCache.java",
+   "n_lines": 169,
+   "keyword_lines": [
+    19,
+    162
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 49,
+   "repo": "eclipse-scout/scout.rt",
+   "group": "java",
+   "file": "org.eclipse.scout.rt.platform/src/main/java/org/eclipse/scout/rt/platform/security/SecurityUtility.java",
+   "n_lines": 1003,
+   "keyword_lines": [
+    839
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 50,
+   "repo": "eclipse-scout/scout.rt",
+   "group": "java",
+   "file": "org.eclipse.scout.rt.security/src/main/java/org/eclipse/scout/rt/security/csp/ContentSecurityPolicy.java",
+   "n_lines": 626,
+   "keyword_lines": [
+    20,
+    612
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 51,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+   "n_lines": 392,
+   "keyword_lines": [
+    38,
+    43,
+    130,
+    131,
+    208,
+    209,
+    273,
+    286,
+    308,
+    327,
+    331,
+    334,
+    342,
+    348,
+    356,
+    357,
+    378
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 52,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "app/src/main/java/org/jimvixx/smsecure/crypto/PublicKey.java",
+   "n_lines": 103,
+   "keyword_lines": [
+    30,
+    87,
+    91
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 53,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "app/src/main/java/org/jimvixx/smsecure/migration/silence/SilenceBackupAdapter.java",
+   "n_lines": 422,
+   "keyword_lines": [
+    36,
+    319,
+    357,
+    366,
+    390,
+    393,
+    405,
+    406
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 54,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "app/src/main/java/org/jimvixx/smsecure/protocol/WirePrefix.java",
+   "n_lines": 113,
+   "keyword_lines": [
+    23,
+    101
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 55,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/SessionCipher.java",
+   "n_lines": 431,
+   "keyword_lines": [
+    35,
+    397,
+    408,
+    415,
+    417
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 56,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/devices/DeviceConsistencyCodeGenerator.java",
+   "n_lines": 54,
+   "keyword_lines": [
+    6,
+    24
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 57,
+   "repo": "jimvixx/ShortMessageSecure",
+   "group": "java",
+   "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/protocol/SignalMessage.java",
+   "n_lines": 156,
+   "keyword_lines": [
+    19,
+    118
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 58,
+   "repo": "krishnakanthb13/password_generator",
+   "group": "python",
+   "file": "src/interactive.py",
+   "n_lines": 586,
+   "keyword_lines": [
+    59
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 59,
+   "repo": "mattijsmoens/sovereign-shield",
+   "group": "python",
+   "file": "sovereign_shield/canonical_json.py",
+   "n_lines": 175,
+   "keyword_lines": [
+    19,
+    155
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 60,
+   "repo": "mattijsmoens/sovereign-shield",
+   "group": "python",
+   "file": "sovereign_shield/conscience.py",
+   "n_lines": 406,
+   "keyword_lines": [
+    17,
+    151,
+    152,
+    176
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 61,
+   "repo": "mattijsmoens/sovereign-shield",
+   "group": "python",
+   "file": "sovereign_shield/core_safety.py",
+   "n_lines": 821,
+   "keyword_lines": [
+    27,
+    103,
+    137,
+    170,
+    171,
+    196,
+    218,
+    436,
+    631,
+    647
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 62,
+   "repo": "mattijsmoens/sovereign-shield",
+   "group": "python",
+   "file": "sovereign_shield/hitl.py",
+   "n_lines": 337,
+   "keyword_lines": [
+    19,
+    183
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 63,
+   "repo": "mattijsmoens/sovereign-shield",
+   "group": "python",
+   "file": "sovereign_shield/veto.py",
+   "n_lines": 497,
+   "keyword_lines": [
+    19,
+    284
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 64,
+   "repo": "mbleron/ExcelTable",
+   "group": "java",
+   "file": "java/1.5/src/db/office/crypto/BlowfishImpl.java",
+   "n_lines": 39,
+   "keyword_lines": [
+    11,
+    25,
+    26
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 65,
+   "repo": "mbleron/ExcelTable",
+   "group": "java",
+   "file": "java/1.6/src/db/office/crypto/BlowfishImpl.java",
+   "n_lines": 39,
+   "keyword_lines": [
+    11,
+    25,
+    26
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 66,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/AesEncryption.java",
+   "n_lines": 169,
+   "keyword_lines": [
+    110
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 67,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+   "n_lines": 379,
+   "keyword_lines": [
+    65,
+    92,
+    145,
+    149,
+    277,
+    284,
+    287
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 68,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/DocumentAndPassUtilities.java",
+   "n_lines": 298,
+   "keyword_lines": [
+    9,
+    154
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 69,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/FeedReader.java",
+   "n_lines": 429,
+   "keyword_lines": [
+    119
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 70,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+   "n_lines": 414,
+   "keyword_lines": [
+    340,
+    341,
+    353,
+    356,
+    357,
+    367,
+    368,
+    369,
+    371,
+    376,
+    381,
+    385,
+    386,
+    387,
+    394,
+    408
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 71,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/PaymentEvents.java",
+   "n_lines": 178,
+   "keyword_lines": [
+    90
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 72,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/core/src/main/java/dev/molecule/StripePayments.java",
+   "n_lines": 751,
+   "keyword_lines": [
+    331
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 73,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/spring-boot/src/main/java/dev/molecule/DataAndArchiveBonds.java",
+   "n_lines": 219,
+   "keyword_lines": [
+    8,
+    111
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 74,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/spring-boot/src/main/java/dev/molecule/ExpressCookies.java",
+   "n_lines": 120,
+   "keyword_lines": [
+    54
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 75,
+   "repo": "molecule-dev/molecule",
+   "group": "java",
+   "file": "java/spring-boot/src/main/java/dev/molecule/UserRoutes.java",
+   "n_lines": 553,
+   "keyword_lines": [
+    85,
+    399
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 76,
+   "repo": "mr-grj/ciphermoth",
+   "group": "python",
+   "file": "backend/crud/backup.py",
+   "n_lines": 724,
+   "keyword_lines": [
+    2,
+    261,
+    561
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 77,
+   "repo": "mr-grj/ciphermoth",
+   "group": "python",
+   "file": "backend/vault_sessions.py",
+   "n_lines": 367,
+   "keyword_lines": [
+    40,
+    92
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 78,
+   "repo": "mr-grj/ciphermoth",
+   "group": "python",
+   "file": "backend/webauthn.py",
+   "n_lines": 242,
+   "keyword_lines": [
+    17,
+    122
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 79,
+   "repo": "mr-grj/ciphermoth",
+   "group": "python",
+   "file": "desktop/release/manifest.py",
+   "n_lines": 94,
+   "keyword_lines": [
+    5,
+    43,
+    77
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 80,
+   "repo": "mr-grj/ciphermoth",
+   "group": "python",
+   "file": "desktop/release/publish.py",
+   "n_lines": 105,
+   "keyword_lines": [
+    3,
+    24,
+    94
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 81,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": ".github/scripts/plain_so_name.py",
+   "n_lines": 133,
+   "keyword_lines": [
+    40,
+    62
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 82,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "android_bridge/account_trust.py",
+   "n_lines": 277,
+   "keyword_lines": [
+    11,
+    36,
+    74
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 83,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "android_bridge/avatar.py",
+   "n_lines": 510,
+   "keyword_lines": [
+    23,
+    45,
+    467,
+    469,
+    481
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 84,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "android_bridge/group_call.py",
+   "n_lines": 1688,
+   "keyword_lines": [
+    8,
+    88,
+    112,
+    228
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 85,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "android_bridge/group_files.py",
+   "n_lines": 746,
+   "keyword_lines": [
+    54,
+    242,
+    578
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 86,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "android_bridge/server_proof.py",
+   "n_lines": 422,
+   "keyword_lines": [
+    42,
+    45
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 87,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "client/otrv4plus_log.py",
+   "n_lines": 143,
+   "keyword_lines": [
+    23
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 88,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "client/otrv4plus_sync.py",
+   "n_lines": 639,
+   "keyword_lines": [
+    61,
+    383
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 89,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "client/otrv4plus_voice_crypto.py",
+   "n_lines": 1130,
+   "keyword_lines": [
+    12,
+    293,
+    580,
+    600,
+    676,
+    716
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 90,
+   "repo": "muc111/OTRv4Plus",
+   "group": "python",
+   "file": "client/otrv4plus_xmpp.py",
+   "n_lines": 3645,
+   "keyword_lines": [
+    139,
+    3329
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 91,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "native/tools/check_lifecycle.py",
+   "n_lines": 275,
+   "keyword_lines": [
+    44
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 92,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "native/tools/check_stream.py",
+   "n_lines": 203,
+   "keyword_lines": [
+    8,
+    67
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 93,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "native/tools/verify.py",
+   "n_lines": 193,
+   "keyword_lines": [
+    4,
+    71
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 94,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "scripts/capture_windows_onboarding.py",
+   "n_lines": 198,
+   "keyword_lines": [
+    5,
+    66,
+    129
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 95,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/app/watch_transfer.py",
+   "n_lines": 586,
+   "keyword_lines": [
+    100
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 96,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/crypto/aesgcm.py",
+   "n_lines": 43,
+   "keyword_lines": [
+    1,
+    9,
+    12,
+    24,
+    27
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 97,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/entry_service.py",
+   "n_lines": 148,
+   "keyword_lines": [
+    16,
+    69,
+    70,
+    71,
+    83,
+    99
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 98,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/totp/generator.py",
+   "n_lines": 54,
+   "keyword_lines": [
+    3,
+    16,
+    25,
+    40,
+    41,
+    43,
+    45
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 99,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/transfer/source.py",
+   "n_lines": 155,
+   "keyword_lines": [
+    23
+   ],
+   "usages": []
+  },
+  {
+   "sample_no": 100,
+   "repo": "wrogistefan/desktop-2fa",
+   "group": "python",
+   "file": "src/desktop_2fa/vault/vault.py",
+   "n_lines": 518,
+   "keyword_lines": [
+    3,
+    25,
+    130,
+    140,
+    321,
+    347,
+    463,
+    511
+   ],
+   "usages": []
+  }
+ ]
+}

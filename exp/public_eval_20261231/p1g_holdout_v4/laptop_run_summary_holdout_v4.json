@@ -1,0 +1,40 @@
+{
+  "run_tag": "p1g_holdout_v4",
+  "scanner_sha256": "463d2bb9aef5994007a01d84da5ef3a3dde62975ff10332614b8ec80d5b2e0bd",
+  "scanner_freeze_ok": true,
+  "repos_selected": 20,
+  "repos_python": 10,
+  "repos_java": 10,
+  "pinned_sha_ok": 20,
+  "substitutions": [],
+  "files_scanned": 9384,
+  "occurrences_total": 331,
+  "p1g_added_occurrences": 8,
+  "p1g_added_by_pattern": {
+    "P1G1_aes_cbc_cipher_init": 8
+  },
+  "precision_sample_size": 100,
+  "precision_population": 331,
+  "precision_cap_per_repo": 10,
+  "recall_sample_size": 100,
+  "recall_pool_size": 365,
+  "recall_cap_per_repo": 10,
+  "artifact_sha256": {
+    "occurrences_holdout_v4.json": "9dec679f4f10c6bf7537f5842949679d16d23085f12570f2755a1f4d8bd6cb5f",
+    "files_scanned_holdout_v4.json": "e766df0bde2892a1dc0782b247f2c1bd59832352dd274e5c3a2440b3cd7c8b37",
+    "precision_sample_holdout_v4.json": "89174f980dbcfe324b35fca616962148faf10fc482452df580fe66862c160bb9",
+    "recall_candidates_holdout_v4_blind.json": "0c0bd247d59f7161627aa0bbc4251e99c30ab7e40ee428f4acfb208e127788fd"
+  },
+  "reference_sha256": {
+    "occurrences_holdout_v4.json": "cbff06d8b1d7ac7bd79c2a0aa0d656c9ea594bc53f43973bacf664aafdb61643",
+    "files_scanned_holdout_v4.json": "72e3ff484807d2c62f61f1d1bca0a08f3b926be06daa4490d2858d2d06c79119",
+    "precision_sample_holdout_v4.json": "529ea382784094e2a218023e2d268354d8c085856533697eb779e975669e31fa",
+    "recall_candidates_holdout_v4_blind.json": "070f24ee5585516688fadb47fff6564811e22a21343647a941c44182cfe0a279"
+  },
+  "reference_match": {
+    "occurrences_holdout_v4.json": false,
+    "files_scanned_holdout_v4.json": false,
+    "precision_sample_holdout_v4.json": false,
+    "recall_candidates_holdout_v4_blind.json": false
+  }
+}
