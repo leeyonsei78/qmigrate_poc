@@ -1,0 +1,2575 @@
+{
+  "meta": {
+    "experiment": "E4-P1g held-out v4 — frozen P1g extended scanner + P1e/P1f guards + P1g refinement evaluated once on a new public-repository corpus",
+    "date": "2027-01-02",
+    "protocol": "exp/public_eval_20261231/p1g_holdout_v4/holdout_v4_protocol.md",
+    "branch": "exp/e4-p1g-recall-v4",
+    "base_commit": "bd07d5b64860d8e80792134ed6fe53ebb041c841",
+    "base_branch": "exp/e4-p1f-fp-recall-v3",
+    "scanner_source": "poc/src/scanner.py (extended rules v3 + P1e guards e4-p1e-v1 + P1f guards e4-p1f-v1 + P1g refinement e4-p1g-v1, include_extended_rules=True, include_p1e_guards=True, include_p1f_guards=True, include_p1g_guards=True, FROZEN)",
+    "scanner_sha256": "463d2bb9aef5994007a01d84da5ef3a3dde62975ff10332614b8ec80d5b2e0bd",
+    "seeds": {
+      "precision": 20270401,
+      "recall": 20270402
+    },
+    "selection_rule": "holdout_v4_protocol.md §2 (documented in manifest.json: queries, filters, bias rules, pre-clone bias review, star-floor fallback, substitutions)",
+    "substitutions": [],
+    "star_floor_fallback": {
+      "python_floors_tried": [
+        100,
+        75,
+        50,
+        25,
+        0
+      ],
+      "java_floors_tried": [
+        200,
+        175,
+        150,
+        125,
+        100,
+        75,
+        50,
+        25
+      ]
+    },
+    "pre_clone_bias_exclusions": 65,
+    "p1e_guards_totals": {
+      "version": "e4-p1e-v1",
+      "path_excluded_files": 0,
+      "suppressed_occurrences": 3,
+      "suppressed_by_guard": {
+        "G2_python_typing_literal": 3
+      }
+    },
+    "p1f_guards_totals": {
+      "version": "e4-p1f-v1",
+      "path_excluded_files": 247,
+      "suppressed_occurrences": 5,
+      "suppressed_by_guard": {
+        "F3_method_declaration_name": 5
+      }
+    },
+    "p1g_refinement_totals": {
+      "version": "e4-p1g-v1",
+      "added_count": 8,
+      "added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 8
+      },
+      "added_occurrences": [
+        {
+          "repo": "SEMOSS/Semoss",
+          "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+          "line": 139,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "SEMOSS/Semoss",
+          "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+          "line": 182,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "boltcard/bolt-nfc-android-app",
+          "file": "android/app/src/main/java/com/lightningnfcapp/MainActivity.java",
+          "line": 617,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "jimvixx/ShortMessageSecure",
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/AttachmentCipherInputStream.java",
+          "line": 82,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "jimvixx/ShortMessageSecure",
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/DecryptingPartInputStream.java",
+          "line": 203,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "jimvixx/ShortMessageSecure",
+          "file": "app/src/main/java/org/jimvixx/smsecure/crypto/EncryptingPartOutputStream.java",
+          "line": 109,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "jimvixx/ShortMessageSecure",
+          "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+          "line": 180,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        },
+        {
+          "repo": "jimvixx/ShortMessageSecure",
+          "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/groups/GroupCipher.java",
+          "line": 197,
+          "rule_id": "QMIG-R12",
+          "pattern": "P1G1_aes_cbc_cipher_init"
+        }
+      ]
+    },
+    "sealed_checks": {
+      "precision_sample": {
+        "file": "precision_sample_holdout_v4.json",
+        "sealed_sha256": "23e52f2a76a94801e3b406fcf73e5004fd13cd5a6523762d14b8b1f74788f18b",
+        "actual_sha256": "23e52f2a76a94801e3b406fcf73e5004fd13cd5a6523762d14b8b1f74788f18b",
+        "unchanged_since_seal": true
+      },
+      "recall_candidates": {
+        "file": "recall_candidates_holdout_v4_blind.json",
+        "sealed_sha256": "0695ab573b4794239a662dd060c51d32d6cd2cc20f35daeafae4d5df4589f02b",
+        "actual_sha256": "0695ab573b4794239a662dd060c51d32d6cd2cc20f35daeafae4d5df4589f02b",
+        "unchanged_since_seal": true
+      },
+      "precision_verdicts": {
+        "file": "precision_verdicts_holdout_v4_blind.json",
+        "sealed_sha256": "afb4e99a1d76e6d4de331cc9eaffb96242614abc930c9afd03d9c247b6c025a4",
+        "actual_sha256": "afb4e99a1d76e6d4de331cc9eaffb96242614abc930c9afd03d9c247b6c025a4",
+        "unchanged_since_seal": true
+      },
+      "recall_verdicts": {
+        "file": "recall_verdicts_holdout_v4_blind.json",
+        "sealed_sha256": "cb796b61c8fc715a267e859361a1fa051e388a02aa83ac5cb35839b2c4440295",
+        "actual_sha256": "cb796b61c8fc715a267e859361a1fa051e388a02aa83ac5cb35839b2c4440295",
+        "unchanged_since_seal": true
+      }
+    },
+    "sealed_at_utc": "2027-01-02T01:53:13Z",
+    "results_scan_totals": {
+      "repos_total": 20,
+      "repos_with_findings": 14,
+      "eligible_files": 9707,
+      "excluded_files": 3713,
+      "copied_files": 9704,
+      "copied_bytes": 75386957,
+      "files_scanned": 9384,
+      "read_failures": 3,
+      "scanner_skipped_files": 73,
+      "non_regular_files": 0,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 3,
+      "p1f_path_excluded_files": 247,
+      "p1f_suppressed_occurrences": 5,
+      "p1g_added_occurrences": 8,
+      "components_total": 164,
+      "occurrences_total": 331,
+      "quantum_vulnerable_occurrences": 123,
+      "classically_weak_occurrences": 208,
+      "copy_seconds_total": 10.164,
+      "scan_seconds_total": 327.426
+    },
+    "scan_seconds_total": 327.426,
+    "notes": "Single-shot held-out v4 evaluation; no rule, guard, filter or scanner source was modified before, during or after this run. Blind verdicts were written from the review sheets only and sealed before any scanner-detection comparison."
+  },
+  "precision_holdout": {
+    "TP": 96,
+    "FP": 4,
+    "precision": 0.96,
+    "wilson95": [
+      0.9016,
+      0.9843
+    ],
+    "by_rule": {
+      "QMIG-R01": {
+        "TP": 0,
+        "FP": 1
+      },
+      "QMIG-R02": {
+        "TP": 2,
+        "FP": 0
+      },
+      "QMIG-R04": {
+        "TP": 35,
+        "FP": 3
+      },
+      "QMIG-R05": {
+        "TP": 10,
+        "FP": 0
+      },
+      "QMIG-R08": {
+        "TP": 22,
+        "FP": 0
+      },
+      "QMIG-R09": {
+        "TP": 2,
+        "FP": 0
+      },
+      "QMIG-R10": {
+        "TP": 11,
+        "FP": 0
+      },
+      "QMIG-R12": {
+        "TP": 14,
+        "FP": 0
+      }
+    },
+    "by_repo": {
+      "Osiris-Team/AutoPlug-Client": {
+        "TP": 10,
+        "FP": 0
+      },
+      "SEMOSS/Semoss": {
+        "TP": 10,
+        "FP": 0
+      },
+      "arn-c0de/GPG-Meister": {
+        "TP": 8,
+        "FP": 0
+      },
+      "bitdust-io/devel": {
+        "TP": 9,
+        "FP": 1
+      },
+      "boltcard/bolt-nfc-android-app": {
+        "TP": 10,
+        "FP": 0
+      },
+      "eclipse-scout/scout.rt": {
+        "TP": 10,
+        "FP": 0
+      },
+      "jimvixx/ShortMessageSecure": {
+        "TP": 10,
+        "FP": 0
+      },
+      "krishnakanthb13/password_generator": {
+        "TP": 5,
+        "FP": 0
+      },
+      "molecule-dev/molecule": {
+        "TP": 10,
+        "FP": 0
+      },
+      "mr-grj/ciphermoth": {
+        "TP": 1,
+        "FP": 1
+      },
+      "muc111/OTRv4Plus": {
+        "TP": 4,
+        "FP": 1
+      },
+      "wrogistefan/desktop-2fa": {
+        "TP": 9,
+        "FP": 1
+      }
+    },
+    "fp_items": [
+      {
+        "sample_no": "S038",
+        "rule_id": "QMIG-R04",
+        "repo": "bitdust-io/devel",
+        "file": "regress/lib/hashes.py",
+        "line": 82,
+        "reason": "bitdust regress/ 회귀 테스트 하네스의 해시 헬퍼 사본(regress/README: BitDust Regression tests) — 테스트 지원 코드",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S085",
+        "rule_id": "QMIG-R01",
+        "repo": "mr-grj/ciphermoth",
+        "file": "desktop/harness/update.py",
+        "line": 36,
+        "reason": "desktop/harness/update.py — QA 테스트 하네스가 일회용 테스트 CA 인증서용으로 만드는 RSA-2048 키(docstring: 'disposable updater test', 'QA process') — 테스트 지원 코드",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S087",
+        "rule_id": "QMIG-R04",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/server_proof.py",
+        "line": 42,
+        "reason": "진단 기록 검증용 SASL 메커니즘 이름 화이트리스트의 표시 문자열('SCRAM-SHA-1','DIGEST-MD5') — 메시지·이름 문자열, 알고리즘 연산 아님",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S091",
+        "rule_id": "QMIG-R04",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "native/tools/check_lifecycle.py",
+        "line": 44,
+        "reason": "native/tools/check_lifecycle.py의 합성(Synthetic/synthetic) 계정 OFFER 테스트 입력 데이터의 \"algorithm\":\"SHA1\" — 테스트 데이터",
+        "fp_category": "test_code_or_test_data"
+      }
+    ],
+    "records": [
+      {
+        "sample_no": "S001",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/tasks/updater/mods/ModrinthAPI.java",
+        "line": 266,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Modrinth API 응답 hashes 객체의 \"sha1\" 필드 추출 — 바로 아래에서 SHA-1 다이제스트로 체크섬 검증(경계: 매니페스트 해시 키)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S002",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/tasks/updater/mods/ModrinthAPI.java",
+        "line": 349,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "같은 해시 객체의 \"sha1\" 체크섬 추출 — 설치 파일 SHA-1 검증 경로로 전달되는 값(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S003",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/DiscoverPanel.java",
+        "line": 664,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashes.get(\"sha1\") 기대 해시를 downloadAndVerify에 전달 — computeHash(tmp,\"SHA-1\")와 비교하는 SHA-1 검증(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S004",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 689,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashField(file,\"sha1\") — 매니페스트 sha1 체크섬을 꺼내 SHA-1 검증에 전달(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S005",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 904,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "computeHash(item.path, \"SHA-1\") — 설치 파일의 SHA-1 해시 계산 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 914,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashField(file,\"sha1\") — Modrinth 업데이트 확인용 SHA-1 체크섬 추출(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S007",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 51,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "getMD5Digest()로 받은 MessageDigest로 파일 해시 계산 실행 — MD5 연산",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S008",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 186,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "calculateMD5Hash(...) 호출 — MD5 해시 계산 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S009",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/worlds/MinecraftServerInstaller.java",
+        "line": 131,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Mojang 서버 매니페스트의 \"sha1\" 기대값 추출 후 sha1(output)과 비교하는 SHA-1 체크섬 검증(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S010",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/io/github/projectunified/mcserverupdater/updater/SpongeUpdater.java",
+        "line": 125,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "Sponge API 응답의 \"md5\" 체크섬 반환 — 같은 클래스의 MessageDigest.getInstance(\"MD5\") 검증 경로(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S011",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/couch/CouchUtil.java",
+        "line": 212,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\").digest(...) — Couch ETag 계산에 MD5 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S012",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/github/GitHubAppClient.java",
+        "line": 642,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"SHA256withRSA\") — GitHub App JWT 서명(RSA)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S013",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+        "line": 139,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "AES/CBC Cipher의 init(ENCRYPT_MODE) — 직전 줄 getInstance(\"AES/CBC/PKCS5PADDING\")의 실제 암호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S014",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+        "line": 181,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5PADDING\") — AES-CBC 복호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S015",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/io/connector/secrets/SecretsUtility.java",
+        "line": 182,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "AES/CBC Cipher의 init(DECRYPT_MODE) — AES-CBC 복호화 실행 줄",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S016",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/project/impl/PrivateKeyJwtTokenProvider.java",
+        "line": 164,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "new ECDSASigner(ec) — ES256 JWT 서명에 ECDSA 서명기 실제 사용",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S017",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/util/k8s/PemKeys.java",
+        "line": 75,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KEY_ALGORITHMS 목록(\"EC\",\"RSA\",\"Ed25519\")이 KeyFactory.getInstance(algorithm)에 전달됨 — 알고리즘 이름 목록(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S018",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/util/sandbox/NonoProxyCa.java",
+        "line": 112,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "KeyPairGenerator.getInstance(\"EC\") — EC 키쌍 생성 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S019",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/util/sandbox/NonoProxyCa.java",
+        "line": 113,
+        "rule_id": "QMIG-R02",
+        "verdict": "TP",
+        "reason": "new ECGenParameterSpec(\"secp256r1\") — EC 곡선 파라미터 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S020",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/util/sandbox/NonoProxyCa.java",
+        "line": 155,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"SHA256withECDSA\") — 자체 서명 CA 인증서 서명에 ECDSA 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S021",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/models/key_info.py",
+        "line": 29,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyAlgorithm enum 상수 RSA = \"RSA\" — GPG 키 알고리즘 열거형 매핑",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S022",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/models/key_info.py",
+        "line": 31,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "KeyAlgorithm enum 상수 ECDSA = \"ECDSA\" — 알고리즘 이름 enum 매핑",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S023",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/gpg_parsing.py",
+        "line": 52,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "GnuPG 알고리즘 번호 \"1\" → KeyAlgorithm.RSA 매핑 항목",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S024",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/gpg_parsing.py",
+        "line": 55,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "GnuPG 알고리즘 번호 \"19\" → KeyAlgorithm.ECDSA 매핑 항목",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S025",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/gpg_service.py",
+        "line": 464,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyAlgorithm.RSA 분기에서 gpg --quick-generate-key rsa{length} 실행 경로 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S026",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/message_service.py",
+        "line": 200,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA 키 길이(<2048) 정책 검사 분기 — RSA 알고리즘 식별 분기(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S027",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/validation.py",
+        "line": 35,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyAlgorithm.RSA별 허용 키 길이 매핑 항목(알고리즘→파라미터 표)(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S028",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/validation.py",
+        "line": 36,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "KeyAlgorithm.ECDSA별 허용 키 길이 매핑 항목(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S029",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/access/groups.py",
+        "line": 162,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "key.HashMD5(random_sample, hexdigest=True) 호출 — MD5 해시 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S030",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/crypt/rsa_key.py",
+        "line": 98,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA.generate(bits) — RSA 키쌍 생성 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S031",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/interface/encrypted_web_socket.py",
+        "line": 453,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashes.sha1(server_public_key_base) — SHA-1 해시 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S032",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/lib/txws.py",
+        "line": 170,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5(nonce).digest() — MD5 해시 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S033",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/bismuthclient/bismuthmultiwallet.py",
+        "line": 84,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA.importKey(content['Private Key']) — RSA 개인키 파싱 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S034",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/genesis.py",
+        "line": 45,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA.importKey(...) — Bismuth genesis 스크립트의 RSA 키 로드 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S035",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/optipoolware.py",
+        "line": 471,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSA.importKey(private_key_readable) — 풀 서버의 RSA 키 로드 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S036",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/CodernityDB3/hash_index.py",
+        "line": 237,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "hashlib.md5(key).hexdigest() — CodernityDB 해시 인덱스의 MD5 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S037",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/parallelp/pp/pptransport.py",
+        "line": 95,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "md5_new(msg).hexdigest() — 병렬 전송 계층의 MD5 해시 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S038",
+        "repo": "bitdust-io/devel",
+        "file": "regress/lib/hashes.py",
+        "line": 82,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "bitdust regress/ 회귀 테스트 하네스의 해시 헬퍼 사본(regress/README: BitDust Regression tests) — 테스트 지원 코드",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S039",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/MainActivity.java",
+        "line": 279,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/NoPadding\") — AES-CBC 암복호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S040",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/MainActivity.java",
+        "line": 612,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "decrypt()의 Cipher.getInstance(\"AES/CBC/NoPadding\") — AES-CBC 복호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S041",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 233,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA1AndMGF1Padding\") — RSA-OAEP(SHA-1) 암호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S042",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 268,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance( 다음 줄 \"RSA/ECB/OAEPWithSHA1AndMGF1Padding\")로 이어지는 RSA Cipher 생성 호출",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S043",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 269,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "\"RSA/ECB/OAEPWithSHA1AndMGF1Padding\" 변환 문자열 — RSA-OAEP(SHA-1) 암호화에 사용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S044",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 269,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "같은 줄 \"RSA/ECB/OAEPWithSHA1AndMGF1Padding\" — RSA Cipher 변환 지정(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S045",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 292,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "new RSAKeyGenParameterSpec(1024, F4) — RSA-1024 키 생성 파라미터",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S046",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 293,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "RSAKeyGenParameterSpec.F4 — RSA 키 생성 지수 상수(직전 줄 RSAKeyGenParameterSpec 생성식 계속)(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S047",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 294,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyPairGenerator.getInstance(\"RSA\", provider) — RSA 키쌍 생성 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S048",
+        "repo": "boltcard/bolt-nfc-android-app",
+        "file": "android/app/src/main/java/com/lightningnfcapp/SpongyCastleKeystoreHelper.java",
+        "line": 408,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") — MD5 다이제스트 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S049",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 310,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "setIncludeCipherSuites의 TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 — 앱 HTTPS TLS 1.2 암호군 설정(ECDSA)(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S050",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 311,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "TLS 1.2 암호군 목록의 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 — ECDSA 인증 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S051",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 313,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "TLS 암호군 목록의 TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 — AES-CBC 계열 TLS 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S052",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 317,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "TLS 암호군 목록의 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 — AES-CBC 계열 TLS 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S053",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 321,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_256_CBC_SHA — AES-CBC/SHA-1 계열 TLS 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S054",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 322,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_128_CBC_SHA256 — AES-CBC 계열 TLS 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S055",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.app/src/main/java/org/eclipse/scout/rt/app/Application.java",
+        "line": 323,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_256_CBC_SHA256 — AES-CBC 계열 TLS 암호군 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S056",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.platform/src/main/java/org/eclipse/scout/rt/platform/security/SunSecurityProvider.java",
+        "line": 781,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "SunSecurityProvider가 반환하는 \"SHA512withECDSA\" — ECDSA 서명 알고리즘 이름 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S057",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.platform/src/main/java/org/eclipse/scout/rt/platform/security/SunSecurityProvider.java",
+        "line": 810,
+        "rule_id": "QMIG-R02",
+        "verdict": "TP",
+        "reason": "곡선 이름 \"secp256r1\" 반환 — EC 곡선 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S058",
+        "repo": "eclipse-scout/scout.rt",
+        "file": "org.eclipse.scout.rt.server.commons/src/main/java/org/eclipse/scout/rt/server/commons/servlet/logging/HttpSessionIdLogHelper.java",
+        "line": 122,
+        "rule_id": "QMIG-R05",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"MD5\") — 세션 ID 해시에 MD5 실제 사용",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S059",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/AttachmentCipherInputStream.java",
+        "line": 81,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — 첨부파일 복호화 AES-CBC 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S060",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/DecryptingPartInputStream.java",
+        "line": 192,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Mac.getInstance(\"HmacSHA1\") — 메시지 인증에 HMAC-SHA1 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S061",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/DecryptingPartInputStream.java",
+        "line": 203,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "AES-CBC Cipher의 init(DECRYPT_MODE, key, iv) — 직전 줄 getInstance(\"AES/CBC/PKCS5Padding\")의 실제 복호화 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S062",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecret.java",
+        "line": 73,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "new SecretKeySpec(macKeyBytes, \"HmacSHA1\") — HmacSHA1 키 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S063",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 209,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S064",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 286,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "KeyGenerator.getInstance(\"HmacSHA1\") — HMAC-SHA1 키 생성 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S065",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 327,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC 기반 PBE 키 유도",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S066",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 327,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "같은 줄의 PBEWITHSHA1AND128BITAES-CBC-BC — AES-CBC 기반 PBE 변환 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S067",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/PublicKey.java",
+        "line": 87,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "MessageDigest.getInstance(\"SHA-1\") — 공개키 지문에 SHA-1 실제 사용",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S068",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/SessionCipher.java",
+        "line": 417,
+        "rule_id": "QMIG-R12",
+        "verdict": "TP",
+        "reason": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — settings.gradle에 include된 libsignal 모듈의 AES-CBC 실행(경계: 번들 라이브러리 사본)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S069",
+        "repo": "krishnakanthb13/password_generator",
+        "file": "src/generators/otp.py",
+        "line": 48,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hash_map의 \"SHA1\": hashlib.sha1 — OTP 해시 알고리즘 선택 맵 항목",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S070",
+        "repo": "krishnakanthb13/password_generator",
+        "file": "src/generators/otp.py",
+        "line": 52,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hash_map.get(algorithm, hashlib.sha1) — 기본값 SHA-1로 HMAC 해시 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S071",
+        "repo": "krishnakanthb13/password_generator",
+        "file": "src/generators/otp.py",
+        "line": 73,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "OTP 생성 함수 기본 인자 algorithm=\"SHA1\" — 기본 해시 알고리즘 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S072",
+        "repo": "krishnakanthb13/password_generator",
+        "file": "src/generators/otp.py",
+        "line": 90,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "허용 알고리즘 검증 목록 [\"SHA1\",\"SHA256\",\"SHA512\"] — SHA-1 선택 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S073",
+        "repo": "krishnakanthb13/password_generator",
+        "file": "src/generators/otp.py",
+        "line": 94,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "byte_lengths = {\"SHA1\":20,...} — 알고리즘 이름→다이제스트 길이 매핑 항목",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S074",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 65,
+        "rule_id": "QMIG-R09",
+        "verdict": "TP",
+        "reason": "KeyFactory.getInstance(\"EC\") — Apple OAuth EC 개인키 변환 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S075",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 92,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S076",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 284,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyFactory.getInstance(\"RSA\") — RSA 공개키 변환 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S077",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 287,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"SHA256withRSA\") — RSA 서명 검증 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S078",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 371,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS 서명 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S079",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 385,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "case \"ES256\" -> Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S080",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 387,
+        "rule_id": "QMIG-R10",
+        "verdict": "TP",
+        "reason": "case \"ES512\" -> Signature.getInstance(\"SHA512withECDSAinP1363Format\") — ECDSA 서명 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S081",
+        "repo": "molecule-dev/molecule",
+        "file": "java/spring-boot/src/main/java/dev/molecule/RsaSessionTokens.java",
+        "line": 65,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "KeyFactory.getInstance(\"RSA\") — 세션 토큰 RSA 키 변환 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S082",
+        "repo": "molecule-dev/molecule",
+        "file": "java/spring-boot/src/main/java/dev/molecule/RsaSessionTokens.java",
+        "line": 92,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "Signature.getInstance(\"SHA256withRSA\") — RSA 세션 토큰 서명 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S083",
+        "repo": "molecule-dev/molecule",
+        "file": "java/spring-boot/src/main/java/dev/molecule/SesInbound.java",
+        "line": 143,
+        "rule_id": "QMIG-R08",
+        "verdict": "TP",
+        "reason": "case \"1\" -> \"SHA1withRSA\" — SES 인바운드 서명 검증의 SHA1withRSA 알고리즘 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S084",
+        "repo": "mr-grj/ciphermoth",
+        "file": "backend/helpers.py",
+        "line": 840,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hmac.new(..., hashlib.sha1) — TOTP 코드 생성에 SHA-1 HMAC 실행",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S085",
+        "repo": "mr-grj/ciphermoth",
+        "file": "desktop/harness/update.py",
+        "line": 36,
+        "rule_id": "QMIG-R01",
+        "verdict": "FP",
+        "reason": "desktop/harness/update.py — QA 테스트 하네스가 일회용 테스트 CA 인증서용으로 만드는 RSA-2048 키(docstring: 'disposable updater test', 'QA process') — 테스트 지원 코드",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S086",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/avatar.py",
+        "line": 481,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashlib.sha1(png, usedforsecurity=False).hexdigest() — 아바타 ID 계산에 SHA-1 해시 실행(경계: 보안 목적 아님)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S087",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/server_proof.py",
+        "line": 42,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "진단 기록 검증용 SASL 메커니즘 이름 화이트리스트의 표시 문자열('SCRAM-SHA-1','DIGEST-MD5') — 메시지·이름 문자열, 알고리즘 연산 아님",
+        "fp_category": "name_or_message_string"
+      },
+      {
+        "sample_no": "S088",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/transport.py",
+        "line": 342,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "SCRAM_ONLY 집합에 'SCRAM-SHA-1' 포함 — mech.use_mechs로 SASL 인증 메커니즘을 실제 제한하는 설정(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S089",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/transport_avatar.py",
+        "line": 173,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "hashlib.sha1(png, usedforsecurity=False).hexdigest() — XEP-0084 아바타 ID 계산에 SHA-1 실행(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S090",
+        "repo": "muc111/OTRv4Plus",
+        "file": "client/otrv4plus_xmpp.py",
+        "line": 3329,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "클라이언트 SCRAM_ONLY 집합의 'SCRAM-SHA-1' — mech.use_mechs에 설정되는 SASL 메커니즘 제한 목록(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S091",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "native/tools/check_lifecycle.py",
+        "line": 44,
+        "rule_id": "QMIG-R04",
+        "verdict": "FP",
+        "reason": "native/tools/check_lifecycle.py의 합성(Synthetic/synthetic) 계정 OFFER 테스트 입력 데이터의 \"algorithm\":\"SHA1\" — 테스트 데이터",
+        "fp_category": "test_code_or_test_data"
+      },
+      {
+        "sample_no": "S092",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/app/add_account.py",
+        "line": 26,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "otpauth 파라미터 검증의 허용 알고리즘 목록 (\"SHA1\",\"SHA256\",\"SHA512\") — SHA-1 선택 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S093",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/entry_service.py",
+        "line": 69,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "query.get(\"algorithm\", [\"SHA1\"]) — otpauth URI 기본 알고리즘으로 SHA-1 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S094",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 16,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "TOTP 생성 함수 기본 인자 algorithm=\"SHA1\" — 기본 해시 알고리즘 지정",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S095",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 40,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "if algo == \"sha1\": digestmod = hashlib.sha1 — SHA-1 다이제스트 분기",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S096",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 41,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "digestmod = hashlib.sha1 — SHA-1 다이제스트 선택",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S097",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/transfer/protocol/codec.py",
+        "line": 267,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "알고리즘 검증 집합 {\"SHA1\",\"SHA256\",\"SHA512\"} — SHA-1 허용(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S098",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/ui_textual/transfer_screen.py",
+        "line": 86,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "전송 화면 Select의 알고리즘 선택 항목 [(\"SHA1\",\"SHA1\"),...] — SHA-1 선택 UI 항목(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S099",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/ui_textual/transfer_screen.py",
+        "line": 87,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Select 기본값 value=\"SHA1\" — 기본 알고리즘 SHA-1(경계)",
+        "fp_category": null
+      },
+      {
+        "sample_no": "S100",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/vault/models.py",
+        "line": 29,
+        "rule_id": "QMIG-R04",
+        "verdict": "TP",
+        "reason": "Pydantic 모델 필드 algorithm: Literal[...] = \"SHA1\" — 계정 기본 해시 알고리즘 SHA-1(경계)",
+        "fp_category": null
+      }
+    ]
+  },
+  "recall_holdout": {
+    "usage_sites": 72,
+    "detected": 69,
+    "recall": 0.9583,
+    "wilson95": [
+      0.8845,
+      0.9857
+    ],
+    "by_family": {
+      "AES-CBC": {
+        "usages": 2,
+        "detected": 2
+      },
+      "EC": {
+        "usages": 1,
+        "detected": 1
+      },
+      "ECDSA": {
+        "usages": 6,
+        "detected": 6
+      },
+      "MD5": {
+        "usages": 7,
+        "detected": 6
+      },
+      "RSA": {
+        "usages": 24,
+        "detected": 22
+      },
+      "SHA-1": {
+        "usages": 32,
+        "detected": 32
+      }
+    },
+    "by_repo": {
+      "Osiris-Team/AutoPlug-Client": {
+        "usages": 12,
+        "detected": 12
+      },
+      "SEMOSS/Semoss": {
+        "usages": 2,
+        "detected": 1
+      },
+      "arn-c0de/GPG-Meister": {
+        "usages": 2,
+        "detected": 2
+      },
+      "bitdust-io/devel": {
+        "usages": 14,
+        "detected": 14
+      },
+      "jimvixx/ShortMessageSecure": {
+        "usages": 10,
+        "detected": 10
+      },
+      "molecule-dev/molecule": {
+        "usages": 21,
+        "detected": 19
+      },
+      "muc111/OTRv4Plus": {
+        "usages": 3,
+        "detected": 3
+      },
+      "wrogistefan/desktop-2fa": {
+        "usages": 8,
+        "detected": 8
+      }
+    },
+    "missed": [
+      {
+        "id": "R013",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/auth/utils/reactors/admin/AdminMigrateImagesToCouchReactor.java",
+        "line": 188,
+        "family": "MD5",
+        "desc": "md5Instance.digest(...)로 MD5 계산 + \"md5-\" 접두 Couch 첨부 다이제스트 구성",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 340,
+        "family": "RSA",
+        "desc": "instanceof RSAPrivateKey + 2048비트 검사 — RSA 키 정책 분기(경계)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 356,
+        "family": "RSA",
+        "desc": "instanceof RSAPublicKey + 2048비트 검사 — RSA 키 정책 분기(경계)",
+        "scanner_rules": [],
+        "detected": false
+      }
+    ],
+    "usage_records": [
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 601,
+        "family": "SHA-1",
+        "desc": "hashField(f, \"sha1\") — 매니페스트 sha1 체크섬 추출(경계: 해시 키 선택)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 689,
+        "family": "SHA-1",
+        "desc": "hashField(file, \"sha1\") — 설치 파일 SHA-1 검증의 기대 해시(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 743,
+        "family": "SHA-1",
+        "desc": "downloadAndVerify(..., hashField(file, \"sha1\")) — SHA-1 검증 기대 해시(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 904,
+        "family": "SHA-1",
+        "desc": "computeHash(item.path, \"SHA-1\") — 설치 파일 SHA-1 다이제스트 계산",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 914,
+        "family": "SHA-1",
+        "desc": "hashField(file, \"sha1\") — 업데이트 확인용 SHA-1 체크섬(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R006",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/ui/PackContentPanel.java",
+        "line": 1159,
+        "family": "SHA-1",
+        "desc": "computeHash(tmp, \"SHA-1\") — 다운로드 파일 SHA-1 검증 계산",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 140,
+        "family": "MD5",
+        "desc": "getDigest(\"MD5\") — MessageDigest.getInstance(\"MD5\") 반환",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 154,
+        "family": "SHA-1",
+        "desc": "getDigest(\"SHA-1\") — MessageDigest.getInstance(\"SHA-1\") 반환",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 213,
+        "family": "MD5",
+        "desc": "getMD5Digest()로 MD5 MessageDigest를 얻어 IV 파생에 사용",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R007",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/com/osiris/autoplug/client/utils/UtilsCrypto.java",
+        "line": 218,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — AES-CBC 실행",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R008",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/io/github/projectunified/mcserverupdater/api/GithubReleaseUpdater.java",
+        "line": 181,
+        "family": "MD5",
+        "desc": "digestType.equals(\"md5\") 분기 — MD5 다이제스트 선택",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R008",
+        "repo": "Osiris-Team/AutoPlug-Client",
+        "file": "src/main/java/io/github/projectunified/mcserverupdater/api/GithubReleaseUpdater.java",
+        "line": 182,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") — MD5 실행",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R013",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/auth/utils/reactors/admin/AdminMigrateImagesToCouchReactor.java",
+        "line": 85,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") — MD5 다이제스트 생성",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R013",
+        "repo": "SEMOSS/Semoss",
+        "file": "src/prerna/auth/utils/reactors/admin/AdminMigrateImagesToCouchReactor.java",
+        "line": 188,
+        "family": "MD5",
+        "desc": "md5Instance.digest(...)로 MD5 계산 + \"md5-\" 접두 Couch 첨부 다이제스트 구성",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R033",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/gpg_parsing.py",
+        "line": 52,
+        "family": "RSA",
+        "desc": "GnuPG 알고리즘 번호 \"1\" → KeyAlgorithm.RSA 매핑",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R033",
+        "repo": "arn-c0de/GPG-Meister",
+        "file": "src/gpg_meister/services/gpg_parsing.py",
+        "line": 55,
+        "family": "ECDSA",
+        "desc": "GnuPG 알고리즘 번호 \"19\" → KeyAlgorithm.ECDSA 매핑",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R038",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/blockchain/bismuth_pool.py",
+        "line": 144,
+        "family": "RSA",
+        "desc": "RSA.generate(4096) — RSA 키쌍 생성 실행",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R038",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/blockchain/bismuth_pool.py",
+        "line": 612,
+        "family": "RSA",
+        "desc": "RSA.importKey(private_key_readable) — RSA 키 로드 실행",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R039",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/coins/mine_old.py",
+        "line": 72,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(payload).hexdigest() — SHA-1 해시 실행",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R040",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/crypt/key.py",
+        "line": 277,
+        "family": "MD5",
+        "desc": "hashes.md5(inp, ...) — MD5 해시 실행",
+        "scanner_rules": [
+          "QMIG-R05"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R040",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/crypt/key.py",
+        "line": 284,
+        "family": "SHA-1",
+        "desc": "hashes.sha1(inp, ...) — SHA-1 해시 실행",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R041",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust/lib/net_misc.py",
+        "line": 1024,
+        "family": "RSA",
+        "desc": "rsa.generate_private_key(public_exponent=65537, key_size=2048) — RSA-2048 키 생성",
+        "scanner_rules": [
+          "QMIG-R01",
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R043",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/bismuthclient/bismuthwallet.py",
+        "line": 45,
+        "family": "RSA",
+        "desc": "RSA.importKey(content['Private Key']) — RSA 키 로드",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R043",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/bismuthclient/bismuthwallet.py",
+        "line": 80,
+        "family": "RSA",
+        "desc": "RSA.importKey(content['Private Key']) — RSA 키 로드",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R045",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+        "line": 19,
+        "family": "RSA",
+        "desc": "signer_for_type 매핑의 SignerType.RSA → SignerRSA 항목",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R045",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+        "line": 20,
+        "family": "ECDSA",
+        "desc": "signer_for_type 매핑의 SignerType.ECDSA → SignerECDSA 항목",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R045",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+        "line": 30,
+        "family": "RSA",
+        "desc": "from_private_key 기본 인자 signer_type=SignerType.RSA — 기본 RSA 서명기(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R045",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+        "line": 43,
+        "family": "RSA",
+        "desc": "from_full_info 기본 인자 signer_type=SignerType.RSA(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R045",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/Bismuth/polysign/signerfactory.py",
+        "line": 79,
+        "family": "RSA",
+        "desc": "from_seed 기본 인자 signer_type=SignerType.RSA(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R047",
+        "repo": "bitdust-io/devel",
+        "file": "bitdust_forks/parallelp/pp/ppserver.py",
+        "line": 62,
+        "family": "SHA-1",
+        "desc": "sha_new = hashlib.sha1 — SHA-1 해시 생성자 별칭 선택",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 131,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 209,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 286,
+        "family": "SHA-1",
+        "desc": "KeyGenerator.getInstance(\"HmacSHA1\") — HMAC-SHA1 키 생성",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 308,
+        "family": "SHA-1",
+        "desc": "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC PBE 키 유도",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 327,
+        "family": "SHA-1",
+        "desc": "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC PBE 키 유도",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 356,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(pbkdf2, \"HmacSHA1\") — HmacSHA1 키 지정",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R051",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/MasterSecretUtil.java",
+        "line": 357,
+        "family": "SHA-1",
+        "desc": "Mac.getInstance(\"HmacSHA1\") — HMAC-SHA1 실행",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R052",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/crypto/PublicKey.java",
+        "line": 87,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\") — 공개키 지문 계산",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R054",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "app/src/main/java/org/jimvixx/smsecure/protocol/WirePrefix.java",
+        "line": 101,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA1\") — 메시지 접두 해시에 SHA-1 실행",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R055",
+        "repo": "jimvixx/ShortMessageSecure",
+        "file": "libs/org.whispersystems.libsignal/java/src/main/java/org/whispersystems/libsignal/SessionCipher.java",
+        "line": 417,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — AES-CBC 실행",
+        "scanner_rules": [
+          "QMIG-R12"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 65,
+        "family": "EC",
+        "desc": "KeyFactory.getInstance(\"EC\") — Apple OAuth EC 개인키 변환",
+        "scanner_rules": [
+          "QMIG-R09"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 92,
+        "family": "ECDSA",
+        "desc": "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 145,
+        "family": "RSA",
+        "desc": "KeyFactory.getInstance(\"RSA\").generatePublic(...) — RSA 공개키 변환",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 277,
+        "family": "RSA",
+        "desc": "!\"RSA\".equals(jwk.get(\"kty\")) — RSA JWK 키 타입 식별자 검사(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 284,
+        "family": "RSA",
+        "desc": "KeyFactory.getInstance(\"RSA\") — RSA 공개키 변환",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R067",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/AppleOAuth.java",
+        "line": 287,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"SHA256withRSA\") — RSA 서명 검증",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R068",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/DocumentAndPassUtilities.java",
+        "line": 154,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\").digest(data) — SHA-1 해시 실행",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R069",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/FeedReader.java",
+        "line": 119,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\") — 피드 id 계산에 SHA-1 사용",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 340,
+        "family": "RSA",
+        "desc": "instanceof RSAPrivateKey + 2048비트 검사 — RSA 키 정책 분기(경계)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 356,
+        "family": "RSA",
+        "desc": "instanceof RSAPublicKey + 2048비트 검사 — RSA 키 정책 분기(경계)",
+        "scanner_rules": [],
+        "detected": false
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 367,
+        "family": "RSA",
+        "desc": "case \"RS256\" -> Signature.getInstance(\"SHA256withRSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 368,
+        "family": "RSA",
+        "desc": "case \"RS384\" -> Signature.getInstance(\"SHA384withRSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 369,
+        "family": "RSA",
+        "desc": "case \"RS512\" -> Signature.getInstance(\"SHA512withRSA\")",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 371,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 376,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 381,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 385,
+        "family": "ECDSA",
+        "desc": "case \"ES256\" -> Signature.getInstance(\"SHA256withECDSAinP1363Format\")",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 386,
+        "family": "ECDSA",
+        "desc": "case \"ES384\" -> Signature.getInstance(\"SHA384withECDSAinP1363Format\")",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 387,
+        "family": "ECDSA",
+        "desc": "case \"ES512\" -> Signature.getInstance(\"SHA512withECDSAinP1363Format\")",
+        "scanner_rules": [
+          "QMIG-R10"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 394,
+        "family": "RSA",
+        "desc": "alg.startsWith(\"ES\") ? \"EC\" : \"RSA\" — KeyFactory.getInstance(family)에 전달되는 가족 이름 선택(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R070",
+        "repo": "molecule-dev/molecule",
+        "file": "java/core/src/main/java/dev/molecule/JsonWebToken.java",
+        "line": 408,
+        "family": "RSA",
+        "desc": "alg.startsWith(\"ES\") ? \"EC\" : \"RSA\" — KeyFactory.getInstance(family)에 전달되는 가족 이름 선택(경계)",
+        "scanner_rules": [
+          "QMIG-R08"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R083",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/avatar.py",
+        "line": 469,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(data, usedforsecurity=False).hexdigest() != avatar_id — SHA-1 아바타 ID 검증(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R083",
+        "repo": "muc111/OTRv4Plus",
+        "file": "android_bridge/avatar.py",
+        "line": 481,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(bytes(png), usedforsecurity=False).hexdigest() — SHA-1 아바타 ID 계산(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R090",
+        "repo": "muc111/OTRv4Plus",
+        "file": "client/otrv4plus_xmpp.py",
+        "line": 3329,
+        "family": "SHA-1",
+        "desc": "SCRAM_ONLY 집합의 \"SCRAM-SHA-1\" — mech.use_mechs에 설정되는 SASL 메커니즘 제한 목록(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R095",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/app/watch_transfer.py",
+        "line": 100,
+        "family": "SHA-1",
+        "desc": "self.algorithm.addItems([\"SHA1\",\"SHA256\",\"SHA512\"]) — TOTP 알고리즘 선택 항목(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/entry_service.py",
+        "line": 69,
+        "family": "SHA-1",
+        "desc": "query.get(\"algorithm\", [\"SHA1\"]) — otpauth 기본 알고리즘 SHA-1",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/entry_service.py",
+        "line": 70,
+        "family": "SHA-1",
+        "desc": "허용 알고리즘 검증 (\"SHA1\",\"SHA256\",\"SHA512\") — SHA-1 허용(경계)",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R097",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/entry_service.py",
+        "line": 99,
+        "family": "SHA-1",
+        "desc": "prepare_add 기본값 \"algorithm\": \"SHA1\" — 수동 계정 추가 기본 알고리즘",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R098",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 16,
+        "family": "SHA-1",
+        "desc": "generate() 기본 인자 algorithm: str = \"SHA1\"",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R098",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 40,
+        "family": "SHA-1",
+        "desc": "if algo == \"sha1\": 분기 — SHA-1 다이제스트 선택",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R098",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/totp/generator.py",
+        "line": 41,
+        "family": "SHA-1",
+        "desc": "digestmod = hashlib.sha1 — SHA-1 해시 지정",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      },
+      {
+        "id": "R100",
+        "repo": "wrogistefan/desktop-2fa",
+        "file": "src/desktop_2fa/vault/vault.py",
+        "line": 130,
+        "family": "SHA-1",
+        "desc": "add_entry 기본 인자 algorithm: Literal[...] = \"SHA1\" — 기본 TOTP 해시 SHA-1",
+        "scanner_rules": [
+          "QMIG-R04"
+        ],
+        "detected": true
+      }
+    ]
+  },
+  "gate": {
+    "precision_pass": true,
+    "recall_pass": true,
+    "overall_pass": true
+  },
+  "deterministic_summary": {
+    "experiment": "E4-P1g held-out v4 (single-shot evaluation of frozen P1g scanner + P1e/P1f guards + P1g refinement on a new 20-repo public corpus)",
+    "scanner_sha256": "463d2bb9aef5994007a01d84da5ef3a3dde62975ff10332614b8ec80d5b2e0bd",
+    "scanner_call": {
+      "include_extended_rules": true,
+      "include_p1e_guards": true,
+      "include_p1f_guards": true,
+      "include_p1g_guards": true,
+      "p1e_guards_version": "e4-p1e-v1",
+      "p1f_guards_version": "e4-p1f-v1",
+      "p1g_version": "e4-p1g-v1"
+    },
+    "rule_freeze_intact": true,
+    "corpus": {
+      "repos": 20,
+      "python_repos": [
+        "Delta-Sec/StegX",
+        "MuradIsazade777/CryptoTracker",
+        "Tethik/burn-after-reading",
+        "arn-c0de/GPG-Meister",
+        "wrogistefan/desktop-2fa",
+        "mr-grj/ciphermoth",
+        "krishnakanthb13/password_generator",
+        "muc111/OTRv4Plus",
+        "bitdust-io/devel",
+        "mattijsmoens/sovereign-shield"
+      ],
+      "java_repos": [
+        "ThinkOffApp/tensorfold-android",
+        "Osiris-Team/AutoPlug-Client",
+        "SEMOSS/Semoss",
+        "cryostatio/cryostat",
+        "Webforgelabs-projects/Notes",
+        "mbleron/ExcelTable",
+        "boltcard/bolt-nfc-android-app",
+        "eclipse-scout/scout.rt",
+        "molecule-dev/molecule",
+        "jimvixx/ShortMessageSecure"
+      ],
+      "commits": {
+        "Delta-Sec/StegX": "77ab32ebdd8e924d9d3311047726d949cf32d58f",
+        "MuradIsazade777/CryptoTracker": "0652f76d1facd1e0c18fe9f628ef9d6a8313e840",
+        "Tethik/burn-after-reading": "6639938a31fb38a8239da86c9de47f5f72d5eadc",
+        "arn-c0de/GPG-Meister": "7400a26c24617dc89829979901865f3caf0b8e4b",
+        "wrogistefan/desktop-2fa": "49e952f32fa2d1a3ae19efed6e126d7268df7531",
+        "mr-grj/ciphermoth": "d0d5db8e6961b03a8dcbaa28df4b129da42d5fcc",
+        "krishnakanthb13/password_generator": "f41b7cde1fb37bd1016d87c860ef398d8a412746",
+        "muc111/OTRv4Plus": "fe172f3cef37d376d3e622bcd7ed8c040e9ec0c2",
+        "bitdust-io/devel": "2832bca4795ed841b44a2cb7b28faec7ebf6cb21",
+        "mattijsmoens/sovereign-shield": "1e4bb91b1001e46fc4dee956c40446fca4b95feb",
+        "ThinkOffApp/tensorfold-android": "feeed0ec64f270fa69efc16fe688071b1db505f1",
+        "Osiris-Team/AutoPlug-Client": "c8a2bd6dc39a1be7d0d6d98288c57278b1b68d42",
+        "SEMOSS/Semoss": "e82e01c648ea48a1b13c28fa0caf9ecb16af7c64",
+        "cryostatio/cryostat": "7a58a498779d7abf3a8409c2fb37d0c4c030aca6",
+        "Webforgelabs-projects/Notes": "c214891165005285b43c565561f8b17d6187f6e2",
+        "mbleron/ExcelTable": "3d54a2e102009760506cbdcde2160807d452b338",
+        "boltcard/bolt-nfc-android-app": "2f269a562204f30dbe19a75c3db1269fd1afc86f",
+        "eclipse-scout/scout.rt": "d5347c19c41dc7e8c661c1a8fc430c1d84547c96",
+        "molecule-dev/molecule": "79711705fea2b41031769a0757a257a861aacdb0",
+        "jimvixx/ShortMessageSecure": "fef4e78c4882887fe832422d9fa4e79d634db2bf"
+      },
+      "files_in_scope": 9704,
+      "files_scanned": 9384,
+      "scanner_skipped_files": 73,
+      "p1e_path_excluded_files": 0,
+      "p1e_suppressed_occurrences": 3,
+      "p1f_path_excluded_files": 247,
+      "p1f_suppressed_occurrences": 5,
+      "p1g_added_occurrences": 8,
+      "p1e_suppressed_by_guard": {
+        "G2_python_typing_literal": 3
+      },
+      "p1f_suppressed_by_guard": {
+        "F3_method_declaration_name": 5
+      },
+      "p1g_added_by_pattern": {
+        "P1G1_aes_cbc_cipher_init": 8
+      },
+      "bytes_in_scope": 75386957,
+      "files_list_digest": "287b884ea0097fd2304ce88ffbf846f53241380ac984c5942e7c31928a0b6cab",
+      "occurrences": 331,
+      "quantum_vulnerable_occurrences": 123,
+      "classically_weak_occurrences": 208,
+      "components": 164,
+      "by_rule": {
+        "QMIG-R01": 4,
+        "QMIG-R02": 3,
+        "QMIG-R03": 0,
+        "QMIG-R04": 133,
+        "QMIG-R05": 40,
+        "QMIG-R06": 0,
+        "QMIG-R07": 0,
+        "QMIG-R08": 85,
+        "QMIG-R09": 3,
+        "QMIG-R10": 28,
+        "QMIG-R11": 0,
+        "QMIG-R12": 35
+      },
+      "occurrences_digest": "05c1f2d1e9bde80648c47cefac0c174991c15c03b77fe949e70ac7a6fa32dc5d",
+      "overlap_check": {
+        "selected_repos": 20,
+        "excluded_prior_repos": 108,
+        "repo_overlap": [],
+        "owner_overlap": []
+      }
+    },
+    "precision_holdout": {
+      "seed": 20270401,
+      "population": 331,
+      "sample_size": 100,
+      "TP": 96,
+      "FP": 4,
+      "precision": 0.96,
+      "wilson95": [
+        0.9016,
+        0.9843
+      ],
+      "by_rule": {
+        "QMIG-R01": {
+          "TP": 0,
+          "FP": 1
+        },
+        "QMIG-R02": {
+          "TP": 2,
+          "FP": 0
+        },
+        "QMIG-R04": {
+          "TP": 35,
+          "FP": 3
+        },
+        "QMIG-R05": {
+          "TP": 10,
+          "FP": 0
+        },
+        "QMIG-R08": {
+          "TP": 22,
+          "FP": 0
+        },
+        "QMIG-R09": {
+          "TP": 2,
+          "FP": 0
+        },
+        "QMIG-R10": {
+          "TP": 11,
+          "FP": 0
+        },
+        "QMIG-R12": {
+          "TP": 14,
+          "FP": 0
+        }
+      },
+      "by_repo": {
+        "Osiris-Team/AutoPlug-Client": {
+          "TP": 10,
+          "FP": 0
+        },
+        "SEMOSS/Semoss": {
+          "TP": 10,
+          "FP": 0
+        },
+        "arn-c0de/GPG-Meister": {
+          "TP": 8,
+          "FP": 0
+        },
+        "bitdust-io/devel": {
+          "TP": 9,
+          "FP": 1
+        },
+        "boltcard/bolt-nfc-android-app": {
+          "TP": 10,
+          "FP": 0
+        },
+        "eclipse-scout/scout.rt": {
+          "TP": 10,
+          "FP": 0
+        },
+        "jimvixx/ShortMessageSecure": {
+          "TP": 10,
+          "FP": 0
+        },
+        "krishnakanthb13/password_generator": {
+          "TP": 5,
+          "FP": 0
+        },
+        "molecule-dev/molecule": {
+          "TP": 10,
+          "FP": 0
+        },
+        "mr-grj/ciphermoth": {
+          "TP": 1,
+          "FP": 1
+        },
+        "muc111/OTRv4Plus": {
+          "TP": 4,
+          "FP": 1
+        },
+        "wrogistefan/desktop-2fa": {
+          "TP": 9,
+          "FP": 1
+        }
+      },
+      "fp_categories": {
+        "test_code_or_test_data": 3,
+        "name_or_message_string": 1
+      },
+      "cap_fraction": 0.1,
+      "cap_per_repo": 10,
+      "top5_repo_share": 50,
+      "top1_repo_share": 10
+    },
+    "recall_holdout": {
+      "seed": 20270402,
+      "pool_files": 365,
+      "universe_files": 9704,
+      "sample_files": 100,
+      "files_with_usages": 26,
+      "usage_sites": 72,
+      "detected": 69,
+      "recall": 0.9583,
+      "wilson95": [
+        0.8845,
+        0.9857
+      ],
+      "by_family": {
+        "AES-CBC": {
+          "usages": 2,
+          "detected": 2
+        },
+        "EC": {
+          "usages": 1,
+          "detected": 1
+        },
+        "ECDSA": {
+          "usages": 6,
+          "detected": 6
+        },
+        "MD5": {
+          "usages": 7,
+          "detected": 6
+        },
+        "RSA": {
+          "usages": 24,
+          "detected": 22
+        },
+        "SHA-1": {
+          "usages": 32,
+          "detected": 32
+        }
+      },
+      "by_repo": {
+        "Osiris-Team/AutoPlug-Client": {
+          "usages": 12,
+          "detected": 12
+        },
+        "SEMOSS/Semoss": {
+          "usages": 2,
+          "detected": 1
+        },
+        "arn-c0de/GPG-Meister": {
+          "usages": 2,
+          "detected": 2
+        },
+        "bitdust-io/devel": {
+          "usages": 14,
+          "detected": 14
+        },
+        "jimvixx/ShortMessageSecure": {
+          "usages": 10,
+          "detected": 10
+        },
+        "molecule-dev/molecule": {
+          "usages": 21,
+          "detected": 19
+        },
+        "muc111/OTRv4Plus": {
+          "usages": 3,
+          "detected": 3
+        },
+        "wrogistefan/desktop-2fa": {
+          "usages": 8,
+          "detected": 8
+        }
+      },
+      "cap_fraction": 0.1,
+      "cap_per_file_repo": 10
+    },
+    "sealed_verdicts": {
+      "precision_verdicts_sha256": "afb4e99a1d76e6d4de331cc9eaffb96242614abc930c9afd03d9c247b6c025a4",
+      "recall_verdicts_sha256": "cb796b61c8fc715a267e859361a1fa051e388a02aa83ac5cb35839b2c4440295",
+      "precision_sample_sha256": "23e52f2a76a94801e3b406fcf73e5004fd13cd5a6523762d14b8b1f74788f18b",
+      "recall_candidates_sha256": "0695ab573b4794239a662dd060c51d32d6cd2cc20f35daeafae4d5df4589f02b",
+      "unchanged_since_seal": true
+    },
+    "criteria": {
+      "precision_min": 0.85,
+      "recall_min": 0.7
+    },
+    "gate": {
+      "precision_pass": true,
+      "recall_pass": true,
+      "overall_pass": true
+    }
+  },
+  "deterministic_summary_sha256": "097408fceaad5c447ccf8a65600718468c2a5a03f6a49f44b476d6b956d261ef"
+}

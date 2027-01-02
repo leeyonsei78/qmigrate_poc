@@ -1,0 +1,405 @@
+{
+  "verdicts": {
+    "S001": [
+      "TP",
+      "Modrinth API 응답 hashes 객체의 \"sha1\" 필드 추출 — 바로 아래에서 SHA-1 다이제스트로 체크섬 검증(경계: 매니페스트 해시 키)"
+    ],
+    "S002": [
+      "TP",
+      "같은 해시 객체의 \"sha1\" 체크섬 추출 — 설치 파일 SHA-1 검증 경로로 전달되는 값(경계)"
+    ],
+    "S003": [
+      "TP",
+      "hashes.get(\"sha1\") 기대 해시를 downloadAndVerify에 전달 — computeHash(tmp,\"SHA-1\")와 비교하는 SHA-1 검증(경계)"
+    ],
+    "S004": [
+      "TP",
+      "hashField(file,\"sha1\") — 매니페스트 sha1 체크섬을 꺼내 SHA-1 검증에 전달(경계)"
+    ],
+    "S005": [
+      "TP",
+      "computeHash(item.path, \"SHA-1\") — 설치 파일의 SHA-1 해시 계산 실행"
+    ],
+    "S006": [
+      "TP",
+      "hashField(file,\"sha1\") — Modrinth 업데이트 확인용 SHA-1 체크섬 추출(경계)"
+    ],
+    "S007": [
+      "TP",
+      "getMD5Digest()로 받은 MessageDigest로 파일 해시 계산 실행 — MD5 연산"
+    ],
+    "S008": [
+      "TP",
+      "calculateMD5Hash(...) 호출 — MD5 해시 계산 실행"
+    ],
+    "S009": [
+      "TP",
+      "Mojang 서버 매니페스트의 \"sha1\" 기대값 추출 후 sha1(output)과 비교하는 SHA-1 체크섬 검증(경계)"
+    ],
+    "S010": [
+      "TP",
+      "Sponge API 응답의 \"md5\" 체크섬 반환 — 같은 클래스의 MessageDigest.getInstance(\"MD5\") 검증 경로(경계)"
+    ],
+    "S011": [
+      "TP",
+      "MessageDigest.getInstance(\"MD5\").digest(...) — Couch ETag 계산에 MD5 실행"
+    ],
+    "S012": [
+      "TP",
+      "Signature.getInstance(\"SHA256withRSA\") — GitHub App JWT 서명(RSA)"
+    ],
+    "S013": [
+      "TP",
+      "AES/CBC Cipher의 init(ENCRYPT_MODE) — 직전 줄 getInstance(\"AES/CBC/PKCS5PADDING\")의 실제 암호화 실행"
+    ],
+    "S014": [
+      "TP",
+      "Cipher.getInstance(\"AES/CBC/PKCS5PADDING\") — AES-CBC 복호화 실행"
+    ],
+    "S015": [
+      "TP",
+      "AES/CBC Cipher의 init(DECRYPT_MODE) — AES-CBC 복호화 실행 줄"
+    ],
+    "S016": [
+      "TP",
+      "new ECDSASigner(ec) — ES256 JWT 서명에 ECDSA 서명기 실제 사용"
+    ],
+    "S017": [
+      "TP",
+      "KEY_ALGORITHMS 목록(\"EC\",\"RSA\",\"Ed25519\")이 KeyFactory.getInstance(algorithm)에 전달됨 — 알고리즘 이름 목록(경계)"
+    ],
+    "S018": [
+      "TP",
+      "KeyPairGenerator.getInstance(\"EC\") — EC 키쌍 생성 실행"
+    ],
+    "S019": [
+      "TP",
+      "new ECGenParameterSpec(\"secp256r1\") — EC 곡선 파라미터 지정"
+    ],
+    "S020": [
+      "TP",
+      "Signature.getInstance(\"SHA256withECDSA\") — 자체 서명 CA 인증서 서명에 ECDSA 실행"
+    ],
+    "S021": [
+      "TP",
+      "KeyAlgorithm enum 상수 RSA = \"RSA\" — GPG 키 알고리즘 열거형 매핑"
+    ],
+    "S022": [
+      "TP",
+      "KeyAlgorithm enum 상수 ECDSA = \"ECDSA\" — 알고리즘 이름 enum 매핑"
+    ],
+    "S023": [
+      "TP",
+      "GnuPG 알고리즘 번호 \"1\" → KeyAlgorithm.RSA 매핑 항목"
+    ],
+    "S024": [
+      "TP",
+      "GnuPG 알고리즘 번호 \"19\" → KeyAlgorithm.ECDSA 매핑 항목"
+    ],
+    "S025": [
+      "TP",
+      "KeyAlgorithm.RSA 분기에서 gpg --quick-generate-key rsa{length} 실행 경로 선택"
+    ],
+    "S026": [
+      "TP",
+      "RSA 키 길이(<2048) 정책 검사 분기 — RSA 알고리즘 식별 분기(경계)"
+    ],
+    "S027": [
+      "TP",
+      "KeyAlgorithm.RSA별 허용 키 길이 매핑 항목(알고리즘→파라미터 표)(경계)"
+    ],
+    "S028": [
+      "TP",
+      "KeyAlgorithm.ECDSA별 허용 키 길이 매핑 항목(경계)"
+    ],
+    "S029": [
+      "TP",
+      "key.HashMD5(random_sample, hexdigest=True) 호출 — MD5 해시 실행"
+    ],
+    "S030": [
+      "TP",
+      "RSA.generate(bits) — RSA 키쌍 생성 실행"
+    ],
+    "S031": [
+      "TP",
+      "hashes.sha1(server_public_key_base) — SHA-1 해시 실행"
+    ],
+    "S032": [
+      "TP",
+      "md5(nonce).digest() — MD5 해시 실행"
+    ],
+    "S033": [
+      "TP",
+      "RSA.importKey(content['Private Key']) — RSA 개인키 파싱 실행"
+    ],
+    "S034": [
+      "TP",
+      "RSA.importKey(...) — Bismuth genesis 스크립트의 RSA 키 로드 실행"
+    ],
+    "S035": [
+      "TP",
+      "RSA.importKey(private_key_readable) — 풀 서버의 RSA 키 로드 실행"
+    ],
+    "S036": [
+      "TP",
+      "hashlib.md5(key).hexdigest() — CodernityDB 해시 인덱스의 MD5 실행"
+    ],
+    "S037": [
+      "TP",
+      "md5_new(msg).hexdigest() — 병렬 전송 계층의 MD5 해시 실행"
+    ],
+    "S038": [
+      "FP",
+      "bitdust regress/ 회귀 테스트 하네스의 해시 헬퍼 사본(regress/README: BitDust Regression tests) — 테스트 지원 코드"
+    ],
+    "S039": [
+      "TP",
+      "Cipher.getInstance(\"AES/CBC/NoPadding\") — AES-CBC 암복호화 실행"
+    ],
+    "S040": [
+      "TP",
+      "decrypt()의 Cipher.getInstance(\"AES/CBC/NoPadding\") — AES-CBC 복호화 실행"
+    ],
+    "S041": [
+      "TP",
+      "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA1AndMGF1Padding\") — RSA-OAEP(SHA-1) 암호화 실행"
+    ],
+    "S042": [
+      "TP",
+      "Cipher.getInstance( 다음 줄 \"RSA/ECB/OAEPWithSHA1AndMGF1Padding\")로 이어지는 RSA Cipher 생성 호출"
+    ],
+    "S043": [
+      "TP",
+      "\"RSA/ECB/OAEPWithSHA1AndMGF1Padding\" 변환 문자열 — RSA-OAEP(SHA-1) 암호화에 사용(경계)"
+    ],
+    "S044": [
+      "TP",
+      "같은 줄 \"RSA/ECB/OAEPWithSHA1AndMGF1Padding\" — RSA Cipher 변환 지정(경계)"
+    ],
+    "S045": [
+      "TP",
+      "new RSAKeyGenParameterSpec(1024, F4) — RSA-1024 키 생성 파라미터"
+    ],
+    "S046": [
+      "TP",
+      "RSAKeyGenParameterSpec.F4 — RSA 키 생성 지수 상수(직전 줄 RSAKeyGenParameterSpec 생성식 계속)(경계)"
+    ],
+    "S047": [
+      "TP",
+      "KeyPairGenerator.getInstance(\"RSA\", provider) — RSA 키쌍 생성 실행"
+    ],
+    "S048": [
+      "TP",
+      "MessageDigest.getInstance(\"MD5\") — MD5 다이제스트 실행"
+    ],
+    "S049": [
+      "TP",
+      "setIncludeCipherSuites의 TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 — 앱 HTTPS TLS 1.2 암호군 설정(ECDSA)(경계)"
+    ],
+    "S050": [
+      "TP",
+      "TLS 1.2 암호군 목록의 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 — ECDSA 인증 암호군 허용(경계)"
+    ],
+    "S051": [
+      "TP",
+      "TLS 암호군 목록의 TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 — AES-CBC 계열 TLS 암호군 허용(경계)"
+    ],
+    "S052": [
+      "TP",
+      "TLS 암호군 목록의 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 — AES-CBC 계열 TLS 암호군 허용(경계)"
+    ],
+    "S053": [
+      "TP",
+      "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_256_CBC_SHA — AES-CBC/SHA-1 계열 TLS 암호군 허용(경계)"
+    ],
+    "S054": [
+      "TP",
+      "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_128_CBC_SHA256 — AES-CBC 계열 TLS 암호군 허용(경계)"
+    ],
+    "S055": [
+      "TP",
+      "TLS 암호군 목록의 TLS_DHE_RSA_WITH_AES_256_CBC_SHA256 — AES-CBC 계열 TLS 암호군 허용(경계)"
+    ],
+    "S056": [
+      "TP",
+      "SunSecurityProvider가 반환하는 \"SHA512withECDSA\" — ECDSA 서명 알고리즘 이름 선택"
+    ],
+    "S057": [
+      "TP",
+      "곡선 이름 \"secp256r1\" 반환 — EC 곡선 선택"
+    ],
+    "S058": [
+      "TP",
+      "MessageDigest.getInstance(\"MD5\") — 세션 ID 해시에 MD5 실제 사용"
+    ],
+    "S059": [
+      "TP",
+      "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — 첨부파일 복호화 AES-CBC 실행"
+    ],
+    "S060": [
+      "TP",
+      "Mac.getInstance(\"HmacSHA1\") — 메시지 인증에 HMAC-SHA1 실행"
+    ],
+    "S061": [
+      "TP",
+      "AES-CBC Cipher의 init(DECRYPT_MODE, key, iv) — 직전 줄 getInstance(\"AES/CBC/PKCS5Padding\")의 실제 복호화 실행"
+    ],
+    "S062": [
+      "TP",
+      "new SecretKeySpec(macKeyBytes, \"HmacSHA1\") — HmacSHA1 키 지정"
+    ],
+    "S063": [
+      "TP",
+      "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정"
+    ],
+    "S064": [
+      "TP",
+      "KeyGenerator.getInstance(\"HmacSHA1\") — HMAC-SHA1 키 생성 실행"
+    ],
+    "S065": [
+      "TP",
+      "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC 기반 PBE 키 유도"
+    ],
+    "S066": [
+      "TP",
+      "같은 줄의 PBEWITHSHA1AND128BITAES-CBC-BC — AES-CBC 기반 PBE 변환 지정"
+    ],
+    "S067": [
+      "TP",
+      "MessageDigest.getInstance(\"SHA-1\") — 공개키 지문에 SHA-1 실제 사용"
+    ],
+    "S068": [
+      "TP",
+      "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — settings.gradle에 include된 libsignal 모듈의 AES-CBC 실행(경계: 번들 라이브러리 사본)"
+    ],
+    "S069": [
+      "TP",
+      "hash_map의 \"SHA1\": hashlib.sha1 — OTP 해시 알고리즘 선택 맵 항목"
+    ],
+    "S070": [
+      "TP",
+      "hash_map.get(algorithm, hashlib.sha1) — 기본값 SHA-1로 HMAC 해시 선택"
+    ],
+    "S071": [
+      "TP",
+      "OTP 생성 함수 기본 인자 algorithm=\"SHA1\" — 기본 해시 알고리즘 지정"
+    ],
+    "S072": [
+      "TP",
+      "허용 알고리즘 검증 목록 [\"SHA1\",\"SHA256\",\"SHA512\"] — SHA-1 선택 허용(경계)"
+    ],
+    "S073": [
+      "TP",
+      "byte_lengths = {\"SHA1\":20,...} — 알고리즘 이름→다이제스트 길이 매핑 항목"
+    ],
+    "S074": [
+      "TP",
+      "KeyFactory.getInstance(\"EC\") — Apple OAuth EC 개인키 변환 실행"
+    ],
+    "S075": [
+      "TP",
+      "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명 실행"
+    ],
+    "S076": [
+      "TP",
+      "KeyFactory.getInstance(\"RSA\") — RSA 공개키 변환 실행"
+    ],
+    "S077": [
+      "TP",
+      "Signature.getInstance(\"SHA256withRSA\") — RSA 서명 검증 실행"
+    ],
+    "S078": [
+      "TP",
+      "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS 서명 실행"
+    ],
+    "S079": [
+      "TP",
+      "case \"ES256\" -> Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명 실행"
+    ],
+    "S080": [
+      "TP",
+      "case \"ES512\" -> Signature.getInstance(\"SHA512withECDSAinP1363Format\") — ECDSA 서명 실행"
+    ],
+    "S081": [
+      "TP",
+      "KeyFactory.getInstance(\"RSA\") — 세션 토큰 RSA 키 변환 실행"
+    ],
+    "S082": [
+      "TP",
+      "Signature.getInstance(\"SHA256withRSA\") — RSA 세션 토큰 서명 실행"
+    ],
+    "S083": [
+      "TP",
+      "case \"1\" -> \"SHA1withRSA\" — SES 인바운드 서명 검증의 SHA1withRSA 알고리즘 선택"
+    ],
+    "S084": [
+      "TP",
+      "hmac.new(..., hashlib.sha1) — TOTP 코드 생성에 SHA-1 HMAC 실행"
+    ],
+    "S085": [
+      "FP",
+      "desktop/harness/update.py — QA 테스트 하네스가 일회용 테스트 CA 인증서용으로 만드는 RSA-2048 키(docstring: 'disposable updater test', 'QA process') — 테스트 지원 코드"
+    ],
+    "S086": [
+      "TP",
+      "hashlib.sha1(png, usedforsecurity=False).hexdigest() — 아바타 ID 계산에 SHA-1 해시 실행(경계: 보안 목적 아님)"
+    ],
+    "S087": [
+      "FP",
+      "진단 기록 검증용 SASL 메커니즘 이름 화이트리스트의 표시 문자열('SCRAM-SHA-1','DIGEST-MD5') — 메시지·이름 문자열, 알고리즘 연산 아님"
+    ],
+    "S088": [
+      "TP",
+      "SCRAM_ONLY 집합에 'SCRAM-SHA-1' 포함 — mech.use_mechs로 SASL 인증 메커니즘을 실제 제한하는 설정(경계)"
+    ],
+    "S089": [
+      "TP",
+      "hashlib.sha1(png, usedforsecurity=False).hexdigest() — XEP-0084 아바타 ID 계산에 SHA-1 실행(경계)"
+    ],
+    "S090": [
+      "TP",
+      "클라이언트 SCRAM_ONLY 집합의 'SCRAM-SHA-1' — mech.use_mechs에 설정되는 SASL 메커니즘 제한 목록(경계)"
+    ],
+    "S091": [
+      "FP",
+      "native/tools/check_lifecycle.py의 합성(Synthetic/synthetic) 계정 OFFER 테스트 입력 데이터의 \"algorithm\":\"SHA1\" — 테스트 데이터"
+    ],
+    "S092": [
+      "TP",
+      "otpauth 파라미터 검증의 허용 알고리즘 목록 (\"SHA1\",\"SHA256\",\"SHA512\") — SHA-1 선택 허용(경계)"
+    ],
+    "S093": [
+      "TP",
+      "query.get(\"algorithm\", [\"SHA1\"]) — otpauth URI 기본 알고리즘으로 SHA-1 선택"
+    ],
+    "S094": [
+      "TP",
+      "TOTP 생성 함수 기본 인자 algorithm=\"SHA1\" — 기본 해시 알고리즘 지정"
+    ],
+    "S095": [
+      "TP",
+      "if algo == \"sha1\": digestmod = hashlib.sha1 — SHA-1 다이제스트 분기"
+    ],
+    "S096": [
+      "TP",
+      "digestmod = hashlib.sha1 — SHA-1 다이제스트 선택"
+    ],
+    "S097": [
+      "TP",
+      "알고리즘 검증 집합 {\"SHA1\",\"SHA256\",\"SHA512\"} — SHA-1 허용(경계)"
+    ],
+    "S098": [
+      "TP",
+      "전송 화면 Select의 알고리즘 선택 항목 [(\"SHA1\",\"SHA1\"),...] — SHA-1 선택 UI 항목(경계)"
+    ],
+    "S099": [
+      "TP",
+      "Select 기본값 value=\"SHA1\" — 기본 알고리즘 SHA-1(경계)"
+    ],
+    "S100": [
+      "TP",
+      "Pydantic 모델 필드 algorithm: Literal[...] = \"SHA1\" — 계정 기본 해시 알고리즘 SHA-1(경계)"
+    ]
+  },
+  "sample_sha256": "23e52f2a76a94801e3b406fcf73e5004fd13cd5a6523762d14b8b1f74788f18b"
+}

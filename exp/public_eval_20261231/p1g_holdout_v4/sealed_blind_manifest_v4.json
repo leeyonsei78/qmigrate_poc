@@ -1,0 +1,24 @@
+{
+  "run_tag": "p1g_holdout_v4",
+  "sealed_at_utc": "2027-01-02T01:53:13Z",
+  "precision_sample": {
+    "file": "precision_sample_holdout_v4.json",
+    "sha256": "23e52f2a76a94801e3b406fcf73e5004fd13cd5a6523762d14b8b1f74788f18b",
+    "n_records": 100
+  },
+  "recall_candidates": {
+    "file": "recall_candidates_holdout_v4_blind.json",
+    "sha256": "0695ab573b4794239a662dd060c51d32d6cd2cc20f35daeafae4d5df4589f02b",
+    "n_records": 100
+  },
+  "precision_verdicts": {
+    "file": "precision_verdicts_holdout_v4_blind.json",
+    "sha256": "afb4e99a1d76e6d4de331cc9eaffb96242614abc930c9afd03d9c247b6c025a4",
+    "n_verdicts": 100
+  },
+  "recall_verdicts": {
+    "file": "recall_verdicts_holdout_v4_blind.json",
+    "sha256": "cb796b61c8fc715a267e859361a1fa051e388a02aa83ac5cb35839b2c4440295",
+    "n_files_with_usages": 100
+  }
+}

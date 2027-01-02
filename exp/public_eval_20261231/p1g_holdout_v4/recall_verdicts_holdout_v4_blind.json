@@ -1,0 +1,491 @@
+{
+  "verdicts": {
+    "R001": [],
+    "R002": [],
+    "R003": [],
+    "R004": [],
+    "R005": [],
+    "R006": [
+      {
+        "line": 601,
+        "family": "SHA-1",
+        "desc": "hashField(f, \"sha1\") — 매니페스트 sha1 체크섬 추출(경계: 해시 키 선택)"
+      },
+      {
+        "line": 689,
+        "family": "SHA-1",
+        "desc": "hashField(file, \"sha1\") — 설치 파일 SHA-1 검증의 기대 해시(경계)"
+      },
+      {
+        "line": 743,
+        "family": "SHA-1",
+        "desc": "downloadAndVerify(..., hashField(file, \"sha1\")) — SHA-1 검증 기대 해시(경계)"
+      },
+      {
+        "line": 904,
+        "family": "SHA-1",
+        "desc": "computeHash(item.path, \"SHA-1\") — 설치 파일 SHA-1 다이제스트 계산"
+      },
+      {
+        "line": 914,
+        "family": "SHA-1",
+        "desc": "hashField(file, \"sha1\") — 업데이트 확인용 SHA-1 체크섬(경계)"
+      },
+      {
+        "line": 1159,
+        "family": "SHA-1",
+        "desc": "computeHash(tmp, \"SHA-1\") — 다운로드 파일 SHA-1 검증 계산"
+      }
+    ],
+    "R007": [
+      {
+        "line": 140,
+        "family": "MD5",
+        "desc": "getDigest(\"MD5\") — MessageDigest.getInstance(\"MD5\") 반환"
+      },
+      {
+        "line": 154,
+        "family": "SHA-1",
+        "desc": "getDigest(\"SHA-1\") — MessageDigest.getInstance(\"SHA-1\") 반환"
+      },
+      {
+        "line": 213,
+        "family": "MD5",
+        "desc": "getMD5Digest()로 MD5 MessageDigest를 얻어 IV 파생에 사용"
+      },
+      {
+        "line": 218,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — AES-CBC 실행"
+      }
+    ],
+    "R008": [
+      {
+        "line": 181,
+        "family": "MD5",
+        "desc": "digestType.equals(\"md5\") 분기 — MD5 다이제스트 선택"
+      },
+      {
+        "line": 182,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") — MD5 실행"
+      }
+    ],
+    "R009": [],
+    "R010": [],
+    "R011": [],
+    "R012": [],
+    "R013": [
+      {
+        "line": 85,
+        "family": "MD5",
+        "desc": "MessageDigest.getInstance(\"MD5\") — MD5 다이제스트 생성"
+      },
+      {
+        "line": 188,
+        "family": "MD5",
+        "desc": "md5Instance.digest(...)로 MD5 계산 + \"md5-\" 접두 Couch 첨부 다이제스트 구성"
+      }
+    ],
+    "R014": [],
+    "R015": [],
+    "R016": [],
+    "R017": [],
+    "R018": [],
+    "R019": [],
+    "R020": [],
+    "R021": [],
+    "R022": [],
+    "R023": [],
+    "R024": [],
+    "R025": [],
+    "R026": [],
+    "R027": [],
+    "R028": [],
+    "R029": [],
+    "R030": [],
+    "R031": [],
+    "R032": [],
+    "R033": [
+      {
+        "line": 52,
+        "family": "RSA",
+        "desc": "GnuPG 알고리즘 번호 \"1\" → KeyAlgorithm.RSA 매핑"
+      },
+      {
+        "line": 55,
+        "family": "ECDSA",
+        "desc": "GnuPG 알고리즘 번호 \"19\" → KeyAlgorithm.ECDSA 매핑"
+      }
+    ],
+    "R034": [],
+    "R035": [],
+    "R036": [],
+    "R037": [],
+    "R038": [
+      {
+        "line": 144,
+        "family": "RSA",
+        "desc": "RSA.generate(4096) — RSA 키쌍 생성 실행"
+      },
+      {
+        "line": 612,
+        "family": "RSA",
+        "desc": "RSA.importKey(private_key_readable) — RSA 키 로드 실행"
+      }
+    ],
+    "R039": [
+      {
+        "line": 72,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(payload).hexdigest() — SHA-1 해시 실행"
+      }
+    ],
+    "R040": [
+      {
+        "line": 277,
+        "family": "MD5",
+        "desc": "hashes.md5(inp, ...) — MD5 해시 실행"
+      },
+      {
+        "line": 284,
+        "family": "SHA-1",
+        "desc": "hashes.sha1(inp, ...) — SHA-1 해시 실행"
+      }
+    ],
+    "R041": [
+      {
+        "line": 1024,
+        "family": "RSA",
+        "desc": "rsa.generate_private_key(public_exponent=65537, key_size=2048) — RSA-2048 키 생성"
+      }
+    ],
+    "R042": [],
+    "R043": [
+      {
+        "line": 45,
+        "family": "RSA",
+        "desc": "RSA.importKey(content['Private Key']) — RSA 키 로드"
+      },
+      {
+        "line": 80,
+        "family": "RSA",
+        "desc": "RSA.importKey(content['Private Key']) — RSA 키 로드"
+      }
+    ],
+    "R044": [],
+    "R045": [
+      {
+        "line": 19,
+        "family": "RSA",
+        "desc": "signer_for_type 매핑의 SignerType.RSA → SignerRSA 항목"
+      },
+      {
+        "line": 20,
+        "family": "ECDSA",
+        "desc": "signer_for_type 매핑의 SignerType.ECDSA → SignerECDSA 항목"
+      },
+      {
+        "line": 30,
+        "family": "RSA",
+        "desc": "from_private_key 기본 인자 signer_type=SignerType.RSA — 기본 RSA 서명기(경계)"
+      },
+      {
+        "line": 43,
+        "family": "RSA",
+        "desc": "from_full_info 기본 인자 signer_type=SignerType.RSA(경계)"
+      },
+      {
+        "line": 79,
+        "family": "RSA",
+        "desc": "from_seed 기본 인자 signer_type=SignerType.RSA(경계)"
+      }
+    ],
+    "R046": [],
+    "R047": [
+      {
+        "line": 62,
+        "family": "SHA-1",
+        "desc": "sha_new = hashlib.sha1 — SHA-1 해시 생성자 별칭 선택"
+      }
+    ],
+    "R048": [],
+    "R049": [],
+    "R050": [],
+    "R051": [
+      {
+        "line": 131,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정"
+      },
+      {
+        "line": 209,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(macSecret, \"HmacSHA1\") — HmacSHA1 키 지정"
+      },
+      {
+        "line": 286,
+        "family": "SHA-1",
+        "desc": "KeyGenerator.getInstance(\"HmacSHA1\") — HMAC-SHA1 키 생성"
+      },
+      {
+        "line": 308,
+        "family": "SHA-1",
+        "desc": "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC PBE 키 유도"
+      },
+      {
+        "line": 327,
+        "family": "SHA-1",
+        "desc": "SecretKeyFactory.getInstance(\"PBEWITHSHA1AND128BITAES-CBC-BC\") — SHA-1/AES-CBC PBE 키 유도"
+      },
+      {
+        "line": 356,
+        "family": "SHA-1",
+        "desc": "new SecretKeySpec(pbkdf2, \"HmacSHA1\") — HmacSHA1 키 지정"
+      },
+      {
+        "line": 357,
+        "family": "SHA-1",
+        "desc": "Mac.getInstance(\"HmacSHA1\") — HMAC-SHA1 실행"
+      }
+    ],
+    "R052": [
+      {
+        "line": 87,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\") — 공개키 지문 계산"
+      }
+    ],
+    "R053": [],
+    "R054": [
+      {
+        "line": 101,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA1\") — 메시지 접두 해시에 SHA-1 실행"
+      }
+    ],
+    "R055": [
+      {
+        "line": 417,
+        "family": "AES-CBC",
+        "desc": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\") — AES-CBC 실행"
+      }
+    ],
+    "R056": [],
+    "R057": [],
+    "R058": [],
+    "R059": [],
+    "R060": [],
+    "R061": [],
+    "R062": [],
+    "R063": [],
+    "R064": [],
+    "R065": [],
+    "R066": [],
+    "R067": [
+      {
+        "line": 65,
+        "family": "EC",
+        "desc": "KeyFactory.getInstance(\"EC\") — Apple OAuth EC 개인키 변환"
+      },
+      {
+        "line": 92,
+        "family": "ECDSA",
+        "desc": "Signature.getInstance(\"SHA256withECDSAinP1363Format\") — ECDSA 서명"
+      },
+      {
+        "line": 145,
+        "family": "RSA",
+        "desc": "KeyFactory.getInstance(\"RSA\").generatePublic(...) — RSA 공개키 변환"
+      },
+      {
+        "line": 277,
+        "family": "RSA",
+        "desc": "!\"RSA\".equals(jwk.get(\"kty\")) — RSA JWK 키 타입 식별자 검사(경계)"
+      },
+      {
+        "line": 284,
+        "family": "RSA",
+        "desc": "KeyFactory.getInstance(\"RSA\") — RSA 공개키 변환"
+      },
+      {
+        "line": 287,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"SHA256withRSA\") — RSA 서명 검증"
+      }
+    ],
+    "R068": [
+      {
+        "line": 154,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\").digest(data) — SHA-1 해시 실행"
+      }
+    ],
+    "R069": [
+      {
+        "line": 119,
+        "family": "SHA-1",
+        "desc": "MessageDigest.getInstance(\"SHA-1\") — 피드 id 계산에 SHA-1 사용"
+      }
+    ],
+    "R070": [
+      {
+        "line": 340,
+        "family": "RSA",
+        "desc": "instanceof RSAPrivateKey + 2048비트 검사 — RSA 키 정책 분기(경계)"
+      },
+      {
+        "line": 356,
+        "family": "RSA",
+        "desc": "instanceof RSAPublicKey + 2048비트 검사 — RSA 키 정책 분기(경계)"
+      },
+      {
+        "line": 367,
+        "family": "RSA",
+        "desc": "case \"RS256\" -> Signature.getInstance(\"SHA256withRSA\")"
+      },
+      {
+        "line": 368,
+        "family": "RSA",
+        "desc": "case \"RS384\" -> Signature.getInstance(\"SHA384withRSA\")"
+      },
+      {
+        "line": 369,
+        "family": "RSA",
+        "desc": "case \"RS512\" -> Signature.getInstance(\"SHA512withRSA\")"
+      },
+      {
+        "line": 371,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS"
+      },
+      {
+        "line": 376,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS"
+      },
+      {
+        "line": 381,
+        "family": "RSA",
+        "desc": "Signature.getInstance(\"RSASSA-PSS\") — RSA-PSS"
+      },
+      {
+        "line": 385,
+        "family": "ECDSA",
+        "desc": "case \"ES256\" -> Signature.getInstance(\"SHA256withECDSAinP1363Format\")"
+      },
+      {
+        "line": 386,
+        "family": "ECDSA",
+        "desc": "case \"ES384\" -> Signature.getInstance(\"SHA384withECDSAinP1363Format\")"
+      },
+      {
+        "line": 387,
+        "family": "ECDSA",
+        "desc": "case \"ES512\" -> Signature.getInstance(\"SHA512withECDSAinP1363Format\")"
+      },
+      {
+        "line": 394,
+        "family": "RSA",
+        "desc": "alg.startsWith(\"ES\") ? \"EC\" : \"RSA\" — KeyFactory.getInstance(family)에 전달되는 가족 이름 선택(경계)"
+      },
+      {
+        "line": 408,
+        "family": "RSA",
+        "desc": "alg.startsWith(\"ES\") ? \"EC\" : \"RSA\" — KeyFactory.getInstance(family)에 전달되는 가족 이름 선택(경계)"
+      }
+    ],
+    "R071": [],
+    "R072": [],
+    "R073": [],
+    "R074": [],
+    "R075": [],
+    "R076": [],
+    "R077": [],
+    "R078": [],
+    "R079": [],
+    "R080": [],
+    "R081": [],
+    "R082": [],
+    "R083": [
+      {
+        "line": 469,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(data, usedforsecurity=False).hexdigest() != avatar_id — SHA-1 아바타 ID 검증(경계)"
+      },
+      {
+        "line": 481,
+        "family": "SHA-1",
+        "desc": "hashlib.sha1(bytes(png), usedforsecurity=False).hexdigest() — SHA-1 아바타 ID 계산(경계)"
+      }
+    ],
+    "R084": [],
+    "R085": [],
+    "R086": [],
+    "R087": [],
+    "R088": [],
+    "R089": [],
+    "R090": [
+      {
+        "line": 3329,
+        "family": "SHA-1",
+        "desc": "SCRAM_ONLY 집합의 \"SCRAM-SHA-1\" — mech.use_mechs에 설정되는 SASL 메커니즘 제한 목록(경계)"
+      }
+    ],
+    "R091": [],
+    "R092": [],
+    "R093": [],
+    "R094": [],
+    "R095": [
+      {
+        "line": 100,
+        "family": "SHA-1",
+        "desc": "self.algorithm.addItems([\"SHA1\",\"SHA256\",\"SHA512\"]) — TOTP 알고리즘 선택 항목(경계)"
+      }
+    ],
+    "R096": [],
+    "R097": [
+      {
+        "line": 69,
+        "family": "SHA-1",
+        "desc": "query.get(\"algorithm\", [\"SHA1\"]) — otpauth 기본 알고리즘 SHA-1"
+      },
+      {
+        "line": 70,
+        "family": "SHA-1",
+        "desc": "허용 알고리즘 검증 (\"SHA1\",\"SHA256\",\"SHA512\") — SHA-1 허용(경계)"
+      },
+      {
+        "line": 99,
+        "family": "SHA-1",
+        "desc": "prepare_add 기본값 \"algorithm\": \"SHA1\" — 수동 계정 추가 기본 알고리즘"
+      }
+    ],
+    "R098": [
+      {
+        "line": 16,
+        "family": "SHA-1",
+        "desc": "generate() 기본 인자 algorithm: str = \"SHA1\""
+      },
+      {
+        "line": 40,
+        "family": "SHA-1",
+        "desc": "if algo == \"sha1\": 분기 — SHA-1 다이제스트 선택"
+      },
+      {
+        "line": 41,
+        "family": "SHA-1",
+        "desc": "digestmod = hashlib.sha1 — SHA-1 해시 지정"
+      }
+    ],
+    "R099": [],
+    "R100": [
+      {
+        "line": 130,
+        "family": "SHA-1",
+        "desc": "add_entry 기본 인자 algorithm: Literal[...] = \"SHA1\" — 기본 TOTP 해시 SHA-1"
+      }
+    ]
+  },
+  "sample_sha256": "0695ab573b4794239a662dd060c51d32d6cd2cc20f35daeafae4d5df4589f02b"
+}

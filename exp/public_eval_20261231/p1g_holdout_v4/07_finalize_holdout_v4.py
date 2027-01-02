@@ -373,6 +373,19 @@ def main() -> None:
     p1g_notes = ", ".join(f"`{k}` {v}" for k, v in (p1g_totals.get("added_by_pattern") or {}).items()) or "없음"
     top_repo_counts = ", ".join(f"{k} {v}" for k, v in repo_counts.most_common(5)) or "없음"
     sample_spread = f"표본 {n_prec}건은 상위 5개 저장소에 {top5_share}건(최대 단일 저장소 {top1_share}건) — 저장소별 상한 {ps['strata']['cap']}건"
+    # P1g-added occurrences (p1g_refinement.added_occurrences) vs the sealed precision sample / recall labels
+    p1g_added_set = {(a["repo"], a["file"], a["line"], a["rule_id"]) for a in (p1g_totals.get("added_occurrences") or [])}
+    p1g_in_sample = []
+    for r in ps["records"]:
+        k = f"S{r['sample_no']:03d}"
+        if (r["repo"], r["file"], r["line"], r["rule_id"]) in p1g_added_set:
+            p1g_in_sample.append((k, pv[k][0], r["repo"], r["file"], r["line"]))
+    p1g_sample_tp = sum(1 for x in p1g_in_sample if x[1] == "TP")
+    p1g_sample_fp = len(p1g_in_sample) - p1g_sample_tp
+    p1g_recall_hits = [x for x in usage_records if x["detected"] and any((x["repo"], x["file"], x["line"], rid) in p1g_added_set for rid in x["scanner_rules"])]
+    p1g_sample_txt = ", ".join(f"{a} {b} {c}:{e}" for a, b, c, _d, e in p1g_in_sample) or "없음"
+    v3_top5 = 82
+    v3_repos_in_sample = 11
     subs_txt = ("; ".join(f"{s['dropped']}→{s['replacement']} ({s['reason']})" for s in manifest["substitutions"])
                 if manifest["substitutions"] else f"없음 — 선정 {len(sel)}개 저장소가 그대로 스캔됨")
     rl = [
@@ -393,6 +406,8 @@ def main() -> None:
         f"- 결정적 요약 SHA-256: **`{summary_sha}`**",
         f"- 코퍼스 비겹침 확인: 선택 {len(sel)}개 저장소의 저장소명·소유자(org) 겹침 각각 {len(overlap_check['repo_overlap'])}건 / {len(overlap_check['owner_overlap'])}건 (기존 108개 대비).",
         f"- P1g가 새로 추가한 occurrence: **{t.get('p1g_added_occurrences', 0)}건** — {p1g_notes} (P1f 동결 스캐너였다면 이 줄들은 탐지되지 않았다).",
+        f"- P1g 추가분의 판정: 정밀도 표본 100건 중 P1g 추가 occurrence가 표본에 든 것은 **{len(p1g_in_sample)}건(TP {p1g_sample_tp} / FP {p1g_sample_fp})** — {p1g_sample_txt}. 나머지 {max(0, t.get('p1g_added_occurrences', 0) - len(p1g_in_sample))}건은 표본에 뽑히지 않아 판정 대상이 아니므로 TP/FP를 추정하지 않는다. 재현율 쪽에서 P1g 추가분에 직접 검출(가족 일치)된 사용 지점은 {len(p1g_recall_hits)}개다.",
+        f"- **교차 플랫폼 차이(투명 기록)**: 노트북 산출물의 결정적 해시 4개가 준비 단계의 Linux 샌드박스 기준값(`expected_hashes_holdout_v4.json`)과 달랐다(occurrence 331 vs 332, recall 후보 풀 365 vs 369, 스캔 파일 9,384 동일). 원인은 `muc111/OTRv4Plus`의 심볼릭 링크 4개가 Linux에서는 대상 내용으로, Windows에서는 링크 경로 문자열 파일로 체크아웃된 것 — 차이 1건은 같은 줄의 별칭 중복이다(§7.1). 채점은 사전 등록한 노트북 실행 산출물로 했다.",
         "",
         "## 1. held-out v4 코퍼스 (새 저장소, 기존 108개와 저장소·소유자·파일 비겹침)",
         "",
@@ -474,7 +489,7 @@ def main() -> None:
         f"| **E4-P1g held-out v4 (이번)** | **새 20 repo ({t['copied_files']:,}파일, {t['copied_bytes'] / 1e6:.1f} MB)** | **{tp / n_prec * 100:.1f}% ({tp}/{n_prec})** | **{detected / total * 100:.1f}% ({detected}/{total})** | P1g 동결 스캐너: 규칙·가드 동결 후 처음 보는 새 코드 |",
         "",
         "- P1g는 v3에서 미검출된 9개 사용 지점(AES-CBC `cipher.init` 5, `isinstance(..., ec.SECP256R1)` 2, `md5.update` 1, JWK `\"crv\":\"P-256\"` 1)을 보고 설계했으므로 **v3·v2·P1d held-out·개발 코퍼스는 전부 P1g에 in-sample**이다. 이 v4 한 번만이 P1g의 held-out 측정이다.",
-        f"- v4에서는 저장소 수를 20개로 늘리고 층화 상한을 {ps['strata']['cap']}건/저장소(v3 20건)로 낮춰 저장소 쏠림을 줄였다. 이번 표본의 상위 5개 저장소 몫은 {top5_share}/{n_prec}건(최대 단일 {top1_share}건)이다.",
+        f"- v4에서는 저장소 수를 20개로 늘리고 층화 상한을 {ps['strata']['cap']}건/저장소(v3 20건)로 낮춰 저장소 쏠림을 줄였다. 이번 표본의 상위 5개 저장소 몫은 {top5_share}/{n_prec}건(최대 단일 {top1_share}건, 표본에 포함된 저장소 {len(repo_counts)}개)이다. v3에서는 상위 5개 저장소가 {v3_top5}/100건(최대 단일 20건, 표본 저장소 {v3_repos_in_sample}개)이었다 — 쏠림은 {v3_top5}% → {top5_share}%로 줄었고 최대 단일 저장소 몫은 20건 → {top1_share}건이다.",
         f"- 이번 실행에서 P1g 패턴이 추가한 occurrence는 {t.get('p1g_added_occurrences', 0)}건이다({p1g_notes}).",
         "- 코퍼스가 다르므로 이전 라운드와의 정밀도·재현율 차이를 직접 인과로 읽으면 안 된다(별 수 하한이 Python 0·Java 25까지 내려간 저별 저장소 풀).",
         "",
@@ -500,6 +515,29 @@ def main() -> None:
         "",
         "- 커밋된 산출물(JSON·마크다운·스크립트)은 Git에서 LF로 저장된다. Windows에서 `core.autocrlf=true`로 체크아웃하면 작업트리의 파일 bytes가 CRLF로 바뀌어 `sha256sum`/`SHA256SUMS_holdout_v4.txt` 검증값이 달라질 수 있다(같은 커밋의 Git blob 해시는 LF 기준).",
         "- 클론은 `core.autocrlf=false, core.eol=lf`로 수행했고, 이번 봉인·채점 작업트리도 `core.autocrlf=false`로 체크아웃했다. `deterministic_summary` 해시는 파일 목록(경로)·occurrence의 (repo, file, line, rule_id)·판정 파일에서 계산되며 파일 내용 bytes 해시가 아니다. `scanner_sha256`은 `poc/src/scanner.py`의 작업트리 bytes 해시이므로 CRLF 체크아웃에서는 달라질 수 있다.",
+        "",
+        "### 7.1 Windows 노트북 실행(331) vs Linux 샌드박스 기준 실행(332) — 차이 1건의 원인 (심볼릭 링크)",
+        "",
+        "노트북 산출물의 결정적 해시 4개가 준비 단계의 Linux 샌드박스 기준값(`expected_hashes_holdout_v4.json`)과 모두 달랐다. 봉인·채점 뒤 같은 고정 커밋·같은 스캐너 해시로 Linux 샌드박스에서 `03_scan_holdout_v4.py`를 다시 실행해 대조한 결과는 다음과 같다.",
+        "",
+        "- Linux 재실행 산출물 해시가 기준값과 **정확히 일치**했다: `occurrences_holdout_v4.json` `cbff06d8…61643`, `files_scanned_holdout_v4.json` `72e3ff48…79119` (332건, 9,384파일).",
+        "- 노트북 331건과의 차이는 **정확히 1건**: `muc111/OTRv4Plus` `otrv4plus_xmpp.py:3329` QMIG-R04 (Linux에만 있음). 나머지 331건은 (repo, file, line, rule_id) 집합이 동일하고, 20개 저장소의 파일 목록·스캔 파일 수·가드 억제 수·저장소별 occurrence(OTRv4Plus 제외)도 모두 같다.",
+        "- 원인은 줄바꿈(CRLF)·인코딩·정규식 차이가 아니라 그 저장소의 **심볼릭 링크 4개**다(고정 커밋 `fe172f3c…`에 존재).",
+        "",
+        "| 링크 경로 | 링크 대상 | Linux(링크 체크아웃 → 링크를 따라 읽음) | Windows(core.symlinks=false → 링크 경로 문자열 파일) |",
+        "|---|---|---:|---:|",
+        "| `otrv4+.py` | `client/otrv4+.py` | 225,849 | 16 |",
+        "| `client/otrv4plus.py` | `otrv4+.py` | 225,849 | 9 |",
+        "| `client/otrv4_.py` | `otrv4+.py` | 225,849 | 9 |",
+        "| `otrv4plus_xmpp.py` | `client/otrv4plus_xmpp.py` | 168,935 | 24 |",
+        "| 합계 | | **846,482** | **58** |",
+        "",
+        "- `03_scan_holdout_v4.py`의 파일 선별은 `Path.is_file()`(심볼릭 링크를 따라가 참)과 `read_bytes()`(대상 내용을 읽음)를 쓰므로, Linux 체크아웃에서는 이 4개 링크가 대상 파일 내용을 가진 별도 파일로 스테이징된다. Windows 체크아웃(기본 `core.symlinks=false`)에서는 링크가 대상 경로 한 줄짜리 일반 파일이 된다.",
+        "- 바이트 검산: OTRv4Plus in-scope 바이트 Linux 4,748,186 vs 노트북 3,901,762 → 차이 846,424 = 846,482 − 58. 나머지 19개 저장소는 in-scope 파일 수·바이트 합계가 모두 정확히 일치한다. 파일 수는 양쪽 157개로 같다.",
+        "- occurrence 1건 차이의 정체: 링크 `otrv4plus_xmpp.py`가 가리키는 `client/otrv4plus_xmpp.py`의 3329번 줄(`\"SCRAM-SHA-1-PLUS\", \"SCRAM-SHA-1\",`, QMIG-R04)이 Linux에서는 원본 경로와 링크 경로 양쪽에서 검출되어 1건 더 잡힌다 — **같은 코드 줄의 별칭 중복**이다. 나머지 세 링크가 가리키는 `client/otrv4+.py`에는 occurrence가 없어 차이가 없다. Linux에서 OTRv4Plus만 따로 스캔해 확인: 7건(노트북 6건 + 링크 별칭 1건).",
+        "- recall 후보 풀 차이 4파일: 같은 4개 링크 경로가 Linux에서는 대상 내용(키워드 포함)을 읽어 풀에 들어가고(369), Windows에서는 링크 경로 문자열뿐이라 키워드가 없어 빠진다(365). 두 풀 모두 100파일 표본(시드 20270402)을 뽑았으며, 채점은 노트북 풀(365)의 표본으로 했다.",
+        "- 채택: 사전 등록한 단일 평가 실행은 노트북 실행이므로 채점은 노트북 산출물(모집단 331, 표본 100)로 한다. Linux 기준 실행의 332는 심볼릭 링크가 만든 같은 줄의 별칭 중복 1건이라 정본 모집단으로 채택하지 않는다. 332를 모집단으로 썼다면 시드 20270401 표본 자체가 달라졌을 것이며, 그 표본은 별도로 뽑거나 채점하지 않았다.",
+        "- 다음 라운드 개선 제안(규칙·스캐너는 동결 유지): 파일 선별에서 심볼릭 링크를 제외(`not p.is_symlink()`)하거나 realpath 기준으로 중복을 제거하면 플랫폼 간 결정적 산출물이 일치한다. 이번 준비 단계의 기대 해시 대조가 MISMATCH로 나온 것도 이 때문이다.",
         "",
         "## 8. 파일과 재현",
         "",
