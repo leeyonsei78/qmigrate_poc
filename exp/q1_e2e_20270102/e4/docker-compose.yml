@@ -1,0 +1,90 @@
+name: q1e4
+
+x-e4-base: &e4-base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: q1-e4-app:local
+  restart: "no"
+  volumes:
+    - .:/work:ro
+    - ./out:/work/out
+    - ../e3:/e3:ro
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: q1e4-password
+      POSTGRES_DB: q1e4
+      POSTGRES_USER: q1e4
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U q1e4 -d q1e4"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    networks: [e4]
+
+  pki:
+    image: q1-e3-tls:local
+    command: ["/bin/sh", "/e3/e3_pki_setup.sh", "/pki"]
+    volumes:
+      - ../e3:/e3:ro
+      - pki:/pki
+    networks: [e4]
+
+  tls-hybrid:
+    image: q1-e3-tls:local
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/e3/e3_server.sh", "hybrid", "/pki"]
+    volumes:
+      - ../e3:/e3:ro
+      - pki:/pki:ro
+    restart: unless-stopped
+    networks: [e4]
+
+  dual-read-app:
+    <<: *e4-base
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python3", "/work/e4_supervisor.py"]
+    restart: on-failure
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: q1e4
+      PGUSER: q1e4
+      PGPASSWORD: q1e4-password
+    networks: [e4]
+
+  e4-client:
+    <<: *e4-base
+    depends_on:
+      dual-read-app:
+        condition: service_started
+      tls-hybrid:
+        condition: service_started
+    command: ["python3", "/work/e4_harness.py"]
+    environment:
+      E4_OUT_DIR: /work/out
+      E4_APP_HOST: dual-read-app
+      E4_TLS_HOST: tls-hybrid
+      E4_TLS_PORT: "8443"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - .:/work:rw
+      - ../e3:/e3:ro
+      - pki:/pki:ro
+    networks: [e4]
+
+networks:
+  e4:
+    driver: bridge
+
+volumes:
+  pki:
