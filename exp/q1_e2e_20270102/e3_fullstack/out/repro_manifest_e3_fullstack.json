@@ -1,0 +1,511 @@
+{
+  "artifacts": [
+    "proxy_probe.json",
+    "results_canary_sweep.json",
+    "results_proxy_downgrade.json",
+    "compose.log",
+    "execution.log"
+  ],
+  "branch": "exp/q1-e2e-zero-downtime",
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "q1-e3-tls:local"
+      ],
+      "output": "[\n    {\n        \"Id\": \"sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57\",\n        \"RepoTags\": [\n            \"q1-e3-tls:local\"\n        ],\n        \"RepoDigests\": [\n            \"q1-e3-tls@sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57\"\n        ],\n        \"Parent\": \"\",\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2027-01-02T02:09:55.442130917Z\",\n        \"DockerVersion\": \"\",\n        \"Author\": \"\",\n        \"Config\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n            ],\n            \"Cmd\": [\n                \"/bin/sh\"\n            ],\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/work\",\n            \"Entrypoint\": null,\n            \"OnBuild\": null,\n            \"Labels\": null\n        },\n        \"Architecture\": \"amd64\",\n        \"Os\": \"linux\",\n        \"Size\": 22941648,\n        \"GraphDriver\": {\n            \"Data\": null,\n            \"Name\": \"overlayfs\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:fdc5834cb53a4bde074c41b5baf85f9d5cece29df379fecafea8c396ba8c29d9\",\n                \"sha256:8ef7a0e730ceda918a33144c611856fbb1e3217e6068ecfff9c548987ffd685c\",\n                \"sha256:f3c7cba8feb5f6e995cc050f468f84e59169c2a609efba4cda03e920692d2544\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2027-01-02T06:13:42.126193727Z\"\n        },\n        \"Descriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.index.v1+json\",\n            \"digest\": \"sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57\",\n            \"size\": 855\n        }\n    }\n]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "down",
+        "-v",
+        "--remove-orphans"
+      ],
+      "output": " Volume q1e3fullstack_pki  Removing\n Volume q1e3fullstack_pki  Removed\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "build",
+        "backend-a"
+      ],
+      "output": "Compose can now delegate builds to bake for better performance.\n To do so, set COMPOSE_BAKE=true.\n#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [backend-a internal] load build definition from Dockerfile.app\n#1 transferring dockerfile: 121B done\n#1 DONE 0.0s\n\n#2 [backend-a internal] load metadata for docker.io/library/q1-e3-tls:local\n#2 DONE 0.0s\n\n#3 [backend-a internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [backend-a 1/3] FROM docker.io/library/q1-e3-tls:local@sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57\n#4 resolve docker.io/library/q1-e3-tls:local@sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57\n#4 resolve docker.io/library/q1-e3-tls:local@sha256:dc94cac21ee2a45569a0fcd39948df6e4fb800e1042af500fb9a29f993562c57 2.6s done\n#4 DONE 2.6s\n\n#5 [backend-a 2/3] RUN apk add --no-cache postgresql16-client\n#5 CACHED\n\n#6 [backend-a 3/3] WORKDIR /work\n#6 CACHED\n\n#7 [backend-a] exporting to image\n#7 exporting layers done\n#7 exporting manifest sha256:fc6eb5e5df399a5cba8491730de3d7ba39f6b295bd25f01e44b83373d2914418 done\n#7 exporting config sha256:7420bbaa54a969ff0c5b86f6f49f5a72b8f389a87c3a6efceecfa033046ab0e8 done\n#7 exporting attestation manifest sha256:b68129644562d1ce01a4629c1f694973d1b7855a99050c2c8272d10d0f573a82 0.0s done\n#7 exporting manifest list sha256:f5814d0519a77eb977e209a56ef353d5fd6e936fd91eafe3f27ab7446bf3da57 0.0s done\n#7 naming to docker.io/library/q1-e3-fullstack-app:local done\n#7 unpacking to docker.io/library/q1-e3-fullstack-app:local done\n#7 DONE 0.1s\n\n#8 [backend-a] resolving provenance for metadata file\n#8 DONE 0.0s\n backend-a  Built\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "build",
+        "proxy"
+      ],
+      "output": "Compose can now delegate builds to bake for better performance.\n To do so, set COMPOSE_BAKE=true.\n#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [proxy internal] load build definition from Dockerfile.proxy\n#1 transferring dockerfile: 113B done\n#1 DONE 0.0s\n\n#2 [proxy internal] load metadata for docker.io/library/alpine:3.22\n#2 DONE 1.0s\n\n#3 [proxy internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [proxy 1/3] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f\n#4 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done\n#4 DONE 0.0s\n\n#5 [proxy 2/3] RUN apk add --no-cache nginx openssl\n#5 CACHED\n\n#6 [proxy 3/3] WORKDIR /work\n#6 CACHED\n\n#7 [proxy] exporting to image\n#7 exporting layers done\n#7 exporting manifest sha256:7f1275cbf425496e9b89134e1d880d9333ee1c78c9af9c12527856765b078c41 done\n#7 exporting config sha256:140f3a264273e00e0c38e6035ef67838e836799cbfc3c654f7439806bd3c00b0 done\n#7 exporting attestation manifest sha256:ca07428cb9becafb61858dcd506a3490531573c5a20bbba505ae4f1c78b2b64f 0.0s done\n#7 exporting manifest list sha256:c51499fe9c585beff949a2d92dc4515548beddcac633bd2aeef2c9ad36c04ff6 0.0s done\n#7 naming to docker.io/library/q1-e3-fullstack-proxy:local done\n#7 unpacking to docker.io/library/q1-e3-fullstack-proxy:local done\n#7 DONE 0.1s\n\n#8 [proxy] resolving provenance for metadata file\n#8 DONE 0.0s\n proxy  Built\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "up",
+        "-d"
+      ],
+      "output": " Network q1e3fullstack_default  Creating\n Network q1e3fullstack_default  Created\n Volume \"q1e3fullstack_pki\"  Creating\n Volume \"q1e3fullstack_pki\"  Created\n Container q1e3fullstack-pki-1  Creating\n Container q1e3fullstack-postgres-1  Creating\n Container q1e3fullstack-pki-1  Created\n Container q1e3fullstack-postgres-1  Created\n Container q1e3fullstack-backend-b-1  Creating\n Container q1e3fullstack-backend-a-1  Creating\n Container q1e3fullstack-backend-b-1  Created\n Container q1e3fullstack-backend-a-1  Created\n Container q1e3fullstack-proxy-1  Creating\n Container q1e3fullstack-proxy-1  Created\n Container q1e3fullstack-runner-1  Creating\n Container q1e3fullstack-runner-1  Created\n Container q1e3fullstack-postgres-1  Starting\n Container q1e3fullstack-pki-1  Starting\n Container q1e3fullstack-postgres-1  Started\n Container q1e3fullstack-pki-1  Started\n Container q1e3fullstack-postgres-1  Waiting\n Container q1e3fullstack-pki-1  Waiting\n Container q1e3fullstack-pki-1  Waiting\n Container q1e3fullstack-postgres-1  Waiting\n Container q1e3fullstack-pki-1  Exited\n Container q1e3fullstack-pki-1  Exited\n Container q1e3fullstack-postgres-1  Healthy\n Container q1e3fullstack-postgres-1  Healthy\n Container q1e3fullstack-backend-b-1  Starting\n Container q1e3fullstack-backend-a-1  Starting\n Container q1e3fullstack-backend-a-1  Started\n Container q1e3fullstack-backend-b-1  Started\n Container q1e3fullstack-pki-1  Waiting\n Container q1e3fullstack-pki-1  Exited\n Container q1e3fullstack-proxy-1  Starting\n Container q1e3fullstack-proxy-1  Started\n Container q1e3fullstack-runner-1  Starting\n Container q1e3fullstack-runner-1  Started\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "exec",
+        "-T",
+        "proxy",
+        "nginx",
+        "-t"
+      ],
+      "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "exec",
+        "-T",
+        "proxy",
+        "nginx",
+        "-v"
+      ],
+      "output": "nginx version: nginx/1.28.3\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "exec",
+        "-T",
+        "proxy",
+        "openssl",
+        "version",
+        "-a"
+      ],
+      "output": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nbuilt on: Tue Dec  1 15:38:40 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: cc -fPIC -pthread -m64 -Wa,--noexecstack -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Wa,--noexecstack -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/etc/ssl\"\nENGINESDIR: \"/usr/lib/engines-3\"\nMODULESDIR: \"/usr/lib/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfed83203078bffff:0x00400684219c07a9:0x0000000000000010:0x0000000000000000:0x0000000000000000\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--probe",
+        "--nginx-version",
+        "nginx/1.28.3",
+        "--proxy-openssl-version",
+        "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nbuilt on: Tue Dec  1 15:38:40 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: cc -fPIC -pthread -m64 -Wa,--noexecstack -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Wa,--noexecstack -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/etc/ssl\"\nENGINESDIR: \"/usr/lib/engines-3\"\nMODULESDIR: \"/usr/lib/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfed83203078bffff:0x00400684219c07a9:0x0000000000000010:0x0000000000000000:0x0000000000000000"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "1",
+        "--smoke"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "5",
+        "--smoke"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "25",
+        "--smoke"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "100",
+        "--smoke"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"1.54kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.05%\",\"MemUsage\":\"3.211MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"273kB / 1.16MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"10.93MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"208kB / 130kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"11MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"115kB / 60.6kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.37%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.46%\",\"MemUsage\":\"31.31MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"132kB / 267kB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "1"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"1.71kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.05%\",\"MemUsage\":\"3.492MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"3.35MB / 14.2MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.74MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"7.06MB / 2.07MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"11.27MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"215kB / 79.6kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.37%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"32.02MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"1.39MB / 6.63MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"1.71kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.05%\",\"MemUsage\":\"3.492MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"3.35MB / 14.2MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.74MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"7.06MB / 2.07MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"11.27MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"215kB / 79.6kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.37%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"32.3MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"1.39MB / 6.63MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "5"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"1.88kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.05%\",\"MemUsage\":\"3.738MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"6.43MB / 27.3MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.18%\",\"MemUsage\":\"12.05MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"13.4MB / 3.93MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"11.31MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"813kB / 182kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.33%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"33.19MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"2.65MB / 13MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"1.88kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.05%\",\"MemUsage\":\"3.738MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"6.43MB / 27.3MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.18%\",\"MemUsage\":\"12.05MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"13.4MB / 3.93MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.16%\",\"MemUsage\":\"11.31MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"813kB / 182kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.30%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.49%\",\"MemUsage\":\"33.62MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"2.65MB / 13MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "25"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"2.05kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.06%\",\"MemUsage\":\"3.855MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"9.5MB / 40.4MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.18%\",\"MemUsage\":\"12.13MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"17.4MB / 5.38MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.48MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"3.9MB / 682kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.36%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.50%\",\"MemUsage\":\"34.27MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"3.91MB / 19.4MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"2.05kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.06%\",\"MemUsage\":\"3.805MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"9.5MB / 40.4MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.18%\",\"MemUsage\":\"12.04MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"17.4MB / 5.38MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.47MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"3.9MB / 682kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.28%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.50%\",\"MemUsage\":\"33.96MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"3.91MB / 19.4MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--canary-stage",
+        "100"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}"
+      ],
+      "output": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"b40c910e65bc\",\"ID\":\"b40c910e65bc\",\"MemPerc\":\"0.01%\",\"MemUsage\":\"392KiB / 6.694GiB\",\"Name\":\"q1e3fullstack-runner-1\",\"NetIO\":\"2.22kB / 126B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.00%\",\"Container\":\"3bbaf3c95956\",\"ID\":\"3bbaf3c95956\",\"MemPerc\":\"0.06%\",\"MemUsage\":\"3.828MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-proxy-1\",\"NetIO\":\"12.6MB / 53.4MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"811dd265a8e5\",\"ID\":\"811dd265a8e5\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.89MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-a-1\",\"NetIO\":\"17.4MB / 5.38MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.02%\",\"Container\":\"eb2f85015f87\",\"ID\":\"eb2f85015f87\",\"MemPerc\":\"0.17%\",\"MemUsage\":\"11.96MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-backend-b-1\",\"NetIO\":\"11.1MB / 2.64MB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.40%\",\"Container\":\"837952ead617\",\"ID\":\"837952ead617\",\"MemPerc\":\"0.50%\",\"MemUsage\":\"34.52MiB / 6.694GiB\",\"Name\":\"q1e3fullstack-postgres-1\",\"NetIO\":\"5.17MB / 26MB\",\"PIDs\":\"6\"}\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "run",
+        "--rm",
+        "--no-deps",
+        "runner",
+        "python3",
+        "/work/loadtest.py",
+        "--downgrade"
+      ],
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "logs",
+        "--no-color"
+      ],
+      "output": "28864-132 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-134 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-136 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-138 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-140 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-142 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-144 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-146 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-148 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-150 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-152 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-154 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-156 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-158 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-160 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-162 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-164 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-166 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-168 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-170 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-172 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-174 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-176 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-178 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-180 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:48 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-182 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-184 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-186 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-188 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-190 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-192 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-194 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-196 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"POST /write?arg=stage100-rep5-1798870965508128864-198 HTTP/1.1\" 200 101 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /hash HTTP/1.1\" 200 112 \"-\" \"-\"\nproxy-1     | 172.22.0.7 - - [02/Jan/2027:06:22:49 +0000] \"GET /verify?prefix=cutover-stage100-rep5-1798870965508128864- HTTP/1.1\" 200 116 \"-\" \"-\"\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8261 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8262 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8263 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8264 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8265 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8266 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8267 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8268 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8269 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8270 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8271 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8272 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8273 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8274 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8275 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8276 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8277 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8278 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8279 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\nproxy-1     | 2027/01/02 06:22:53 [info] 8#8: *8280 SSL_do_handshake() failed (SSL: error:0A000065:SSL routines::no suitable key share) while SSL handshaking, client: 172.22.0.7, server: 0.0.0.0:8444\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "C:\\work\\qmigrate_poc\\exp\\q1_e2e_20270102\\e3_fullstack\\docker-compose.yml",
+        "-p",
+        "q1e3fullstack",
+        "down",
+        "-v",
+        "--remove-orphans"
+      ],
+      "output": " Container q1e3fullstack-runner-1  Stopping\n Container q1e3fullstack-runner-1  Stopped\n Container q1e3fullstack-runner-1  Removing\n Container q1e3fullstack-runner-1  Removed\n Container q1e3fullstack-proxy-1  Stopping\n Container q1e3fullstack-proxy-1  Stopped\n Container q1e3fullstack-proxy-1  Removing\n Container q1e3fullstack-proxy-1  Removed\n Container q1e3fullstack-backend-b-1  Stopping\n Container q1e3fullstack-backend-a-1  Stopping\n Container q1e3fullstack-backend-b-1  Stopped\n Container q1e3fullstack-backend-b-1  Removing\n Container q1e3fullstack-backend-b-1  Removed\n Container q1e3fullstack-backend-a-1  Stopped\n Container q1e3fullstack-backend-a-1  Removing\n Container q1e3fullstack-backend-a-1  Removed\n Container q1e3fullstack-pki-1  Stopping\n Container q1e3fullstack-postgres-1  Stopping\n Container q1e3fullstack-pki-1  Stopped\n Container q1e3fullstack-pki-1  Removing\n Container q1e3fullstack-pki-1  Removed\n Container q1e3fullstack-postgres-1  Stopped\n Container q1e3fullstack-postgres-1  Removing\n Container q1e3fullstack-postgres-1  Removed\n Volume q1e3fullstack_pki  Removing\n Network q1e3fullstack_default  Removing\n Volume q1e3fullstack_pki  Removed\n Network q1e3fullstack_default  Removed\n",
+      "returncode": 0
+    }
+  ],
+  "failover": {
+    "executed": false,
+    "reason": "optional quick check not run"
+  },
+  "finished_utc": "2027-01-02T06:23:19.491132+00:00",
+  "git_head_before_run": "edb7e5c8a20b05ab14caff05216cbdd4862baf00",
+  "native_validation_error": null,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "protected_folder_diff_check": "performed by final git diff command; no files under e2/e3/e4/e5/e6 are staged by this runner",
+  "proxy_mode": "proxy_tls_termination",
+  "proxy_nginx_version": "nginx/1.28.3",
+  "proxy_openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nbuilt on: Tue Dec  1 15:38:40 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: cc -fPIC -pthread -m64 -Wa,--noexecstack -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Wa,--noexecstack -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/etc/ssl\"\nENGINESDIR: \"/usr/lib/engines-3\"\nMODULESDIR: \"/usr/lib/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfed83203078bffff:0x00400684219c07a9:0x0000000000000010:0x0000000000000000:0x0000000000000000",
+  "python": "3.13.4",
+  "repository": "leeyonsei78/qmigrate_poc",
+  "schema": "q1-e3-fullstack-manifest/1",
+  "started_utc": "2027-01-02T06:20:44.811634+00:00",
+  "status": "PASS"
+}

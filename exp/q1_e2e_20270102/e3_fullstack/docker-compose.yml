@@ -1,0 +1,120 @@
+name: q1e3fullstack
+
+x-app-base: &app-base
+  build:
+    context: .
+    dockerfile: Dockerfile.app
+  image: q1-e3-fullstack-app:local
+  volumes:
+    - .:/work:ro
+    - ./out:/work/out
+    - pki:/pki:ro
+  environment:
+    PGHOST: postgres
+    PGPORT: "5432"
+    PGDATABASE: q1e3fullstack
+    PGUSER: q1e3fullstack
+    PGPASSWORD: q1e3fullstack-password
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: q1e3fullstack-password
+      POSTGRES_DB: q1e3fullstack
+      POSTGRES_USER: q1e3fullstack
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U q1e3fullstack -d q1e3fullstack"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  pki:
+    image: q1-e3-tls:local
+    command: ["/bin/sh", "/e3/e3_pki_setup.sh", "/pki"]
+    volumes:
+      - ../e3:/e3:ro
+      - pki:/pki
+
+  backend-a:
+    <<: *app-base
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pki:
+        condition: service_completed_successfully
+    command: ["python3", "/work/dual_read_http.py"]
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: q1e3fullstack
+      PGUSER: q1e3fullstack
+      PGPASSWORD: q1e3fullstack-password
+      BACKEND_ID: legacy-a
+      TLS_CERT: /pki/proxy_leaf.pem
+      TLS_KEY: /pki/proxy_leaf.key
+      TLS_CHAIN: /pki/ca_classic.pem
+      TLS_GROUP: X25519
+      ENABLE_BACKEND_TLS: ${PROXY_MODE:-native}
+
+  backend-b:
+    <<: *app-base
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pki:
+        condition: service_completed_successfully
+    command: ["python3", "/work/dual_read_http.py"]
+    restart: on-failure
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: q1e3fullstack
+      PGUSER: q1e3fullstack
+      PGPASSWORD: q1e3fullstack-password
+      BACKEND_ID: hybrid-b
+      TLS_CERT: /pki/hybrid_leaf.pem
+      TLS_KEY: /pki/hybrid_leaf.key
+      TLS_CHAIN: /pki/ca_mldsa.pem
+      TLS_GROUP: X25519MLKEM768
+      ENABLE_BACKEND_TLS: ${PROXY_MODE:-native}
+
+  proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.proxy
+    image: q1-e3-fullstack-proxy:local
+    depends_on:
+      backend-a:
+        condition: service_started
+      backend-b:
+        condition: service_started
+      pki:
+        condition: service_completed_successfully
+    environment:
+      PROXY_MODE: ${PROXY_MODE:-native}
+    ports:
+      - "8443-8447:8443-8447"
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        if [ "$${PROXY_MODE}" = tcp ]; then
+          exec nginx -c /work/nginx_tcp.conf -g 'daemon off;'
+        fi
+        cat /pki/hybrid_leaf.pem /pki/ca_mldsa.pem > /tmp/hybrid_chain.pem
+        exec nginx -c /work/nginx.conf -g 'daemon off;'
+
+  runner:
+    <<: *app-base
+    depends_on:
+      proxy:
+        condition: service_started
+    command: ["sleep", "infinity"]
+
+volumes:
+  pki:

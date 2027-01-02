@@ -1,0 +1,152 @@
+{
+  "accepted": 0,
+  "all_rejected": true,
+  "attempt_details": [
+    {
+      "accepted": false,
+      "attempt": 1,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n286B0A48427F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 2,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n285BC8A30F7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 3,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n284BFD96497F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 4,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n284B1F473E7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 5,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n282B416E337F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 6,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28FB5F8A887F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 7,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28EBBFBD397F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 8,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n280B98FDF17F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 9,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28EBF7D4397F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 10,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n281BDE175C7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 11,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28FB288B8A7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 12,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n289BF796D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 13,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28FB98F4A87F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 14,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n281B33F3947F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 15,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28BBD5BEC57F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 16,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n281BFDC8437F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 17,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n280B933BEE7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 18,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n284B32FEB57F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 19,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n282B8F04117F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    },
+    {
+      "accepted": false,
+      "attempt": 20,
+      "rejected": true,
+      "returncode": 1,
+      "transcript": "\nConnecting to 172.22.0.5\n28FBB21B267F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n"
+    }
+  ],
+  "attempts": 20,
+  "client_group": "X25519",
+  "rejected": 20,
+  "rejection_rate": 1.0,
+  "route": "strict-hybrid-only-front-proxy-listener-8444",
+  "schema": "q1-e3-fullstack-proxy-downgrade/1"
+}

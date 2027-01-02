@@ -1,0 +1,42 @@
+{
+  "certificate_verification": "OK",
+  "certificate_verify_ok": true,
+  "client_openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "command": [
+    "openssl",
+    "s_client",
+    "-connect",
+    "proxy:8444",
+    "-servername",
+    "localhost",
+    "-groups",
+    "X25519MLKEM768",
+    "-tls1_3",
+    "-CAfile",
+    "/pki/ca_mldsa.pem",
+    "-verify_return_error",
+    "-brief"
+  ],
+  "https_ping": {
+    "backend": "hybrid-b",
+    "body": {
+      "backend": "hybrid-b",
+      "ok": true,
+      "protocol": "dual-read"
+    },
+    "error": null,
+    "latency_ms": 13.13373499942827,
+    "status": 200
+  },
+  "hybrid_group_ok": true,
+  "native_validation_error": null,
+  "negotiated_group": "X25519MLKEM768",
+  "negotiated_protocol": "TLSv1.3",
+  "openssl_returncode": 0,
+  "openssl_transcript": "\nConnecting to 172.22.0.5\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN=tls-hybrid\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+  "probe_pass": true,
+  "proxy_mode": "proxy_tls_termination",
+  "proxy_nginx_version": "nginx/1.28.3",
+  "proxy_openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nbuilt on: Tue Dec  1 15:38:40 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: cc -fPIC -pthread -m64 -Wa,--noexecstack -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Os -fstack-clash-protection -Wformat -Werror=format-security -fno-plt -g -Wa,--noexecstack -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/etc/ssl\"\nENGINESDIR: \"/usr/lib/engines-3\"\nMODULESDIR: \"/usr/lib/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfed83203078bffff:0x00400684219c07a9:0x0000000000000010:0x0000000000000000:0x0000000000000000",
+  "schema": "q1-e3-fullstack-proxy-probe/1"
+}

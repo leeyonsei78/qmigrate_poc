@@ -1,0 +1,107 @@
+{
+  "backend_counts": {
+    "hybrid-b": 5,
+    "legacy-a": 15
+  },
+  "error_count": 0,
+  "hybrid_backend_requests": 5,
+  "hybrid_share": 0.25,
+  "hybrid_share_target_error": 0.0,
+  "latency_ms": {
+    "p50": 22.961,
+    "p95": 29.933,
+    "p99": 30.971
+  },
+  "repetitions": 1,
+  "repetitions_detail": [
+    {
+      "backend_counts": {
+        "hybrid-b": 5,
+        "legacy-a": 15
+      },
+      "duration_ms": 475.173,
+      "error_count": 0,
+      "errors": [],
+      "hybrid_backend_requests": 5,
+      "hybrid_share": 0.25,
+      "latencies_ms": [
+        28.941163,
+        29.707898,
+        31.231153,
+        29.864201,
+        26.789794,
+        22.216238,
+        25.669903,
+        24.958427,
+        24.992914,
+        24.471149,
+        22.605035,
+        21.904198,
+        19.776587,
+        19.017618,
+        21.377162,
+        23.317191,
+        19.316552,
+        20.029348,
+        19.806233,
+        18.781147
+      ],
+      "latency_ms": {
+        "p50": 22.961,
+        "p95": 29.933,
+        "p99": 30.971
+      },
+      "repetition": 1,
+      "reset": {
+        "backend": "legacy-a",
+        "body": {
+          "backend": "legacy-a",
+          "ok": true,
+          "reset_hash": "bc2c5bd41bdcd378308b915ae6d8cbb13dd6c83d3ae78e577ca2eec3455262dd"
+        },
+        "error": null,
+        "latency_ms": 86.06989500003692,
+        "status": 200
+      },
+      "rpo": {
+        "committed_count_observed": 10,
+        "lost_committed_writes": 0,
+        "successful_write_count": 10,
+        "verified": true
+      },
+      "stage_percent": 25,
+      "success_count": 20,
+      "target_requests": 20,
+      "throughput_req_s": 42.089952,
+      "verify": {
+        "backend": "legacy-a",
+        "body": {
+          "backend": "legacy-a",
+          "committed_count": 10,
+          "ok": true,
+          "prefix": "cutover-stage25-rep1-1798870867172929009-"
+        },
+        "error": null,
+        "latency_ms": 17.149388000689214,
+        "status": 200
+      }
+    }
+  ],
+  "requests_per_repetition": 20,
+  "rpo": {
+    "lost_committed_writes": 0,
+    "rpo_zero": true,
+    "verified_repetitions": 1
+  },
+  "schema": "q1-e3-fullstack-canary-stage/1",
+  "stage_percent": 25,
+  "success_count": 20,
+  "success_rate": 1.0,
+  "success_wilson_95_ci": [
+    0.838875,
+    1.0
+  ],
+  "target_weight_percent": 25,
+  "throughput_req_s": 42.089934,
+  "total_requests": 20
+}
