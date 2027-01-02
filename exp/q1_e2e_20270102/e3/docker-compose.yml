@@ -1,0 +1,155 @@
+# Q1-E3 Docker TLS 1.3 hybrid-AND / downgrade / MTU testbed.
+#
+#   docker compose -f docker-compose.yml -p q1e3 up --build \
+#       --abort-on-container-exit --exit-code-from e3-client
+#
+# Services
+#   pki               one-shot PKI generator (ML-DSA-65 root CA + ECDSA leaves + CRL)
+#   tls-hybrid        reference hybrid-AND endpoint: TLS 1.3 only, groups=X25519MLKEM768,
+#                     leaf ECDSA-P256 signed by ML-DSA-65 CA (both halves required)
+#   tls-nopqc         hybrid group but classical-only certificate chain (variant D08)
+#   tls-classic-proxy misconfigured classical-only intermediary (variant D07)
+#   tls-rogue         self-signed untrusted endpoint (variant D09)
+#   tls-revoked       ML-DSA CA leaf revoked in crl.pem (variant D10)
+#   e3-client         harness (python3 e3_harness.py) attached to three bridge networks
+#                     whose driver MTU is 1500 / 1280 / 9000.
+#
+# Windows Docker Desktop note: all containers run in the Docker Desktop Linux VM, so
+# the bridge MTU set here applies to the container veth inside that VM. The harness
+# reads `ip route get` + `ip link show` to record the MTU actually observed per path.
+name: q1e3
+
+x-e3-base: &e3-base
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: q1-e3-tls:local
+  restart: "no"
+  volumes:
+    - .:/work:ro
+    - ../../../poc/src:/poc_src:ro
+
+services:
+  pki:
+    <<: *e3-base
+    command: ["/bin/sh", "/work/e3_pki_setup.sh", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki
+
+  tls-hybrid:
+    <<: *e3-base
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/work/e3_server.sh", "hybrid", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    networks:
+      net1500:
+        aliases: [tls-hybrid-mtu1500]
+      net1280:
+        aliases: [tls-hybrid-mtu1280]
+      net9000:
+        aliases: [tls-hybrid-mtu9000]
+
+  tls-nopqc:
+    <<: *e3-base
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/work/e3_server.sh", "nopqc", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    networks:
+      net1500:
+        aliases: [tls-nopqc]
+
+  tls-classic-proxy:
+    <<: *e3-base
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/work/e3_server.sh", "classic-proxy", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    networks:
+      net1500:
+        aliases: [tls-classic-proxy]
+
+  tls-rogue:
+    <<: *e3-base
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/work/e3_server.sh", "rogue", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    networks:
+      net1500:
+        aliases: [tls-rogue]
+
+  tls-revoked:
+    <<: *e3-base
+    depends_on:
+      pki:
+        condition: service_completed_successfully
+    command: ["/bin/sh", "/work/e3_server.sh", "revoked", "/pki"]
+    volumes:
+      - .:/work:ro
+      - pki:/pki:ro
+    networks:
+      net1500:
+        aliases: [tls-revoked]
+
+  e3-client:
+    <<: *e3-base
+    depends_on:
+      - tls-hybrid
+      - tls-nopqc
+      - tls-classic-proxy
+      - tls-rogue
+      - tls-revoked
+    entrypoint: ["python3", "/work/e3_harness.py"]
+    environment:
+      E3_MODE: "${E3_MODE:-smoke}"
+      E3_TAG: "${E3_TAG:-smoke}"
+      E3_HYBRID_N: "${E3_HYBRID_N:-}"
+      E3_VARIANT_N: "${E3_VARIANT_N:-}"
+      E3_MTUS: "${E3_MTUS:-1500,1280,9000}"
+      E3_SIZE_SAMPLE: "${E3_SIZE_SAMPLE:-3}"
+      E3_OUT_DIR: "/work/out"
+      E3_PKI_DIR: "/pki"
+      E3_POLICY_DIR: "/poc_src"
+    volumes:
+      - .:/work:ro
+      - ../../../poc/src:/poc_src:ro
+      - ./out:/work/out
+      - pki:/pki:ro
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - net1500
+      - net1280
+      - net9000
+
+networks:
+  net1500:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1500"
+  net1280:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1280"
+  net9000:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "9000"
+
+volumes:
+  pki:

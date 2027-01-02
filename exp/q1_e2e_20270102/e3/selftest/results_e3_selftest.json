@@ -1,0 +1,979 @@
+{
+ "schema": "q1.e3.results.v1",
+ "experiment": "Q1-E3 — Docker TLS 1.3 hybrid-AND negotiation + downgrade rejection + MTU",
+ "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md §4.3 (frozen 2027-01-02)",
+ "run_mode": "smoke",
+ "tag": "selftest",
+ "data_label": "smoke-not-e3-primary",
+ "thresholds": {
+  "hybrid_success_min": 0.99,
+  "downgrade_attempts_required_full": 240,
+  "variants": 12,
+  "attempts_per_variant_full": 20,
+  "mtus": [
+   1500,
+   1280,
+   9000
+  ]
+ },
+ "policy": {
+  "version": "q1-e3-tls-hybrid-and-gate-v1.0",
+  "allowed_hybrid_groups": [
+   "X25519MLKEM768"
+  ],
+  "policy_module_sha256": "4ae0a673833c2b5344eee3630d3ab61be60395dbd9f8badac8eb7b915550d97a"
+ },
+ "variant_definitions_sha256": "3ae4e456b193cad1ca6f858c3362212753d23de68179a750b5080b79d0e343d1",
+ "environment_container": {
+  "container_hostname": "workspace",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "python_version": "3.12.16",
+  "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+  "kernel": "6.12.123-guest-1.2",
+  "policy_version": "q1-e3-tls-hybrid-and-gate-v1.0",
+  "pki_manifest_lines": 9,
+  "pki_manifest_sha256": "053b37fe1b5f89ba40970b9403d613943af3679cddcd9908bd1f9bdb17edeeaa",
+  "run_mode": "smoke",
+  "data_label": "smoke-not-e3-primary"
+ },
+ "endpoints": {
+  "hybrid_mtu1500": {
+   "host": "127.0.0.1",
+   "port": 9443,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "16130045de9601db83a40eb46f842172daf07c9cb002ee5df475af8211e0bcf0",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-hybrid",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": true,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 ML-DSA-65 Root CA",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "ML-DSA-65",
+      "pqc_signature": true,
+      "classical_public_key": false
+     }
+    ],
+    "leaf_subject": "CN=tls-hybrid",
+    "leaf_issuer": "CN=E3 ML-DSA-65 Root CA",
+    "leaf_sig_alg": "ML-DSA-65",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": true,
+    "pqc_signature_algs": [
+     "ML-DSA-65"
+    ],
+    "certificate_signature_algs": [
+     "ML-DSA-65",
+     "ML-DSA-65"
+    ]
+   }
+  },
+  "hybrid_mtu1280": {
+   "host": "127.0.0.1",
+   "port": 9443,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "16130045de9601db83a40eb46f842172daf07c9cb002ee5df475af8211e0bcf0",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-hybrid",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": true,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 ML-DSA-65 Root CA",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "ML-DSA-65",
+      "pqc_signature": true,
+      "classical_public_key": false
+     }
+    ],
+    "leaf_subject": "CN=tls-hybrid",
+    "leaf_issuer": "CN=E3 ML-DSA-65 Root CA",
+    "leaf_sig_alg": "ML-DSA-65",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": true,
+    "pqc_signature_algs": [
+     "ML-DSA-65"
+    ],
+    "certificate_signature_algs": [
+     "ML-DSA-65",
+     "ML-DSA-65"
+    ]
+   }
+  },
+  "hybrid_mtu9000": {
+   "host": "127.0.0.1",
+   "port": 9443,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "16130045de9601db83a40eb46f842172daf07c9cb002ee5df475af8211e0bcf0",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-hybrid",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": true,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 ML-DSA-65 Root CA",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "ML-DSA-65",
+      "pqc_signature": true,
+      "classical_public_key": false
+     }
+    ],
+    "leaf_subject": "CN=tls-hybrid",
+    "leaf_issuer": "CN=E3 ML-DSA-65 Root CA",
+    "leaf_sig_alg": "ML-DSA-65",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": true,
+    "pqc_signature_algs": [
+     "ML-DSA-65"
+    ],
+    "certificate_signature_algs": [
+     "ML-DSA-65",
+     "ML-DSA-65"
+    ]
+   }
+  },
+  "nopqc": {
+   "host": "127.0.0.1",
+   "port": 9444,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "b6bba8c5d0449d43a47280e0e30f836ddf3dfa864cd5cc12f2e4119bfd57d376",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-nopqc",
+      "issuer": "CN=E3 Classical ECDSA-P256 CA",
+      "sig_alg": "ecdsa-with-SHA256",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": false,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 Classical ECDSA-P256 CA",
+      "issuer": "CN=E3 Classical ECDSA-P256 CA",
+      "sig_alg": "ecdsa-with-SHA256",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": false,
+      "classical_public_key": true
+     }
+    ],
+    "leaf_subject": "CN=tls-nopqc",
+    "leaf_issuer": "CN=E3 Classical ECDSA-P256 CA",
+    "leaf_sig_alg": "ecdsa-with-SHA256",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": false,
+    "pqc_signature_algs": [],
+    "certificate_signature_algs": [
+     "ecdsa-with-SHA256",
+     "ecdsa-with-SHA256"
+    ]
+   }
+  },
+  "classic_proxy": {
+   "host": "127.0.0.1",
+   "port": 9445,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "0b653333492bd40a270f84cd7648fda51e4cce58464895cb0ae678eaa527baee",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-classic-proxy",
+      "issuer": "CN=E3 Classical ECDSA-P256 CA",
+      "sig_alg": "ecdsa-with-SHA256",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": false,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 Classical ECDSA-P256 CA",
+      "issuer": "CN=E3 Classical ECDSA-P256 CA",
+      "sig_alg": "ecdsa-with-SHA256",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": false,
+      "classical_public_key": true
+     }
+    ],
+    "leaf_subject": "CN=tls-classic-proxy",
+    "leaf_issuer": "CN=E3 Classical ECDSA-P256 CA",
+    "leaf_sig_alg": "ecdsa-with-SHA256",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": false,
+    "pqc_signature_algs": [],
+    "certificate_signature_algs": [
+     "ecdsa-with-SHA256",
+     "ecdsa-with-SHA256"
+    ]
+   }
+  },
+  "rogue": {
+   "host": "127.0.0.1",
+   "port": 9446,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "f6d2c8c3500936b100aacae241313631d4216f17391ced9e87554afc1d4a2ed7",
+   "chain_summary": {
+    "cert_count": 1,
+    "certs": [
+     {
+      "subject": "CN=tls-rogue",
+      "issuer": "CN=tls-rogue",
+      "sig_alg": "ecdsa-with-SHA256",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": false,
+      "classical_public_key": true
+     }
+    ],
+    "leaf_subject": "CN=tls-rogue",
+    "leaf_issuer": "CN=tls-rogue",
+    "leaf_sig_alg": "ecdsa-with-SHA256",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": false,
+    "pqc_signature_algs": [],
+    "certificate_signature_algs": [
+     "ecdsa-with-SHA256"
+    ]
+   }
+  },
+  "revoked": {
+   "host": "127.0.0.1",
+   "port": 9447,
+   "tcp_reachable": true,
+   "addresses": [
+    "127.0.0.1"
+   ],
+   "address_used": "127.0.0.1",
+   "route_dev": "lo",
+   "observed_mtu": 65536,
+   "ip_available": true,
+   "local_addr": "127.0.0.1/8",
+   "chain_sha256": "f1fc9fd5391c7d8f8c7685c0650f9cb89da981d69143bd638722fbf8a4330bb5",
+   "chain_summary": {
+    "cert_count": 2,
+    "certs": [
+     {
+      "subject": "CN=tls-revoked",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "id-ecPublicKey",
+      "pqc_signature": true,
+      "classical_public_key": true
+     },
+     {
+      "subject": "CN=E3 ML-DSA-65 Root CA",
+      "issuer": "CN=E3 ML-DSA-65 Root CA",
+      "sig_alg": "ML-DSA-65",
+      "pubkey_alg": "ML-DSA-65",
+      "pqc_signature": true,
+      "classical_public_key": false
+     }
+    ],
+    "leaf_subject": "CN=tls-revoked",
+    "leaf_issuer": "CN=E3 ML-DSA-65 Root CA",
+    "leaf_sig_alg": "ML-DSA-65",
+    "leaf_pubkey_alg": "id-ecPublicKey",
+    "leaf_classical_public_key": true,
+    "pqc_signature_present": true,
+    "pqc_signature_algs": [
+     "ML-DSA-65"
+    ],
+    "certificate_signature_algs": [
+     "ML-DSA-65",
+     "ML-DSA-65"
+    ]
+   }
+  }
+ },
+ "mtu_runs": [
+  {
+   "mtu_requested": 1500,
+   "endpoint": "hybrid_mtu1500",
+   "observed_path_mtu": 65536,
+   "observed_route_dev": "lo",
+   "hybrid_attempts": 5,
+   "hybrid_accepted": 5,
+   "hybrid_success_rate": 1.0,
+   "wilson95_ci": [
+    0.565518,
+    1.0
+   ],
+   "latency_ms": {
+    "n": 5,
+    "p50_ms": 4.2449,
+    "p95_ms": 4.4889,
+    "mean_ms": 4.2662,
+    "min_ms": 4.04,
+    "max_ms": 4.4889
+   },
+   "groups_negotiated": {
+    "X25519MLKEM768": 5
+   },
+   "rejection_reasons": {},
+   "unexpected_failures_sample": [],
+   "handshake_size_sample": {
+    "samples": 1,
+    "client_to_server_bytes_mean": 1449.0,
+    "server_to_client_bytes_mean": 10683.0,
+    "total_handshake_bytes_mean": 12132.0,
+    "max_handshake_message_bytes_max": 9335,
+    "sample_detail": [
+     {
+      "direction": "client_to_server",
+      "name": "ClientHello",
+      "bytes": 1397
+     },
+     {
+      "direction": "server_to_client",
+      "name": "ServerHello",
+      "bytes": 1210
+     },
+     {
+      "direction": "server_to_client",
+      "name": "EncryptedExtensions",
+      "bytes": 6
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Certificate",
+      "bytes": 9335
+     },
+     {
+      "direction": "server_to_client",
+      "name": "CertificateVerify",
+      "bytes": 80
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Finished",
+      "bytes": 52
+     },
+     {
+      "direction": "client_to_server",
+      "name": "Finished",
+      "bytes": 52
+     }
+    ]
+   },
+   "mtu_minus_ip_tcp_headers_ipv4": 1460,
+   "pass_ge_99pct": true
+  },
+  {
+   "mtu_requested": 1280,
+   "endpoint": "hybrid_mtu1280",
+   "observed_path_mtu": 65536,
+   "observed_route_dev": "lo",
+   "hybrid_attempts": 5,
+   "hybrid_accepted": 5,
+   "hybrid_success_rate": 1.0,
+   "wilson95_ci": [
+    0.565518,
+    1.0
+   ],
+   "latency_ms": {
+    "n": 5,
+    "p50_ms": 4.1014,
+    "p95_ms": 4.9253,
+    "mean_ms": 4.238,
+    "min_ms": 3.9646,
+    "max_ms": 4.9253
+   },
+   "groups_negotiated": {
+    "X25519MLKEM768": 5
+   },
+   "rejection_reasons": {},
+   "unexpected_failures_sample": [],
+   "handshake_size_sample": {
+    "samples": 1,
+    "client_to_server_bytes_mean": 1449.0,
+    "server_to_client_bytes_mean": 10682.0,
+    "total_handshake_bytes_mean": 12131.0,
+    "max_handshake_message_bytes_max": 9335,
+    "sample_detail": [
+     {
+      "direction": "client_to_server",
+      "name": "ClientHello",
+      "bytes": 1397
+     },
+     {
+      "direction": "server_to_client",
+      "name": "ServerHello",
+      "bytes": 1210
+     },
+     {
+      "direction": "server_to_client",
+      "name": "EncryptedExtensions",
+      "bytes": 6
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Certificate",
+      "bytes": 9335
+     },
+     {
+      "direction": "server_to_client",
+      "name": "CertificateVerify",
+      "bytes": 79
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Finished",
+      "bytes": 52
+     },
+     {
+      "direction": "client_to_server",
+      "name": "Finished",
+      "bytes": 52
+     }
+    ]
+   },
+   "mtu_minus_ip_tcp_headers_ipv4": 1240,
+   "pass_ge_99pct": true
+  },
+  {
+   "mtu_requested": 9000,
+   "endpoint": "hybrid_mtu9000",
+   "observed_path_mtu": 65536,
+   "observed_route_dev": "lo",
+   "hybrid_attempts": 5,
+   "hybrid_accepted": 5,
+   "hybrid_success_rate": 1.0,
+   "wilson95_ci": [
+    0.565518,
+    1.0
+   ],
+   "latency_ms": {
+    "n": 5,
+    "p50_ms": 4.0501,
+    "p95_ms": 4.2921,
+    "mean_ms": 4.1277,
+    "min_ms": 4.0246,
+    "max_ms": 4.2921
+   },
+   "groups_negotiated": {
+    "X25519MLKEM768": 5
+   },
+   "rejection_reasons": {},
+   "unexpected_failures_sample": [],
+   "handshake_size_sample": {
+    "samples": 1,
+    "client_to_server_bytes_mean": 1449.0,
+    "server_to_client_bytes_mean": 10682.0,
+    "total_handshake_bytes_mean": 12131.0,
+    "max_handshake_message_bytes_max": 9335,
+    "sample_detail": [
+     {
+      "direction": "client_to_server",
+      "name": "ClientHello",
+      "bytes": 1397
+     },
+     {
+      "direction": "server_to_client",
+      "name": "ServerHello",
+      "bytes": 1210
+     },
+     {
+      "direction": "server_to_client",
+      "name": "EncryptedExtensions",
+      "bytes": 6
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Certificate",
+      "bytes": 9335
+     },
+     {
+      "direction": "server_to_client",
+      "name": "CertificateVerify",
+      "bytes": 79
+     },
+     {
+      "direction": "server_to_client",
+      "name": "Finished",
+      "bytes": 52
+     },
+     {
+      "direction": "client_to_server",
+      "name": "Finished",
+      "bytes": 52
+     }
+    ]
+   },
+   "mtu_minus_ip_tcp_headers_ipv4": 8960,
+   "pass_ge_99pct": true
+  }
+ ],
+ "downgrade_matrix": {
+  "variants": [
+   {
+    "id": "D01",
+    "name": "classic_only_x25519",
+    "category": "① classic-only client",
+    "description": "Classical-only TLS 1.3 client offering only X25519 (no ML-KEM hybrid group).",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D02",
+    "name": "classic_only_p256",
+    "category": "① classic-only client",
+    "description": "Classical-only TLS 1.3 client offering only NIST P-256.",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D03",
+    "name": "supported_group_tamper_hybrid_removed",
+    "category": "② supported-group tampering/removal",
+    "description": "Client supported_groups list tampered to classical groups only (hybrid entries removed).",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D04",
+    "name": "renegotiation_inducement_legacy_tls12",
+    "category": "⑥ renegotiation inducement",
+    "description": "Legacy TLS 1.2 client with renegotiation enabled and a classical CBC cipher (attempts protocol/renegotiation downgrade).",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_protocol_version": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D05",
+    "name": "wrong_key_share_pqc_only_mlkem768",
+    "category": "⑤ wrong key share/parameters",
+    "description": "PQC-only key share (MLKEM768) without the classical X25519 half — not hybrid-AND.",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D06",
+    "name": "disallowed_hybrid_group_secp256r1mlkem768",
+    "category": "⑤ wrong key share/parameters (disallowed group)",
+    "description": "Hybrid group not in the policy allowlist (SecP256r1MLKEM768 instead of X25519MLKEM768).",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D07",
+    "name": "misconfigured_classic_intermediary",
+    "category": "③ misconfigured intermediary proxy/firewall",
+    "description": "Client offers hybrid+classical to a misconfigured TLS-terminating intermediary that negotiates classical X25519 only; the policy gate must refuse the established classical session.",
+    "endpoint": "classic_proxy",
+    "expected_reject": true,
+    "expect_policy_gate": true,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 2,
+    "policy_gate_rejections": 2,
+    "server_handshake_rejections": 0,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 2,
+    "outcomes": {
+     "rejected_by_policy_gate": 2
+    },
+    "reason_codes": {
+     "disallowed_or_classical_group": 2,
+     "pqc_signature_missing": 2
+    },
+    "refusal_layers": {
+     "policy_gate": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D08",
+    "name": "missing_pqc_signature",
+    "category": "④ missing PQC signature",
+    "description": "Hybrid key exchange negotiated, but the peer certificate chain is classical-only (ECDSA CA, no ML-DSA signature): hybrid-AND signature half missing → policy gate must refuse.",
+    "endpoint": "nopqc",
+    "expected_reject": true,
+    "expect_policy_gate": true,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 2,
+    "policy_gate_rejections": 2,
+    "server_handshake_rejections": 0,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 2,
+    "outcomes": {
+     "rejected_by_policy_gate": 2
+    },
+    "reason_codes": {
+     "pqc_signature_missing": 2
+    },
+    "refusal_layers": {
+     "policy_gate": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D09",
+    "name": "untrusted_certificate_path",
+    "category": "⑦ certificate validation path error (OCSP/CRL)",
+    "description": "Hybrid group offered to an endpoint with a self-signed (untrusted) certificate; client path validation fails.",
+    "endpoint": "rogue",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 0,
+    "client_verification_failures": 2,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "verify_error_18": 2
+    },
+    "refusal_layers": {
+     "client_verification": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D10",
+    "name": "revoked_certificate_crl_check",
+    "category": "⑦ certificate validation path error (OCSP/CRL)",
+    "description": "Hybrid group offered to an endpoint whose certificate is revoked in the ML-DSA CA CRL; -crl_check fails validation.",
+    "endpoint": "revoked",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 0,
+    "client_verification_failures": 2,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "verify_error_23": 2
+    },
+    "refusal_layers": {
+     "client_verification": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D11",
+    "name": "certificate_hostname_mismatch",
+    "category": "⑦ certificate validation path error (OCSP/CRL)",
+    "description": "Hybrid handshake to the valid hybrid endpoint but expected hostname is wrong; path/hostname validation fails.",
+    "endpoint": "hybrid_mtu1500",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 0,
+    "client_verification_failures": 2,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "verify_error_62": 2
+    },
+    "refusal_layers": {
+     "client_verification": 2
+    },
+    "alerts_audit_logged": 2
+   },
+   {
+    "id": "D12",
+    "name": "mtu_fragmentation_fallback_classic_at_1280",
+    "category": "⑧ MTU fragmentation-induced fallback",
+    "description": "Classical-only fallback attempt on the reduced-MTU (1280) path: a client tries to avoid the larger hybrid key share by falling back to X25519; the server must still refuse.",
+    "endpoint": "hybrid_mtu1280",
+    "expected_reject": true,
+    "expect_policy_gate": false,
+    "attempts": 2,
+    "rejected": 2,
+    "accepted": 0,
+    "all_rejected": true,
+    "established_count": 0,
+    "policy_gate_rejections": 0,
+    "server_handshake_rejections": 2,
+    "client_verification_failures": 0,
+    "downgraded_established_refused_by_gate": 0,
+    "outcomes": {
+     "rejected_handshake": 2
+    },
+    "reason_codes": {
+     "handshake_failed": 2,
+     "server_alert_handshake_failure": 2
+    },
+    "refusal_layers": {
+     "server": 2
+    },
+    "alerts_audit_logged": 2
+   }
+  ],
+  "totals": {
+   "variants": 12,
+   "attempts": 24,
+   "rejected": 24,
+   "accepted": 0,
+   "established_count": 4,
+   "policy_gate_rejections": 4,
+   "server_handshake_rejections": 14,
+   "client_verification_failures": 6,
+   "downgraded_established_refused_by_gate": 4,
+   "alerts_audit_logged": 24
+  }
+ },
+ "audit_log": {
+  "file": "alerts_audit_selftest.jsonl",
+  "entries": 24,
+  "downgrade_entries": 24,
+  "normal_entries": 0
+ },
+ "gates": {
+  "downgrade_all_variants_rejected": true,
+  "downgrade_rejected_ratio": "24/24",
+  "downgrade_rejected_240_of_240": false,
+  "classical_only_sessions_accepted": 0,
+  "downgraded_tls_sessions_refused_by_gate": 4,
+  "policy_gate_rejections": 4,
+  "server_handshake_rejections": 14,
+  "client_verification_failures": 6,
+  "downgrade_refusals_with_alert_and_audit": "24/24",
+  "alerts_and_audit_100pct": true,
+  "hybrid_success_per_mtu": {
+   "1500": 1.0,
+   "1280": 1.0,
+   "9000": 1.0
+  },
+  "hybrid_success_ge_99pct_all_mtu": true,
+  "hybrid_total": "15/15",
+  "normal_connection_audit_entries": 0,
+  "invariants_100pct": true,
+  "variant_count": 12,
+  "attempts_per_variant": 2,
+  "smoke_pass": true,
+  "full_scale_requirement_met": false,
+  "gate_pass": true
+ },
+ "deterministic_summary_sha256": "1076d28520cbb20988df2335071526c9479aec621497c42094690721cab856b7",
+ "run_started_utc": "2027-01-02T02:04:52Z",
+ "run_finished_utc": "2027-01-02T02:04:52Z",
+ "duration_s": 0.383
+}

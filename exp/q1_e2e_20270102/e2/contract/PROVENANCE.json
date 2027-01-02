@@ -1,0 +1,11 @@
+{
+  "schema": "q1.e2.contract_provenance.v1",
+  "purpose": "Vendored copy of the open_pqc_transition_planner CBOM asset record schema used to verify the E2 adapter→planner contract (contract cases 30/30). The planner itself is a cited companion module (ANOR-D-26-05425); its optimisation figures are not re-claimed here.",
+  "source_repository": "leeyonsei78/open_pqc_transition_planner",
+  "source_commit": "33785765f408d15a7169f86a89be13ab45f7475e",
+  "source_path": "schemas/cbom_asset.schema.json",
+  "source_sha256": "b53fefe209c79b4222267a748ef09559bdcee8355a4d9818564ba6fde18f33a9",
+  "vendored_sha256": "b53fefe209c79b4222267a748ef09559bdcee8355a4d9818564ba6fde18f33a9",
+  "vendored_file": "contract/cbom_asset.schema.json",
+  "license": "MIT (repository LICENSE)"
+}

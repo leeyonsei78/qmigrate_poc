@@ -1,0 +1,1837 @@
+{
+ "schema": "q1.e2.manual_rescore.v1",
+ "rescoring_count": 2,
+ "scorer": "manual from B2 Tables 21-22 (protocol §4.2)",
+ "assets": [
+  {
+   "asset_id": "INS-0101",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0102",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0103",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0202",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 19,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "FIN-0301",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 20,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0203",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 21,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 21,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 21,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0204",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 23,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 23,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 23,
+    "priority_group": "1st",
+    "priority_group_label": "1순위 즉시 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0201",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 2,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0104",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 14,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 14,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 1
+    },
+    "total": 14,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0105",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0106",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 16,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 16,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 2
+    },
+    "total": 16,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0107",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 2
+    },
+    "total": 18,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0205",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 17,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "FIN-0302",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 3,
+     "inter_institution_linkage": 2,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0206",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 15,
+    "priority_group": "2nd",
+    "priority_group_label": "2순위 우선 전환",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0207",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 12,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 12,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 12,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0108",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0208",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 2,
+     "external_exposure": 3,
+     "impact": 3,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 0
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0209",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 1,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0109",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 2,
+     "impact": 2,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 2,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": true
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0210",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 2,
+     "inter_institution_linkage": 1,
+     "vendor_dependence": 1,
+     "core_trust_infrastructure": 2,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 13,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": true,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0211",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 9,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 9,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 3,
+     "protection_period": 3,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 9,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": true,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0212",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 8,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 8,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 8,
+    "priority_group": "3rd",
+    "priority_group_label": "3순위 계획 포함",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0110",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0213",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 5,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0111",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 3,
+     "migration_difficulty": 0
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0214",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0215",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 1,
+     "external_exposure": 2,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 0
+    },
+    "total": 6,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "PUB-0216",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 1,
+     "protection_period": 2,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  },
+  {
+   "asset_id": "INS-0112",
+   "manual_r1": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "manual_r2": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "consensus": {
+    "indicator_scores": {
+     "data_importance": 2,
+     "protection_period": 1,
+     "external_exposure": 1,
+     "impact": 1,
+     "inter_institution_linkage": 0,
+     "vendor_dependence": 0,
+     "core_trust_infrastructure": 0,
+     "replacement_plan": 1,
+     "migration_difficulty": 1
+    },
+    "total": 7,
+    "priority_group": "4th",
+    "priority_group_label": "4순위 모니터링",
+    "special_rule_escalation_review": false,
+    "root_ca_or_esig_separate_handling": false,
+    "needs_review": false
+   },
+   "note": "B2 표21·22 원문 규칙으로 수기 채점 2회(r1·r2); 불일치 없음"
+  }
+ ]
+}

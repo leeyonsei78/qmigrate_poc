@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leeyonsei78/open_pqc_transition_planner/schemas/cbom_asset.schema.json",
+  "title": "Synthetic Cryptography Asset Record (CycloneDX-CBOM-inspired, planner extension)",
+  "description": "One synthetic cryptographic asset record from the Phase 0 generator (generator_version 0.1.0). Inspired by CycloneDX CBOM 1.6/1.7 (bom_ref, component, crypto properties) with planner-extension fields for time-indexed portfolio planning. EVERY record MUST carry synthetic=true; no real-institution or personal data is permitted. Distributions and cost/RTO values are modelling assumptions, not measurements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "bom_ref",
+    "component_ref",
+    "archetype",
+    "asset_type",
+    "algorithm_family",
+    "parameter_set",
+    "key_bits",
+    "protocol",
+    "exposure_class",
+    "data_sensitivity",
+    "confidentiality_shelf_life_years",
+    "harvestable",
+    "stream_volume",
+    "business_criticality",
+    "signature_role",
+    "discovery_evidence_grade",
+    "dependency_parents",
+    "dag_layer",
+    "migration_path",
+    "vendor_readiness_lag_q",
+    "cost_effort_pw",
+    "rto_minutes",
+    "rto_hybrid_minutes",
+    "rto_cap_minutes",
+    "evidence_maturity",
+    "transition_required",
+    "tier",
+    "deadline_quarter",
+    "w_conf",
+    "w_sig",
+    "duration_direct_q",
+    "duration_hybrid_q",
+    "cost_direct_ncu",
+    "cost_hybrid_ncu",
+    "hybrid_overhead",
+    "required_evidence",
+    "initial_aec",
+    "evidence_work_pw",
+    "synthetic",
+    "provenance",
+    "generator_version",
+    "seed"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^(BNK|INS|PUB|FIN)-[0-9]{4,}$",
+      "description": "Synthetic asset identifier, e.g. BNK-0001."
+    },
+    "bom_ref": {
+      "type": "string",
+      "description": "CycloneDX-style BOM reference (unique within a synthetic BOM)."
+    },
+    "component_ref": {
+      "type": "string",
+      "description": "Reference to the synthetic software/hardware component carrying the cryptographic asset."
+    },
+    "archetype": {
+      "type": "string",
+      "enum": ["bank", "insurer", "public_agency", "fintech"]
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": ["algorithm", "certificate", "key", "protocol", "crypto_library", "service", "hardware"]
+    },
+    "algorithm_family": {
+      "type": "string",
+      "enum": ["RSA", "ECDSA", "ECDH", "DH", "symmetric", "hash", "PQC", "unknown"],
+      "description": "unknown = asset not yet discovered/identified (evidence defect). symmetric/hash/PQC do not require transition."
+    },
+    "parameter_set": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_bits": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Key size in bits when meaningful; null for PQC parameter sets and unknown assets."
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exposure_class": {
+      "type": "string",
+      "enum": ["internet", "partner", "internal", "airgapped", "third_party"]
+    },
+    "data_sensitivity": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3", "L4"]
+    },
+    "confidentiality_shelf_life_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "X_i: how long the protected data must stay confidential (years)."
+    },
+    "harvestable": {
+      "type": "boolean",
+      "description": "Whether traffic/data can be harvested today (HNDL relevance)."
+    },
+    "stream_volume": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Ordinal stream-volume class (1 low .. 5 high)."
+    },
+    "business_criticality": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "signature_role": {
+      "type": "boolean",
+      "description": "Whether the asset provides signature / trust services (w_sig exposure)."
+    },
+    "discovery_evidence_grade": {
+      "type": "string",
+      "enum": ["E1", "E2", "E3", "E4", "E5"],
+      "description": "Discovery evidence strength: E1 runtime observation .. E5 estimate."
+    },
+    "dependency_parents": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^(BNK|INS|PUB|FIN)-[0-9]{4,}$"},
+      "uniqueItems": true,
+      "description": "Precedence parents: parent assets must reach their quantum-safe milestone before this asset may start."
+    },
+    "dag_layer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "0 = infrastructure (crypto library, CA, HSM/KMS, TLS stack), 1 = platform (DB, middleware, payment engine), 2 = application (channel, business). Parent layers are strictly lower."
+    },
+    "migration_path": {
+      "type": "string",
+      "enum": ["config", "software", "firmware", "hardware"]
+    },
+    "vendor_readiness_lag_q": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "description": "Supplier readiness lag (quarters) between hybrid stage 1 and pure-PQC stage 2."
+    },
+    "cost_effort_pw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Transition labour effort in person-weeks (1 NCU = 1 FTE-week)."
+    },
+    "rto_minutes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Downtime (minutes) of a direct transition for this asset."
+    },
+    "rto_hybrid_minutes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Downtime (minutes) of the hybrid-first stage-1 cutover."
+    },
+    "rto_cap_minutes": {
+      "type": "integer",
+      "enum": [0, 5, 60, 480],
+      "description": "Per-asset allowed downtime cap (480 = quarterly batch window)."
+    },
+    "evidence_maturity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "transition_required": {
+      "type": "boolean",
+      "description": "True for quantum-vulnerable algorithm families (RSA, ECDSA, ECDH, DH, unknown)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["T1", "T2", "T3"]
+    },
+    "deadline_quarter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 35,
+      "description": "Regulatory deadline quarter index (0-based: 2027Q1 = 0, 2031Q4 = 19, 2035Q4 = 35)."
+    },
+    "w_conf": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidentiality HNDL exposure weight w_i^C (0 for assets that do not require transition)."
+    },
+    "w_sig": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Signature / trust exposure weight w_i^S (0 when signature_role is false or no transition is required)."
+    },
+    "duration_direct_q": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "duration_hybrid_q": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "description": "Duration L_i^H of hybrid stage 1 (quarters)."
+    },
+    "cost_direct_ncu": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cost_hybrid_ncu": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "hybrid_overhead": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Overhead factor applied to the direct cost for the hybrid route: cost_hybrid_ncu = cost_direct_ncu * (1 + hybrid_overhead)."
+    },
+    "required_evidence": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "status"],
+        "properties": {
+          "evidence_id": {"$ref": "#/$defs/evidence_id"},
+          "status": {"type": "string", "enum": ["valid", "partial", "missing"]}
+        }
+      },
+      "description": "Required evidence items for this asset and their initial (pre-transition) status. Institution-level items EV-05/EV-11/EV-12 are listed in the evidence pack catalog, not per asset."
+    },
+    "initial_aec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Initial Audit-Evidence Completeness: mean status score (valid=1, partial=0.5, missing=0) over required_evidence."
+    },
+    "evidence_work_pw": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Evidence completion work in person-weeks (0.25 per missing item + 0.125 per partial item; 0 when no transition is required)."
+    },
+    "synthetic": {
+      "const": true,
+      "description": "Invariant: every record in this benchmark is synthetic. Real-institution or personal data is not allowed."
+    },
+    "provenance": {
+      "const": "generated"
+    },
+    "generator_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "seed": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "evidence_id": {
+      "type": "string",
+      "enum": ["EV-01", "EV-02", "EV-03", "EV-04", "EV-05", "EV-06", "EV-07", "EV-08", "EV-09", "EV-10", "EV-11", "EV-12"]
+    }
+  }
+}

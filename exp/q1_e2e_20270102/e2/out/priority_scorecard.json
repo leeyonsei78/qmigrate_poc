@@ -1,0 +1,3593 @@
+{
+ "schema": "q1-e2-b2-scorecard-adapter-v1.0",
+ "guide_reference": "NCSC 국가·공공기관 양자내성암호 전환 가이드북(초안) 2026-11-16 p.154–157 표21·표22; PREREG_Q1_E2E_ZERO_DOWNTIME.md §4.2",
+ "asset_count": 30,
+ "group_counts": {
+  "1st": 7,
+  "2nd": 8,
+  "3rd": 8,
+  "4th": 7
+ },
+ "escalation_review_count": 13,
+ "separate_handling_count": 3,
+ "needs_review_count": 3,
+ "assets": [
+  {
+   "asset_id": "FIN-0301",
+   "name_ko": "오픈뱅킹 연계 API TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0301",
+   "archetype": "fintech",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=internet_direct → 3",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 20,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "FIN-0301",
+    "bom_ref": "e2-cbom-0301",
+    "component_ref": "openbanking-api-tls",
+    "archetype": "fintech",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "internet",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 5,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 1.0,
+    "w_sig": 0.6,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "FIN-0302",
+   "name_ko": "간편결제 정산 API TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0302",
+   "archetype": "fintech",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 2,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 2,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=8 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 7 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 15,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "FIN-0302",
+    "bom_ref": "e2-cbom-0302",
+    "component_ref": "settlement-api-tls",
+    "archetype": "fintech",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 8,
+    "harvestable": true,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.6,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0101",
+   "name_ko": "대국민 보험금 청구 포털 TLS 서버 인증서 (RSA-2048/SHA-1)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0002",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=internet_direct → 3",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 19,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0101",
+    "bom_ref": "qmig-cbom-0002",
+    "component_ref": "tls-server-nginx",
+    "archetype": "insurer",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "internet",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 5,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 1.0,
+    "w_sig": 0.6,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0102",
+   "name_ko": "모바일 청구 API 게이트웨이 키교환 (ECDH P-256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0006",
+   "archetype": "insurer",
+   "asset_type": "protocol",
+   "algorithm": "ECDH-P256",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=internet_direct → 3",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'medium'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 3 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 20,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0102",
+    "bom_ref": "qmig-cbom-0006",
+    "component_ref": "api-gateway-ecdh",
+    "archetype": "insurer",
+    "asset_type": "protocol",
+    "algorithm_family": "ECDH",
+    "parameter_set": "ECDH-P256",
+    "key_bits": 256,
+    "protocol": "TLS1.3",
+    "exposure_class": "internet",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 5,
+    "business_criticality": 5,
+    "signature_role": false,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 1.0,
+    "w_sig": 0.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5714,
+    "evidence_work_pw": 0.75,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0103",
+   "name_ko": "전자서명 연계 모듈 서명키 (ECDSA-P256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0001",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 1,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=12 (≥10) → 3",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=verification_or_linkage → 1",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 20,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0103",
+    "bom_ref": "qmig-cbom-0001",
+    "component_ref": "esign-link-module",
+    "archetype": "insurer",
+    "asset_type": "key",
+    "algorithm_family": "ECDSA",
+    "parameter_set": "ECDSA-P256",
+    "key_bits": 256,
+    "protocol": "X.509",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 12,
+    "harvestable": true,
+    "stream_volume": 3,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "dag_layer": 2,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 0.8889,
+    "w_sig": 0.8,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0104",
+   "name_ko": "내부 인사시스템 TLS 인증서 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0104",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 2,
+    "protection_period": 2,
+    "external_exposure": 2,
+    "impact": 2,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=sensitive → 2 (medium)",
+    "protection_period": "②: retention_years=5 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'low', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 14,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0104",
+    "bom_ref": "e2-cbom-0104",
+    "component_ref": "hr-system-tls",
+    "archetype": "insurer",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L3",
+    "confidentiality_shelf_life_years": 5,
+    "harvestable": true,
+    "stream_volume": 2,
+    "business_criticality": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.6667,
+    "w_sig": 0.4,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0105",
+   "name_ko": "레거시 청구 배치 서버 TLS 인증서 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0004",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 2,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=5 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'medium', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 3 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 17,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0105",
+    "bom_ref": "qmig-cbom-0004",
+    "component_ref": "claims-batch-tls",
+    "archetype": "insurer",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 5,
+    "harvestable": true,
+    "stream_volume": 3,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.6,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0106",
+   "name_ko": "상담 녹취 저장 DEK (AES-256-GCM)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0106",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "AES-256-GCM",
+   "protocol": "envelope-DEK",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 2,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=7 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'medium', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 16,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0106",
+    "bom_ref": "e2-cbom-0106",
+    "component_ref": "call-recording-dek",
+    "archetype": "insurer",
+    "asset_type": "key",
+    "algorithm_family": "symmetric",
+    "parameter_set": "AES-256-GCM",
+    "key_bits": 256,
+    "protocol": "envelope-DEK",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 7,
+    "harvestable": true,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 0.0,
+    "rto_hybrid_minutes": 0.0,
+    "rto_cap_minutes": 0,
+    "evidence_maturity": 0.75,
+    "transition_required": false,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.0,
+    "w_sig": 0.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.6667,
+    "evidence_work_pw": 0.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0107",
+   "name_ko": "보험금 지급 심사 서명키 (ECDSA-P256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0026",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 1,
+    "replacement_plan": 2,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=verification_or_linkage → 1",
+    "replacement_plan": "⑧: replacement in 5 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 18,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0107",
+    "bom_ref": "qmig-cbom-0026",
+    "component_ref": "claims-review-signing",
+    "archetype": "insurer",
+    "asset_type": "key",
+    "algorithm_family": "ECDSA",
+    "parameter_set": "ECDSA-P256",
+    "key_bits": 256,
+    "protocol": "X.509",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 2,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [
+     "INS-0103"
+    ],
+    "dag_layer": 2,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 19,
+    "w_conf": 0.8889,
+    "w_sig": 0.8,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0108",
+   "name_ko": "내부 인사·급여 시스템 (RSA-2048, 데이터 등급 태그 불일치)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0108",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 2,
+    "external_exposure": 1,
+    "impact": 2,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: ambiguous — data_class=general 이나 규제 태그 ['개인정보보호법'] 존재 → 보수적 상향 3; needs_review",
+    "protection_period": "②: retention_years=5 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'low', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 2 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 13,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": true,
+   "review_reasons": [
+    {
+     "indicator": "data_importance",
+     "resolution": "①: ambiguous — data_class=general 이나 규제 태그 ['개인정보보호법'] 존재 → 보수적 상향 3; needs_review"
+    }
+   ],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0108",
+    "bom_ref": "e2-cbom-0108",
+    "component_ref": "hr-payroll-conflict",
+    "archetype": "insurer",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 5,
+    "harvestable": false,
+    "stream_volume": 2,
+    "business_criticality": 3,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.6667,
+    "w_sig": 0.0,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5,
+    "evidence_work_pw": 0.75,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0109",
+   "name_ko": "보존연한 미상 고객 DB 봉투 키 (RSA-2048-OAEP)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0017",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "RSA-2048",
+   "protocol": "envelope-DEK",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 2,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 2,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: input missing → conservative maximum 3; needs_review",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'medium', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 5 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 13,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": true,
+   "review_reasons": [
+    {
+     "indicator": "protection_period",
+     "resolution": "②: input missing → conservative maximum 3; needs_review"
+    },
+    {
+     "indicator": "protection_period",
+     "resolution": "evidence field missing for protection_period; needs_review"
+    }
+   ],
+   "evidence_complete": false,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0109",
+    "bom_ref": "qmig-cbom-0017",
+    "component_ref": "legacy-db-envelope-key",
+    "archetype": "insurer",
+    "asset_type": "key",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "envelope-DEK",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 3,
+    "business_criticality": 3,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 0.0,
+    "rto_hybrid_minutes": 0.0,
+    "rto_cap_minutes": 0,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 19,
+    "w_conf": 0.8889,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.4167,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0110",
+   "name_ko": "폐기 예정 내부 문서 공유기 (RSA-2048, 자체 서명)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0110",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 1,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement deprecated → 1",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 5,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0110",
+    "bom_ref": "e2-cbom-0110",
+    "component_ref": "doc-share-eol",
+    "archetype": "insurer",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.3333,
+    "w_sig": 0.0,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.8,
+    "evidence_work_pw": 0.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0111",
+   "name_ko": "내부 그룹웨어 (AES-128-CBC 설정)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0011",
+   "archetype": "insurer",
+   "asset_type": "crypto_library",
+   "algorithm": "AES-128-CBC",
+   "protocol": "config",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 1,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 3,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 3 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 7,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0111",
+    "bom_ref": "qmig-cbom-0011",
+    "component_ref": "groupware-config",
+    "archetype": "insurer",
+    "asset_type": "crypto_library",
+    "algorithm_family": "symmetric",
+    "parameter_set": "AES-128-CBC",
+    "key_bits": 128,
+    "protocol": "config",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.6,
+    "transition_required": false,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.0,
+    "w_sig": 0.0,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.7,
+    "evidence_work_pw": 0.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "INS-0112",
+   "name_ko": "고객 안내 문자 발송 배치 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0112",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 2,
+    "protection_period": 1,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=sensitive → 2 (medium)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 10 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 7,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "INS-0112",
+    "bom_ref": "e2-cbom-0112",
+    "component_ref": "notice-sms-batch",
+    "archetype": "insurer",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L3",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.4444,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.8,
+    "evidence_work_pw": 0.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0201",
+   "name_ko": "국가 공공 Root CA 인증서 (RSA-4096)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0201",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-4096",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 2,
+    "core_trust_infrastructure": 2,
+    "replacement_plan": 1,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=15 (≥10) → 3",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=full_or_eol → 2",
+    "core_trust_infrastructure": "⑦: core_trust=issuance_or_signing_core → 2",
+    "replacement_plan": "⑧: replacement in 10 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 18,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": true,
+   "separate_handling_reason": "infra_class=root_ca: 루트 CA·전자서명 인증체계는 기관 단독 전환 불가 공통 인프라로 별도 취급 [B2 p.159–160]",
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0201",
+    "bom_ref": "e2-cbom-0201",
+    "component_ref": "gov-root-ca",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-4096",
+    "key_bits": 4096,
+    "protocol": "X.509",
+    "exposure_class": "partner",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 15,
+    "harvestable": true,
+    "stream_volume": 2,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 5,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.6,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 19,
+    "w_conf": 0.6667,
+    "w_sig": 1.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5,
+    "evidence_work_pw": 1.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0202",
+   "name_ko": "행정전자서명 인증 인프라 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0202",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 1,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 2,
+    "replacement_plan": 2,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=30 (≥10) → 3",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=issuance_or_signing_core → 2",
+    "replacement_plan": "⑧: replacement in 5 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 19,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": true,
+   "separate_handling_reason": "infra_class=e_signature_cert: 루트 CA·전자서명 인증체계는 기관 단독 전환 불가 공통 인프라로 별도 취급 [B2 p.159–160]",
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0202",
+    "bom_ref": "e2-cbom-0202",
+    "component_ref": "gov-esign-infra",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "X.509",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 30,
+    "harvestable": false,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [
+     "PUB-0201"
+    ],
+    "dag_layer": 0,
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 4,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.6,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 0.7778,
+    "w_sig": 1.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5,
+    "evidence_work_pw": 1.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0203",
+   "name_ko": "행정정보 공동이용 게이트웨이 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0203",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 1,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=15 (≥10) → 3",
+    "external_exposure": "③: exposure=internet_direct → 3",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=verification_or_linkage → 1",
+    "replacement_plan": "⑧: replacement in 3 y (≤3) → 3",
+    "migration_difficulty": "⑨: difficulty=long → 2"
+   },
+   "total": 21,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0203",
+    "bom_ref": "e2-cbom-0203",
+    "component_ref": "gov-data-gateway",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "internet",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 15,
+    "harvestable": true,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [
+     "PUB-0206"
+    ],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 1.0,
+    "w_sig": 0.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5714,
+    "evidence_work_pw": 0.75,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0204",
+   "name_ko": "메타데이터 전부 결측 레거시 HSM 키 (알고리즘 미상)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0204",
+   "archetype": "public_agency",
+   "asset_type": "key",
+   "algorithm": "unknown",
+   "protocol": "unknown",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 2,
+    "core_trust_infrastructure": 2,
+    "replacement_plan": 3,
+    "migration_difficulty": 2
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: input missing → conservative maximum 3; needs_review",
+    "protection_period": "②: input missing → conservative maximum 3; needs_review",
+    "external_exposure": "③: exposure=None missing/unknown → conservative 3; needs_review",
+    "impact": "④: input missing → conservative maximum 3; needs_review",
+    "inter_institution_linkage": "⑤: linkage=None missing/unknown → conservative 2; needs_review",
+    "vendor_dependence": "⑥: vendor_dependence=None missing/unknown → conservative 2; needs_review",
+    "core_trust_infrastructure": "⑦: core_trust=None missing/unknown → conservative 2; needs_review",
+    "replacement_plan": "⑧: input missing → conservative maximum 3; needs_review",
+    "migration_difficulty": "⑨: difficulty=None missing/unknown → conservative 2; needs_review"
+   },
+   "total": 23,
+   "priority_group": "1st",
+   "priority_group_label": "1순위 즉시 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": true,
+   "review_reasons": [
+    {
+     "indicator": "data_importance",
+     "resolution": "①: input missing → conservative maximum 3; needs_review"
+    },
+    {
+     "indicator": "protection_period",
+     "resolution": "②: input missing → conservative maximum 3; needs_review"
+    },
+    {
+     "indicator": "external_exposure",
+     "resolution": "③: exposure=None missing/unknown → conservative 3; needs_review"
+    },
+    {
+     "indicator": "impact",
+     "resolution": "④: input missing → conservative maximum 3; needs_review"
+    },
+    {
+     "indicator": "inter_institution_linkage",
+     "resolution": "⑤: linkage=None missing/unknown → conservative 2; needs_review"
+    },
+    {
+     "indicator": "vendor_dependence",
+     "resolution": "⑥: vendor_dependence=None missing/unknown → conservative 2; needs_review"
+    },
+    {
+     "indicator": "core_trust_infrastructure",
+     "resolution": "⑦: core_trust=None missing/unknown → conservative 2; needs_review"
+    },
+    {
+     "indicator": "replacement_plan",
+     "resolution": "⑧: input missing → conservative maximum 3; needs_review"
+    },
+    {
+     "indicator": "migration_difficulty",
+     "resolution": "⑨: difficulty=None missing/unknown → conservative 2; needs_review"
+    },
+    {
+     "indicator": "data_importance",
+     "resolution": "evidence field missing for data_importance; needs_review"
+    },
+    {
+     "indicator": "protection_period",
+     "resolution": "evidence field missing for protection_period; needs_review"
+    },
+    {
+     "indicator": "external_exposure",
+     "resolution": "evidence field missing for external_exposure; needs_review"
+    },
+    {
+     "indicator": "impact",
+     "resolution": "evidence field missing for impact; needs_review"
+    },
+    {
+     "indicator": "inter_institution_linkage",
+     "resolution": "evidence field missing for inter_institution_linkage; needs_review"
+    },
+    {
+     "indicator": "vendor_dependence",
+     "resolution": "evidence field missing for vendor_dependence; needs_review"
+    },
+    {
+     "indicator": "core_trust_infrastructure",
+     "resolution": "evidence field missing for core_trust_infrastructure; needs_review"
+    },
+    {
+     "indicator": "replacement_plan",
+     "resolution": "evidence field missing for replacement_plan; needs_review"
+    },
+    {
+     "indicator": "migration_difficulty",
+     "resolution": "evidence field missing for migration_difficulty; needs_review"
+    }
+   ],
+   "evidence_complete": false,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0204",
+    "bom_ref": "e2-cbom-0204",
+    "component_ref": "legacy-hsm-unknown-key",
+    "archetype": "public_agency",
+    "asset_type": "key",
+    "algorithm_family": "unknown",
+    "parameter_set": "unknown",
+    "key_bits": null,
+    "protocol": "unknown",
+    "exposure_class": "internet",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 3,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E5",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 8,
+    "cost_effort_pw": 6.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.15,
+    "transition_required": true,
+    "tier": "T1",
+    "deadline_quarter": 19,
+    "w_conf": 1.0,
+    "w_sig": 1.0,
+    "duration_direct_q": 6,
+    "duration_hybrid_q": 8,
+    "cost_direct_ncu": 6.0,
+    "cost_hybrid_ncu": 12.0,
+    "hybrid_overhead": 1.0,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.2857,
+    "evidence_work_pw": 1.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0205",
+   "name_ko": "재난안전 상황전파 시스템 TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0205",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 3,
+    "inter_institution_linkage": 2,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 2,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=broad → 2",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 5 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 17,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0205",
+    "bom_ref": "e2-cbom-0205",
+    "component_ref": "disaster-alert-tls",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": true,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 19,
+    "w_conf": 0.8889,
+    "w_sig": 0.6,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5625,
+    "evidence_work_pw": 0.875,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0206",
+   "name_ko": "중간 CA 인증서 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0206",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 2,
+    "protection_period": 3,
+    "external_exposure": 2,
+    "impact": 2,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 2,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=sensitive → 2 (medium)",
+    "protection_period": "②: retention_years=15 (≥10) → 3",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'medium', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=issuance_or_signing_core → 2",
+    "replacement_plan": "⑧: replacement in 9 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 15,
+   "priority_group": "2nd",
+   "priority_group_label": "2순위 우선 전환",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0206",
+    "bom_ref": "e2-cbom-0206",
+    "component_ref": "gov-intermediate-ca",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "ECDSA",
+    "parameter_set": "ECDSA-P256",
+    "key_bits": 256,
+    "protocol": "X.509",
+    "exposure_class": "partner",
+    "data_sensitivity": "L3",
+    "confidentiality_shelf_life_years": 15,
+    "harvestable": true,
+    "stream_volume": 2,
+    "business_criticality": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [
+     "PUB-0201"
+    ],
+    "dag_layer": 0,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.6,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 19,
+    "w_conf": 0.7778,
+    "w_sig": 0.8,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5,
+    "evidence_work_pw": 1.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0207",
+   "name_ko": "공공기록물 보관시스템 암호화 (RSA-2048, 폐쇄망)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0207",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 1,
+    "impact": 2,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 2,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=30 (≥10) → 3",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'medium', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 4 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 12,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0207",
+    "bom_ref": "e2-cbom-0207",
+    "component_ref": "records-archive-crypto",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 30,
+    "harvestable": false,
+    "stream_volume": 2,
+    "business_criticality": 3,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.8,
+    "evidence_work_pw": 0.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0208",
+   "name_ko": "재난 문자 발송 서비스 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0208",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 2,
+    "protection_period": 2,
+    "external_exposure": 3,
+    "impact": 3,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 2,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=sensitive → 2 (medium)",
+    "protection_period": "②: retention_years=9 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=internet_direct → 3",
+    "impact": "④: max over components {'business': 'high', 'customer': 'high', 'regulatory': 'high'} → 3",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 6 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 13,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0208",
+    "bom_ref": "e2-cbom-0208",
+    "component_ref": "sms-alert-service",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "internet",
+    "data_sensitivity": "L3",
+    "confidentiality_shelf_life_years": 9,
+    "harvestable": true,
+    "stream_volume": 4,
+    "business_criticality": 5,
+    "signature_role": false,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 5,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.0,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.6667,
+    "evidence_work_pw": 0.5,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0209",
+   "name_ko": "전자서명 검증 연계 서비스 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0209",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 1,
+    "impact": 2,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 1,
+    "replacement_plan": 2,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=10 (≥10) → 3",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'medium', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=verification_or_linkage → 1",
+    "replacement_plan": "⑧: replacement in 6 y (4–7) → 2",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 13,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0209",
+    "bom_ref": "e2-cbom-0209",
+    "component_ref": "esign-verify-service",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "ECDSA",
+    "parameter_set": "ECDSA-P256",
+    "key_bits": 256,
+    "protocol": "X.509",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 10,
+    "harvestable": false,
+    "stream_volume": 3,
+    "business_criticality": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [
+     "PUB-0206"
+    ],
+    "dag_layer": 2,
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.6,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     }
+    ],
+    "initial_aec": 0.75,
+    "evidence_work_pw": 0.375,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0210",
+   "name_ko": "공공 Root CA 재해복구 백업 인증서 (RSA-4096)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0210",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-4096",
+   "protocol": "X.509",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 3,
+    "external_exposure": 1,
+    "impact": 2,
+    "inter_institution_linkage": 1,
+    "vendor_dependence": 1,
+    "core_trust_infrastructure": 2,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=20 (≥10) → 3",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'medium', 'customer': 'medium', 'regulatory': 'medium'} → 2",
+    "inter_institution_linkage": "⑤: linkage=partial → 1",
+    "vendor_dependence": "⑥: vendor_dependence=partial → 1",
+    "core_trust_infrastructure": "⑦: core_trust=issuance_or_signing_core → 2",
+    "replacement_plan": "⑧: replacement in 8 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 13,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": true,
+   "separate_handling_reason": "infra_class=root_ca: 루트 CA·전자서명 인증체계는 기관 단독 전환 불가 공통 인프라로 별도 취급 [B2 p.159–160]",
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0210",
+    "bom_ref": "e2-cbom-0210",
+    "component_ref": "gov-root-ca-dr",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-4096",
+    "key_bits": 4096,
+    "protocol": "X.509",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 20,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 5,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.6,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.5556,
+    "w_sig": 0.8,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-10",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.5,
+    "evidence_work_pw": 1.0,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0211",
+   "name_ko": "HNDL 특칙 최소 경계: 장기보관 대국민 기록 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0211",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 3,
+    "protection_period": 3,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=pii → 3 (high; 자동 3점 권고 대상 포함)",
+    "protection_period": "②: retention_years=20 (≥10) → 3",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 10 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 9,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": true,
+   "special_rule_reason": "①=3 + ②=3 (HNDL 직접 위협) → 총점과 무관하게 별도 상향 검토",
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0211",
+    "bom_ref": "e2-cbom-0211",
+    "component_ref": "long-term-records-crypto",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L4",
+    "confidentiality_shelf_life_years": 20,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T2",
+    "deadline_quarter": 35,
+    "w_conf": 0.7778,
+    "w_sig": 0.0,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.8,
+    "evidence_work_pw": 0.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0212",
+   "name_ko": "보존연한 3년 경계 민원 처리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0212",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 2,
+    "external_exposure": 2,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=3 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 12 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 8,
+   "priority_group": "3rd",
+   "priority_group_label": "3순위 계획 포함",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0212",
+    "bom_ref": "e2-cbom-0212",
+    "component_ref": "civil-petition-crypto",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 3,
+    "harvestable": true,
+    "stream_volume": 2,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.5556,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.6667,
+    "evidence_work_pw": 0.5,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0213",
+   "name_ko": "공개 통계 자료 배포 서버 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0213",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 1,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 12 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 5,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0213",
+    "bom_ref": "e2-cbom-0213",
+    "component_ref": "open-stats-server",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 2,
+    "business_criticality": 1,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 1,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.3333,
+    "w_sig": 0.2,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     }
+    ],
+    "initial_aec": 0.75,
+    "evidence_work_pw": 0.375,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0214",
+   "name_ko": "내부 문서관리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0214",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 1,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 10 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 6,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0214",
+    "bom_ref": "e2-cbom-0214",
+    "component_ref": "internal-dms",
+    "archetype": "public_agency",
+    "asset_type": "service",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.75,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.3333,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.8,
+    "evidence_work_pw": 0.25,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0215",
+   "name_ko": "부서 공지 게시판 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0215",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "ECDSA-P256",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 1,
+    "external_exposure": 2,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 0
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=2 (<3) → 1",
+    "external_exposure": "③: exposure=partial → 2",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 12 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=short → 0"
+   },
+   "total": 6,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0215",
+    "bom_ref": "e2-cbom-0215",
+    "component_ref": "dept-board",
+    "archetype": "public_agency",
+    "asset_type": "certificate",
+    "algorithm_family": "ECDSA",
+    "parameter_set": "ECDSA-P256",
+    "key_bits": 256,
+    "protocol": "TLS1.3",
+    "exposure_class": "partner",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 2,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dependency_parents": [],
+    "dag_layer": 2,
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "cost_effort_pw": 0.5,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 60,
+    "evidence_maturity": 0.9,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.4444,
+    "w_sig": 0.2,
+    "duration_direct_q": 1,
+    "duration_hybrid_q": 3,
+    "cost_direct_ncu": 0.5,
+    "cost_hybrid_ncu": 0.625,
+    "hybrid_overhead": 0.25,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     },
+     {
+      "evidence_id": "EV-08",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-09",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.6429,
+    "evidence_work_pw": 0.625,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  },
+  {
+   "asset_id": "PUB-0216",
+   "name_ko": "물리보안 출입관리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0216",
+   "archetype": "public_agency",
+   "asset_type": "hardware",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "indicator_scores": {
+    "data_importance": 1,
+    "protection_period": 2,
+    "external_exposure": 1,
+    "impact": 1,
+    "inter_institution_linkage": 0,
+    "vendor_dependence": 0,
+    "core_trust_infrastructure": 0,
+    "replacement_plan": 1,
+    "migration_difficulty": 1
+   },
+   "indicator_resolutions": {
+    "data_importance": "①: data_class=general → 1 (low)",
+    "protection_period": "②: retention_years=5 (3≤y<10) → 2",
+    "external_exposure": "③: exposure=closed → 1",
+    "impact": "④: max over components {'business': 'low', 'customer': 'low', 'regulatory': 'low'} → 1",
+    "inter_institution_linkage": "⑤: linkage=none → 0",
+    "vendor_dependence": "⑥: vendor_dependence=self → 0",
+    "core_trust_infrastructure": "⑦: core_trust=none → 0",
+    "replacement_plan": "⑧: replacement in 15 y (≥8) → 1",
+    "migration_difficulty": "⑨: difficulty=medium → 1"
+   },
+   "total": 7,
+   "priority_group": "4th",
+   "priority_group_label": "4순위 모니터링",
+   "special_rule_escalation_review": false,
+   "special_rule_reason": null,
+   "root_ca_or_esig_separate_handling": false,
+   "separate_handling_reason": null,
+   "needs_review": false,
+   "review_reasons": [],
+   "evidence_complete": true,
+   "reassessment_rule": "매년 또는 주요 변화(암호 적용 현황·정부 정책) 시 재평가 [B2 p.157]",
+   "planner_contract": {
+    "asset_id": "PUB-0216",
+    "bom_ref": "e2-cbom-0216",
+    "component_ref": "physical-access-control",
+    "archetype": "public_agency",
+    "asset_type": "hardware",
+    "algorithm_family": "RSA",
+    "parameter_set": "RSA-2048",
+    "key_bits": 2048,
+    "protocol": "TLS1.3",
+    "exposure_class": "airgapped",
+    "data_sensitivity": "L2",
+    "confidentiality_shelf_life_years": 5,
+    "harvestable": false,
+    "stream_volume": 1,
+    "business_criticality": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E3",
+    "dependency_parents": [],
+    "dag_layer": 0,
+    "migration_path": "firmware",
+    "vendor_readiness_lag_q": 3,
+    "cost_effort_pw": 2.0,
+    "rto_minutes": 5.0,
+    "rto_hybrid_minutes": 5.0,
+    "rto_cap_minutes": 480,
+    "evidence_maturity": 0.6,
+    "transition_required": true,
+    "tier": "T3",
+    "deadline_quarter": 35,
+    "w_conf": 0.4444,
+    "w_sig": 0.0,
+    "duration_direct_q": 3,
+    "duration_hybrid_q": 5,
+    "cost_direct_ncu": 2.0,
+    "cost_hybrid_ncu": 3.0,
+    "hybrid_overhead": 0.5,
+    "required_evidence": [
+     {
+      "evidence_id": "EV-01",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-02",
+      "status": "partial"
+     },
+     {
+      "evidence_id": "EV-03",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-04",
+      "status": "valid"
+     },
+     {
+      "evidence_id": "EV-07",
+      "status": "missing"
+     }
+    ],
+    "initial_aec": 0.7,
+    "evidence_work_pw": 0.375,
+    "synthetic": true,
+    "provenance": "generated",
+    "generator_version": "1.0.0",
+    "seed": 20270102
+   }
+  }
+ ]
+}

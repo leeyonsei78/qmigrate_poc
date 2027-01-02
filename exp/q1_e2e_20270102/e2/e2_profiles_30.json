@@ -1,0 +1,1875 @@
+{
+ "schema": "q1.e2.profiles.v1",
+ "profile_count": 30,
+ "profiles": [
+  {
+   "asset_id": "INS-0101",
+   "name_ko": "대국민 보험금 청구 포털 TLS 서버 인증서 (RSA-2048/SHA-1)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0002",
+   "component_ref": "tls-server-nginx",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "internet_direct",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "외부 인증·청구 연계 다수"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "상용 LB/TLS 제품"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | protection_period: retention_years=10",
+    "external_exposure": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | external_exposure: exposure=\"internet_direct\"",
+    "impact": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"외부 인증·청구 연계 다수\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"상용 LB/TLS 제품\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "CBOM qmig-cbom-0002 (certs/legacy_rsa2048_sha1_tls.pem) + 자산대장 A-012 (청구 포털, pii, 보존 10년, 인터넷 직접, 2027 리뉴얼) | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0102",
+   "name_ko": "모바일 청구 API 게이트웨이 키교환 (ECDH P-256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0006",
+   "component_ref": "api-gateway-ecdh",
+   "archetype": "insurer",
+   "asset_type": "protocol",
+   "algorithm": "ECDH-P256",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 5,
+    "signature_role": false,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "internet_direct",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "모바일 앱·외부 제휴 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "게이트웨이 상용 제품"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 3
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | protection_period: retention_years=10",
+    "external_exposure": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | external_exposure: exposure=\"internet_direct\"",
+    "impact": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"모바일 앱·외부 제휴 연계\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"게이트웨이 상용 제품\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | replacement_plan: replacement={\"years\": 3}",
+    "migration_difficulty": "CBOM qmig-cbom-0006 (config/application.yml) + 런타임 TLS 협상 로그 (ECDH P-256) | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "INS-0103",
+   "name_ko": "전자서명 연계 모듈 서명키 (ECDSA-P256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0001",
+   "component_ref": "esign-link-module",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자서명법"
+     ]
+    },
+    "retention_years": 12,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "전자서명 검증 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "연계 모듈 상용"
+    },
+    "core_trust": {
+     "level": "verification_or_linkage",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자서명법\"]}",
+    "protection_period": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | protection_period: retention_years=12",
+    "external_exposure": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | external_exposure: exposure=\"partial\"",
+    "impact": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"전자서명 검증 연계\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"연계 모듈 상용\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | core_trust_infrastructure: core_trust={\"level\": \"verification_or_linkage\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "CBOM qmig-cbom-0001 (certs/legacy_ecdsa_p256_signing.pem) + 모듈 설정 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "PUB-0202",
+   "name_ko": "행정전자서명 인증 인프라 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0202",
+   "component_ref": "gov-esign-infra",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 0,
+    "dependency_parents": [
+     "PUB-0201"
+    ],
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 4,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자서명법"
+     ]
+    },
+    "retention_years": 30,
+    "exposure": "closed",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "범정부 전자서명 공통 인프라"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "HSM·인증장비 상용"
+    },
+    "core_trust": {
+     "level": "issuance_or_signing_core",
+     "infra_class": "e_signature_cert"
+    },
+    "replacement": {
+     "years": 5
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자서명법\"]}",
+    "protection_period": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | protection_period: retention_years=30",
+    "external_exposure": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | external_exposure: exposure=\"closed\"",
+    "impact": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"범정부 전자서명 공통 인프라\"}",
+    "vendor_dependence": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"HSM·인증장비 상용\"}",
+    "core_trust_infrastructure": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | core_trust_infrastructure: core_trust={\"level\": \"issuance_or_signing_core\", \"infra_class\": \"e_signature_cert\"}",
+    "replacement_plan": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | replacement_plan: replacement={\"years\": 5}",
+    "migration_difficulty": "B2 표21 예시(행정전자서명 인프라 19점) + 공개 전자서명 인프라 구성자료 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "FIN-0301",
+   "name_ko": "오픈뱅킹 연계 API TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0301",
+   "component_ref": "openbanking-api-tls",
+   "archetype": "fintech",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 5,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자금융거래법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "internet_direct",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "은행·핀테크 다수 기관 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "LB 상용 제품"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자금융거래법\"]}",
+    "protection_period": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | protection_period: retention_years=10",
+    "external_exposure": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | external_exposure: exposure=\"internet_direct\"",
+    "impact": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"은행·핀테크 다수 기관 연계\"}",
+    "vendor_dependence": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"LB 상용 제품\"}",
+    "core_trust_infrastructure": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "공개 오픈뱅킹 연계 API 명세 + 테스트베드 TLS 프로브 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "PUB-0203",
+   "name_ko": "행정정보 공동이용 게이트웨이 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0203",
+   "component_ref": "gov-data-gateway",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 1,
+    "dependency_parents": [
+     "PUB-0206"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 15,
+    "exposure": "internet_direct",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "행정정보 공동이용 기관 전체"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "연계 플랫폼 상용"
+    },
+    "core_trust": {
+     "level": "verification_or_linkage",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 3
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | protection_period: retention_years=15",
+    "external_exposure": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | external_exposure: exposure=\"internet_direct\"",
+    "impact": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"행정정보 공동이용 기관 전체\"}",
+    "vendor_dependence": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"연계 플랫폼 상용\"}",
+    "core_trust_infrastructure": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | core_trust_infrastructure: core_trust={\"level\": \"verification_or_linkage\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | replacement_plan: replacement={\"years\": 3}",
+    "migration_difficulty": "공공 가이드 예시(행정정보 공동이용 연계 운영시스템) + 공개 구성자료 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "PUB-0204",
+   "name_ko": "메타데이터 전부 결측 레거시 HSM 키 (알고리즘 미상)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0204",
+   "component_ref": "legacy-hsm-unknown-key",
+   "archetype": "public_agency",
+   "asset_type": "key",
+   "algorithm": "unknown",
+   "protocol": "unknown",
+   "meta": {
+    "stream_volume_class": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E5",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 8,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": null,
+    "retention_years": null,
+    "exposure": null,
+    "impact": null,
+    "linkage": null,
+    "vendor_dependence": null,
+    "core_trust": null,
+    "replacement": null,
+    "difficulty": null
+   },
+   "evidence": {
+    "data_importance": "MISSING: 자산 메타데이터 전부 결측",
+    "protection_period": "MISSING: 자산 메타데이터 전부 결측",
+    "external_exposure": "MISSING: 자산 메타데이터 전부 결측",
+    "impact": "MISSING: 자산 메타데이터 전부 결측",
+    "inter_institution_linkage": "MISSING: 자산 메타데이터 전부 결측",
+    "vendor_dependence": "MISSING: 자산 메타데이터 전부 결측",
+    "core_trust_infrastructure": "MISSING: 자산 메타데이터 전부 결측",
+    "replacement_plan": "MISSING: 자산 메타데이터 전부 결측",
+    "migration_difficulty": "MISSING: 자산 메타데이터 전부 결측"
+   }
+  },
+  {
+   "asset_id": "PUB-0201",
+   "name_ko": "국가 공공 Root CA 인증서 (RSA-4096)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0201",
+   "component_ref": "gov-root-ca",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-4096",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 5,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 15,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "범정부 루트 신뢰 기반"
+    },
+    "vendor_dependence": {
+     "level": "full_or_eol",
+     "note": "HSM 하드웨어 교체 의존"
+    },
+    "core_trust": {
+     "level": "issuance_or_signing_core",
+     "infra_class": "root_ca"
+    },
+    "replacement": {
+     "years": 10
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | protection_period: retention_years=15",
+    "external_exposure": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | external_exposure: exposure=\"partial\"",
+    "impact": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"범정부 루트 신뢰 기반\"}",
+    "vendor_dependence": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | vendor_dependence: vendor_dependence={\"level\": \"full_or_eol\", \"note\": \"HSM 하드웨어 교체 의존\"}",
+    "core_trust_infrastructure": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | core_trust_infrastructure: core_trust={\"level\": \"issuance_or_signing_core\", \"infra_class\": \"root_ca\"}",
+    "replacement_plan": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | replacement_plan: replacement={\"years\": 10}",
+    "migration_difficulty": "공개 루트 CA 인증서 메타데이터(CCADB 계열) + B2 p.159–160 루트 CA 별도 취급 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "INS-0104",
+   "name_ko": "내부 인사시스템 TLS 인증서 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0104",
+   "component_ref": "hr-system-tls",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "sensitive",
+     "regulatory_tags": [
+      "근로기준법"
+     ]
+    },
+    "retention_years": 5,
+    "exposure": "partial",
+    "impact": {
+     "business": "medium",
+     "customer": "low",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "급여·ERP 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "HR 패키지"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "테스트베드 CBOM + 내부 HR 자산대장 | data_importance: data={\"data_class\": \"sensitive\", \"regulatory_tags\": [\"근로기준법\"]}",
+    "protection_period": "테스트베드 CBOM + 내부 HR 자산대장 | protection_period: retention_years=5",
+    "external_exposure": "테스트베드 CBOM + 내부 HR 자산대장 | external_exposure: exposure=\"partial\"",
+    "impact": "테스트베드 CBOM + 내부 HR 자산대장 | impact: impact={\"business\": \"medium\", \"customer\": \"low\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "테스트베드 CBOM + 내부 HR 자산대장 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"급여·ERP 연계\"}",
+    "vendor_dependence": "테스트베드 CBOM + 내부 HR 자산대장 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"HR 패키지\"}",
+    "core_trust_infrastructure": "테스트베드 CBOM + 내부 HR 자산대장 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "테스트베드 CBOM + 내부 HR 자산대장 | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "테스트베드 CBOM + 내부 HR 자산대장 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0105",
+   "name_ko": "레거시 청구 배치 서버 TLS 인증서 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0004",
+   "component_ref": "claims-batch-tls",
+   "archetype": "insurer",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [
+     "INS-0102"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 5,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "medium",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "청구 대행사 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "배치 솔루션 상용"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 3
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | protection_period: retention_years=5",
+    "external_exposure": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | external_exposure: exposure=\"partial\"",
+    "impact": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | impact: impact={\"business\": \"high\", \"customer\": \"medium\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"청구 대행사 연계\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"배치 솔루션 상용\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | replacement_plan: replacement={\"years\": 3}",
+    "migration_difficulty": "CBOM qmig-cbom-0004 (certs/legacy_rsa2048_tls.pem) + 배치 서버 런타임 프로브 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "INS-0106",
+   "name_ko": "상담 녹취 저장 DEK (AES-256-GCM)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0106",
+   "component_ref": "call-recording-dek",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "AES-256-GCM",
+   "protocol": "envelope-DEK",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 0
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 7,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "medium",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "상담 대행사 연계"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 키 관리 소스"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | protection_period: retention_years=7",
+    "external_exposure": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | external_exposure: exposure=\"partial\"",
+    "impact": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | impact: impact={\"business\": \"high\", \"customer\": \"medium\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"상담 대행사 연계\"}",
+    "vendor_dependence": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 키 관리 소스\"}",
+    "core_trust_infrastructure": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "테스트베드 봉투 헤더(call-recording DEK) + 키 관리 대장 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "INS-0107",
+   "name_ko": "보험금 지급 심사 서명키 (ECDSA-P256)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0026",
+   "component_ref": "claims-review-signing",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [
+     "INS-0103"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자서명법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "전자서명 검증 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "서명 모듈 상용"
+    },
+    "core_trust": {
+     "level": "verification_or_linkage",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 5
+    },
+    "difficulty": "long"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자서명법\"]}",
+    "protection_period": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | protection_period: retention_years=10",
+    "external_exposure": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | external_exposure: exposure=\"partial\"",
+    "impact": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"전자서명 검증 연계\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"서명 모듈 상용\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | core_trust_infrastructure: core_trust={\"level\": \"verification_or_linkage\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | replacement_plan: replacement={\"years\": 5}",
+    "migration_difficulty": "CBOM qmig-cbom-0026 (legacy_code/policy_enrollment_service.py) + 서명 검증 로그 | migration_difficulty: difficulty=\"long\""
+   }
+  },
+  {
+   "asset_id": "PUB-0205",
+   "name_ko": "재난안전 상황전파 시스템 TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0205",
+   "component_ref": "disaster-alert-tls",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "지자체·재난기관 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "전파 솔루션 상용"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 5
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "공개 재난안전 시스템 구성자료 + TLS 프로브 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "공개 재난안전 시스템 구성자료 + TLS 프로브 | protection_period: retention_years=10",
+    "external_exposure": "공개 재난안전 시스템 구성자료 + TLS 프로브 | external_exposure: exposure=\"partial\"",
+    "impact": "공개 재난안전 시스템 구성자료 + TLS 프로브 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공개 재난안전 시스템 구성자료 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"지자체·재난기관 연계\"}",
+    "vendor_dependence": "공개 재난안전 시스템 구성자료 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"전파 솔루션 상용\"}",
+    "core_trust_infrastructure": "공개 재난안전 시스템 구성자료 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 재난안전 시스템 구성자료 + TLS 프로브 | replacement_plan: replacement={\"years\": 5}",
+    "migration_difficulty": "공개 재난안전 시스템 구성자료 + TLS 프로브 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "FIN-0302",
+   "name_ko": "간편결제 정산 API TLS 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0302",
+   "component_ref": "settlement-api-tls",
+   "archetype": "fintech",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자금융거래법"
+     ]
+    },
+    "retention_years": 8,
+    "exposure": "partial",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "broad",
+     "note": "가맹점·은행 정산 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "클라우드 LB"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 7
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "공개 정산 API 명세 + TLS 프로브 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자금융거래법\"]}",
+    "protection_period": "공개 정산 API 명세 + TLS 프로브 | protection_period: retention_years=8",
+    "external_exposure": "공개 정산 API 명세 + TLS 프로브 | external_exposure: exposure=\"partial\"",
+    "impact": "공개 정산 API 명세 + TLS 프로브 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공개 정산 API 명세 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"broad\", \"note\": \"가맹점·은행 정산 연계\"}",
+    "vendor_dependence": "공개 정산 API 명세 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"클라우드 LB\"}",
+    "core_trust_infrastructure": "공개 정산 API 명세 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 정산 API 명세 + TLS 프로브 | replacement_plan: replacement={\"years\": 7}",
+    "migration_difficulty": "공개 정산 API 명세 + TLS 프로브 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0206",
+   "name_ko": "중간 CA 인증서 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0206",
+   "component_ref": "gov-intermediate-ca",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 0,
+    "dependency_parents": [
+     "PUB-0201"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 2,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "sensitive",
+     "regulatory_tags": []
+    },
+    "retention_years": 15,
+    "exposure": "partial",
+    "impact": {
+     "business": "medium",
+     "customer": "medium",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "하위 발급기관 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "CA 소프트웨어 상용"
+    },
+    "core_trust": {
+     "level": "issuance_or_signing_core",
+     "infra_class": "ca_intermediate"
+    },
+    "replacement": {
+     "years": 9
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | data_importance: data={\"data_class\": \"sensitive\", \"regulatory_tags\": []}",
+    "protection_period": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | protection_period: retention_years=15",
+    "external_exposure": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | external_exposure: exposure=\"partial\"",
+    "impact": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | impact: impact={\"business\": \"medium\", \"customer\": \"medium\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"하위 발급기관 연계\"}",
+    "vendor_dependence": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"CA 소프트웨어 상용\"}",
+    "core_trust_infrastructure": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | core_trust_infrastructure: core_trust={\"level\": \"issuance_or_signing_core\", \"infra_class\": \"ca_intermediate\"}",
+    "replacement_plan": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | replacement_plan: replacement={\"years\": 9}",
+    "migration_difficulty": "공개 중간 CA 인증서 메타데이터 + 발급 이력 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "PUB-0207",
+   "name_ko": "공공기록물 보관시스템 암호화 (RSA-2048, 폐쇄망)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0207",
+   "component_ref": "records-archive-crypto",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "공공기록물법"
+     ]
+    },
+    "retention_years": 30,
+    "exposure": "closed",
+    "impact": {
+     "business": "medium",
+     "customer": "medium",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "물리적 격리"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 개발·운영"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 4
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"공공기록물법\"]}",
+    "protection_period": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | protection_period: retention_years=30",
+    "external_exposure": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | external_exposure: exposure=\"closed\"",
+    "impact": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | impact: impact={\"business\": \"medium\", \"customer\": \"medium\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"물리적 격리\"}",
+    "vendor_dependence": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 개발·운영\"}",
+    "core_trust_infrastructure": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | replacement_plan: replacement={\"years\": 4}",
+    "migration_difficulty": "B2 표21 예시(공공기록물 보관시스템 12점) + 공개 기록물 보존연한 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0108",
+   "name_ko": "내부 인사·급여 시스템 (RSA-2048, 데이터 등급 태그 불일치)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0108",
+   "component_ref": "hr-payroll-conflict",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 5,
+    "exposure": "closed",
+    "impact": {
+     "business": "medium",
+     "customer": "low",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "급여 위탁 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "ERP 패키지"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 2
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | protection_period: retention_years=5",
+    "external_exposure": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | external_exposure: exposure=\"closed\"",
+    "impact": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | impact: impact={\"business\": \"medium\", \"customer\": \"low\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"급여 위탁 연계\"}",
+    "vendor_dependence": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"ERP 패키지\"}",
+    "core_trust_infrastructure": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | replacement_plan: replacement={\"years\": 2}",
+    "migration_difficulty": "자산대장: 데이터 등급 '일반' 기재이나 규제 태그 '개인정보보호법' 중복 → 모호(상향 검토 필요) | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0208",
+   "name_ko": "재난 문자 발송 서비스 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0208",
+   "component_ref": "sms-alert-service",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 4,
+    "signature_role": false,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 5
+   },
+   "inputs": {
+    "data": {
+     "data_class": "sensitive",
+     "regulatory_tags": []
+    },
+    "retention_years": 9,
+    "exposure": "internet_direct",
+    "impact": {
+     "business": "high",
+     "customer": "high",
+     "regulatory": "high"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "통신사 발송 연계"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 발송 서비스"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 6
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "공개 재난문자 서비스 명세 + TLS 프로브 | data_importance: data={\"data_class\": \"sensitive\", \"regulatory_tags\": []}",
+    "protection_period": "공개 재난문자 서비스 명세 + TLS 프로브 | protection_period: retention_years=9",
+    "external_exposure": "공개 재난문자 서비스 명세 + TLS 프로브 | external_exposure: exposure=\"internet_direct\"",
+    "impact": "공개 재난문자 서비스 명세 + TLS 프로브 | impact: impact={\"business\": \"high\", \"customer\": \"high\", \"regulatory\": \"high\"}",
+    "inter_institution_linkage": "공개 재난문자 서비스 명세 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"통신사 발송 연계\"}",
+    "vendor_dependence": "공개 재난문자 서비스 명세 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 발송 서비스\"}",
+    "core_trust_infrastructure": "공개 재난문자 서비스 명세 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 재난문자 서비스 명세 + TLS 프로브 | replacement_plan: replacement={\"years\": 6}",
+    "migration_difficulty": "공개 재난문자 서비스 명세 + TLS 프로브 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0209",
+   "name_ko": "전자서명 검증 연계 서비스 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0209",
+   "component_ref": "esign-verify-service",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "ECDSA-P256",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 3,
+    "signature_role": true,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [
+     "PUB-0206"
+    ],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 1,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법",
+      "전자서명법"
+     ]
+    },
+    "retention_years": 10,
+    "exposure": "closed",
+    "impact": {
+     "business": "medium",
+     "customer": "medium",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "내부 검증 서비스"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 개발"
+    },
+    "core_trust": {
+     "level": "verification_or_linkage",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 6
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "공개 검증 서비스 구성자료 + 검증 로그 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\", \"전자서명법\"]}",
+    "protection_period": "공개 검증 서비스 구성자료 + 검증 로그 | protection_period: retention_years=10",
+    "external_exposure": "공개 검증 서비스 구성자료 + 검증 로그 | external_exposure: exposure=\"closed\"",
+    "impact": "공개 검증 서비스 구성자료 + 검증 로그 | impact: impact={\"business\": \"medium\", \"customer\": \"medium\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "공개 검증 서비스 구성자료 + 검증 로그 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"내부 검증 서비스\"}",
+    "vendor_dependence": "공개 검증 서비스 구성자료 + 검증 로그 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 개발\"}",
+    "core_trust_infrastructure": "공개 검증 서비스 구성자료 + 검증 로그 | core_trust_infrastructure: core_trust={\"level\": \"verification_or_linkage\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 검증 서비스 구성자료 + 검증 로그 | replacement_plan: replacement={\"years\": 6}",
+    "migration_difficulty": "공개 검증 서비스 구성자료 + 검증 로그 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0109",
+   "name_ko": "보존연한 미상 고객 DB 봉투 키 (RSA-2048-OAEP)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0017",
+   "component_ref": "legacy-db-envelope-key",
+   "archetype": "insurer",
+   "asset_type": "key",
+   "algorithm": "RSA-2048",
+   "protocol": "envelope-DEK",
+   "meta": {
+    "stream_volume_class": 3,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "software",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 0
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": null,
+    "exposure": "partial",
+    "impact": {
+     "business": "medium",
+     "customer": "medium",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "단일 DB 내부"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 키 관리"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 5
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "MISSING: 보존연한 필드 없음 (자산대장 A-012 누락) → 보수적 상향",
+    "external_exposure": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | external_exposure: exposure=\"partial\"",
+    "impact": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | impact: impact={\"business\": \"medium\", \"customer\": \"medium\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"단일 DB 내부\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 키 관리\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | replacement_plan: replacement={\"years\": 5}",
+    "migration_difficulty": "CBOM qmig-cbom-0017 (db/envelope_records.json). 보존연한 필드 누락 → 보수적 상향 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "PUB-0210",
+   "name_ko": "공공 Root CA 재해복구 백업 인증서 (RSA-4096)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0210",
+   "component_ref": "gov-root-ca-dr",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-4096",
+   "protocol": "X.509",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": true,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "hardware",
+    "vendor_readiness_lag_q": 5,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 20,
+    "exposure": "closed",
+    "impact": {
+     "business": "medium",
+     "customer": "medium",
+     "regulatory": "medium"
+    },
+    "linkage": {
+     "level": "partial",
+     "note": "DR 사이트 연계"
+    },
+    "vendor_dependence": {
+     "level": "partial",
+     "note": "HSM 백업"
+    },
+    "core_trust": {
+     "level": "issuance_or_signing_core",
+     "infra_class": "root_ca"
+    },
+    "replacement": {
+     "years": 8
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | protection_period: retention_years=20",
+    "external_exposure": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | external_exposure: exposure=\"closed\"",
+    "impact": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | impact: impact={\"business\": \"medium\", \"customer\": \"medium\", \"regulatory\": \"medium\"}",
+    "inter_institution_linkage": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | inter_institution_linkage: linkage={\"level\": \"partial\", \"note\": \"DR 사이트 연계\"}",
+    "vendor_dependence": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | vendor_dependence: vendor_dependence={\"level\": \"partial\", \"note\": \"HSM 백업\"}",
+    "core_trust_infrastructure": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | core_trust_infrastructure: core_trust={\"level\": \"issuance_or_signing_core\", \"infra_class\": \"root_ca\"}",
+    "replacement_plan": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | replacement_plan: replacement={\"years\": 8}",
+    "migration_difficulty": "공개 루트 CA DR 구성자료 + B2 p.159–160 루트 CA 별도 취급 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "PUB-0211",
+   "name_ko": "HNDL 특칙 최소 경계: 장기보관 대국민 기록 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0211",
+   "component_ref": "long-term-records-crypto",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "pii",
+     "regulatory_tags": [
+      "개인정보보호법"
+     ]
+    },
+    "retention_years": 20,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "격리 보관"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 개발"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 10
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | data_importance: data={\"data_class\": \"pii\", \"regulatory_tags\": [\"개인정보보호법\"]}",
+    "protection_period": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | protection_period: retention_years=20",
+    "external_exposure": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | external_exposure: exposure=\"closed\"",
+    "impact": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"격리 보관\"}",
+    "vendor_dependence": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 개발\"}",
+    "core_trust_infrastructure": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | replacement_plan: replacement={\"years\": 10}",
+    "migration_difficulty": "공개 장기보존 기록물 보존연한(20년) + 자체 구성자료 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0212",
+   "name_ko": "보존연한 3년 경계 민원 처리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0212",
+   "component_ref": "civil-petition-crypto",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 3,
+    "exposure": "partial",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "단독 처리"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 개발"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 12
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "공개 민원 처리 보존연한(3년) + 구성자료 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "공개 민원 처리 보존연한(3년) + 구성자료 | protection_period: retention_years=3",
+    "external_exposure": "공개 민원 처리 보존연한(3년) + 구성자료 | external_exposure: exposure=\"partial\"",
+    "impact": "공개 민원 처리 보존연한(3년) + 구성자료 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "공개 민원 처리 보존연한(3년) + 구성자료 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"단독 처리\"}",
+    "vendor_dependence": "공개 민원 처리 보존연한(3년) + 구성자료 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 개발\"}",
+    "core_trust_infrastructure": "공개 민원 처리 보존연한(3년) + 구성자료 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 민원 처리 보존연한(3년) + 구성자료 | replacement_plan: replacement={\"years\": 12}",
+    "migration_difficulty": "공개 민원 처리 보존연한(3년) + 구성자료 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0110",
+   "name_ko": "폐기 예정 내부 문서 공유기 (RSA-2048, 자체 서명)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0110",
+   "component_ref": "doc-share-eol",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "내부 전용"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 운영"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "deprecated": true
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | protection_period: retention_years=2",
+    "external_exposure": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | external_exposure: exposure=\"closed\"",
+    "impact": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"내부 전용\"}",
+    "vendor_dependence": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 운영\"}",
+    "core_trust_infrastructure": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | replacement_plan: replacement={\"deprecated\": true}",
+    "migration_difficulty": "자산대장: 2027 폐기 예정 공지 + 자체 서명 인증서 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0213",
+   "name_ko": "공개 통계 자료 배포 서버 인증서 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0213",
+   "component_ref": "open-stats-server",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 2,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "단독"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 12
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | protection_period: retention_years=2",
+    "external_exposure": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | external_exposure: exposure=\"closed\"",
+    "impact": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"단독\"}",
+    "vendor_dependence": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체\"}",
+    "core_trust_infrastructure": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | replacement_plan: replacement={\"years\": 12}",
+    "migration_difficulty": "공개 통계 포털 인증서 메타데이터 + TLS 프로브 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "INS-0111",
+   "name_ko": "내부 그룹웨어 (AES-128-CBC 설정)",
+   "source": "testbed",
+   "cbom_ref": "qmig-cbom-0011",
+   "component_ref": "groupware-config",
+   "archetype": "insurer",
+   "asset_type": "crypto_library",
+   "algorithm": "AES-128-CBC",
+   "protocol": "config",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 1,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "내부 전용"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 설정"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 3
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | protection_period: retention_years=2",
+    "external_exposure": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | external_exposure: exposure=\"closed\"",
+    "impact": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"내부 전용\"}",
+    "vendor_dependence": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 설정\"}",
+    "core_trust_infrastructure": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | replacement_plan: replacement={\"years\": 3}",
+    "migration_difficulty": "CBOM qmig-cbom-0011 (config/crypto_policy.json AES-128-CBC) | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0214",
+   "name_ko": "내부 문서관리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0214",
+   "component_ref": "internal-dms",
+   "archetype": "public_agency",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "내부 전용"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 10
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "내부 문서관리 구성자료 + TLS 프로브 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "내부 문서관리 구성자료 + TLS 프로브 | protection_period: retention_years=2",
+    "external_exposure": "내부 문서관리 구성자료 + TLS 프로브 | external_exposure: exposure=\"closed\"",
+    "impact": "내부 문서관리 구성자료 + TLS 프로브 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "내부 문서관리 구성자료 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"내부 전용\"}",
+    "vendor_dependence": "내부 문서관리 구성자료 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체\"}",
+    "core_trust_infrastructure": "내부 문서관리 구성자료 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "내부 문서관리 구성자료 + TLS 프로브 | replacement_plan: replacement={\"years\": 10}",
+    "migration_difficulty": "내부 문서관리 구성자료 + TLS 프로브 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "PUB-0215",
+   "name_ko": "부서 공지 게시판 (ECDSA-P256)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0215",
+   "component_ref": "dept-board",
+   "archetype": "public_agency",
+   "asset_type": "certificate",
+   "algorithm": "ECDSA-P256",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": true,
+    "discovery_evidence_grade": "E1",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 60
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "partial",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "부서 내부"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 12
+    },
+    "difficulty": "short"
+   },
+   "evidence": {
+    "data_importance": "부서 게시판 인증서 메타데이터 + TLS 프로브 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "부서 게시판 인증서 메타데이터 + TLS 프로브 | protection_period: retention_years=2",
+    "external_exposure": "부서 게시판 인증서 메타데이터 + TLS 프로브 | external_exposure: exposure=\"partial\"",
+    "impact": "부서 게시판 인증서 메타데이터 + TLS 프로브 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "부서 게시판 인증서 메타데이터 + TLS 프로브 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"부서 내부\"}",
+    "vendor_dependence": "부서 게시판 인증서 메타데이터 + TLS 프로브 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체\"}",
+    "core_trust_infrastructure": "부서 게시판 인증서 메타데이터 + TLS 프로브 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "부서 게시판 인증서 메타데이터 + TLS 프로브 | replacement_plan: replacement={\"years\": 12}",
+    "migration_difficulty": "부서 게시판 인증서 메타데이터 + TLS 프로브 | migration_difficulty: difficulty=\"short\""
+   }
+  },
+  {
+   "asset_id": "PUB-0216",
+   "name_ko": "물리보안 출입관리 시스템 (RSA-2048)",
+   "source": "public_data",
+   "cbom_ref": "e2-cbom-0216",
+   "component_ref": "physical-access-control",
+   "archetype": "public_agency",
+   "asset_type": "hardware",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E3",
+    "dag_layer": 0,
+    "dependency_parents": [],
+    "migration_path": "firmware",
+    "vendor_readiness_lag_q": 3,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "general",
+     "regulatory_tags": []
+    },
+    "retention_years": 5,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "단독 장비"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체 관리"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 15
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | data_importance: data={\"data_class\": \"general\", \"regulatory_tags\": []}",
+    "protection_period": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | protection_period: retention_years=5",
+    "external_exposure": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | external_exposure: exposure=\"closed\"",
+    "impact": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"단독 장비\"}",
+    "vendor_dependence": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체 관리\"}",
+    "core_trust_infrastructure": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | replacement_plan: replacement={\"years\": 15}",
+    "migration_difficulty": "B2 표21 예시(물리보안 출입관리 7점) + 장비 사양서 | migration_difficulty: difficulty=\"medium\""
+   }
+  },
+  {
+   "asset_id": "INS-0112",
+   "name_ko": "고객 안내 문자 발송 배치 (RSA-2048)",
+   "source": "testbed",
+   "cbom_ref": "e2-cbom-0112",
+   "component_ref": "notice-sms-batch",
+   "archetype": "insurer",
+   "asset_type": "service",
+   "algorithm": "RSA-2048",
+   "protocol": "TLS1.3",
+   "meta": {
+    "stream_volume_class": 1,
+    "signature_role": false,
+    "discovery_evidence_grade": "E2",
+    "dag_layer": 2,
+    "dependency_parents": [],
+    "migration_path": "config",
+    "vendor_readiness_lag_q": 0,
+    "rto_cap_minutes": 480
+   },
+   "inputs": {
+    "data": {
+     "data_class": "sensitive",
+     "regulatory_tags": []
+    },
+    "retention_years": 2,
+    "exposure": "closed",
+    "impact": {
+     "business": "low",
+     "customer": "low",
+     "regulatory": "low"
+    },
+    "linkage": {
+     "level": "none",
+     "note": "단독 배치"
+    },
+    "vendor_dependence": {
+     "level": "self",
+     "note": "자체"
+    },
+    "core_trust": {
+     "level": "none",
+     "infra_class": "none"
+    },
+    "replacement": {
+     "years": 10
+    },
+    "difficulty": "medium"
+   },
+   "evidence": {
+    "data_importance": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | data_importance: data={\"data_class\": \"sensitive\", \"regulatory_tags\": []}",
+    "protection_period": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | protection_period: retention_years=2",
+    "external_exposure": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | external_exposure: exposure=\"closed\"",
+    "impact": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | impact: impact={\"business\": \"low\", \"customer\": \"low\", \"regulatory\": \"low\"}",
+    "inter_institution_linkage": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | inter_institution_linkage: linkage={\"level\": \"none\", \"note\": \"단독 배치\"}",
+    "vendor_dependence": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | vendor_dependence: vendor_dependence={\"level\": \"self\", \"note\": \"자체\"}",
+    "core_trust_infrastructure": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | core_trust_infrastructure: core_trust={\"level\": \"none\", \"infra_class\": \"none\"}",
+    "replacement_plan": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | replacement_plan: replacement={\"years\": 10}",
+    "migration_difficulty": "테스트베드 배치 구성 + 자산대장(고객 안내 문자) | migration_difficulty: difficulty=\"medium\""
+   }
+  }
+ ]
+}
