@@ -368,7 +368,7 @@ Missing or ambiguous fields are conservatively escalated upward and flagged `nee
 
 | # | Date (KST) | Section | Change | Reason | Data observed before change? | Commit SHA |
 |---|---|---|---|---|---|---|
-| — | — | — | (none) | — | — | — |
+| 1 | 2027-01-02 | §4.3 E3 testbed (initial lightweight build) | First E3 execution uses a lightweight TLS endpoint testbed (OpenSSL 3.5.10 `s_server`, alpine:3.22, Docker; hybrid endpoint + 4 variant endpoints; 1,000 hybrid per MTU × MTU 1500/1280/9000; 12 variants × 20 = 240 downgrade attempts). Nginx/HAProxy front, PostgreSQL 16, Dual-Read app, SoftHSM2/PKCS#11, `tc netem`, and the canary sweep 1→5→25→100% × 5 are deferred to the full E3 stack run. E2 unchanged (30-profile adapter + planner contract). | Laptop Docker is available in parallel while the home PC runs `open_pen_test` E3b; TLS hybrid-AND negotiation, downgrade rejection and MTU are measured first. E3 live data not yet observed. | No (before any E3 data) | 0b8aed022f65b9042c338a07e0810b6df67a5c87 |
 
 ---
 
