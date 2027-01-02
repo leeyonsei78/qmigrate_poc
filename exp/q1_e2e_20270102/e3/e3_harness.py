@@ -34,7 +34,10 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 # policy module location: container mount /poc_src (E3_POLICY_DIR) or repo layout (local selftest)
-for _cand in (os.environ.get("E3_POLICY_DIR", ""), str(HERE.parents[2] / "poc" / "src")):
+_policy_candidates = [os.environ.get("E3_POLICY_DIR", "")]
+if len(HERE.parents) > 2:
+    _policy_candidates.append(str(HERE.parents[2] / "poc" / "src"))
+for _cand in _policy_candidates:
     if _cand and Path(_cand, "q1_tls_policy.py").exists() and _cand not in sys.path:
         sys.path.insert(0, _cand)
 
