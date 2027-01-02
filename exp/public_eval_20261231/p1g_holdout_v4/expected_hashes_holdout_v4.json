@@ -1,0 +1,34 @@
+{
+  "run_tag": "p1g_holdout_v4",
+  "reference_run": {
+    "environment": "Linux sandbox, CPython 3.12.16, core.autocrlf=false LF checkouts, frozen scanner sha256 463d2bb9aef5994007a01d84da5ef3a3dde62975ff10332614b8ec80d5b2e0bd",
+    "purpose": "sandbox verification run of the same 02-05 scripts (not committed); the laptop run must reproduce these deterministic artifact hashes",
+    "date": "2027-01-02"
+  },
+  "artifact_sha256": {
+    "occurrences_holdout_v4.json": "cbff06d8b1d7ac7bd79c2a0aa0d656c9ea594bc53f43973bacf664aafdb61643",
+    "files_scanned_holdout_v4.json": "72e3ff484807d2c62f61f1d1bca0a08f3b926be06daa4490d2858d2d06c79119",
+    "precision_sample_holdout_v4.json": "529ea382784094e2a218023e2d268354d8c085856533697eb779e975669e31fa",
+    "recall_candidates_holdout_v4_blind.json": "070f24ee5585516688fadb47fff6564811e22a21343647a941c44182cfe0a279"
+  },
+  "reference_totals": {
+    "repos_selected": 20,
+    "pinned_sha_ok": 20,
+    "substitutions": 0,
+    "files_scanned": 9384,
+    "occurrences_total": 332,
+    "p1g_added_occurrences": 8,
+    "p1g_added_by_pattern": {
+      "P1G1_aes_cbc_cipher_init": 8
+    },
+    "precision_population": 332,
+    "precision_sample_n": 100,
+    "precision_cap_per_repo": 10,
+    "precision_capacity": 105,
+    "recall_pool_files": 369,
+    "recall_sample_n": 100,
+    "recall_cap_per_repo": 10,
+    "recall_capacity": 147
+  },
+  "notes": "The 4 artifact hashes are deterministic (no timestamps/absolute paths). results_scan.json contains wall-clock times and the local repos path, so it is not byte-compared; its deterministic content (occurrences, files, p1g_refinement) is covered by occurrences_holdout_v4.json and files_scanned_holdout_v4.json. A MISMATCH on the laptop is reported by run_p1g_v4_laptop.py and must be recorded, not hidden (common cause: core.autocrlf=true checkout or stale cache)."
+}

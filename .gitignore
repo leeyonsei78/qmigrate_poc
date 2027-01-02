@@ -23,3 +23,7 @@ exp/public_eval_20261231/p1f_guards_v2/_p1f_parts*/
 
 # E4-P1f held-out v3 evaluation: scan cache (never committed)
 exp/public_eval_20261231/p1f_holdout_v3/_scan_parts_*
+
+# E4-P1g held-out v4 evaluation: corpus cache, fixtures and scan cache (never committed)
+.e4p1g_cache/
+exp/public_eval_20261231/p1g_holdout_v4/_scan_parts_*

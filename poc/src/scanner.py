@@ -1033,7 +1033,9 @@ def _line_scan(
     mask_comments: bool = False,
     p1e_guards: bool = False,
     p1f_guards: bool = False,
+    p1g_guards: bool = False,
     suppressed_out: list[dict[str, Any]] | None = None,
+    p1g_added_out: list[dict[str, Any]] | None = None,
 ) -> list[tuple[Rule, Occurrence]]:
     out: list[tuple[Rule, Occurrence]] = []
     orig_lines = text.splitlines()
@@ -1055,6 +1057,12 @@ def _line_scan(
         p1f_ctx = _p1f_build_file_context(rel, text, keep_lines, nostr_lines, rules)
         for p1f_idx, p1f_rids in p1f_ctx.extra_hits.items():
             extra_hits.setdefault(p1f_idx, set()).update(p1f_rids)
+    extra_hits_no_p1g: dict[int, set[str]] = {k: set(v) for k, v in extra_hits.items()}
+    p1g_ctx: _P1gFileContext | None = None
+    if p1g_guards and p1f_guards and mask_comments and source_type == "code":
+        p1g_ctx = _p1g_build_file_context(rel, text, keep_lines, nostr_lines)
+        for p1g_idx, p1g_rid_map in p1g_ctx.extra_hits.items():
+            extra_hits.setdefault(p1g_idx, set()).update(p1g_rid_map)
     guard_active = p1e_guards and mask_comments and source_type == "code"
     for idx, (orig_line, keep_line, nostr_line) in enumerate(zip(orig_lines, keep_lines, nostr_lines), start=1):
         stripped = orig_line.strip()
@@ -1070,11 +1078,13 @@ def _line_scan(
             fired |= p1f_fired
             guard_changed = bool(fired)
         for rule in rules:
+            extra_other = False
             if matcher == "code":
                 if import_lines and idx in import_lines:
                     ok = False
                 elif mask_comments:
                     extra = rule.rule_id in extra_hits.get(idx, ())
+                    extra_other = rule.rule_id in extra_hits_no_p1g.get(idx, ())
                     if guard_changed and not extra:
                         # P1e: match the guarded (masked) line only; a hit that disappears was suppressed
                         ok = rule.matches_code_extended(g_keep, g_nostr, g_lits)
@@ -1091,6 +1101,18 @@ def _line_scan(
             else:
                 ok = rule.matches_token(orig_line)
             if ok:
+                if p1g_ctx is not None and p1g_added_out is not None and rule.rule_id in p1g_ctx.extra_hits.get(idx, {}):
+                    if extra_other:
+                        ok_without_p1g = True
+                    elif guard_changed:
+                        ok_without_p1g = rule.matches_code_extended(g_keep, g_nostr, g_lits)
+                    else:
+                        ok_without_p1g = rule.matches_code_extended(keep_line, nostr_line, line_literals)
+                    if not ok_without_p1g:
+                        p1g_added_out.append({
+                            "file": rel, "line": idx, "rule_id": rule.rule_id,
+                            "pattern": p1g_ctx.extra_hits[idx][rule.rule_id],
+                        })
                 out.append(
                     (
                         rule,
@@ -2055,6 +2077,131 @@ def _apply_p1f_line_guards(
     return "".join(kchars), "".join(nchars), lits, fired
 
 
+# ---------------------------------------------------------------------------
+# E4-P1g — opt-in recall refinement (include_p1g_guards=True, requires P1f)
+# ---------------------------------------------------------------------------
+# Grounded in the E4-P1f held-out v3 error analysis (recall 90.5%; 9 missed usage sites
+# in three families).  Every pattern is generic: no repository, package, file or class
+# name is hard-coded.  The flag is opt-in; with it off the P1d/P1e/P1f paths are
+# byte-for-byte unchanged.  P1g only ADDS occurrence hits on existing rules (nothing is
+# removed); each occurrence that exists only because of P1g is recorded in the CBOM
+# summary under ``p1g_refinement``:
+#
+#   P1G1  AES-CBC cipher init: ``cipher.init(Cipher.*_MODE, ...)`` in the same file after
+#         the cipher variable was created from an AES/CBC transformation (literal or
+#         resolved constant) -> QMIG-R12 (mirrors the P1f RSA init context -> QMIG-R08).
+#   P1G2  Android Keystore CBC block mode: ``setBlockModes(...BLOCK_MODE_CBC)`` inside an
+#         AES key context (KEY_ALGORITHM_AES / KeyGenerator.getInstance("AES") nearby)
+#         -> QMIG-R12.
+#   P1G3  Python curve type check: ``isinstance(x, ec.SECP256R1)`` — the P1e isinstance
+#         type guard masks the type argument — restored as a QMIG-R02 hit.
+#   P1G4  ``<md5var>.update(...)`` calls whose variable name carries md5 -> QMIG-R05.
+#   P1G5  JWK curve identifier ``"crv": "P-256"`` (escaped or plain quotes, or
+#         secp256r1) -> QMIG-R02.
+
+P1G_VERSION = "e4-p1g-v1"
+P1G_PATTERN_IDS: tuple[str, ...] = (
+    "P1G1_aes_cbc_cipher_init",
+    "P1G2_aes_setblockmodes_cbc",
+    "P1G3_python_isinstance_secp256r1",
+    "P1G4_md5_update_call",
+    "P1G5_jwk_crv_p256",
+)
+
+_P1G_AES_CBC_TRANSFORMATION_RX = re.compile(r"(?i)[\"']AES/CBC(?:/[A-Za-z0-9]+)?[\"']")
+_P1G_CIPHER_INIT_RX = (
+    r"\b{var}\s*\.\s*init\s*\(\s*(?:javax\.crypto\.)?Cipher\s*\.\s*"
+    r"(?:ENCRYPT|DECRYPT|WRAP|UNWRAP|PRIVATE|PUBLIC|SECRET)_MODE\b"
+)
+_P1G_SET_BLOCK_MODES_RX = re.compile(r"\bsetBlockModes\s*\([^)]*\bBLOCK_MODE_CBC\b")
+_P1G_AES_KEY_CONTEXT_RX = re.compile(
+    r"\bKEY_ALGORITHM_AES\b"
+    r"|(?:\bKeyGenerator\s*\.\s*getInstance|\bCipher\s*\.\s*getInstance)\s*\(\s*[\"']AES(?:/[A-Za-z0-9]+)?[\"']"
+)
+_P1G_SECP256R1_TYPE_RX = re.compile(r"\b(?:ec\.)?SECP256R1\b")
+_P1G_MD5_UPDATE_RX = re.compile(r"(?i)\b[A-Za-z0-9_]*md5[A-Za-z0-9_]*\s*\.\s*update\s*\(")
+_P1G_JWK_CRV_P256_RX = re.compile(
+    r"\\?[\"']crv\\?[\"']\s*:\s*\\?[\"'](?:P-256|secp256r1)\\?[\"']", re.I
+)
+
+
+@dataclass
+class _P1gFileContext:
+    extra_hits: dict[int, dict[str, str]]  # 1-based line -> {rule_id: pattern_id}
+
+
+def _p1g_isinstance_secp256r1(nostr_line: str) -> bool:
+    """True when an isinstance()/issubclass() type argument names the P-256 curve class."""
+    for m in _P1E_PY_ISINSTANCE_RX.finditer(nostr_line):
+        open_idx = m.end() - 1
+        close = _p1e_find_close(nostr_line, open_idx, "(", ")")
+        if close < 0:
+            continue
+        depth = 0
+        comma = -1
+        for i in range(open_idx + 1, close):
+            c = nostr_line[i]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            elif c == "," and depth == 0:
+                comma = i
+                break
+        if comma < 0:
+            continue
+        if _P1G_SECP256R1_TYPE_RX.search(nostr_line[comma + 1:close]):
+            return True
+    return False
+
+
+def _p1g_build_file_context(
+    rel: str, text: str, keep_lines: list[str], nostr_lines: list[str]
+) -> _P1gFileContext:
+    lower = rel.lower()
+    extra: dict[int, dict[str, str]] = {}
+    n = min(len(keep_lines), len(nostr_lines))
+    if lower.endswith((".java", ".cs")):
+        env = _resolve_java_constants(keep_lines)
+        for i in range(n):
+            # P1G1: cipher.init(Cipher.*_MODE, ...) on a Cipher made from an AES/CBC transformation
+            m_assign = _P1F_CIPHER_ASSIGN_RX.search(keep_lines[i])
+            if m_assign:
+                var, arg = m_assign.group(1), m_assign.group(2).strip()
+                lit = _p1f_first_string_literal(arg)
+                if lit is None:
+                    ident = re.sub(r"\s+", "", arg).split(".")[-1]
+                    val = env.get(ident)
+                    if val is not None:
+                        lit = '"' + val + '"'
+                if lit and _P1G_AES_CBC_TRANSFORMATION_RX.fullmatch(lit):
+                    init_rx = re.compile(_P1G_CIPHER_INIT_RX.format(var=re.escape(var)))
+                    for j in range(i + 1, min(n, i + 25)):
+                        if re.match(
+                            r"^\s*(?:[A-Za-z_][\w<>\[\],.]*\s+)?" + re.escape(var) + r"\s*=",
+                            nostr_lines[j],
+                        ):
+                            break
+                        if init_rx.search(nostr_lines[j]):
+                            extra.setdefault(j + 1, {})["QMIG-R12"] = "P1G1_aes_cbc_cipher_init"
+            # P1G2: setBlockModes(...BLOCK_MODE_CBC) in an AES key context
+            if _P1G_SET_BLOCK_MODES_RX.search(nostr_lines[i]):
+                lo, hi = max(0, i - 12), min(n, i + 13)
+                if any(_P1G_AES_KEY_CONTEXT_RX.search(keep_lines[k]) for k in range(lo, hi)):
+                    extra.setdefault(i + 1, {})["QMIG-R12"] = "P1G2_aes_setblockmodes_cbc"
+    elif lower.endswith(".py"):
+        for i in range(n):
+            if _p1g_isinstance_secp256r1(nostr_lines[i]):
+                extra.setdefault(i + 1, {})["QMIG-R02"] = "P1G3_python_isinstance_secp256r1"
+    if lower.endswith((".java", ".cs", ".py")):
+        for i in range(n):
+            if _P1G_MD5_UPDATE_RX.search(nostr_lines[i]):
+                extra.setdefault(i + 1, {})["QMIG-R05"] = "P1G4_md5_update_call"
+            if _P1G_JWK_CRV_P256_RX.search(keep_lines[i]):
+                extra.setdefault(i + 1, {})["QMIG-R02"] = "P1G5_jwk_crv_p256"
+    return _P1gFileContext(extra_hits=extra)
+
+
 def scan_fixtures(
     fixtures_dir: str | Path,
     application_name: str = "legacy-insurance-core-fixtures",
@@ -2063,6 +2210,7 @@ def scan_fixtures(
     include_extended_rules: bool = False,
     include_p1e_guards: bool = False,
     include_p1f_guards: bool = False,
+    include_p1g_guards: bool = False,
 ) -> dict[str, Any]:
     """Scan fixtures and return a deterministic CBOM document.
 
@@ -2085,11 +2233,18 @@ def scan_fixtures(
     opt-in refinement: parser-generator / parser-plumbing / display-string / wrong-
     algorithm / path-literal / ``__all__`` guards and the generic wrapper-recall
     patterns.  With the flag off, P1d and P1e behaviour is unchanged.
+
+    ``include_p1g_guards`` (requires ``include_p1f_guards=True``) adds the E4-P1g
+    opt-in recall refinement (AES-CBC cipher.init / setBlockModes CBC, Python
+    isinstance(..., ec.SECP256R1), md5.update, JWK crv P-256).  It only adds hits;
+    with the flag off, P1f behaviour is byte-for-byte unchanged.
     """
     if include_p1e_guards and not include_extended_rules:
         raise ValueError("include_p1e_guards=True requires include_extended_rules=True")
     if include_p1f_guards and not include_p1e_guards:
         raise ValueError("include_p1f_guards=True requires include_p1e_guards=True")
+    if include_p1g_guards and not include_p1f_guards:
+        raise ValueError("include_p1g_guards=True requires include_p1f_guards=True")
     rules = list(EXTENDED_RULES) if include_extended_rules else list(RULES)
     if include_p1f_guards:
         rules = [
@@ -2106,6 +2261,7 @@ def scan_fixtures(
     p1e_path_excluded: list[dict[str, str]] = []
     p1e_suppressed: list[dict[str, Any]] = []
     p1f_path_excluded: list[dict[str, str]] = []
+    p1g_added: list[dict[str, Any]] = []
 
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -2146,7 +2302,9 @@ def scan_fixtures(
                 mask_comments=include_extended_rules,
                 p1e_guards=include_p1e_guards,
                 p1f_guards=include_p1f_guards,
+                p1g_guards=include_p1g_guards,
                 suppressed_out=p1e_suppressed,
+                p1g_added_out=p1g_added,
             )
         else:
             pairs = _line_scan(rel, path.read_text(encoding="utf-8"), source_type, rules, "token")
@@ -2303,6 +2461,16 @@ def scan_fixtures(
             "suppressed_occurrences": p1f_only,
             "suppressed_count": len(p1f_only),
             "suppressed_by_guard": dict(sorted(p1f_by_guard.items())),
+        }
+    if include_p1g_guards:
+        p1g_by_pattern: dict[str, int] = {}
+        for s in p1g_added:
+            p1g_by_pattern[s["pattern"]] = p1g_by_pattern.get(s["pattern"], 0) + 1
+        cbom["qmigrate_summary"]["p1g_refinement"] = {
+            "version": P1G_VERSION,
+            "added_occurrences": p1g_added,
+            "added_count": len(p1g_added),
+            "added_by_pattern": dict(sorted(p1g_by_pattern.items())),
         }
     return cbom
 
