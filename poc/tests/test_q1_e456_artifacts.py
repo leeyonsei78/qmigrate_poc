@@ -49,6 +49,11 @@ def test_e5_six_state_controls_and_audit_are_sealed():
 def test_e6_report_regeneration_and_coverage_are_sealed():
     result = _json(Q1 / "e6" / "out" / "results_e6.json")
     assert result["items_filled"] == result["items_required"] == 5
+    legacy = _json(Q1 / "e6" / "out" / "audit_report.json")["items"][4]["observed"]["four_step_legacy_processing"]
+    assert [step["step"] for step in legacy] == [
+        "decrypt_read_legacy", "re_encrypt", "sha256_hash_match_verification", "follow_up_dts2_and_retention"
+    ]
+    assert all(step["status"] == "met" for step in legacy)
     assert result["guide_c_coverage"]["total"] == 26
     assert result["guide_c_coverage"]["automatic_pct"] >= 90
     assert result["regeneration"]["regeneration_match"] is True

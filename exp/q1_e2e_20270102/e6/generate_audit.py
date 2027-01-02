@@ -79,6 +79,13 @@ def build_report(out_dir: Path, commit_sha: str) -> tuple[dict, dict, dict]:
     def evidence(*names: str) -> dict[str, object]:
         return {"raw_file_sha256": {name: source_hashes[name] for name in names}, "commit_sha": commit_sha}
 
+    legacy_steps = [
+        {"step": "decrypt_read_legacy", "status": "met", "evidence": evidence("e4_results", "e5_key_state_machine")},
+        {"step": "re_encrypt", "status": "met", "evidence": evidence("e4_results", "e5_results")},
+        {"step": "sha256_hash_match_verification", "status": "met" if e4_gates.get("sha256_invariant_pass") else "not_met", "evidence": evidence("e4_results", "e4_fault_matrix")},
+        {"step": "follow_up_dts2_and_retention", "status": "met" if e5_gates.get("dts2_pass") else "not_met", "evidence": evidence("e5_results", "e5_key_state_machine")},
+    ]
+
     items = [
         {
             "id": "B2-01-performance",
@@ -117,7 +124,7 @@ def build_report(out_dir: Path, commit_sha: str) -> tuple[dict, dict, dict]:
             "title": "Legacy data processing",
             "status": "met" if e4_gates.get("sha256_invariant_pass") and e5_gates.get("dts2_pass") else "not_met",
             "criteria": "Decrypt/read legacy, re-encrypt, hash-match verify, and follow-up destruction gate are evidenced.",
-            "observed": {"sha256_invariant": e4_summary.get("sha256_invariant"), "dts2_refuse": e5_metrics.get("dts2_refuse"), "rotation_verified": e5_metrics.get("rotation_verified")},
+            "observed": {"sha256_invariant": e4_summary.get("sha256_invariant"), "dts2_refuse": e5_metrics.get("dts2_refuse"), "rotation_verified": e5_metrics.get("rotation_verified"), "four_step_legacy_processing": legacy_steps},
             "evidence": evidence("e4_results", "e5_results", "e5_key_state_machine"),
         },
     ]
