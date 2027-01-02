@@ -1,0 +1,426 @@
+{
+  "schema": "q1.e6.regulatory_mapping.v1",
+  "guide_b2": {
+    "B2-01-performance": {
+      "title": "Performance",
+      "status": "met",
+      "evidence": {
+        "raw_file_sha256": {
+          "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    "B2-02-interoperability": {
+      "title": "Interoperability",
+      "status": "met",
+      "evidence": {
+        "raw_file_sha256": {
+          "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    "B2-03-fault-response": {
+      "title": "Fault response",
+      "status": "met",
+      "evidence": {
+        "raw_file_sha256": {
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+          "e4_fault_matrix": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    "B2-04-operational-procedure": {
+      "title": "Operational procedure",
+      "status": "met",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    "B2-05-legacy-data-processing": {
+      "title": "Legacy data processing",
+      "status": "met",
+      "evidence": {
+        "raw_file_sha256": {
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    }
+  },
+  "guide_c_26": [
+    {
+      "id": "C-01",
+      "requirement": "state inventory",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-02",
+      "requirement": "pre-activation guard",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-03",
+      "requirement": "single active key",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-04",
+      "requirement": "suspended use restriction",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-05",
+      "requirement": "deactivated decrypt retention",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-06",
+      "requirement": "compromised immediate response",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-07",
+      "requirement": "destroyed irreversibility",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-08",
+      "requirement": "legal transition table",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-09",
+      "requirement": "illegal transition rejection",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-10",
+      "requirement": "cryptoperiod policy",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-11",
+      "requirement": "rotation trigger",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-12",
+      "requirement": "re-encryption verification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-13",
+      "requirement": "RPL-1 notification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-14",
+      "requirement": "DTS-2 destruction gate",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-15",
+      "requirement": "AUD-1 hash chain",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-16",
+      "requirement": "audit tamper detection",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-17",
+      "requirement": "SoftHSM2 token binding",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-18",
+      "requirement": "fail-closed token outage",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-19",
+      "requirement": "dual-read legacy access",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-20",
+      "requirement": "legacy envelope verification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-21",
+      "requirement": "zeroization evidence",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-22",
+      "requirement": "incident record retention",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-23",
+      "requirement": "periodic review record",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-24",
+      "requirement": "human relying-party notification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-25",
+      "requirement": "human operational sign-off",
+      "evaluation": "human_confirmation",
+      "status": "pending_human_confirmation",
+      "evidence": {
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-26",
+      "requirement": "external HSM equivalence review",
+      "evaluation": "human_confirmation",
+      "status": "pending_human_confirmation",
+      "evidence": {
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    }
+  ],
+  "coverage": {
+    "total": 26,
+    "automatic": 24,
+    "human_confirmation": 2,
+    "automatic_pct": 92.31,
+    "human_pct": 7.69
+  },
+  "human_confirmation_note": "Human-only items remain pending and are not converted to automatic passes."
+}

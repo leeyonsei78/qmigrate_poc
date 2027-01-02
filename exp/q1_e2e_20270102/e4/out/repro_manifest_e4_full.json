@@ -1,0 +1,35 @@
+{
+  "schema": "q1.e4.repro_manifest.v1",
+  "experiment": "Q1-E4 fault injection and automated rollback",
+  "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md \u00a74.4 (frozen 2027-01-02)",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.4",
+    "cpu_count": 16
+  },
+  "docker": {
+    "docker_version": "28.0.4",
+    "compose_version": "2.34.0-desktop.1",
+    "postgres_image_id": "sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139",
+    "e4_image_id": "sha256:61575a15de6cf2bf0d918d6f05b32d4d5c8546ee2313460d28d96bf765659485"
+  },
+  "artifact_hashes": {
+    "e4_compose_full.log": "487c7ec4c626cc06ccc0d85b10a75b2a53890e76b8e740d121ca9678c06c0251",
+    "fault_matrix.json": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+    "netem_probe.json": "5754a7e931c59ef6e2c0ec0932f286bac3e5637600e03a39b21b0acf9171bdbd",
+    "repro_manifest_e4_full.json": "d0a2fe065e5967bddeb8601e7a495d36f3db6e2bea1525e2aecd8f3f35316b7e",
+    "results_e4_full.json": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+  },
+  "code_hashes": {
+    "Dockerfile": "43f73c3e3ac27bca5e1bce26f564dcabb6bb57616ee1c9f600822d59b0a98adb",
+    "docker-compose.yml": "77fc60352a20adef35cd57b7091513013acf48a313d260ae75b4d16984f7be79",
+    "e4_netem_probe.py": "654d651c0df5c691820ade9743dca57ddade7f12a0ad54ccf9e78ddab9a456bd",
+    "e4_app.py": "029828eb1d041f40e9a50288316c485dbcd05438f49cbabfebd120aba435b32d",
+    "e4_supervisor.py": "71168baf0aaa51c4f017f98cf031f8034b2a5f53d5e58497393728a0a5f9ab30",
+    "e4_harness.py": "f1cf2d8cbc2e5fc14bc4b1297f2bb04e53b3588ea824a1a6ee8cd0b05ca86616",
+    "run_e4_docker.py": "b2766e84669424f80a6b8a1887daa8abfd22cc3bfba66274228f5d1e826e7fdd"
+  },
+  "e3_policy_reference": "4ae0a673833c2b5344eee3630d3ab61be60395dbd9f8badac8eb7b915550d97a",
+  "deterministic_summary_sha256": "b39b68168a13270cce69cd9cd9f813c561cb1c335f1815b9efea247782ce7dcb",
+  "sealed_utc": "2027-01-02T03:46:02.415860+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "q1.e6.repro_manifest.v1",
+  "generator_commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4",
+  "source_artifact_sha256": {
+    "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+    "e3_manifest": "42592f837f7197f363b12f09dca33b1ac36ded7c5bccc0518f6f87894016fe8f",
+    "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+    "e4_fault_matrix": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+    "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+    "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+    "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+  },
+  "deterministic_summary_sha256": "2782e9c3b8e29ce7d09fdf1df8776fcae858fbe25da87279b12430ca74160a27",
+  "regeneration_match": true,
+  "tamper_detected": true
+}

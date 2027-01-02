@@ -1,0 +1,122 @@
+{
+  "schema": "q1.e5.results.v1",
+  "experiment": "Q1-E5 Guide-C six-state key lifecycle",
+  "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md \u00a74.5 (frozen 2027-01-02)",
+  "data_label": "e5-docker-softhsm2-python-pkcs11",
+  "states": [
+    "pre_activation",
+    "active",
+    "suspended",
+    "deactivated",
+    "compromised",
+    "destroyed"
+  ],
+  "soft_hsm2": {
+    "backend": "SoftHSM2",
+    "module": "/usr/lib/softhsm/libsofthsm2.so",
+    "python_pkcs11_installed": true,
+    "softhsm2_util": "/usr/bin/softhsm2-util",
+    "initialized": true,
+    "python_pkcs11_roundtrip": true,
+    "status": "pass",
+    "init_output": "Slot 0 has a free/uninitialized token.\nThe token has been initialized and is reassigned to slot 619819567\n",
+    "key_label": "q1e5-audit-kek"
+  },
+  "model_check": {
+    "states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "reachable_states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "illegal_visible_states": 0,
+    "ordered_state_pairs": 36,
+    "legal_pairs": 11,
+    "illegal_pairs": 25,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "all_rejected": true
+  },
+  "metrics": {
+    "illegal_visible_states": 0,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "rotation_verified": "3/3",
+    "dts2_refuse": "1/1",
+    "audit_chain": true,
+    "tamper_detect": "1/1"
+  },
+  "rotation_drills": [
+    {
+      "drill": 1,
+      "under_load": true,
+      "load_operations": 17087,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    },
+    {
+      "drill": 2,
+      "under_load": true,
+      "load_operations": 9024,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    },
+    {
+      "drill": 3,
+      "under_load": true,
+      "load_operations": 12906,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    }
+  ],
+  "compromise_drill": {
+    "status": "pass",
+    "compromised_to_rotation_ms": 1,
+    "notification": true,
+    "old_key_destroyed": true
+  },
+  "audit_chain": {
+    "clean_chain_ok": true,
+    "clean_message": "ok (67 entries)",
+    "tamper_bytes_changed": 1,
+    "tamper_detected": true,
+    "tampered_chain_ok": false,
+    "tampered_message": "entry 34: hash mismatch"
+  },
+  "gates": {
+    "soft_hsm2_pass": true,
+    "illegal_states_pass": true,
+    "illegal_reject_pass": true,
+    "rotation_pass": true,
+    "dts2_pass": true,
+    "audit_pass": true,
+    "gate_pass": true
+  },
+  "generated_utc": "2027-01-02T03:38:51.314112+00:00",
+  "deterministic_summary_sha256": "addaae6869f193e33e2094d18e46be4ec8c9c1062efe06c4a14bd13be43b60b8"
+}

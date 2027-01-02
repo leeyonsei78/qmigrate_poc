@@ -1,0 +1,30 @@
+{
+  "schema": "q1.e5.repro_manifest.v1",
+  "experiment": "Q1-E5 Guide-C six-state key lifecycle",
+  "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md \u00a74.5 (frozen 2027-01-02)",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.4"
+  },
+  "docker": {
+    "docker_version": "28.0.4",
+    "compose_version": "2.34.0-desktop.1",
+    "e5_image_id": "sha256:0c52fc2725ce2c56935e40b0956f9687ee91bd5212fa9c11cbea450c789e25ba"
+  },
+  "artifact_hashes": {
+    "audit_chain.jsonl": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550",
+    "e5_docker.log": "fe5a3f5380d25646a255c07c5a69e2515251103cde302695cac5a5db6924e82f",
+    "key_state_machine.json": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+    "repro_manifest_e5.json": "f8d771e4e53cd59e1fdd2c843e424a11da4c725c0f142be1d78eeafcef3ef6f9",
+    "results_e5.json": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+    "softhsm2_probe.json": "c521d35c7ceab3e22f1e4610ad095a16cd157b7e1ea6e1ef4629d99edd544fc9"
+  },
+  "code_hashes": {
+    "Dockerfile": "698e4cf5bdcc7e741fed7865f47bb0040adc08cac024cd5d434efdb348548182",
+    "docker-compose.yml": "a7d79d8a15d4af4389a8578891c94e66e8b08cb7cf29451ac4280e5f5905ebf9",
+    "e5_harness.py": "9e5c27e79a3c11dc4ce56c68754101e41d7a525217e939b8c5e850abd93e57c5",
+    "run_e5_docker.py": "9755fe7b4cad8d928972c2f93fc58ed29f6611f25cd61b2def3d90a1fdcebbd6"
+  },
+  "deterministic_summary_sha256": "addaae6869f193e33e2094d18e46be4ec8c9c1062efe06c4a14bd13be43b60b8",
+  "sealed_utc": "2027-01-02T03:38:51.878390+00:00"
+}

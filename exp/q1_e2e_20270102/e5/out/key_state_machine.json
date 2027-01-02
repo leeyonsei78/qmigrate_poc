@@ -1,0 +1,125 @@
+{
+  "schema": "q1.e5.key_state_machine.v1",
+  "states": [
+    "pre_activation",
+    "active",
+    "suspended",
+    "deactivated",
+    "compromised",
+    "destroyed"
+  ],
+  "allowed_transitions": {
+    "pre_activation": [
+      "active",
+      "destroyed"
+    ],
+    "active": [
+      "compromised",
+      "deactivated",
+      "suspended"
+    ],
+    "suspended": [
+      "active",
+      "compromised",
+      "deactivated"
+    ],
+    "deactivated": [
+      "compromised",
+      "destroyed"
+    ],
+    "compromised": [
+      "destroyed"
+    ],
+    "destroyed": []
+  },
+  "model_check": {
+    "states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "reachable_states": [
+      "pre_activation",
+      "active",
+      "suspended",
+      "deactivated",
+      "compromised",
+      "destroyed"
+    ],
+    "illegal_visible_states": 0,
+    "ordered_state_pairs": 36,
+    "legal_pairs": 11,
+    "illegal_pairs": 25,
+    "illegal_rejected": 25,
+    "illegal_expected": 25,
+    "all_rejected": true
+  },
+  "rotation_drills": [
+    {
+      "drill": 1,
+      "under_load": true,
+      "load_operations": 17087,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    },
+    {
+      "drill": 2,
+      "under_load": true,
+      "load_operations": 9024,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    },
+    {
+      "drill": 3,
+      "under_load": true,
+      "load_operations": 12906,
+      "records_reencrypted": 100,
+      "records_verified": 100,
+      "verification_ratio": 1.0,
+      "dual_active_rejected": true,
+      "destroyed_after_verification": true,
+      "rpl1_notification": true,
+      "status": "pass"
+    }
+  ],
+  "compromise_drill": {
+    "status": "pass",
+    "compromised_to_rotation_ms": 1,
+    "notification": true,
+    "old_key_destroyed": true
+  },
+  "dts2_negative_control": {
+    "refused": true,
+    "expected": true
+  },
+  "baseline_three_state": {
+    "arm": "existing_three_state_mapping",
+    "states": [
+      "active",
+      "decrypt_only",
+      "retired"
+    ],
+    "six_state_detail": false,
+    "status": "contrast_only"
+  },
+  "guard_removed_arm": {
+    "arm": "guard_removed",
+    "illegal_visible_states": 2,
+    "dual_active_visible": true,
+    "destroy_before_verification_visible": true,
+    "status": "negative_control_only"
+  }
+}

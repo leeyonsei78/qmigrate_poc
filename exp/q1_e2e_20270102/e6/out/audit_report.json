@@ -1,0 +1,489 @@
+{
+  "schema": "q1.e6.audit_report.v1",
+  "experiment": "Q1-E6 automated Guide-B2 five-item audit report",
+  "protocol": "docs/PREREG_Q1_E2E_ZERO_DOWNTIME.md \u00a74.6 (frozen 2027-01-02)",
+  "data_label": "e6-generated-from-e3-e4-e5-artefact-hashes",
+  "generator_commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4",
+  "source_artifact_sha256": {
+    "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+    "e3_manifest": "42592f837f7197f363b12f09dca33b1ac36ded7c5bccc0518f6f87894016fe8f",
+    "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+    "e4_fault_matrix": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+    "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+    "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+    "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+  },
+  "items": [
+    {
+      "id": "B2-01-performance",
+      "title": "Performance",
+      "status": "met",
+      "criteria": "Hybrid connections and rollback RTO threshold are reported from raw E3/E4 data.",
+      "observed": {
+        "e3_hybrid_accepted": 3000,
+        "e4_rto_p50_ms": 166.883,
+        "e4_rto_p95_ms": 645.193
+      },
+      "evidence": {
+        "raw_file_sha256": {
+          "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "B2-02-interoperability",
+      "title": "Interoperability",
+      "status": "met",
+      "criteria": "Hybrid TLS path is established and all registered downgrade attempts are refused.",
+      "observed": {
+        "downgrade_rejected": "240/240",
+        "e4_tls_hybrid": {
+          "returncode": 0,
+          "established": true,
+          "hybrid_group": true,
+          "openssl_excerpt": "Connecting to 172.22.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN=tls-hybrid\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE"
+        }
+      },
+      "evidence": {
+        "raw_file_sha256": {
+          "e3_results": "f012d62f9ec205ea297b713216e8e8065f9c384098560a86cf34ed4d0f9eb675",
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "B2-03-fault-response",
+      "title": "Fault response",
+      "status": "met",
+      "criteria": "RPO 0, automated rollback 100%, RTO p95 <= 5000 ms and no-plan refusal 10/10.",
+      "observed": {
+        "runs": 140,
+        "rpo0": 140,
+        "rollback_success": 140,
+        "rto_p95_ms": 645.193,
+        "no_plan_refused": 10
+      },
+      "evidence": {
+        "raw_file_sha256": {
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+          "e4_fault_matrix": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "B2-04-operational-procedure",
+      "title": "Operational procedure",
+      "status": "met",
+      "criteria": "HSM key management, rotation notification and tamper-evident audit evidence are attached.",
+      "observed": {
+        "soft_hsm2": "pass",
+        "audit_chain": true,
+        "tamper_detect": "1/1"
+      },
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "B2-05-legacy-data-processing",
+      "title": "Legacy data processing",
+      "status": "met",
+      "criteria": "Decrypt/read legacy, re-encrypt, hash-match verify, and follow-up destruction gate are evidenced.",
+      "observed": {
+        "sha256_invariant": 140,
+        "dts2_refuse": "1/1",
+        "rotation_verified": "3/3"
+      },
+      "evidence": {
+        "raw_file_sha256": {
+          "e4_results": "a62762b389634fad7e450e585467b3f2bdd2528f535c176403ddd32e7553d15a",
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    }
+  ],
+  "guide_c_26": [
+    {
+      "id": "C-01",
+      "requirement": "state inventory",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-02",
+      "requirement": "pre-activation guard",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-03",
+      "requirement": "single active key",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-04",
+      "requirement": "suspended use restriction",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-05",
+      "requirement": "deactivated decrypt retention",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-06",
+      "requirement": "compromised immediate response",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-07",
+      "requirement": "destroyed irreversibility",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-08",
+      "requirement": "legal transition table",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-09",
+      "requirement": "illegal transition rejection",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-10",
+      "requirement": "cryptoperiod policy",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-11",
+      "requirement": "rotation trigger",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-12",
+      "requirement": "re-encryption verification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-13",
+      "requirement": "RPL-1 notification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-14",
+      "requirement": "DTS-2 destruction gate",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-15",
+      "requirement": "AUD-1 hash chain",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-16",
+      "requirement": "audit tamper detection",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-17",
+      "requirement": "SoftHSM2 token binding",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-18",
+      "requirement": "fail-closed token outage",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-19",
+      "requirement": "dual-read legacy access",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-20",
+      "requirement": "legacy envelope verification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-21",
+      "requirement": "zeroization evidence",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-22",
+      "requirement": "incident record retention",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-23",
+      "requirement": "periodic review record",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-24",
+      "requirement": "human relying-party notification",
+      "evaluation": "automatic",
+      "status": "evidence_attached",
+      "evidence": {
+        "raw_file_sha256": {
+          "e5_results": "3f6d9f1be31fca52c43047ff7b42a0030f7c85c5be4ece3828358d356a830cb5",
+          "e5_key_state_machine": "bbba8cbcf94cc930954aab7ecb52faae2026682222941abad5cd5dea6a2c0add",
+          "e5_audit_chain": "530033996f6ff32ebca9bb54dfc66a90cc838a5a9adee483b17adad9d7eb9550"
+        },
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-25",
+      "requirement": "human operational sign-off",
+      "evaluation": "human_confirmation",
+      "status": "pending_human_confirmation",
+      "evidence": {
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    },
+    {
+      "id": "C-26",
+      "requirement": "external HSM equivalence review",
+      "evaluation": "human_confirmation",
+      "status": "pending_human_confirmation",
+      "evidence": {
+        "commit_sha": "4fc7d9e6f90931bec41976e919fbd87f817b04f4"
+      }
+    }
+  ],
+  "coverage": {
+    "total": 26,
+    "automatic": 24,
+    "human_confirmation": 2,
+    "automatic_pct": 92.31,
+    "human_pct": 7.69
+  },
+  "limitations": [
+    "Two Guide-C items require human confirmation and remain pending.",
+    "Performance measurements are single-host Docker measurements; no institutional data are used."
+  ],
+  "gate": {
+    "items_filled": 5,
+    "items_required": 5,
+    "all_items_filled": true
+  },
+  "deterministic_summary_sha256": "2782e9c3b8e29ce7d09fdf1df8776fcae858fbe25da87279b12430ca74160a27"
+}

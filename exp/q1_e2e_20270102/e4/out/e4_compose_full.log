@@ -1,0 +1,29 @@
+ Network q1e4_e4  Creating
+ Network q1e4_e4  Created
+ Volume "q1e4_pki"  Creating
+ Volume "q1e4_pki"  Created
+{"add_command": ["tc", "qdisc", "add", "dev", "eth0", "root", "netem", "loss", "1%"], "deviation": "Docker/WSL2 kernel rejected tc netem (sch_netem unavailable); F1/F2 use the declared userspace TCP fault proxy", "fallback": "userspace_tcp_fault_proxy", "native_netem": false, "probe_location": "Docker client container namespace", "probe_output": "Error: Specified qdisc kind is unknown.", "schema": "q1.e4.netem_probe.v1", "selected_mode": "userspace_proxy", "tc_path": "/sbin/tc", "tc_version": "tc utility, iproute2-6.15.0", "tested_before_f1_f2": true, "tested_utc": "2027-01-02T03:44:56.130944+00:00"}
+
+{"gate": true, "netem": "userspace_proxy", "rto_p95_ms": 645.193, "runs": 140}
+
+--- compose ---
+ Container q1e4-pki-1  Creating
+ Container q1e4-postgres-1  Creating
+ Container q1e4-pki-1  Created
+ Container q1e4-tls-hybrid-1  Creating
+ Container q1e4-postgres-1  Created
+ Container q1e4-dual-read-app-1  Creating
+ Container q1e4-tls-hybrid-1  Created
+ Container q1e4-dual-read-app-1  Created
+ Container q1e4-postgres-1  Starting
+ Container q1e4-pki-1  Starting
+ Container q1e4-postgres-1  Started
+ Container q1e4-postgres-1  Waiting
+ Container q1e4-pki-1  Started
+ Container q1e4-pki-1  Waiting
+ Container q1e4-pki-1  Exited
+ Container q1e4-tls-hybrid-1  Starting
+ Container q1e4-tls-hybrid-1  Started
+ Container q1e4-postgres-1  Healthy
+ Container q1e4-dual-read-app-1  Starting
+ Container q1e4-dual-read-app-1  Started

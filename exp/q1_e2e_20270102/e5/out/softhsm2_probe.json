@@ -1,0 +1,11 @@
+{
+  "backend": "SoftHSM2",
+  "module": "/usr/lib/softhsm/libsofthsm2.so",
+  "python_pkcs11_installed": true,
+  "softhsm2_util": "/usr/bin/softhsm2-util",
+  "initialized": true,
+  "python_pkcs11_roundtrip": true,
+  "status": "pass",
+  "init_output": "Slot 0 has a free/uninitialized token.\nThe token has been initialized and is reassigned to slot 619819567\n",
+  "key_label": "q1e5-audit-kek"
+}
